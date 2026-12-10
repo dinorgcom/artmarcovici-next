@@ -1,0 +1,27 @@
+.intro h1{font-size:clamp(3.55rem,7.2vw,6.6rem)}
+.register-people{margin-top:0}
+.filters-people{grid-template-columns:1.55fr .68fr .68fr 1.24fr 1.25fr 1.35fr}
+.people-table th:first-child{width:26%}
+.people-table th:nth-child(2){width:27%}
+.people-table th:nth-child(3){width:25%}
+.people-table th:last-child{width:22%}
+.people-table td{font-size:.87rem}
+.identity{font-family:var(--mono);font-size:.69rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.person-detail{width:min(720px,calc(100% - 28px))}
+.person-detail h3{margin:18px 0 8px}
+.person-detail li{margin:0 0 12px}
+.person-detail dl{grid-template-columns:minmax(115px,.38fr) 1fr}
+.person-detail dd a{margin-left:7px;white-space:nowrap}
+.person-detail .profile-observations{padding-left:20px;margin-top:8px;font-size:.88rem}
+.person-detail .profile-observations a{display:inline-block}
+.person-detail .profile-observations .subline{margin:0}
+@media(max-width:950px){.filters-people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+  .intro h1{font-size:clamp(3.2rem,11vw,4.7rem)}
+  .filters-people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people-table tbody tr{grid-template-columns:1fr 1fr;gap:8px 12px}
+  .people-table td:first-child{grid-column:1/-1}
+  .people-table td:nth-child(3),.people-table td:last-child{grid-area:auto}
+  .people-table td[data-label]::before{content:attr(data-label);display:block;font:600 .64rem var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:3px}
+  .person-detail dl{grid-template-columns:1fr}
+}

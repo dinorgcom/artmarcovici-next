@@ -53,6 +53,10 @@ const nextConfig: NextConfig = {
       ],
       afterFiles: [
         {
+          source: "/erfinder/personen",
+          destination: "/erfinder/personen.html",
+        },
+        {
           source: "/erfinder",
           destination: "/erfinder/index.html",
         },
@@ -90,6 +94,9 @@ const nextConfig: NextConfig = {
   // exclusion does not affect rendering.
   outputFileTracingExcludes: {
     "*": ["./public/book/audio/**", "./public/book/audio-de/**"],
+  },
+  outputFileTracingIncludes: {
+    "/api/erfinder/personen": ["./data/erfinder/personenregister.sqlite.gz"],
   },
   images: {
     remotePatterns: [

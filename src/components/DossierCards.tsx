@@ -16,12 +16,12 @@ type Dossier = {
 
 const dossiers: Dossier[] = [
   {
-    href: "/erfinder",
+    href: "/erfinder/personen",
     updated: "2026-12-10",
     kicker: "Datenprojekt · Antike bis 2025",
     title: <>WER HAT WAS ERFUNDEN?</>,
-    body: <>62.988 Erfindernennungen aus Patentakten und historischen Quellen. Ein Register nach Jahr, mit Suche nach Namen, Erfindungen und belegten Deutungen von Familiennamen.</>,
-    cta: "Erfinderregister öffnen",
+    body: <>Ein Personenregister aus Patentakten und historischen Quellen. Suche nach Namen, dokumentierten Patentorten, Geburtsorten und belegten Deutungen von Familiennamen.</>,
+    cta: "Personenregister öffnen",
     wide: true,
     background: <><Image src="/erfinder/cover.png" alt="" fill className="object-cover object-center opacity-75 transition-transform duration-700 group-hover:scale-105" unoptimized /><div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/5" /></>,
   },

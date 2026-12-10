@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wer hat was erfunden? · Personenregister · BIEST.COM</title>
+  <meta name="description" content="Erfinder nach Name und dokumentiertem Ort suchen. Vergleiche Patentorte, biografisch belegte Geburtsorte und mögliche Herkunft von Familiennamen.">
+  <link rel="canonical" href="https://biest.com/erfinder/personen">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/personen.css">
+  <script type="module" src="/erfinder/personen.js"></script>
+</head>
+<body>
+  <a class="skip" href="#personenregister">Zum Personenregister</a>
+  <header class="top">
+    <div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav aria-label="Seitennavigation"><a href="/erfinder">Patentregister</a><a href="#belege">Quellen &amp; Methode</a></nav></div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Wer hat was erfunden? · Antike bis 2025</p>
+        <h1 id="page-title">Die Menschen<br>hinter den Patenten</h1>
+        <p class="lede">Suche nach Erfindern und den Orten, an denen sie in Patentakten und Biografien belegt sind.</p>
+        <a class="intro-link" href="#personenregister">Im Register suchen <span aria-hidden="true">↓</span></a>
+      </div>
+      <dl class="stats">
+        <div><dt>Erfindernennungen</dt><dd id="observation-count">—</dd></div>
+        <div><dt>Einträge mit Personen-ID oder Biografie</dt><dd id="person-count">—</dd></div>
+        <div><dt>Registereinträge mit belegtem Ort</dt><dd id="city-count">—</dd></div>
+      </dl>
+    </section>
+    <section id="personenregister" class="register register-people" aria-labelledby="register-heading">
+      <div class="heading"><div><p class="eyebrow">Recherche</p><h2 id="register-heading">Personenregister</h2></div><a class="text-link" href="/erfinder">Zum Patentregister <span aria-hidden="true">↗</span></a></div>
+      <form class="filters filters-people" id="filters" role="search" aria-label="Personenregister filtern">
+        <label class="search-field">Suchbegriff<input id="q" type="search" placeholder="Name oder Ort" autocomplete="off" maxlength="100"></label>
+        <label>Von Jahr<input id="from" type="number" min="-400" max="2025" placeholder="−400"></label>
+        <label>Bis Jahr<input id="to" type="number" min="-400" max="2025" placeholder="2025"></label>
+        <label>Land der Patentangabe<select id="country"><option value="">Alle Länder</option></select></label>
+        <label>Datenbestand<select id="dataset"><option value="">Alle Bestände</option></select></label>
+        <label>Art des Belegs<select id="evidence"><option value="">Alle Einträge</option><option value="linked">Mit Personen-ID oder Biografie</option><option value="residence">Mit dokumentiertem Ort</option><option value="birth">Mit Geburtsort</option><option value="citizenship">Mit Staatsangehörigkeit</option><option value="surname">Mit Namensquelle</option></select></label>
+        <button type="reset" class="quiet">Filter löschen</button>
+      </form>
+      <div class="results-bar"><p id="status" role="status">Personenregister wird geladen …</p><label class="order">Sortieren<select id="order"><option value="recent">Neueste zuerst</option><option value="name">Nachname A–Z</option></select></label></div>
+      <div class="table-shell">
+        <table class="people-table"><caption class="sr-only">Personen und Einzelnennungen mit dokumentierten Orten und Herkunftsbelegen</caption>
+          <thead><tr><th scope="col">Person</th><th scope="col">Ort laut Beleg</th><th scope="col">Persönliche Herkunft</th><th scope="col">Nachname</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>Keine Einträge für diese Auswahl. Passe die Suche oder die Filter an.</p>
+      <div class="pagination" id="pagination" hidden><button type="button" id="previous">← Zurück</button><span id="page-label"></span><button type="button" id="next">Weiter →</button></div>
+      <noscript><p>Für die interaktive Recherche ist JavaScript nötig.</p></noscript>
+    </section>
+    <section id="belege" class="method" aria-labelledby="method-title">
+      <p class="eyebrow">Leseschlüssel</p><h2 id="method-title">Was die Quellen belegen</h2>
+      <div class="method-grid">
+        <div><h3>Ort zum Zeitpunkt des Belegs</h3><p>Ein Patentort stammt aus der Erfinderangabe und kann auch ein Arbeitsort sein. Biografisch dokumentierte Aufenthalte haben eigene Quellen. Wenn für dieselbe Personen-ID zwei unterschiedliche Orte vorliegen, stehen sie mit Datum im Profil.</p></div>
+        <div><h3>Geburtsort und Staatsangehörigkeit</h3><p>Diese Angaben erscheinen nur mit einem eigenen Beleg. Historische Staatsangehörigkeiten aus digitalisierten Patenten sind als maschinell ausgelesene Formulierungen gekennzeichnet. Die Namensherkunft ist eine Auskunft über die Namensform.</p></div>
+        <div><h3>Person oder Einzelnennung</h3><p>PatentsView verbindet Patentakten über eigene Personen-IDs. Andere Datenbestände enthalten auch einzeln belegte Namen. Namensgleiche Einträge können zur selben Person oder zu unterschiedlichen Personen gehören.</p></div>
+      </div>
+      <div class="source-list" aria-label="Datenquellen">
+        <a href="https://doi.org/10.5281/zenodo.15783125">PatentsView, Archivstand 2024</a>
+        <a href="https://doi.org/10.7910/DVN/PG6THV">PatentCity</a>
+        <a href="https://www.epo.org/en/searching-for-patents/data/linked-open-data">Europäisches Patentamt</a>
+        <a href="https://www.ised-isde.canada.ca/site/canadian-intellectual-property-office/en/canadian-intellectual-property-statistics/patent-data-bibliographic-and-full-text-csv-and-txt">Kanadisches Patentamt</a>
+        <a href="/erfinder/personen-methode.txt">Auswahl, Quellen und Lizenzen</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><span>Art Marcovici</span></footer>
+  <dialog id="detail" class="person-detail" aria-labelledby="detail-title">
+    <form method="dialog"><button type="submit" class="close" aria-label="Profil schließen">×</button></form>
+    <p class="eyebrow" id="detail-meta"></p><h2 id="detail-title"></h2>
+    <div id="detail-content" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

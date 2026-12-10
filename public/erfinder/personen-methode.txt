@@ -1,0 +1,66 @@
+Personenregister · Wer hat was erfunden?
+
+Stichtag: 31. Dezember 2025. Die Registereinträge enthalten Beobachtungen aus
+Patentquellen sowie biografisch belegte Personen. Die frühe Überlieferung ist
+lückenhaft. Die Abdeckung variiert nach Zeitpunkt, Amt und Art der Angabe.
+
+Die Zählung unterscheidet Einträge mit Personen-ID oder geprüfter Biografie von
+Einzelnennungen. Die Identität wird bei PatentsView anhand der dort bereitgestellten
+Personen-ID übernommen. Die Verknüpfung kann in Einzelfällen fehlerhaft sein.
+Biografien sind manuell abgeglichen. In den übrigen Beständen bleiben gleichlautende
+Namen als Einzelnennungen erhalten. Zwischen den Datenbeständen können mehrere
+Einträge zu derselben Person vorkommen.
+
+Orte beziehen sich auf Patentangaben oder konkrete biografische Belege. Ein in
+einem Patent genannter Ort kann ein Wohn- oder Arbeitsort sein. Ein später erteiltes
+Patent mit anderem Ort belegt keinen Umzugszeitpunkt. Geokodierte Orte aus alten
+Scans und ausgelesene Staatsangehörigkeiten enthalten potenzielle Lesefehler.
+Geburtsort, Staatsangehörigkeit und Namensetymologie sind getrennte Angaben.
+Für die Namensetymologie wurde einmal je Schreibform recherchiert. Die Angaben
+aus Namenslexika sind mögliche Ursprünge der Form. Ihr Auftreten im Datensatz
+erlaubt keine Zuordnung persönlicher Abstammung oder Herkunft.
+
+Datenbestände und Auswahl
+
+• US-Patentamt, PatentsView, Archivstand 31.12.2024, Verteilung über Zenodo.
+  Hash-Stichprobe von 150.000 Quell-IDs mit dokumentierten Ortsfeldern aus
+  erteilten Gebrauchspatenten. Je ID die früheste datierbare Ortsangabe der
+  Auswahl und, sofern vorhanden, eine spätere mit abweichender Ortsangabe.
+  Die Ortsdaten wurden aus der PatentsView-Erfinder- und Ortstabelle verbunden.
+  Die Jahre beziehen sich auf den Tag der Patenterteilung. Die Kennungen sind
+  quellenspezifisch. Der Export filtert und formatiert die Angaben. CC BY 4.0.
+  https://doi.org/10.5281/zenodo.15783125
+  https://www.uspto.gov/ip-policy/economic-research/patentsview
+
+• PatentCity, Antonin Bergeaud und Cyril Verluise, historische Patentschriften
+  aus fünf Ämtern. Ein Teil des Archivs, höchstens 180 Dokumente je Amt und Jahr,
+  nach stabiler Hash-Reihenfolge. Ortsnamen mit einem City-Matchwert ab 0,9.
+  Aus dem Text ausgelesene Staatsangehörigkeiten nur bei ausdrücklicher
+  Formulierung. Der Export ergänzt Links und formatiert Daten. CC BY 4.0.
+  https://doi.org/10.7910/DVN/PG6THV
+  https://doi.org/10.1016/j.respol.2023.104903
+
+• Canadian Intellectual Property Office, Bibliografiedaten und Interessierte
+  Parteien. Stichprobe bis 2023, bis zu 420 Dokumente je Erteilungsjahr nach
+  stabiler Hash-Reihenfolge. Die Quelle weist die Rolle Erfinder aus. Verwendet
+  werden Ortsname, Region und Land aus den strukturierten Angaben.
+  https://open.canada.ca/data/en/dataset/fe1dfbb9-0fc3-42ca-b2a9-6ca4c05dbac9
+
+• Europäisches Patentamt, Linked Open EP Data. Bis zu 360 A1/A2-Dokumente je
+  Veröffentlichungsjahr 1978–2025 aus zehn vorher definierten Wochen je Jahr.
+  Die strukturierte Stichprobe enthält vielfach Ländercodes, jedoch keine
+  zuverlässig verfügbaren Stadtangaben. CC BY 4.0.
+  https://www.epo.org/en/searching-for-patents/data/linked-open-data
+
+• Berkes, Chen und Tranchero, 300 Years of British Patents. Kleine Auswahl früher
+  englischer Schriften, Rollen und Namen anhand historischer Titelseiten geprüft,
+  Titel auf Deutsch zusammengefasst. CC BY 4.0.
+  https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents
+
+• Historische Personen und Biografien. Die einzelnen Bibliotheken, Museen,
+  biografischen Register und weiteren Belege sind in den Profilen verlinkt.
+
+Die Stichproben eignen sich zur Recherche innerhalb der erfassten Bestände.
+Sie sind keine Hochrechnung auf alle Erfinder weltweit.
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

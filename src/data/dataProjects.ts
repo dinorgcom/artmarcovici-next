@@ -8,9 +8,9 @@ export const dataItems: ProjectNavItem[] = [
     slug: "erfinder",
     title: "WER HAT WAS ERFUNDEN?",
     image_count: 1,
-    href: "/erfinder",
+    href: "/erfinder/personen",
     image: "/erfinder/cover.png",
-    meta: "Erfinderregister · Antike bis 2025 · Deutsch",
+    meta: "Personenregister · Antike bis 2025 · Deutsch",
   },
   {
     slug: "paris",
