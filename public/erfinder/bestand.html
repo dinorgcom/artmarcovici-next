@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erfinderbestand und Nachnamen · BIEST.COM</title>
+  <meta name="description" content="Erfindernennungen, Datierung und dokumentierte Orte in den erschlossenen Patentbeständen. Welche Nachnamen decken 50, 80 und 90 Prozent ab?">
+  <link rel="canonical" href="https://biest.com/erfinder/bestand">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/bestand.css">
+  <script type="module" src="/erfinder/bestand.js"></script>
+</head>
+<body>
+  <a class="skip" href="#rangliste">Zur Nachnamenauswertung</a>
+  <header class="top">
+    <div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav aria-label="Seitennavigation"><a href="/erfinder">Patentregister</a><a href="/erfinder/personen">Personenregister</a></nav></div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Wer hat was erfunden? · Bestandsübersicht</p>
+        <h1 id="page-title">Erfinder und<br>ihre Nachnamen</h1>
+        <p class="lede">Wie viele Nachnamen muss man recherchieren, um einen großen Teil der Erfinder zu erfassen?</p>
+        <a class="intro-link" href="#quellen">Quellen und Datierung ansehen <span aria-hidden="true">↓</span></a>
+      </div>
+      <dl class="stats">
+        <div><dt>Namentliche Nennungen</dt><dd id="all-mentions">—</dd></div>
+        <div><dt>Davon mit dokumentiertem Land</dt><dd id="with-country">—</dd></div>
+        <div><dt>Auswertung bis Jahresende</dt><dd>2025</dd></div>
+      </dl>
+    </section>
+    <section class="timeline coverage" id="rangliste" aria-labelledby="ranking-heading">
+      <div class="heading"><h2 id="ranking-heading">Abdeckung nach Rang</h2><label>Datengrundlage<select id="group" disabled></select></label></div>
+      <p class="coverage-caption" id="coverage-description" role="status">Nachnamenauswertung wird geladen …</p>
+      <dl class="coverage-levels" id="coverage-levels" hidden></dl>
+      <ul class="coverage-bars" id="coverage-bars" aria-label="Anteil der häufigsten Nachnamen" hidden></ul>
+      <noscript><p>Die Auswahl der Datengrundlage und die Rangliste brauchen JavaScript.</p></noscript>
+    </section>
+    <section class="register coverage-register" id="quellen" aria-labelledby="sources-heading">
+      <div class="heading"><h2 id="sources-heading">Quellen und Umfang</h2><label>Datierungsjahr<select id="source-year" disabled><option value="">Alle Jahre</option></select></label></div>
+      <div class="table-shell">
+        <table class="coverage-sources"><thead><tr><th scope="col">Datenbestand</th><th scope="col">Datierung</th><th scope="col">Nennungen</th><th scope="col">Mit Ort</th><th scope="col">Mit Land</th></tr></thead><tbody id="source-rows"></tbody></table>
+      </div>
+      <p class="coverage-caption">Patentdaten verwenden das früheste verfügbare und plausible Prioritäts- oder Anmeldedatum. Wo diese Angaben fehlen, steht das Veröffentlichungs- oder Erteilungsjahr laut Quelle. Der Patentort stammt aus der Erfinderangabe und kann auch ein Arbeitsort sein.</p>
+      <p class="coverage-caption">Einzelne Erfinder und Erfindungen können mehrfach vorkommen, auch bei verschiedenen Ämtern. Die Rangliste je Person stützt sich auf die Personen-IDs von PatentsView. Historische und regionale Lücken begrenzen die Aussagekraft für die weltweite Verteilung der Nachnamen.</p>
+    </section>
+    <section class="register coverage-register" aria-labelledby="top-heading">
+      <div class="heading"><h2 id="top-heading">Häufigste Nachnamen</h2></div>
+      <div class="table-shell">
+        <table class="coverage-top"><thead><tr><th scope="col">Rang</th><th scope="col">Nachname</th><th scope="col" id="top-unit">Anzahl</th></tr></thead><tbody id="top-rows"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><span>Art Marcovici</span></footer>
+</body>
+</html>
