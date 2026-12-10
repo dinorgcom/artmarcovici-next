@@ -53,6 +53,10 @@ const nextConfig: NextConfig = {
       ],
       afterFiles: [
         {
+          source: "/erfinder",
+          destination: "/erfinder/index.html",
+        },
+        {
           source: "/paris",
           destination: "/paris/index.html",
         },

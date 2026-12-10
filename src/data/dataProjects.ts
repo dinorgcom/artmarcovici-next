@@ -5,6 +5,14 @@ import type { ProjectNavItem } from "@/data/projects";
 // New data dossiers belong here, not in projects.ts.
 export const dataItems: ProjectNavItem[] = [
   {
+    slug: "erfinder",
+    title: "WER HAT WAS ERFUNDEN?",
+    image_count: 1,
+    href: "/erfinder",
+    image: "/erfinder/cover.png",
+    meta: "Erfinderregister · Antike bis 2025 · Deutsch",
+  },
+  {
     slug: "paris",
     title: "PARIS — THE PLEDGES, THE EMISSIONS, THE ECONOMY",
     image_count: 1,

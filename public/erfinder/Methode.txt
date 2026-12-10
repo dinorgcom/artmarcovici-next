@@ -1,0 +1,70 @@
+Erfinderliste bis Anfang 2026
+
+Stichtag für Patentveröffentlichungen ist der 31. Dezember 2025. Die frühesten
+Einträge sind historisch zugeschriebene Erfindungen. Negative Jahreszahlen
+bezeichnen Jahre vor Christus. Bei Datierungsspannen dient das Jahr zur Sortierung,
+die Spanne und die Unsicherheit stehen in der Anmerkung.
+
+Die CSV-Dateien verwenden UTF-8 und Semikolon als Spaltentrenner. Die große Liste
+enthält eine Zeile je Erfindernennung und Dokument oder historischem Beleg. Eine
+Person kann in mehreren Zeilen erscheinen. Wo vorhanden, hilft die DOCDB-Familien-ID,
+verwandte Patentdokumente zu erkennen. Für eine belastbare Zählung einzigartiger
+Personen bräuchte es einen eigenen Abgleich von Schreibweisen und Namensgleichheit.
+Die Jahresübersicht zählt Nennungen nach Jahr, Bestand und Art der Datierung.
+
+Datenbestände
+
+  • Historische Auswahl mit einem Quellenlink je Eintrag. Der Anspruch auf
+    historische Zuschreibung und Datierung ergibt sich aus der jeweiligen Quelle.
+  • Frühe englische Patentdokumente. Berkes, Chen und Tranchero, 300 Years of
+    British Patents. Namen und Rollen wurden anhand der historischen Titelseiten
+    geprüft. Die Titel wurden auf Deutsch zusammengefasst. CC BY 4.0.
+    https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents
+  • PatentCity. Aus einem Teilkorpus des von Antonin Bergeaud und Cyril Verluise
+    veröffentlichten Datensatzes wurden bis zu 40 Dokumente je Amt und Jahr per
+    stabiler Hash-Reihenfolge ausgewählt. Die Rolle Erfinder und der Name stammen
+    aus der automatischen Auswertung historischer Scans. CC BY 4.0. Der Export
+    filtert die Zeilen und ergänzt Datumsformat, Links und Nachnamenskandidaten.
+    https://doi.org/10.7910/DVN/PG6THV
+    https://doi.org/10.1016/j.respol.2023.104903
+  • Canadian Intellectual Property Office. Bis zu 160 erteilte kanadische Patente
+    der Art A je Jahr 1869–1989 in stabiler Hash-Reihenfolge. Verwendet wurden die
+    Felder mit Inventor-Rolle in PT_Interested_Party und die Metadaten in PT_Main.
+    Offensichtliche Firmennamen und unmögliche Datumsfolgen wurden ausgefiltert.
+    https://www.ised-isde.canada.ca/site/canadian-intellectual-property-office/en/canadian-intellectual-property-statistics/patent-data-bibliographic-and-full-text-csv-and-txt
+  • Europäisches Patentamt, Linked Open EP Data. Bis zu 160 A1/A2-Dokumente je
+    Veröffentlichungsjahr 1978–2025. Pro Jahr wurden zehn vorher festgelegte
+    Veröffentlichungstage abgefragt und Dokumente daraus per Hash ausgewählt.
+    https://www.epo.org/en/searching-for-patents/data/linked-open-data
+
+Die Methode begünstigt ausgewogene Jahreszahlen innerhalb der verfügbaren Bestände.
+Die Quellen haben unterschiedliche zeitliche und geografische Abdeckung. Die
+Stichprobe eignet sich zur Erkundung der ausgewählten Patentbestände. Die Zahlen
+sind keine Hochrechnung auf alle weltweiten Erfindungen oder Erfinder.
+
+Nachnamen und Herkunft
+
+Aufgenommen wurden Nachnamen aus eindeutigen Formaten wie „Familienname, Vorname“
+oder aus historisch geprüften Einträgen. Ein plausibler letzter Namensbestandteil
+aus uneindeutigem Text steht als ungeprüfter Kandidat in einer eigenen Spalte.
+Die Verknüpfung mit der Herkunftsquelle verwendet die Nachnamensform unter
+Beibehaltung von Akzenten und Namenszusätzen. Ungeprüfte Kandidaten bleiben
+bei dieser Verknüpfung außen vor.
+
+„Belegt“ bezeichnet eine quellenbelegte Deutung der Namensform. „Mehrdeutig“
+bezeichnet konkurrierende oder unvollständig erfasste Deutungen. Bei der Auswahl
+heutiger Länder wurden die in den Quellen genannten Sprachräume und historischen
+Regionen berücksichtigt. Eine mögliche Herkunft des Nachnamens sagt nichts über
+die Staatsangehörigkeit, Abstammung oder das Geburtsland der genannten Person aus.
+Auch das separat gelieferte Land der Erfinderanschrift ist eine Quellenangabe.
+
+Für die Zuordnung wurde einmal je Schreibform recherchiert. Die Quellenhinweise
+bleiben an jeder verknüpften Zeile erhalten. „Offen“ bezeichnet Namen ohne
+zugeordneten Herkunftsbeleg. Bei historischen Mononymen oder Ortsbeinamen ist das
+Nachnamensfeld gegebenenfalls absichtlich leer.
+
+Lizenzhinweise und Auswahlparameter der einzelnen Bestände sind in den jeweiligen
+Dateien mit der Endung -methode.json dokumentiert. Die Rohquellen und Skripte im
+Projektordner ermöglichen die Wiederholung der Auswahl und des Exports.
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

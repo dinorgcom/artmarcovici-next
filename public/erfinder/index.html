@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wer hat was erfunden? · BIEST.COM</title>
+  <meta name="description" content="62.988 Erfindernennungen von der Antike bis 2025. Durchsuche Patente, historische Quellen und belegte Deutungen von Familiennamen.">
+  <meta property="og:title" content="Wer hat was erfunden? · BIEST.COM">
+  <meta property="og:image" content="https://biest.com/erfinder/cover.png">
+  <link rel="canonical" href="https://biest.com/erfinder">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <script type="module" src="/erfinder/atlas.js"></script>
+</head>
+<body>
+  <a class="skip" href="#register">Zum Register</a>
+  <header class="top">
+    <div class="wrap nav"><a class="brand" href="/">BIEST.COM</a><nav aria-label="Seitennavigation"><a href="#register">Register</a><a href="#methode">Quellen &amp; Methode</a></nav></div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div class="intro-copy">
+        <p class="eyebrow">Datenprojekt · Antike bis 2025</p>
+        <h1 id="title">Wer hat was<br>erfunden?</h1>
+        <p class="lede">Ein Register von Erfindern in Patentakten und historischen Quellen. Suche nach Namen, Erfindungen und belegten Deutungen von Familiennamen.</p>
+        <a class="intro-link" href="#register">Erfinder suchen <span aria-hidden="true">↓</span></a>
+      </div>
+      <dl class="stats">
+        <div><dt>Erfindernennungen</dt><dd id="total">62.988</dd></div>
+        <div><dt>Mindestens ein Eintrag pro Jahr</dt><dd>1836–2025</dd></div>
+        <div><dt>Nennungen mit Quelle zur Namensherkunft</dt><dd id="sourced">2.211</dd></div>
+      </dl>
+    </section>
+
+    <section class="timeline" aria-labelledby="timeline-title">
+      <div class="heading"><div><p class="eyebrow">Abdeckung</p><h2 id="timeline-title">Nennungen im Zeitverlauf</h2></div><p>Erfindernennungen je Zeitraum im Datensatz.<br>Wähle einen Balken, um das Register zu filtern.</p></div>
+      <div class="chart" id="chart" aria-label="Zeiträume und Anzahl der Nennungen"></div>
+      <div class="chart-caption"><span>Vor 1836: einzelne historische Belege</span><span id="chart-selection">Alle Jahre</span></div>
+    </section>
+
+    <section id="register" class="register" aria-labelledby="register-title">
+      <div class="heading"><div><p class="eyebrow">Recherche</p><h2 id="register-title">Erfinderregister</h2></div><a class="text-link" href="/erfinder/erfinderliste.csv" download>Gesamte Liste als CSV <span aria-hidden="true">↘</span></a></div>
+      <form class="filters" id="filters" role="search" aria-label="Erfinderregister filtern">
+        <label class="search-field">Suchbegriff<input id="query" type="search" placeholder="Name, Erfindung oder Patentnummer" autocomplete="off"></label>
+        <label>Von Jahr<input id="from" name="from" type="number" min="-400" max="2025" placeholder="−400"></label>
+        <label>Bis Jahr<input id="to" name="to" type="number" min="-400" max="2025" placeholder="2025"></label>
+        <label>Bestand<select id="collection"><option value="">Alle Bestände</option></select></label>
+        <label>Namensherkunft<select id="evidence"><option value="">Alle Einträge</option><option value="source">Mit Herkunftsquelle</option><option value="country">Mit möglichem Herkunftsland</option><option value="ambiguous">Mehrdeutige Herkünfte</option><option value="open">Herkunft offen</option></select></label>
+        <label>Mögliches Herkunftsland<select id="country"><option value="">Alle Länder</option></select></label>
+        <button type="reset" class="quiet" id="reset">Filter löschen</button>
+      </form>
+      <div class="results-bar">
+        <p id="status" role="status">Register wird geladen …</p>
+        <label class="order">Sortieren<select id="order"><option value="recent">Neueste zuerst</option><option value="early">Älteste zuerst</option><option value="name">Nachname A–Z</option></select></label>
+      </div>
+      <div class="table-shell">
+        <table>
+          <caption class="sr-only">Erfindernennungen mit Datierung und Quellen</caption>
+          <thead><tr><th scope="col">Jahr</th><th scope="col">Erfinder / Erfindung</th><th scope="col">Namensherkunft</th><th scope="col">Beleg</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>Keine Nennungen für diese Auswahl. Passe die Suche oder den Zeitraum an.</p>
+      <div class="pagination" id="pagination" hidden><button type="button" id="previous">← Zurück</button><span id="page"></span><button type="button" id="next">Weiter →</button></div>
+      <noscript><p>Für die interaktive Suche ist JavaScript nötig. Die CSV kannst du direkt herunterladen.</p></noscript>
+    </section>
+
+    <section id="methode" class="method" aria-labelledby="method-title">
+      <p class="eyebrow">Leseschlüssel</p><h2 id="method-title">Was die Liste zeigt</h2>
+      <div class="method-grid">
+        <div><h3>Eine Nennung, ein Beleg</h3><p>Jede Zeile verbindet eine Person mit einem Patentdokument oder historischen Beleg. Eine Person kann mehrfach vorkommen. Die Patentbestände wurden pro Jahr ausgewählt und haben unterschiedliche geografische Reichweiten.</p></div>
+        <div><h3>Die Herkunft der Namensform</h3><p>Sprachraum und mögliche Länder beschreiben den Nachnamen. Sie erlauben keine Aussage über die Person. Mehrdeutige Namensformen bleiben als solche markiert. Ungeprüfte Nachnamenskandidaten stammen aus der Aufbereitung der Quellen.</p></div>
+        <div><h3>Jahre mit verschiedener Bedeutung</h3><p>Das Jahr kann eine historische Zuschreibung, ein Veröffentlichungsjahr oder ein Erteilungsjahr bezeichnen. Die Zeilendetails nennen die jeweilige Datierung. Stichtag ist der 31. Dezember 2025.</p></div>
+      </div>
+      <div class="source-list" aria-label="Quellen und Downloads">
+        <a href="https://www.epo.org/en/searching-for-patents/data/linked-open-data">Europäisches Patentamt</a>
+        <a href="https://www.ised-isde.canada.ca/site/canadian-intellectual-property-office/en/canadian-intellectual-property-statistics/patent-data-bibliographic-and-full-text-csv-and-txt">Kanadisches Patentamt</a>
+        <a href="https://doi.org/10.7910/DVN/PG6THV">PatentCity</a>
+        <a href="https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents">300 Years of British Patents</a>
+        <a href="/erfinder/Methode.txt" download>Vollständige Methodik</a>
+        <a href="/erfinder/erfinder-jahreszahlen.csv" download>Jahresübersicht als CSV</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><span>Art Marcovici</span></footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <form method="dialog"><button type="submit" aria-label="Details schließen" class="close">×</button></form>
+    <p class="eyebrow" id="detail-date"></p><h2 id="detail-title"></h2>
+    <p class="detail-invention" id="detail-invention"></p>
+    <dl id="detail-fields"></dl>
+    <div id="detail-sources" class="source-list"></div>
+  </dialog>
+</body>
+</html>
