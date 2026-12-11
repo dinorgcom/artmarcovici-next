@@ -19,7 +19,7 @@
     <section class="intro comparison-intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Nachnamen im Vergleich</h1>
-        <p class="lede">Vergleiche Nachnamen auf erteilten US-Patenten mit den Anteilen im US Census. Mit Jahreswerten von 2000 bis 2024 und einer Stichprobe für 1990.</p>
+        <p class="lede">Vergleiche Nachnamen auf US-Patenten mit Bevölkerungsanteilen. Für 1940 bis 1950 dient Massachusetts als Referenz. Für 1990 und 2000 bis 2024 gilt die US-Bevölkerungsbasis.</p>
       </div>
     </section>
     <section class="timeline comparison" id="vergleich" aria-labelledby="comparison-title">
@@ -31,6 +31,7 @@
       </form>
       <p class="comparison-caption" id="comparison-scope" role="status">Vergleichsdaten werden geladen …</p>
       <p class="comparison-caption comparison-sample-note" id="comparison-sample-note" hidden>Die Namensstatistik von 1990 beruht auf rund 6,29 Millionen gültigen Stichprobeneinträgen. Einige Bevölkerungsgruppen sind in der Stichprobe überrepräsentiert. Die veröffentlichten Anteile sind gerundet. <a href="https://www2.census.gov/topics/genealogy/1990surnames/nam_meth.txt">Methodik der Stichprobe</a></p>
+      <p class="comparison-caption comparison-sample-note" id="comparison-regional-note" hidden>Die Bevölkerungsbasis umfasst Massachusetts. Die Zensusabschriften von 1940 und 1950 können Lesefehler enthalten. Von 1941 bis 1949 ist der Bevölkerungsanteil linear geschätzt. Die Erfindernennungen stammen aus dem jeweiligen Veröffentlichungsjahr.</p>
       <div id="comparison-result" hidden>
         <h3 id="result-title" tabindex="-1"></h3>
         <dl class="comparison-stats" id="comparison-stats"></dl>
@@ -40,13 +41,13 @@
           <canvas id="comparison-chart" role="img"></canvas>
           <label>Jahr verschieben<input id="compare-slider" type="range" step="1" disabled></label>
           <div class="comparison-legend" aria-label="Legende">
-            <span class="sample-point">Stichprobe 1990</span><span class="census-point">Census-Wert</span><span class="estimate-line">Bevölkerungsanteil geschätzt</span><span class="fixed-line">Feste Referenz 2020</span>
+            <span class="regional-point">Massachusetts 1940 und 1950</span><span class="regional-line">Massachusetts geschätzt</span><span class="sample-point">US-Stichprobe 1990</span><span class="census-point">US Census</span><span class="estimate-line">US-Anteil geschätzt</span><span class="fixed-line">Feste Referenz 2020</span>
           </div>
           <details class="comparison-series-details">
             <summary>Jahreswerte anzeigen</summary>
             <div class="comparison-table-shell" tabindex="0" role="region" aria-label="Jahreswerte des ausgewählten Nachnamens">
               <table class="comparison-table comparison-series-table">
-                <thead><tr><th scope="col">Jahr</th><th scope="col">Erfinder</th><th scope="col">Census je 100.000</th><th scope="col">Faktor</th><th scope="col">Bevölkerungsbasis</th></tr></thead>
+                <thead><tr><th scope="col">Jahr</th><th scope="col">Erfinder oder Nennungen</th><th scope="col">Census je 100.000</th><th scope="col">Faktor</th><th scope="col">Bevölkerungsbasis</th></tr></thead>
                 <tbody id="comparison-series-values"></tbody>
               </table>
             </div>
@@ -60,7 +61,7 @@
       <p class="comparison-caption" id="comparison-rank-caption">Die Rangliste umfasst Nachnamen mit mindestens zehn erfassten Erfindern und verfügbarer Bevölkerungsbasis. Die Einzelsuche zeigt auch kleinere Fallzahlen.</p>
       <div class="comparison-table-shell" tabindex="0" role="region" aria-label="Repräsentationsfaktoren nach Nachname">
         <table class="comparison-table">
-          <thead><tr><th scope="col">Nachname</th><th scope="col">Erfinder</th><th scope="col">Census je 100.000</th><th scope="col">Faktor</th></tr></thead>
+          <thead><tr><th scope="col">Nachname</th><th scope="col" id="comparison-rank-count">Erfinder</th><th scope="col">Census je 100.000</th><th scope="col">Faktor</th></tr></thead>
           <tbody id="comparison-ranks"></tbody>
         </table>
       </div>
@@ -71,11 +72,14 @@
     <section class="method comparison-method" id="methodik" aria-labelledby="method-title">
       <h2 id="method-title">So entsteht der Vergleich</h2>
       <div class="method-grid">
-        <div><h3>Erfinder im Vergleichsjahr</h3><p>Eine PatentsView-Personen-ID zählt einmal je Erteilungsjahr, unter ihrer häufigsten in diesem Jahr erfassten Nachnamensform. Die US-Patente umfassen Erfinder aus aller Welt. Die Bezugsgröße sind alle gezählten Erfinder mit auswertbarem Nachnamen.</p></div>
-        <div><h3>Nachnamen im US Census</h3><p>1990 steht als Stichprobe für sich. Die Jahresreihe beginnt 2000. Zwischen den veröffentlichten Census-Werten 2000, 2010 und 2020 schätzen wir den Namensanteil linear. Fehlt einer der beiden Werte, bleibt die Schätzung offen. Für 2021 bis 2024 gilt der Bevölkerungsanteil aus dem Census 2020. Seltene Namen fehlen oft. Die Census-Werte für 2020 enthalten statistisches Rauschen zum Datenschutz.</p></div>
-        <div><h3>Repräsentationsfaktor</h3><p>Der Faktor teilt den Anteil eines Namens unter Erfindern durch seinen Anteil im Census. Ein Faktor von 2 steht für den doppelten Anteil im Patentbestand. Für den Prozentsatz der Namensträger, die persönlich Erfinder waren, wäre eine Verknüpfung der einzelnen Personen nötig.</p></div>
+        <div><h3>Massachusetts 1940 bis 1950</h3><p>Die Bevölkerungsanteile beruhen 1940 auf 4.330.776 und 1950 auf 4.622.374 Namenszeilen. In den Zwischenjahren schätzen wir den Anteil linear, wenn beide Zählwerte vorliegen. Auf der Patentseite zählt ein bereinigter Vollname je Patent und Veröffentlichungsjahr einmal. Dieselbe Person kann in mehreren Patenten vorkommen.</p></div>
+        <div><h3>USA ab 1990</h3><p>Eine PatentsView-Personen-ID zählt einmal je Erteilungsjahr. 1990 beruht auf einer Stichprobe. Zwischen den US-Census-Werten 2000, 2010 und 2020 schätzen wir die Namensanteile linear. Für 2021 bis 2024 gilt der Anteil aus dem Census 2020. Dessen Werte enthalten statistisches Rauschen zum Datenschutz.</p></div>
+        <div><h3>Repräsentationsfaktor</h3><p>Der Faktor teilt den Anteil eines Nachnamens unter den Erfindern oder Nennungen durch seinen Anteil an der jeweiligen Bevölkerungsbasis. Ein Faktor von 2 steht für den doppelten Anteil im Patentbestand. Für den Prozentsatz der Namensträger, die persönlich Erfinder waren, wäre eine Verknüpfung der einzelnen Personen nötig. Zwischen Massachusetts 1950 und der landesweiten Stichprobe 1990 liegt ein Wechsel der Bevölkerungsbasis.</p></div>
       </div>
       <div class="source-list" aria-label="Datenquellen">
+        <a href="https://opencensus.us/api">OpenCensus · Massachusetts 1940 und 1950 (CC0)</a>
+        <a href="https://doi.org/10.7910/DVN/PG6THV">PatentCity · Bergeaud und Verluise</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">PatentCity-Lizenz · CC BY 4.0</a>
         <a href="https://doi.org/10.5281/zenodo.15783125">PatentsView · US-Erteilungen bis 2024</a>
         <a href="https://www.census.gov/topics/population/genealogy/data/1990_census/1990_census_namefiles.html">US Census · Stichprobe 1990</a>
         <a href="https://www.census.gov/topics/population/genealogy/data/2000_surnames.html">US Census · Nachnamen 2000</a>

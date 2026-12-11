@@ -1,4 +1,5 @@
 const ticks = new Intl.NumberFormat("de-DE", {maximumFractionDigits: 2});
+const regionalColor = "#b9a3ec";
 
 export function drawTrend(canvas, series, selectedYear) {
   const width = canvas.clientWidth;
@@ -39,11 +40,17 @@ export function drawTrend(canvas, series, selectedYear) {
     ctx.stroke();
     ctx.fillText(`${ticks.format(value)}×`, left - 6, lineY);
   }
-  const years = [start, 2000, 2010, end];
-  if (width >= 320) years.push(2020);
-  if (width >= 540) years.push(2005, 2015);
+  const years = [start, end, 1950, 1990, 2010, 2000, 2020, 2005, 2015];
+  const labels = [];
   ctx.textAlign = "center";
-  for (const year of new Set(years)) ctx.fillText(String(year), x(year), height - 7);
+  for (const year of new Set(years)) {
+    if (year < start || year > end) continue;
+    const position = x(year);
+    const half = ctx.measureText(String(year)).width / 2 + 3;
+    if (labels.some(label => Math.abs(label.position - position) < label.half + half)) continue;
+    labels.push({position, half});
+    ctx.fillText(String(year), position, height - 7);
+  }
 
   ctx.strokeStyle = "#655c4f";
   ctx.setLineDash([3, 5]);
@@ -56,8 +63,8 @@ export function drawTrend(canvas, series, selectedYear) {
   for (let index = 1; index < series.length; index += 1) {
     const previous = series[index - 1];
     const point = series[index];
-    if (previous.factor === null || point.factor === null || point.year - previous.year > 1) continue;
-    ctx.strokeStyle = point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
+    if (previous.factor === null || point.factor === null || point.year - previous.year > 1 || Boolean(previous.historical) !== Boolean(point.historical)) continue;
+    ctx.strokeStyle = point.historical ? regionalColor : point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
     ctx.setLineDash(point.mode === "fixed" ? [2, 5] : [6, 4]);
     ctx.beginPath();
     ctx.moveTo(x(previous.year), y(previous.factor));
@@ -84,8 +91,10 @@ export function drawTrend(canvas, series, selectedYear) {
       continue;
     }
     ctx.beginPath();
-    ctx.arc(px, py, selected ? 5 : 3.5, 0, Math.PI * 2);
-    ctx.fillStyle = point.mode === "census" || point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
+    const size = selected ? 5 : 3.5;
+    if (point.historical && point.mode === "census") ctx.rect(px - size, py - size, size * 2, size * 2);
+    else ctx.arc(px, py, size, 0, Math.PI * 2);
+    ctx.fillStyle = point.historical ? regionalColor : point.mode === "census" || point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
     ctx.fill();
     if (selected) {
       ctx.strokeStyle = "#f2e7d4";

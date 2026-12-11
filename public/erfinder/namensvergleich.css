@@ -2,7 +2,7 @@
 .comparison-intro h1{font-size:clamp(3rem,6.1vw,4.9rem)}
 .comparison-intro .lede{max-width:69ch;margin:10px 0 0}
 .comparison h2,.comparison-register h2{font-size:clamp(1.95rem,3.8vw,3rem)}
-.compare-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(100px,.65fr) max-content;gap:12px;align-items:end;max-width:620px;margin:18px 0 12px}
+.compare-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) max-content;gap:12px;align-items:end;max-width:760px;margin:18px 0 12px}
 .compare-controls input,.compare-controls select{background:#1b1814}
 .compare-action{min-height:43px;padding:7px 15px;border:1px solid var(--gold);background:var(--gold);color:#181613;font-weight:700;cursor:pointer}
 .compare-action:hover{background:#f5dbad}
@@ -21,6 +21,8 @@
 .comparison-legend{display:flex;flex-wrap:wrap;gap:4px 17px;margin:8px 0;color:var(--muted);font-size:.77rem}
 .comparison-legend span{display:inline-flex;align-items:center;gap:6px}
 .comparison-legend span::before{content:"";display:inline-block;width:14px;border-top:2px solid #7ac8bc}
+.comparison-legend .regional-point::before{width:7px;height:7px;background:#b9a3ec;border:0;border-radius:1px}
+.comparison-legend .regional-line::before{border-top:2px dashed #b9a3ec}
 .comparison-legend .census-point::before{width:7px;height:7px;background:var(--gold);border:0;border-radius:50%}
 .comparison-legend .sample-point::before{width:7px;height:7px;border:1.6px solid var(--rust);transform:rotate(45deg)}
 .comparison-legend .estimate-line::before{border-top-style:dashed}
@@ -44,7 +46,7 @@
 .comparison-method{margin-top:55px}
 @media(max-width:650px){
   .comparison-intro h1{font-size:clamp(2.6rem,10vw,4.5rem)}
-  .compare-controls{grid-template-columns:minmax(0,1fr) minmax(86px,.6fr);gap:7px}
+  .compare-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .compare-action{grid-column:1/-1;justify-self:start}
   .comparison-stats{gap:7px}.comparison-stats dt{font-size:.72rem}
   .comparison-table,.comparison-table thead,.comparison-table tbody,.comparison-table tr,.comparison-table th,.comparison-table td{display:revert}
@@ -54,3 +56,4 @@
   .comparison-series-table{min-width:405px}
   #comparison-chart{height:184px}
 }
+@media(max-width:440px){.compare-controls{grid-template-columns:minmax(0,1fr)}}

@@ -59,24 +59,31 @@ function load(file) {
   return files.get(file);
 }
 
-function referenceFor(selectedYear, {census: censuses, sample}) {
+function referenceFor(selectedYear, {census, sample, massachusetts}) {
   if (selectedYear === sample?.year) return {mode: "sample", label: `US Census ${selectedYear} · Stichprobe`};
+  const historical = Object.hasOwn(massachusetts?.mentions ?? {}, selectedYear);
+  const censuses = historical ? massachusetts.census : census;
   const upper = censuses.findIndex(item => item.year >= selectedYear);
   if (upper < 0) {
     const lower = censuses.length - 1;
     return {mode: "fixed", lower, label: `Feste Referenz ${censuses[lower].year}`};
   }
-  if (censuses[upper].year === selectedYear) return {mode: "census", lower: upper, label: `US Census ${selectedYear}`};
+  if (censuses[upper].year === selectedYear) {
+    return {mode: "census", historical, lower: upper, label: historical ? `Massachusetts ${selectedYear} · Abschrift` : `US Census ${selectedYear}`};
+  }
   const lower = upper - 1;
   const first = censuses[lower].year;
   const last = censuses[upper].year;
-  return {mode: "estimate", lower, upper, weight: (selectedYear - first) / (last - first), label: `Aus ${first} und ${last} geschätzt`};
+  const label = `${historical ? "Massachusetts · " : ""}Aus ${first} und ${last} geschätzt`;
+  return {mode: "estimate", historical, lower, upper, weight: (selectedYear - first) / (last - first), label};
 }
 
 function measure(anchors, selectedYear, inventors, sampleDensity = null) {
-  const {mode, lower, upper, weight, label} = references.get(selectedYear);
-  const inventorShare = inventors / catalog.inventors[selectedYear];
-  const point = {year: selectedYear, inventors, inventorShare, mode, label, populationShare: null, factor: null};
+  const {mode, historical, lower, upper, weight, label} = references.get(selectedYear);
+  const counts = historical ? catalog.massachusetts.mentions : catalog.inventors;
+  const censuses = historical ? catalog.massachusetts.census : catalog.census;
+  const inventorShare = inventors / counts[selectedYear];
+  const point = {year: selectedYear, inventors, inventorShare, mode, historical, label, populationShare: null, factor: null};
   if (mode === "sample") {
     point.sampleDensity = sampleDensity;
     if (sampleDensity > 0) {
@@ -88,9 +95,9 @@ function measure(anchors, selectedYear, inventors, sampleDensity = null) {
   const left = anchors[lower];
   const right = anchors[upper];
   if (!left || (mode === "estimate" && !right)) return point;
-  const leftShare = left / catalog.census[lower].total;
+  const leftShare = left / censuses[lower].total;
   if (mode === "estimate") {
-    const rightShare = right / catalog.census[upper].total;
+    const rightShare = right / censuses[upper].total;
     point.populationShare = leftShare * (1 - weight) + rightShare * weight;
   } else {
     point.populationShare = leftShare;
@@ -129,25 +136,30 @@ function renderSeriesTable() {
 function renderName() {
   const point = series.find(item => item.year === year);
   if (!point) return;
-  const {mode, inventors, inventorShare, populationShare, censusCount, factor} = point;
+  const {mode, historical, inventors, inventorShare, populationShare, censusCount, factor} = point;
   get("result-title").textContent = `${spelling(submittedName)} · ${year}`;
   const populationLabels = {sample: "Je 100.000 Personen in der Stichprobe", estimate: "Geschätzt je 100.000 Census-Personen",
     fixed: "Namensträger im Census 2020", census: `Namensträger im Census ${year}`};
+  const populationLabel = historical
+    ? mode === "estimate" ? "Geschätzt je 100.000 in Massachusetts" : `Erfasste Namensträger in Massachusetts ${year}`
+    : populationLabels[mode];
   const populationValue = populationShare === null ? "—"
     : censusCount ? numbers.format(censusCount) : perHundredThousand(populationShare);
   metrics([
-    ["Erfinder mit diesem Nachnamen", numbers.format(inventors)],
-    [populationLabels[mode], populationValue],
+    [historical ? "Erfindernennungen mit diesem Nachnamen" : "Erfinder mit diesem Nachnamen", numbers.format(inventors)],
+    [populationLabel, populationValue],
     ["Repräsentationsfaktor", factor === null ? "—" : factorLabel(factor)],
   ]);
-  let explanation = `${perHundredThousand(inventorShare)} je 100.000 erfasste Erfinder.`;
+  let explanation = `${perHundredThousand(inventorShare)} je 100.000 ${historical ? "Erfindernennungen" : "erfasste Erfinder"}.`;
   if (populationShare === null) {
     if (mode === "sample" && point.sampleDensity === 0) explanation += " Der veröffentlichte Stichprobenanteil rundet auf 0,000 % und ist für einen Faktor zu ungenau.";
     else if (mode === "sample") explanation += " Die Schreibweise fehlt in der veröffentlichten Stichprobentabelle.";
+    else if (historical && mode === "estimate") explanation += " Für die Schätzung braucht es einen Namensanteil aus beiden Massachusetts-Abschriften.";
+    else if (historical) explanation += " Für diese Schreibweise liegt in der Massachusetts-Abschrift kein Zählwert vor.";
     else if (mode === "estimate") explanation += " Für die Schätzung fehlen Angaben aus einem oder beiden Census-Jahren.";
     else explanation += " Für diese Schreibweise liegt kein veröffentlichter Census-Zählwert vor.";
   } else if (censusCount) {
-    explanation += ` ${perHundredThousand(populationShare)} je 100.000 Personen mit Nachnamen im Census.`;
+    explanation += ` ${perHundredThousand(populationShare)} je 100.000 Personen mit Nachnamen ${historical ? "in der Massachusetts-Abschrift" : "im Census"}.`;
   }
   get("comparison-explanation").textContent = explanation;
   if (!get("comparison-series").hidden) {
@@ -155,6 +167,12 @@ function renderName() {
     for (const row of get("comparison-series-values").children) row.classList.toggle("comparison-year-selected", Number(row.dataset.year) === year);
     drawTrend(chart, series, year);
   }
+}
+
+function nameSeries([anchors = [], sparse = []] = []) {
+  const counts = new Map();
+  for (let index = 0; index < sparse.length; index += 2) counts.set(sparse[index], sparse[index + 1]);
+  return {anchors, counts};
 }
 
 async function selectName(focus = false) {
@@ -177,18 +195,21 @@ async function selectName(focus = false) {
   explanation.textContent = "Die Zeitreihe wird geladen …";
   try {
     const letter = key[0].toLowerCase();
-    const [names, sample] = await Promise.all([
+    const [names, sample, regional] = await Promise.all([
       catalog.letters.includes(letter) ? load(`namen-${letter}`) : {},
       catalog.sample ? load(`stichprobe-${catalog.sample.year}`) : {},
+      catalog.massachusetts?.letters.includes(letter) ? load(`massachusetts-${letter}`) : {},
     ]);
     if (nameRequest !== currentRequest) return;
-    const [anchors, sparse] = names[key] || [[], []];
+    const national = nameSeries(names[key]);
+    const historical = nameSeries(regional[key]);
     const [sampleInventors, sampleDensity] = sample[key] || [0, null];
-    const counts = new Map();
-    for (let index = 0; index < sparse.length; index += 2) counts.set(sparse[index], sparse[index + 1]);
-    series = years.map(value => value === catalog.sample?.year
-      ? measure(anchors, value, sampleInventors, sampleDensity)
-      : measure(anchors, value, counts.get(value) || 0));
+    series = years.map(value => {
+      const reference = references.get(value);
+      if (reference.mode === "sample") return measure([], value, sampleInventors, sampleDensity);
+      const data = reference.historical ? historical : national;
+      return measure(data.anchors, value, data.counts.get(value) || 0);
+    });
     get("comparison-series").hidden = !series.some(point => point.factor !== null);
     if (!get("comparison-series").hidden) renderSeriesTable();
     renderName();
@@ -246,9 +267,15 @@ function selectYear(value) {
   const currentRequest = ++rankRequest;
   yearField.value = String(year);
   slider.value = String(years.indexOf(year));
-  slider.setAttribute("aria-valuetext", `${year}, ${references.get(year).label}`);
-  get("comparison-scope").textContent = `${year} · ${numbers.format(catalog.inventors[year])} Erfinder mit Nachnamen auf erteilten US-Patenten · ${references.get(year).label}. Die US-Patente erfassen Erfinder aus aller Welt.`;
-  get("comparison-sample-note").hidden = year !== catalog.sample?.year;
+  const reference = references.get(year);
+  slider.setAttribute("aria-valuetext", `${year}, ${reference.label}`);
+  const counts = reference.historical ? catalog.massachusetts.mentions : catalog.inventors;
+  const countLabel = reference.historical ? "Erfindernennungen mit Nachnamen" : "Erfinder mit Nachnamen";
+  get("comparison-scope").textContent = `${year} · ${numbers.format(counts[year])} ${countLabel} auf US-Patenten · ${reference.label}. Die US-Patente erfassen Erfinder aus aller Welt.`;
+  get("comparison-sample-note").hidden = reference.mode !== "sample";
+  get("comparison-regional-note").hidden = !reference.historical;
+  get("comparison-rank-count").textContent = reference.historical ? "Erfindernennungen" : "Erfinder";
+  get("comparison-rank-caption").textContent = `Die Rangliste umfasst Nachnamen mit mindestens ${numbers.format(catalog.minimumInventors)} ${reference.historical ? "Erfindernennungen" : "erfassten Erfindern"} und verfügbarer Bevölkerungsbasis. Die Einzelsuche zeigt auch kleinere Fallzahlen.`;
   get("rangfolge").hidden = true;
   page = 0;
   ranked = [];
@@ -262,9 +289,14 @@ function selectYear(value) {
 async function initialize() {
   try {
     catalog = await load("index");
-    years = Object.keys(catalog.inventors).map(Number).sort((a, b) => a - b);
+    years = [...Object.keys(catalog.inventors), ...Object.keys(catalog.massachusetts?.mentions ?? {})].map(Number).sort((a, b) => a - b);
     for (const value of years) references.set(value, referenceFor(value, catalog));
-    yearField.replaceChildren(...years.map(value => new Option(value === catalog.sample?.year ? `${value} · Stichprobe` : String(value), String(value))));
+    yearField.replaceChildren(...years.map(value => {
+      const {historical, mode} = references.get(value);
+      const place = historical ? " · Massachusetts" : "";
+      const quality = mode === "sample" ? " · Stichprobe" : historical && mode === "estimate" ? " · geschätzt" : "";
+      return new Option(`${value}${place}${quality}`, String(value));
+    }));
     slider.min = "0";
     slider.max = String(years.length - 1);
     yearField.disabled = false;
