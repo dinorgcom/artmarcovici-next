@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herkunft der Erfinder im Zeitverlauf · BIEST.COM</title>
+  <meta name="description" content="Interaktive Zeitleiste zu belegten Familienwurzeln, Geburtsländern und sprachlichen Familiennamenshinweisen bei Erfindern.">
+  <link rel="canonical" href="https://biest.com/erfinder/herkunft">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/laenderverlauf.css">
+  <script type="module" src="/erfinder/laenderverlauf.js"></script>
+</head>
+<body>
+  <a class="skip" href="#verlauf">Zur Zeitleiste</a>
+  <header class="top">
+    <div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav aria-label="Seitennavigation"><a href="/erfinder/personen">Personenregister</a><a href="/erfinder/bestand">Bestandsübersicht</a></nav></div>
+  </header>
+  <main class="wrap">
+    <section class="intro geography-intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Herkunft der Erfinder</h1>
+        <p class="lede">Wo liegen die Wurzeln der Menschen hinter den Erfindungen? Verschiebe die Zeitleiste und erkunde Familienbelege, Geburtsländer und Namensformen.</p>
+      </div>
+      <div class="geography-intro-note"><a class="intro-link" href="#methode">Was die Quellen belegen <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="timeline geography" id="verlauf" aria-labelledby="rank-title">
+      <form class="geography-controls" id="geography-controls" aria-label="Zeitleiste filtern">
+        <label>Datengrundlage<select id="basis"><option value="family">Belegte Familienwurzeln</option><option value="birth">Belegte Geburtsländer</option><option value="names">Sprachliche Namenshinweise</option></select></label>
+        <label id="source-label" hidden>Nennungen aus<select id="patent-source"><option value="all">Allen Patentbeständen</option><option value="us">US-Patentakten</option></select></label>
+        <label id="tier-label" hidden>Wörterbuchbelege<select id="tier"><option value="all">Auch Wörterbuchhinweise</option><option value="primary">Nur Fachquellen</option></select></label>
+        <label>Gebiete<select id="area"><option value="country">Länder und Gebiete</option><option value="region">Weltregionen</option></select></label>
+        <label>Zeitraum<select id="span"><option value="1">Ein Jahr</option><option value="5">5 Jahre</option><option value="10">10 Jahre</option><option value="25">25 Jahre</option><option value="50">50 Jahre</option><option value="100">100 Jahre</option><option value="all">Ganzer Zeitraum</option></select></label>
+      </form>
+      <div class="geography-time">
+        <div class="geography-time-heading">
+          <div class="time-buttons">
+            <button type="button" class="play" id="play" disabled>Abspielen</button>
+            <button type="button" id="previous-period" aria-label="Vorheriges belegtes Jahr" disabled>←</button>
+            <button type="button" id="next-period" aria-label="Nächstes belegtes Jahr" disabled>→</button>
+          </div>
+          <label class="go-to-year">Endjahr<input id="go-to-year" type="number" step="1" inputmode="numeric" disabled></label>
+        </div>
+        <canvas id="year-context" aria-hidden="true"></canvas>
+        <input id="year-slider" type="range" step="1" aria-label="Jahr auf der Zeitleiste" disabled>
+        <div class="time-ticks" id="time-ticks" aria-hidden="true"></div>
+      </div>
+      <div class="geography-heading">
+        <div><h2 id="rank-title">Familienwurzeln</h2><p id="year-description" role="status">Herkunftsdaten werden geladen …</p></div>
+        <label id="order-label" hidden>Sortierung<select id="rank-order"><option value="top">Höchste Anteile</option><option value="bottom">Niedrigste Anteile</option></select></label>
+      </div>
+      <dl class="geography-stats" id="geography-stats" hidden></dl>
+      <p class="geography-note" id="coverage-note" hidden></p>
+      <div class="ranking-scale" id="ranking-scale" hidden><span>Rang und Gebiet</span><span>Anteil in der Auswahl</span><span>Gewicht</span></div>
+      <ol class="geo-ranking" id="geo-ranking"></ol>
+      <p class="geography-empty" id="geo-empty" hidden></p>
+      <button class="all-ranks" id="all-ranks" type="button" aria-controls="geo-ranking" aria-expanded="false" hidden>Alle Gebiete anzeigen</button>
+      <p class="geography-note tradition-footnote" id="tradition-footnote" hidden></p>
+      <details class="geo-details" id="person-details" hidden><summary id="person-summary">Personen und Familienbelege</summary><ul id="origin-people"></ul></details>
+      <noscript><p>Die Zeitleiste braucht JavaScript.</p></noscript>
+    </section>
+    <section class="method geography-method" id="methode" aria-labelledby="method-title">
+      <h2 id="method-title">Was die Quellen belegen</h2>
+      <div class="method-grid">
+        <div><h3>Familienwurzeln</h3><p>Biografien, Archive und Familienzeugnisse belegen einzelne Linien. Eine Person zählt einmal. Sind mehrere Gebiete belegt, verteilt sich dieser Zählwert gleichmäßig. Unbelegte Familienzweige sind offen. Die Auswahl ist klein und gezielt recherchiert.</p></div>
+        <div><h3>Geburtsländer</h3><p>Diese Ansicht nutzt das heutige Land des quellenbelegten Geburtsorts. Bei biografischen Einträgen steht auf der Zeitleiste das Jahr der dokumentierten Erfindung.</p></div>
+        <div><h3>Namenshinweise</h3><p>Wörterbücher beschreiben Schreibweisen und mögliche sprachliche Wurzeln. Gleichlautende Namen mit mehreren plausiblen Wurzeln bleiben mehrdeutig. Die Abdeckung variiert nach Sprache und Jahr. Patentakten liefern für diese Ansicht Jahr und Erfindernamen. Die Herkunft der Person lässt sich aus einem Nachnamen allein nicht belegen.</p></div>
+      </div>
+      <div class="source-list" aria-label="Weitere Quellen">
+        <a href="/erfinder/bestand#quellen">Patentbestände</a>
+        <a href="/erfinder/personen?evidence=birth">Personenregister</a>
+        <a href="/erfinder/jahresnamen">Nachnamen und Quellen</a>
+        <a href="https://unstats.un.org/unsd/methodology/m49/overview/">Weltregionen nach UN M49</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><span>Art Marcovici</span></footer>
+</body>
+</html>

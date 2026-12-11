@@ -39,7 +39,14 @@ function renderOrigin(entries) {
   const list = node("ul");
   for (const entry of entries) {
     const item = node("li");
-    if (entry.region) item.append(node("p", entry.region));
+    const tradition = /aschkenas|ashkenaz/i;
+    if (tradition.test(`${entry.language} ${entry.region}`)) {
+      const label = /möglich/i.test(entry.language) ? "Mögliche aschkenasische Namenstradition" : "Aschkenasische Namenstradition";
+      const marker = node("p", label);
+      marker.className = "name-tradition";
+      item.append(marker);
+    }
+    if (entry.region && !tradition.test(entry.region)) item.append(node("p", entry.region));
     if (entry.note) item.append(node("p", entry.note));
     item.append(link(entry.source, entry.source_url));
     list.append(item);
@@ -88,6 +95,15 @@ try {
   document.querySelector("#name-count").textContent = number.format(data.unique_names);
   document.querySelector("#origin-count").textContent = number.format(data.sourced_names);
   for (const item of data.sources) document.querySelector("#year-source-links").append(link(item.label, item.url));
+  const examples = Object.entries(data.examples || {}).sort(([first], [second]) => first.localeCompare(second, "de"));
+  document.querySelector("#name-examples").replaceChildren(...examples.map(([name, entries]) => {
+    const block = node("div");
+    const description = node("dd");
+    description.append(renderOrigin(entries));
+    block.append(node("dt", name), description);
+    return block;
+  }));
+  document.querySelector("#namensformen").hidden = !examples.length;
   select.replaceChildren(...data.years.map(entry => {
     const option = node("option", String(entry.year));
     option.value = String(entry.year);
