@@ -12,6 +12,7 @@ const next = get("next-period");
 const context = get("year-context");
 const order = get("rank-order");
 const toggle = get("all-ranks");
+const detail = get("rank-detail");
 const number = new Intl.NumberFormat("de-DE");
 const percent = new Intl.NumberFormat("de-DE", {style: "percent", maximumFractionDigits: 2});
 const regions = new Intl.DisplayNames(["de"], {type: "region"});
@@ -23,7 +24,10 @@ let timer;
 let frame;
 let urlTimer;
 let expanded = false;
+let detailRequest = 0;
 const saved = new Map();
+const nameLists = new Map();
+const previewSize = 25;
 
 function node(tag, value, className) {
   const element = document.createElement(tag);
@@ -151,32 +155,43 @@ function stats(items) {
   get("geography-stats").hidden = false;
 }
 
-function makeRank({label, count, rank}, known) {
+function makeRank(entry, known, selection) {
+  const {label, count, rank} = entry;
   const fraction = count / known;
   const shareLabel = fraction < .0001 ? "< 0,01 %" : percent.format(fraction);
   const item = node("li");
   item.value = rank;
-  const name = node("div", undefined, "geo-name");
-  name.append(node("span", rank, "geo-rank"), node("span", label));
-  const share = node("div", undefined, "geo-share");
+  const button = node("button", undefined, "geo-rank-button");
+  button.type = "button";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.setAttribute("aria-label", `${label}, Rang ${rank}, ${shareLabel}. ${selection.mode === "names" ? "Nachnamen" : "Personen"} anzeigen`);
+  button.addEventListener("click", () => openRank(entry, selection));
+  const name = node("span", undefined, "geo-name");
+  const labelText = node("span", label);
+  const arrow = node("span", " ↗", "geo-arrow");
+  arrow.setAttribute("aria-hidden", "true");
+  labelText.append(arrow);
+  name.append(node("span", rank, "geo-rank"), labelText);
+  const share = node("span", undefined, "geo-share");
   const track = node("span", undefined, "geo-share-track");
   track.setAttribute("aria-hidden", "true");
   const fill = node("span", undefined, "geo-share-fill");
   fill.style.setProperty("--share", `${fraction * 100}%`);
   track.append(fill);
   share.append(track, node("span", shareLabel, "geo-value"));
-  item.append(name, share, node("span", number.format(count), "geo-count"));
+  button.append(name, share, node("span", number.format(count), "geo-count"));
+  item.append(button);
   return item;
 }
 
-function renderRanks(counts, denominator) {
+function renderRanks(counts, denominator, selection) {
   const nameView = basis.value === "names";
   const currentLabels = nameView ? (area.value === "region" ? state.labels.worlds : state.labels.spaces) : regionNames;
-  const ranks = [...counts].map(([code, count]) => ({label: nameView || area.value === "region" ? currentLabels[code] : countryLabel(code), count}));
+  const ranks = [...counts].map(([code, count]) => ({code, label: nameView || area.value === "region" ? currentLabels[code] : countryLabel(code), count}));
   ranks.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "de"));
   ranks.forEach((rank, index) => { rank.rank = index + 1; });
   if (order.value === "bottom") ranks.reverse();
-  get("geo-ranking").replaceChildren(...(expanded ? ranks : ranks.slice(0, 12)).map(rank => makeRank(rank, denominator)));
+  get("geo-ranking").replaceChildren(...(expanded ? ranks : ranks.slice(0, 12)).map(rank => makeRank(rank, denominator, selection)));
   get("rank-title").textContent = {family: "Familienwurzeln", birth: "Geburtsländer", names: "Namensräume"}[basis.value];
   get("ranking-scale").hidden = !ranks.length;
   get("order-label").hidden = ranks.length < 2;
@@ -191,18 +206,107 @@ function evidenceLink(label, href) {
   return link;
 }
 
+function personEvidence(person, family) {
+  const item = node("li");
+  item.append(node("strong", person.name), ` · ${yearLabel(person.year)} · ${person.work}`, node("p", person.note));
+  if (person.source) item.append(evidenceLink(family ? "Familienbeleg" : "Geburtsbeleg", person.source), " · ");
+  item.append(evidenceLink("Beleg zur Erfindung", person.work_source));
+  return item;
+}
+
 function renderEvidence(people) {
   const family = basis.value === "family";
   get("person-details").hidden = !people?.length;
   get("person-summary").textContent = family ? "Personen und Familienbelege" : "Personen und Geburtsbelege";
-  get("origin-people").replaceChildren(...(people || []).map(person => {
-    const item = node("li");
-    item.append(node("strong", person.name), ` · ${yearLabel(person.year)} · ${person.work}`,
-      node("p", person.note));
-    if (person.source) item.append(evidenceLink(family ? "Familienbeleg" : "Geburtsbeleg", person.source), " · ");
-    item.append(evidenceLink("Beleg zur Erfindung", person.work_source));
-    return item;
-  }));
+  get("origin-people").replaceChildren(...(people || []).map(person => personEvidence(person, family)));
+}
+
+function surnameItem({name, primary, sources, count}, index, benchmark) {
+  const item = node("li");
+  const label = node("span", undefined, "geo-surname");
+  const compare = evidenceLink(name, `/erfinder/namensvergleich?name=${encodeURIComponent(name)}${benchmark ? `&jahr=${benchmark}` : ""}`);
+  compare.title = "Nachname mit US-Volkszählung vergleichen";
+  label.append(node("span", index + 1, "geo-rank"), compare);
+  const evidence = node("details", undefined, "geo-surname-sources");
+  evidence.append(node("summary", primary ? "Fachbeleg" : "Hinweis"));
+  const links = node("ul");
+  for (const [publisher, href] of sources) {
+    const sourceItem = node("li");
+    sourceItem.append(evidenceLink(publisher, href));
+    links.append(sourceItem);
+  }
+  evidence.append(links);
+  item.append(label, node("span", number.format(count), "geo-surname-count"), evidence);
+  return item;
+}
+
+async function openRank(entry, selection) {
+  stopPlayback();
+  const request = ++detailRequest;
+  const {mode, start, end, scope, primaryOnly, regionView, description, people} = selection;
+  get("rank-detail-title").textContent = entry.label;
+  get("rank-detail-meta").textContent = description;
+  const status = get("rank-detail-status");
+  const list = get("rank-detail-names");
+  const personList = get("rank-detail-people");
+  const showAll = get("rank-detail-show-all");
+  for (const id of ["rank-detail-note", "surname-head", "rank-detail-people", "rank-detail-show-all"]) get(id).hidden = true;
+  list.replaceChildren();
+  personList.replaceChildren();
+  showAll.onclick = null;
+  status.textContent = "";
+  detail.showModal();
+  detail.scrollTop = 0;
+
+  if (mode !== "names") {
+    const matches = people.filter(person => person.roots.some(code => (regionView ? state.regions[code] || "other" : code) === entry.code));
+    status.textContent = `${number.format(matches.length)} ${matches.length === 1 ? "belegte Person" : "belegte Personen"} in der Auswahl`;
+    personList.replaceChildren(...matches.map(person => personEvidence(person, mode === "family")));
+    personList.hidden = false;
+    return;
+  }
+
+  status.textContent = "Nachnamen werden geladen …";
+  const file = `herkunftslisten/${regionView ? "region" : "space"}-${entry.code}.json`;
+  try {
+    const data = nameLists.get(file) || await load(file);
+    nameLists.set(file, data);
+    if (!detail.open || request !== detailRequest) return;
+    const counts = new Map();
+    for (const [year, rows] of data.years[scope] || []) {
+      if (year < start || year > end) continue;
+      for (const [index, count] of rows) {
+        if (!primaryOnly || data.names[index][1]) addCount(counts, index, count);
+      }
+    }
+    const hits = [...counts].map(([index, count]) => {
+      const [name, primary, sources] = data.names[index];
+      return {name, primary, sources, count};
+    });
+    const total = hits.reduce((sum, hit) => sum + hit.count, 0);
+    if (total !== entry.count) throw new Error("Name list count differs from the timeline rank");
+    hits.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "de"));
+    const mentions = total === 1 ? "Nennung" : "Nennungen";
+    const spellings = hits.length === 1 ? "Nachnamensform" : "Nachnamensformen";
+    status.textContent = `${number.format(total)} ${mentions} · ${number.format(hits.length)} ${spellings}${primaryOnly ? " · nur Fachbelege" : ""}`;
+    get("rank-detail-note").hidden = false;
+    get("surname-head").hidden = false;
+    const benchmark = start === end && (end === 2010 || end === 2020) ? end : null;
+    list.replaceChildren(...hits.slice(0, previewSize).map((hit, index) => surnameItem(hit, index, benchmark)));
+    if (hits.length > previewSize) {
+      showAll.textContent = `Alle ${number.format(hits.length)} Nachnamen anzeigen`;
+      showAll.hidden = false;
+      showAll.onclick = () => {
+        const remaining = hits.slice(previewSize).map((hit, index) => surnameItem(hit, index + previewSize, benchmark));
+        list.append(...remaining);
+        showAll.hidden = true;
+        remaining[0].querySelector("a").focus();
+      };
+    }
+  } catch (error) {
+    if (detail.open && request === detailRequest) status.textContent = "Die Nachnamenliste konnte nicht geladen werden. Öffne die Zeile erneut.";
+    console.error(error);
+  }
 }
 
 function render(year) {
@@ -240,7 +344,8 @@ function render(year) {
   const empty = get("geo-empty");
   empty.hidden = known > 0;
   empty.textContent = data.mentions ? "Für diesen Zeitraum liegt in dieser Ansicht kein zugeordneter Herkunftshinweis vor." : "Für diesen Zeitraum liegen in der Auswahl keine Einträge vor.";
-  renderRanks(data.counts, nameView ? data.mentions : known);
+  renderRanks(data.counts, nameView ? data.mentions : known, {mode, start, end: year, scope: source.value, primaryOnly: tier.value === "primary",
+    regionView: area.value === "region", description: `${date} · ${scope}`, people: data.people});
   const tradition = get("tradition-footnote");
   tradition.hidden = !nameView || !data.traditions;
   tradition.textContent = data.traditions ? `${number.format(data.traditions)} Nennungen mit aschkenasischer Namenstradition als möglicher Herleitung. Diese Fälle sind bereits in der Rangliste enthalten. Geografisch mehrdeutige Schreibweisen behalten ihre Kategorie.` : "";

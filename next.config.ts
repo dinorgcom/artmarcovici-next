@@ -53,6 +53,10 @@ const nextConfig: NextConfig = {
       ],
       afterFiles: [
         {
+          source: "/erfinder/namensvergleich",
+          destination: "/erfinder/namensvergleich.html",
+        },
+        {
           source: "/erfinder/herkunft",
           destination: "/erfinder/laenderverlauf.html",
         },

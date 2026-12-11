@@ -21,7 +21,7 @@
         <h1 id="page-title">Herkunft der Erfinder</h1>
         <p class="lede">Vergleiche belegte Familienwurzeln, Geburtsländer und Namensformen über die Zeit.</p>
       </div>
-      <div class="geography-intro-note"><a class="intro-link" href="#methode">Was die Quellen belegen <span aria-hidden="true">↓</span></a></div>
+      <div class="geography-intro-note"><a class="intro-link" href="/erfinder/namensvergleich">Namenshäufigkeit vergleichen <span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="timeline geography" id="verlauf" aria-labelledby="rank-title">
       <form class="geography-controls" id="geography-controls" aria-label="Zeitleiste filtern">
@@ -50,7 +50,7 @@
       </div>
       <dl class="geography-stats" id="geography-stats" hidden></dl>
       <p class="geography-note" id="coverage-note" hidden></p>
-      <div class="ranking-scale" id="ranking-scale" hidden><span>Rang und Gebiet</span><span>Anteil in der Auswahl</span><span>Gewicht</span></div>
+      <div class="ranking-scale" id="ranking-scale" hidden><span>Rang und Details</span><span>Anteil in der Auswahl</span><span>Gewicht</span></div>
       <ol class="geo-ranking" id="geo-ranking"></ol>
       <p class="geography-empty" id="geo-empty" hidden></p>
       <button class="all-ranks" id="all-ranks" type="button" aria-controls="geo-ranking" aria-expanded="false" hidden>Alle Gebiete anzeigen</button>
@@ -73,6 +73,21 @@
       </div>
     </section>
   </main>
+  <dialog id="rank-detail" class="geo-dialog" aria-labelledby="rank-detail-title" aria-describedby="rank-detail-meta">
+    <header class="geo-dialog-header">
+      <form method="dialog"><button type="submit" class="close" aria-label="Ranglisten-Details schließen" autofocus>×</button></form>
+      <h2 id="rank-detail-title"></h2>
+      <p id="rank-detail-meta"></p>
+    </header>
+    <div class="geo-dialog-body">
+      <p id="rank-detail-status" role="status"></p>
+      <p id="rank-detail-note" class="geo-detail-note" hidden>Die Liste enthält Nachnamensformen aus der Auswahl. Eine gemeinsame Schreibweise kann bei unterschiedlichen Familien vorkommen.</p>
+      <div id="surname-head" class="geo-surname-head" hidden><span>Nachname</span><span>Nennungen</span><span>Quellen</span></div>
+      <ol id="rank-detail-names" class="geo-surname-list"></ol>
+      <ul id="rank-detail-people" class="geo-person-list" hidden></ul>
+      <button id="rank-detail-show-all" type="button" class="all-ranks" hidden></button>
+    </div>
+  </dialog>
   <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><span>Art Marcovici</span></footer>
 </body>
 </html>
