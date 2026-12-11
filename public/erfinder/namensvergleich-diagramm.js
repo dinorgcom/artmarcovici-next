@@ -39,9 +39,11 @@ export function drawTrend(canvas, series, selectedYear) {
     ctx.stroke();
     ctx.fillText(`${ticks.format(value)}×`, left - 6, lineY);
   }
-  const years = width < 540 ? [start, 2010, 2020, end] : [start, 2005, 2010, 2015, 2020, end];
+  const years = [start, 2000, 2010, end];
+  if (width >= 320) years.push(2020);
+  if (width >= 540) years.push(2005, 2015);
   ctx.textAlign = "center";
-  for (const year of years) ctx.fillText(String(year), x(year), height - 7);
+  for (const year of new Set(years)) ctx.fillText(String(year), x(year), height - 7);
 
   ctx.strokeStyle = "#655c4f";
   ctx.setLineDash([3, 5]);
@@ -54,7 +56,7 @@ export function drawTrend(canvas, series, selectedYear) {
   for (let index = 1; index < series.length; index += 1) {
     const previous = series[index - 1];
     const point = series[index];
-    if (previous.factor === null || point.factor === null) continue;
+    if (previous.factor === null || point.factor === null || point.year - previous.year > 1) continue;
     ctx.strokeStyle = point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
     ctx.setLineDash(point.mode === "fixed" ? [2, 5] : [6, 4]);
     ctx.beginPath();
@@ -65,9 +67,24 @@ export function drawTrend(canvas, series, selectedYear) {
   ctx.setLineDash([]);
   for (const point of available) {
     const selected = point.year === selectedYear;
-    if (!selected && point.mode !== "census") continue;
+    if (!selected && point.mode !== "census" && point.mode !== "sample") continue;
+    const px = x(point.year);
+    const py = y(point.factor);
+    if (point.mode === "sample") {
+      const size = selected ? 6 : 5;
+      ctx.beginPath();
+      ctx.moveTo(px, py - size);
+      ctx.lineTo(px + size, py);
+      ctx.lineTo(px, py + size);
+      ctx.lineTo(px - size, py);
+      ctx.closePath();
+      ctx.strokeStyle = "#ef8c74";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      continue;
+    }
     ctx.beginPath();
-    ctx.arc(x(point.year), y(point.factor), selected ? 5 : 3.5, 0, Math.PI * 2);
+    ctx.arc(px, py, selected ? 5 : 3.5, 0, Math.PI * 2);
     ctx.fillStyle = point.mode === "census" || point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
     ctx.fill();
     if (selected) {

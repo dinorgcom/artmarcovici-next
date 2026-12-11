@@ -7,6 +7,7 @@
 .compare-action{min-height:43px;padding:7px 15px;border:1px solid var(--gold);background:var(--gold);color:#181613;font-weight:700;cursor:pointer}
 .compare-action:hover{background:#f5dbad}
 .comparison-caption{margin:8px 0 13px;color:var(--muted);font-size:.87rem}
+.comparison-sample-note{max-width:79ch;color:var(--ink)}
 #comparison-result{margin:18px 0 8px;padding:15px 0 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .comparison-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:13px 0 10px}
 .comparison-stats div{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
@@ -21,6 +22,7 @@
 .comparison-legend span{display:inline-flex;align-items:center;gap:6px}
 .comparison-legend span::before{content:"";display:inline-block;width:14px;border-top:2px solid #7ac8bc}
 .comparison-legend .census-point::before{width:7px;height:7px;background:var(--gold);border:0;border-radius:50%}
+.comparison-legend .sample-point::before{width:7px;height:7px;border:1.6px solid var(--rust);transform:rotate(45deg)}
 .comparison-legend .estimate-line::before{border-top-style:dashed}
 .comparison-legend .fixed-line::before{border-top-style:dotted;border-top-color:var(--gold)}
 .comparison-series-details{margin-top:11px}

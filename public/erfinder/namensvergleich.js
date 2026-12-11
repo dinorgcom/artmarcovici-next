@@ -59,7 +59,8 @@ function load(file) {
   return files.get(file);
 }
 
-function referenceFor(selectedYear, censuses) {
+function referenceFor(selectedYear, {census: censuses, sample}) {
+  if (selectedYear === sample?.year) return {mode: "sample", label: `US Census ${selectedYear} · Stichprobe`};
   const upper = censuses.findIndex(item => item.year >= selectedYear);
   if (upper < 0) {
     const lower = censuses.length - 1;
@@ -72,12 +73,20 @@ function referenceFor(selectedYear, censuses) {
   return {mode: "estimate", lower, upper, weight: (selectedYear - first) / (last - first), label: `Aus ${first} und ${last} geschätzt`};
 }
 
-function measure(anchors, selectedYear, inventors) {
+function measure(anchors, selectedYear, inventors, sampleDensity = null) {
   const {mode, lower, upper, weight, label} = references.get(selectedYear);
-  const left = anchors[lower];
-  const right = anchors[upper];
   const inventorShare = inventors / catalog.inventors[selectedYear];
   const point = {year: selectedYear, inventors, inventorShare, mode, label, populationShare: null, factor: null};
+  if (mode === "sample") {
+    point.sampleDensity = sampleDensity;
+    if (sampleDensity > 0) {
+      point.populationShare = sampleDensity / 100000;
+      point.factor = inventorShare / point.populationShare;
+    }
+    return point;
+  }
+  const left = anchors[lower];
+  const right = anchors[upper];
   if (!left || (mode === "estimate" && !right)) return point;
   const leftShare = left / catalog.census[lower].total;
   if (mode === "estimate") {
@@ -122,20 +131,22 @@ function renderName() {
   if (!point) return;
   const {mode, inventors, inventorShare, populationShare, censusCount, factor} = point;
   get("result-title").textContent = `${spelling(submittedName)} · ${year}`;
-  const populationLabel = mode === "estimate" ? "Geschätzt je 100.000 Census-Personen"
-    : mode === "fixed" ? "Namensträger im Census 2020" : `Namensträger im Census ${year}`;
+  const populationLabels = {sample: "Je 100.000 Personen in der Stichprobe", estimate: "Geschätzt je 100.000 Census-Personen",
+    fixed: "Namensträger im Census 2020", census: `Namensträger im Census ${year}`};
   const populationValue = populationShare === null ? "—"
     : censusCount ? numbers.format(censusCount) : perHundredThousand(populationShare);
   metrics([
     ["Erfinder mit diesem Nachnamen", numbers.format(inventors)],
-    [populationLabel, populationValue],
+    [populationLabels[mode], populationValue],
     ["Repräsentationsfaktor", factor === null ? "—" : factorLabel(factor)],
   ]);
   let explanation = `${perHundredThousand(inventorShare)} je 100.000 erfasste Erfinder.`;
   if (populationShare === null) {
-    explanation += mode === "estimate" ? " Für die Schätzung fehlen Angaben aus einem oder beiden Census-Jahren."
-      : " Für diese Schreibweise liegt kein veröffentlichter Census-Zählwert vor.";
-  } else if (mode !== "estimate") {
+    if (mode === "sample" && point.sampleDensity === 0) explanation += " Der veröffentlichte Stichprobenanteil rundet auf 0,000 % und ist für einen Faktor zu ungenau.";
+    else if (mode === "sample") explanation += " Die Schreibweise fehlt in der veröffentlichten Stichprobentabelle.";
+    else if (mode === "estimate") explanation += " Für die Schätzung fehlen Angaben aus einem oder beiden Census-Jahren.";
+    else explanation += " Für diese Schreibweise liegt kein veröffentlichter Census-Zählwert vor.";
+  } else if (censusCount) {
     explanation += ` ${perHundredThousand(populationShare)} je 100.000 Personen mit Nachnamen im Census.`;
   }
   get("comparison-explanation").textContent = explanation;
@@ -166,12 +177,18 @@ async function selectName(focus = false) {
   explanation.textContent = "Die Zeitreihe wird geladen …";
   try {
     const letter = key[0].toLowerCase();
-    const names = catalog.letters.includes(letter) ? await load(`namen-${letter}`) : {};
+    const [names, sample] = await Promise.all([
+      catalog.letters.includes(letter) ? load(`namen-${letter}`) : {},
+      catalog.sample ? load(`stichprobe-${catalog.sample.year}`) : {},
+    ]);
     if (nameRequest !== currentRequest) return;
     const [anchors, sparse] = names[key] || [[], []];
+    const [sampleInventors, sampleDensity] = sample[key] || [0, null];
     const counts = new Map();
     for (let index = 0; index < sparse.length; index += 2) counts.set(sparse[index], sparse[index + 1]);
-    series = years.map(value => measure(anchors, value, counts.get(value) || 0));
+    series = years.map(value => value === catalog.sample?.year
+      ? measure(anchors, value, sampleInventors, sampleDensity)
+      : measure(anchors, value, counts.get(value) || 0));
     get("comparison-series").hidden = !series.some(point => point.factor !== null);
     if (!get("comparison-series").hidden) renderSeriesTable();
     renderName();
@@ -212,7 +229,8 @@ async function updateRanking(selectedYear, currentRequest) {
   try {
     const records = await load(`jahr-${selectedYear}`);
     if (rankRequest !== currentRequest) return;
-    ranked = records.map(([name, count, anchors]) => ({name, ...measure(anchors, selectedYear, count)}))
+    const isSample = selectedYear === catalog.sample?.year;
+    ranked = records.map(([name, count, reference]) => ({name, ...measure(isSample ? [] : reference, selectedYear, count, isSample ? reference : null)}))
       .filter(point => point.factor !== null);
     ranked.sort((a, b) => b.factor - a.factor || a.name.localeCompare(b.name, "de"));
     renderRanking();
@@ -227,9 +245,10 @@ function selectYear(value) {
   year = value;
   const currentRequest = ++rankRequest;
   yearField.value = String(year);
-  slider.value = String(year);
+  slider.value = String(years.indexOf(year));
   slider.setAttribute("aria-valuetext", `${year}, ${references.get(year).label}`);
   get("comparison-scope").textContent = `${year} · ${numbers.format(catalog.inventors[year])} Erfinder mit Nachnamen auf erteilten US-Patenten · ${references.get(year).label}. Die US-Patente erfassen Erfinder aus aller Welt.`;
+  get("comparison-sample-note").hidden = year !== catalog.sample?.year;
   get("rangfolge").hidden = true;
   page = 0;
   ranked = [];
@@ -244,10 +263,10 @@ async function initialize() {
   try {
     catalog = await load("index");
     years = Object.keys(catalog.inventors).map(Number).sort((a, b) => a - b);
-    for (const value of years) references.set(value, referenceFor(value, catalog.census));
-    yearField.replaceChildren(...years.map(value => new Option(String(value), String(value))));
-    slider.min = String(years[0]);
-    slider.max = String(years.at(-1));
+    for (const value of years) references.set(value, referenceFor(value, catalog));
+    yearField.replaceChildren(...years.map(value => new Option(value === catalog.sample?.year ? `${value} · Stichprobe` : String(value), String(value))));
+    slider.min = "0";
+    slider.max = String(years.length - 1);
     yearField.disabled = false;
     slider.disabled = false;
     const initialYear = Number(url.searchParams.get("jahr"));
@@ -266,7 +285,7 @@ form.addEventListener("submit", event => {
   else initialize();
 });
 yearField.addEventListener("change", () => selectYear(Number(yearField.value)));
-slider.addEventListener("input", () => selectYear(slider.valueAsNumber));
+slider.addEventListener("input", () => selectYear(years[slider.valueAsNumber]));
 order.addEventListener("change", () => {
   page = 0;
   renderRanking();
