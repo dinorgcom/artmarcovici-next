@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die häufigsten Erfinder-Nachnamen je Jahr · BIEST.COM</title>
+  <meta name="description" content="Die 100 häufigsten Erfinder-Nachnamen pro auswertbarem Jahr und ihre sprachlichen Herleitungen mit Quellen.">
+  <link rel="canonical" href="https://biest.com/erfinder/jahresnamen">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/jahresnamen.css">
+  <script type="module" src="/erfinder/jahresnamen.js"></script>
+</head>
+<body>
+  <a class="skip" href="#rangliste">Zur Rangliste</a>
+  <header class="top">
+    <div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav aria-label="Seitennavigation"><a href="/erfinder/bestand">Bestandsübersicht</a><a href="#methodik">Methodik</a></nav></div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Wer hat was erfunden?</p>
+        <h1 id="page-title">Nachnamen<br>nach Jahr</h1>
+        <p class="lede">Die Top 100 aus Jahren mit mindestens 100 verschiedenen Patentdokumenten und die belegten Herleitungen ihrer Namen.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>Ausgewertete Jahre</dt><dd id="year-count">—</dd></div>
+        <div><dt>Verschiedene Nachnamensformen</dt><dd id="name-count">—</dd></div>
+        <div><dt>Mit Herkunftsangabe aus Fach- oder historischen Quellen</dt><dd id="origin-count">—</dd></div>
+      </dl>
+    </section>
+    <section class="register yearly" id="rangliste" aria-labelledby="ranking-heading">
+      <div class="heading"><h2 id="ranking-heading">Top 100</h2>
+        <div class="year-controls">
+          <button type="button" id="previous-year" aria-label="Vorheriges auswertbares Jahr" disabled>←</button>
+          <label>Datierungsjahr<select id="year" disabled></select></label>
+          <button type="button" id="next-year" aria-label="Nächstes auswertbares Jahr" disabled>→</button>
+        </div>
+      </div>
+      <p class="year-caption" id="year-status" role="status">Jahresranglisten werden geladen …</p>
+      <div id="year-ranking" class="table-shell" hidden>
+        <table class="annual-table"><thead><tr><th scope="col">Rang</th><th scope="col">Nachname</th><th scope="col">Nennungen</th><th scope="col">Mögliche Namensherkunft</th></tr></thead><tbody id="year-ranking-rows"></tbody></table>
+      </div>
+      <noscript><p>Für die Auswahl der Jahresranglisten ist JavaScript nötig.</p></noscript>
+    </section>
+    <section class="method yearly-method" id="methodik" aria-labelledby="methods-heading">
+      <h2 id="methods-heading">Methodik und Quellen</h2>
+      <div class="method-grid">
+        <div><h3>Datierung und Patente</h3><p>Das Jahr stammt je nach Quelle aus der Priorität, Anmeldung, Veröffentlichung oder Erteilung. Publikationsfassungen mit gleicher Patentnummer zählen im selben Jahr einmal. Die Patentstatistik umfasst auch Dokumente ohne auswertbaren Nachnamen. Für 2025 enthält der Bestand 114 Dokumente aus dem EPA-Export, für 2024 sind es 32.152 Dokumente.</p></div>
+        <div><h3>Rang und Schreibweise</h3><p>Pro Jahr zählt jede Kombination aus Patentnummer und Erfindername einmal. Die Auswertung vereinheitlicht Großschreibung und Leerraum. Angaben aus historischen Scans und unstrukturierte Namensangaben sind als Kandidaten gekennzeichnet.</p></div>
+        <div><h3>Herleitungen</h3><p>Quellen können mehrere Wurzeln für dieselbe Schreibweise belegen. Die Angaben betreffen die Namensform. Hinweise aus offenen Wörterbüchern sind als solche markiert. Offene Zuordnungen bleiben sichtbar.</p></div>
+      </div>
+      <div id="year-source-links" class="source-list" aria-label="Datenquellen"><a href="/erfinder/bestand#quellen">Patentbestände</a></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><span>Art Marcovici</span></footer>
+</body>
+</html>

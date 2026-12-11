@@ -1,0 +1,29 @@
+.intro h1{font-size:clamp(3.55rem,7.2vw,6.6rem)}
+.yearly{margin-top:0}
+.yearly .heading{align-items:end}
+.year-controls{display:flex;align-items:end;gap:8px}
+.year-controls select{min-width:108px}
+.year-controls button{min-height:43px;min-width:44px;background:var(--panel);color:var(--gold);border:1px solid var(--line);cursor:pointer}
+.year-controls button:disabled{opacity:.42;cursor:default}
+.year-caption{color:var(--muted);font-size:.87rem;margin:14px 0}
+.annual-table th{width:53%}
+.annual-table th:nth-child(1){width:8%}
+.annual-table th:nth-child(2){width:23%}
+.annual-table th:nth-child(3){width:16%}
+.annual-table td:nth-child(1),.annual-table td:nth-child(3){font-variant-numeric:tabular-nums}
+.annual-table strong{color:var(--head);font-size:1.04rem}
+.origin-details{font-size:.88rem}
+.origin-details summary{cursor:pointer;color:var(--head)}
+.origin-details summary span{color:var(--muted);font-size:.76rem}
+.origin-details ul{list-style:none;padding:0;margin:10px 0 0}
+.origin-details li{padding:9px 0;border-top:1px solid var(--line)}
+.origin-details li p{margin:0 0 3px}
+.origin-open{color:var(--muted);font-size:.88rem}
+@media(max-width:650px){
+  .intro h1{font-size:clamp(3.1rem,12vw,4.7rem)}
+  .intro .stats dt{overflow-wrap:anywhere}
+  .yearly .heading{align-items:start}
+  .annual-table tbody tr{grid-template-columns:36px minmax(0,1fr) max-content;gap:4px 8px}
+  .annual-table td:nth-child(3){grid-column:auto;text-align:right}
+  .annual-table td:last-child{grid-column:2/-1;grid-row:auto}
+}
