@@ -291,7 +291,7 @@ async function openRank(entry, selection) {
     status.textContent = `${number.format(total)} ${mentions} · ${number.format(hits.length)} ${spellings}${primaryOnly ? " · nur Fachbelege" : ""}`;
     get("rank-detail-note").hidden = false;
     get("surname-head").hidden = false;
-    const benchmark = start === end && (end === 2010 || end === 2020) ? end : null;
+    const benchmark = start === end && end >= 2000 && end <= 2024 ? end : null;
     list.replaceChildren(...hits.slice(0, previewSize).map((hit, index) => surnameItem(hit, index, benchmark)));
     if (hits.length > previewSize) {
       showAll.textContent = `Alle ${number.format(hits.length)} Nachnamen anzeigen`;

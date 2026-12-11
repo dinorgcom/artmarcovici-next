@@ -19,14 +19,14 @@
     <section class="intro comparison-intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Nachnamen im Vergleich</h1>
-        <p class="lede">Welche Nachnamen treten unter Erfindern auf US-Patenten häufiger auf als in der US-Volkszählung?</p>
+        <p class="lede">Verfolge von 2000 bis 2024, wie häufig Nachnamen auf erteilten US-Patenten vorkommen, gemessen an den Anteilen im US Census.</p>
       </div>
     </section>
     <section class="timeline comparison" id="vergleich" aria-labelledby="comparison-title">
       <h2 id="comparison-title">Nachnamen nachschlagen</h2>
       <form class="compare-controls" id="compare-form" role="search" aria-label="Nachname und Vergleichsjahr">
         <label>Nachname<input id="compare-name" type="search" name="name" placeholder="z. B. Suzuki" maxlength="80" autocomplete="off"></label>
-        <label>Vergleichsjahr<select id="compare-year" name="jahr"><option value="2020">2020</option><option value="2010">2010</option></select></label>
+        <label>Vergleichsjahr<select id="compare-year" name="jahr" disabled><option value="2020">2020</option></select></label>
         <button type="submit" class="compare-action">Vergleichen</button>
       </form>
       <p class="comparison-caption" id="comparison-scope" role="status">Vergleichsdaten werden geladen …</p>
@@ -34,15 +34,32 @@
         <h3 id="result-title" tabindex="-1"></h3>
         <dl class="comparison-stats" id="comparison-stats"></dl>
         <p class="comparison-caption" id="comparison-explanation"></p>
+        <figure id="comparison-series" class="comparison-series" hidden>
+          <figcaption class="comparison-series-title">Repräsentationsfaktor im Zeitverlauf</figcaption>
+          <canvas id="comparison-chart" role="img"></canvas>
+          <label>Jahr verschieben<input id="compare-slider" type="range" step="1" disabled></label>
+          <div class="comparison-legend" aria-label="Legende">
+            <span class="census-point">Census-Wert</span><span class="estimate-line">Bevölkerungsanteil geschätzt</span><span class="fixed-line">Feste Referenz 2020</span>
+          </div>
+          <details class="comparison-series-details">
+            <summary>Jahreswerte anzeigen</summary>
+            <div class="comparison-table-shell" tabindex="0" role="region" aria-label="Jahreswerte des ausgewählten Nachnamens">
+              <table class="comparison-table comparison-series-table">
+                <thead><tr><th scope="col">Jahr</th><th scope="col">Erfinder</th><th scope="col">Census je 100.000</th><th scope="col">Faktor</th><th scope="col">Bevölkerungsbasis</th></tr></thead>
+                <tbody id="comparison-series-values"></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
       </div>
       <noscript><p>Für den interaktiven Namensvergleich ist JavaScript nötig.</p></noscript>
     </section>
     <section class="register comparison-register" aria-labelledby="comparison-rank-title" id="rangfolge" hidden>
       <div class="heading"><h2 id="comparison-rank-title">Nach Repräsentation sortiert</h2><label>Sortierung<select id="comparison-order"><option value="highest">Höchster Faktor</option><option value="lowest">Niedrigster Faktor</option></select></label></div>
-      <p class="comparison-caption">Die Rangliste umfasst Nachnamen mit mindestens zehn erfassten Erfindern und veröffentlichtem Census-Zählwert. Die Einzelsuche zeigt auch kleinere Fallzahlen.</p>
+      <p class="comparison-caption" id="comparison-rank-caption">Die Rangliste umfasst Nachnamen mit mindestens zehn erfassten Erfindern und verfügbarer Bevölkerungsbasis. Die Einzelsuche zeigt auch kleinere Fallzahlen.</p>
       <div class="comparison-table-shell" tabindex="0" role="region" aria-label="Repräsentationsfaktoren nach Nachname">
         <table class="comparison-table">
-          <thead><tr><th scope="col">Nachname</th><th scope="col">Erfinder</th><th scope="col">US Census</th><th scope="col">Faktor</th></tr></thead>
+          <thead><tr><th scope="col">Nachname</th><th scope="col">Erfinder</th><th scope="col">Census je 100.000</th><th scope="col">Faktor</th></tr></thead>
           <tbody id="comparison-ranks"></tbody>
         </table>
       </div>
@@ -54,11 +71,12 @@
       <h2 id="method-title">So entsteht der Vergleich</h2>
       <div class="method-grid">
         <div><h3>Erfinder im Vergleichsjahr</h3><p>Eine PatentsView-Personen-ID zählt einmal je Erteilungsjahr, unter ihrer häufigsten in diesem Jahr erfassten Nachnamensform. Die US-Patente umfassen Erfinder aus aller Welt. Die Bezugsgröße sind alle gezählten Erfinder mit auswertbarem Nachnamen.</p></div>
-        <div><h3>Nachnamen im US Census</h3><p>Die Bevölkerungsbasis sind Personen mit erfasstem Nachnamen im jeweiligen Census. Die Schreibweisen werden für den Abgleich vereinheitlicht. Seltene Namen fehlen oft in den öffentlichen Tabellen. Die Zählwerte für 2020 enthalten statistisches Rauschen zum Schutz der Privatsphäre.</p></div>
+        <div><h3>Nachnamen im US Census</h3><p>Die Werte für 2000, 2010 und 2020 stammen aus den veröffentlichten Namensstatistiken. Dazwischen schätzen wir den Namensanteil linear aus den beiden benachbarten Census-Werten. Fehlt einer der beiden Werte, bleibt die Schätzung offen. Für 2021 bis 2024 gilt der Bevölkerungsanteil aus dem Census 2020. Seltene Namen fehlen oft. Die Census-Werte für 2020 enthalten statistisches Rauschen zum Datenschutz.</p></div>
         <div><h3>Repräsentationsfaktor</h3><p>Der Faktor teilt den Anteil eines Namens unter Erfindern durch seinen Anteil im Census. Ein Faktor von 2 steht für den doppelten Anteil im Patentbestand. Für den Prozentsatz der Namensträger, die persönlich Erfinder waren, wäre eine Verknüpfung der einzelnen Personen nötig.</p></div>
       </div>
       <div class="source-list" aria-label="Datenquellen">
         <a href="https://doi.org/10.5281/zenodo.15783125">PatentsView · US-Erteilungen bis 2024</a>
+        <a href="https://www.census.gov/topics/population/genealogy/data/2000_surnames.html">US Census · Nachnamen 2000</a>
         <a href="https://www.census.gov/topics/population/genealogy/data/2010_surnames.html">US Census · Nachnamen 2010</a>
         <a href="https://www.census.gov/topics/population/genealogy/data/2020_names.html">US Census · Nachnamen 2020</a>
       </div>

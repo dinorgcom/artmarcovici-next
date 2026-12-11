@@ -1,6 +1,6 @@
-.comparison-intro{display:block;padding:clamp(28px,4.2vw,57px) 0 29px}
-.comparison-intro h1{font-size:clamp(3rem,6.1vw,5.25rem)}
-.comparison-intro .lede{max-width:65ch;margin:12px 0 0}
+.comparison-intro{display:block;padding:clamp(25px,3vw,40px) 0 24px}
+.comparison-intro h1{font-size:clamp(3rem,6.1vw,4.9rem)}
+.comparison-intro .lede{max-width:69ch;margin:10px 0 0}
 .comparison h2,.comparison-register h2{font-size:clamp(1.95rem,3.8vw,3rem)}
 .compare-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(100px,.65fr) max-content;gap:12px;align-items:end;max-width:620px;margin:18px 0 12px}
 .compare-controls input,.compare-controls select{background:#1b1814}
@@ -12,6 +12,23 @@
 .comparison-stats div{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
 .comparison-stats dt{order:1;color:var(--muted);font-size:.8rem}
 .comparison-stats dd{margin:0;color:var(--head);font:500 clamp(1.4rem,3.4vw,2.7rem)/1.07 var(--serif);font-variant-numeric:tabular-nums}
+.comparison-series{margin:20px 0 0;padding-top:13px;border-top:1px solid var(--line)}
+.comparison-series-title{color:var(--head);font-weight:650;font-size:.94rem}
+#comparison-chart{display:block;width:100%;height:202px;margin:6px 0 1px}
+#compare-slider{padding:0;min-height:27px;border:0;accent-color:var(--gold);cursor:ew-resize;background:transparent}
+.comparison-series>label{margin-top:5px}
+.comparison-legend{display:flex;flex-wrap:wrap;gap:4px 17px;margin:8px 0;color:var(--muted);font-size:.77rem}
+.comparison-legend span{display:inline-flex;align-items:center;gap:6px}
+.comparison-legend span::before{content:"";display:inline-block;width:14px;border-top:2px solid #7ac8bc}
+.comparison-legend .census-point::before{width:7px;height:7px;background:var(--gold);border:0;border-radius:50%}
+.comparison-legend .estimate-line::before{border-top-style:dashed}
+.comparison-legend .fixed-line::before{border-top-style:dotted;border-top-color:var(--gold)}
+.comparison-series-details{margin-top:11px}
+.comparison-series-details summary{cursor:pointer;color:var(--gold);font-size:.85rem}
+.comparison-table .comparison-year-selected{background:#ddbc7c13}
+.comparison-series-table th:last-child,.comparison-series-table td:last-child{text-align:left}
+.comparison-series-table th:first-child{width:12%}
+.comparison-series-table th:last-child{width:26%}
 .comparison-register{margin-top:42px}
 .comparison-register .heading{padding-bottom:10px}
 .comparison-table-shell{overflow-x:auto}
@@ -32,4 +49,6 @@
   .comparison-table thead{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
   .comparison-table td,.comparison-table th{padding:7px 4px;font-size:.73rem;border-bottom:1px solid var(--line)}
   .comparison-table{min-width:274px}
+  .comparison-series-table{min-width:405px}
+  #comparison-chart{height:184px}
 }
