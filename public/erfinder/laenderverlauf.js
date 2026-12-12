@@ -3,6 +3,7 @@ const basis = get("basis");
 const line = get("line");
 const source = get("patent-source");
 const tier = get("tier");
+const englishRule = get("english-rule");
 const area = get("area");
 const span = get("span");
 const slider = get("year-slider");
@@ -113,6 +114,7 @@ function addCount(counts, code, count) {
 
 function namePeriod(start, end) {
   const counts = new Map();
+  let extra = 0;
   let mentions = 0;
   let documents = 0;
   let traditions = 0;
@@ -120,6 +122,7 @@ function namePeriod(start, end) {
   for (const row of state.names[source.value]) {
     const [year, documentCount, mentionCount] = row;
     if (year < start || year > end) continue;
+    if (index === 3) extra += state.englishReview.years[source.value][year] || 0;
     documents += documentCount;
     mentions += mentionCount;
     traditions += row[7];
@@ -129,7 +132,15 @@ function namePeriod(start, end) {
       traditions += row[8];
     }
   }
-  return {counts, mentions, documents, traditions};
+  const narrowCount = counts.get("british") || 0;
+  const wide = index === 3 && englishRule.value === "wide";
+  if (wide && extra) {
+    // All reviewed additions have a specialist source and occur in both evidence settings.
+    addCount(counts, "multi", -extra);
+    if (!counts.get("multi")) counts.delete("multi");
+    addCount(counts, "british", extra);
+  }
+  return {counts, mentions, documents, traditions, wide, narrowCount, extra};
 }
 
 function personPeriod(start, end) {
@@ -201,7 +212,10 @@ function makeRank(entry, known, selection) {
 function renderRanks(counts, denominator, selection) {
   const nameView = basis.value === "names";
   const currentLabels = nameView ? (area.value === "region" ? state.labels.worlds : state.labels.spaces) : regionNames;
-  const ranks = [...counts].map(([code, count]) => ({code, label: nameView || area.value === "region" ? currentLabels[code] : countryLabel(code), count}));
+  const ranks = [...counts].map(([code, count]) => {
+    const label = nameView || area.value === "region" ? currentLabels[code] : countryLabel(code);
+    return {code, label: selection.wide && code === "british" ? "Weiterer englischer Sprachraum" : label, count};
+  });
   ranks.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "de"));
   ranks.forEach((rank, index) => { rank.rank = index + 1; });
   if (order.value === "bottom") ranks.reverse();
@@ -247,16 +261,30 @@ function renderEvidence(people) {
   get("origin-people").replaceChildren(...(people || []).map(person => personEvidence(person, family)));
 }
 
-function surnameItem({name, primary, sources, count}, index, benchmark) {
+function surnameItem({name, primary, sources, count, rank, added}, benchmark) {
   const item = node("li");
   const label = node("span", undefined, "geo-surname");
   const compare = evidenceLink(name, `/erfinder/namensvergleich?name=${encodeURIComponent(name)}${benchmark ? `&jahr=${benchmark}` : ""}`);
   compare.title = "Nachname mit US-Volkszählung vergleichen";
-  label.append(node("span", index + 1, "geo-rank"), compare);
+  label.append(node("span", rank, "geo-rank"), compare);
   const evidence = node("details", undefined, "geo-surname-sources");
-  evidence.append(node("summary", primary ? "Fachbeleg" : "Hinweis"));
+  const key = name.toLowerCase();
+  const review = state.englishReview.names[key];
+  const irishOnly = sources.length && sources.every(([publisher]) => publisher.startsWith("Gaois"));
+  const summary = added ? "Weit zugeordnet" : irishOnly ? "Irische Entsprechung" : primary ? "Fachbeleg" : "Hinweis";
+  evidence.append(node("summary", summary));
+  if (irishOnly) evidence.append(node("p", "Bisher ist hier nur die englische Entsprechung eines irischen Namens dokumentiert. Weitere Herleitungen sind möglich."));
+  if (review) {
+    evidence.append(node("p", review.note));
+    if (review.include) evidence.append(node("p", "Eng gefasst mehrdeutig, weit gefasst dem englischen Sprachraum zugeordnet."));
+  }
   const links = node("ul");
-  for (const [publisher, href] of sources) {
+  const references = [...sources];
+  if (review && sources.some(([, href]) => href.includes("/search/discovery/results/"))) {
+    references.unshift(["Geneanet · Dictionary of American Family Names", "https://en.geneanet.org/surnames/" + key.toUpperCase()]);
+  }
+  if (review?.rank) references.push([`Großbritannien 1881 · Rang ${review.rank}`, "https://surnames.fpgenealogy.co.uk/name/" + key]);
+  for (const [publisher, href] of references) {
     const sourceItem = node("li");
     sourceItem.append(evidenceLink(publisher, href));
     links.append(sourceItem);
@@ -276,7 +304,12 @@ async function openRank(entry, selection) {
   const list = get("rank-detail-names");
   const personList = get("rank-detail-people");
   const showAll = get("rank-detail-show-all");
-  for (const id of ["rank-detail-note", "surname-head", "rank-detail-people", "rank-detail-show-all"]) get(id).hidden = true;
+  for (const id of ["rank-detail-note", "surname-head", "rank-detail-people", "rank-detail-show-all", "surname-filters", "surname-result"]) get(id).hidden = true;
+  const search = get("surname-search");
+  const onlyAdded = get("only-reviewed");
+  search.oninput = onlyAdded.onchange = null;
+  search.value = "";
+  onlyAdded.checked = false;
   list.replaceChildren();
   personList.replaceChildren();
   showAll.onclick = null;
@@ -293,22 +326,30 @@ async function openRank(entry, selection) {
   }
 
   status.textContent = "Nachnamen werden geladen …";
-  const file = `herkunftslisten/${regionView ? "region" : "space"}-${entry.code}.json`;
   try {
-    const data = nameLists.get(file) || await load(file);
-    nameLists.set(file, data);
+    const groups = selection.wide && entry.code === "british" ? ["british", "multi"] : [entry.code];
+    const datasets = await Promise.all(groups.map(async code => {
+      const file = `herkunftslisten/${regionView ? "region" : "space"}-${code}.json?v=26-12b`;
+      if (!nameLists.has(file)) nameLists.set(file, await load(file));
+      return nameLists.get(file);
+    }));
     if (!detail.open || request !== detailRequest) return;
-    const counts = new Map();
-    for (const [year, rows] of data.years[scope] || []) {
-      if (year < start || year > end) continue;
-      for (const [index, count] of rows) {
-        if (!primaryOnly || data.names[index][1]) addCount(counts, index, count);
+    const hits = [];
+    for (const [i, data] of datasets.entries()) {
+      const counts = new Map();
+      for (const [year, rows] of data.years[scope] || []) {
+        if (year < start || year > end) continue;
+        for (const [index, count] of rows) {
+          if (!primaryOnly || data.names[index][1]) addCount(counts, index, count);
+        }
+      }
+      for (const [index, count] of counts) {
+        const [name, primary, sources] = data.names[index];
+        const added = selection.wide && groups[i] === "multi" && state.englishReview.names[name.toLowerCase()]?.include;
+        if ((added ? "british" : groups[i]) !== entry.code) continue;
+        hits.push({name, primary, sources, count, added});
       }
     }
-    const hits = [...counts].map(([index, count]) => {
-      const [name, primary, sources] = data.names[index];
-      return {name, primary, sources, count};
-    });
     const total = hits.reduce((sum, hit) => sum + hit.count, 0);
     if (total !== entry.count) throw new Error("Name list count differs from the timeline rank");
     hits.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "de"));
@@ -318,17 +359,30 @@ async function openRank(entry, selection) {
     get("rank-detail-note").hidden = false;
     get("surname-head").hidden = false;
     const benchmark = start === end && (end >= 1940 && end <= 1950 || end === 1990 || end >= 2000 && end <= 2024) ? end : null;
-    list.replaceChildren(...hits.slice(0, previewSize).map((hit, index) => surnameItem(hit, index, benchmark)));
-    if (hits.length > previewSize) {
-      showAll.textContent = `Alle ${number.format(hits.length)} Nachnamen anzeigen`;
-      showAll.hidden = false;
+    hits.forEach((hit, i) => { hit.rank = i + 1; });
+    get("surname-filters").hidden = false;
+    get("review-filter").hidden = !hits.some(hit => hit.added);
+    function filterNames() {
+      const term = search.value.trim().toLowerCase();
+      const filtered = hits.filter(hit => (!onlyAdded.checked || hit.added) && hit.name.toLowerCase().includes(term));
+      const result = get("surname-result");
+      result.hidden = !term && !onlyAdded.checked;
+      const sum = filtered.reduce((value, hit) => value + hit.count, 0);
+      result.textContent = filtered.length
+        ? `${number.format(filtered.length)} Treffer · ${number.format(sum)} ${sum === 1 ? "Nennung" : "Nennungen"} · Rang in der gesamten Gruppe`
+        : "Keine Treffer in dieser Auswahl.";
+      list.replaceChildren(...filtered.slice(0, previewSize).map(hit => surnameItem(hit, benchmark)));
+      showAll.hidden = filtered.length <= previewSize;
+      showAll.textContent = `Alle ${number.format(filtered.length)} Nachnamen anzeigen`;
       showAll.onclick = () => {
-        const remaining = hits.slice(previewSize).map((hit, index) => surnameItem(hit, index + previewSize, benchmark));
+        const remaining = filtered.slice(previewSize).map(hit => surnameItem(hit, benchmark));
         list.append(...remaining);
         showAll.hidden = true;
-        remaining[0].querySelector("a").focus();
+        remaining[0]?.querySelector("a").focus();
       };
     }
+    search.oninput = onlyAdded.onchange = filterNames;
+    filterNames();
   } catch (error) {
     if (detail.open && request === detailRequest) status.textContent = "Die Nachnamenliste konnte nicht geladen werden. Öffne die Zeile erneut.";
     console.error(error);
@@ -356,12 +410,20 @@ function render(year) {
     : nameView ? [["Erfindernennungen", data.mentions], ["Mit Namenshinweis", known], ["Ohne zugeordneten Namensraum", data.mentions - known]]
     : [["Personen in der Auswahl", data.mentions], [mode === "family" ? "Mit Familienbeleg" : "Mit Geburtsland", known], ["Zahl der angezeigten Gebiete", data.counts.size]]);
 
+  const showRule = nameView && area.value !== "region";
+  get("english-group").hidden = !showRule;
+  if (showRule) {
+    const share = count => data.mentions ? percent.format(count / data.mentions) : "–";
+    const difference = data.extra === 1 ? "eine zusätzliche Nennung" : number.format(data.extra) + " zusätzliche Nennungen";
+    get("english-summary").textContent = `Eng gefasst ${share(data.narrowCount)} · weit gefasst ${share(data.narrowCount + data.extra)} · ${difference} aus der Gruppe „Mehrere Namensräume“.`;
+  }
   const notes = [];
   if (data.parentView) notes.push("Pro Person zählt jeder ausgewählte Elternteil einmal. Offene Geburtsorte bleiben im Nenner.");
   else if (mode === "family") notes.push("Gezielt recherchierte Beispiele. Eine belegte Linie beschreibt einen Teil der Familiengeschichte.");
   if (mode === "birth") notes.push("Biografische Auswahl. Die Zeitachse zeigt die Erfindung oder das Patentereignis.");
   if (nameView) {
     notes.push("Die Balken zeigen Wörterbuchhinweise zur Schreibweise. Die tatsächliche Familienherkunft der Personen bleibt offen.");
+    if (!showRule) notes.push("Die weite englische Sprachgruppe gilt nur für die Ansicht „Namensräume“.");
     if (data.documents > 0 && data.documents < 100) notes.push("Weniger als 100 Patentdokumente im gewählten Zeitraum.");
     if (year >= 2023) notes.push("Die jüngsten Jahrgänge sind lückenhaft.");
   }
@@ -373,7 +435,7 @@ function render(year) {
   empty.hidden = known > 0;
   empty.textContent = data.mentions ? "Für diesen Zeitraum liegt in dieser Ansicht kein zugeordneter Herkunftshinweis vor." : "Für diesen Zeitraum liegen in der Auswahl keine Einträge vor.";
   renderRanks(data.counts, nameView || data.parentView ? data.mentions : known, {mode, start, end: year, scope: source.value, primaryOnly: tier.value === "primary",
-    regionView: area.value === "region", description: `${date} · ${scope}`, people: data.people});
+    regionView: area.value === "region", wide: data.wide, description: `${date} · ${scope}`, people: data.people});
   const tradition = get("tradition-footnote");
   tradition.hidden = !nameView || !data.traditions;
   tradition.textContent = data.traditions ? `${number.format(data.traditions)} Nennungen mit aschkenasischer Namenstradition als möglicher Herleitung. Diese Fälle sind bereits in der Rangliste enthalten. Geografisch mehrdeutige Schreibweisen behalten ihre Kategorie.` : "";
@@ -396,6 +458,8 @@ function syncUrl() {
   else url.searchParams.set("quelle", source.value);
   if (nameView && tier.value !== "all") url.searchParams.set("beleg", tier.value);
   else url.searchParams.delete("beleg");
+  if (nameView && englishRule.value === "strict") url.searchParams.set("einteilung", "eng");
+  else url.searchParams.delete("einteilung");
   history.replaceState(null, "", url);
 }
 
@@ -553,7 +617,7 @@ function updateModeControls() {
 }
 
 try {
-  const [data, grouping, comparison] = await Promise.all([load("herkunftsverlauf-daten.json"), load("laenderverlauf-regionen.json"), load("familienvergleich.json")]);
+  const [data, grouping, comparison] = await Promise.all([load("herkunftsverlauf-daten.json?v=26-12b"), load("laenderverlauf-regionen.json"), load("familienvergleich.json")]);
   state = {...data, regions: {...grouping, "GB-ENG": "150", "GB-SCT": "150", "east-europe": "150"}};
   state.family = comparison.profiles;
   const knownBirths = new Set(state.birth.map(person => person.name));
@@ -563,6 +627,7 @@ try {
   selectOption(line, url.searchParams.get("linie"));
   selectOption(source, url.searchParams.get("quelle"));
   selectOption(tier, url.searchParams.get("beleg"));
+  englishRule.value = url.searchParams.get("einteilung") === "eng" ? "strict" : "wide";
   selectOption(area, url.searchParams.get("gebiete"));
   selectOption(span, url.searchParams.get("fenster") || defaults[basis.value].span);
   updateModeControls();
@@ -610,7 +675,7 @@ try {
     buildAxis();
     goTo(state.year);
   });
-  for (const control of [span, area, order, tier, line]) control.addEventListener("change", () => {
+  for (const control of [span, area, order, tier, line, englishRule]) control.addEventListener("change", () => {
     stopPlayback();
     render(state.year);
   });

@@ -7,8 +7,8 @@
   <meta name="description" content="Interaktive Zeitleiste zu belegten Familienwurzeln, Geburtsländern und sprachlichen Familiennamenshinweisen bei Erfindern.">
   <link rel="canonical" href="https://biest.com/erfinder/herkunft">
   <link rel="stylesheet" href="/erfinder/atlas.css">
-  <link rel="stylesheet" href="/erfinder/laenderverlauf.css?v=26-12">
-  <script type="module" src="/erfinder/laenderverlauf.js?v=26-12"></script>
+  <link rel="stylesheet" href="/erfinder/laenderverlauf.css?v=26-12b">
+  <script type="module" src="/erfinder/laenderverlauf.js?v=26-12b"></script>
 </head>
 <body>
   <a class="skip" href="#verlauf">Zur Zeitleiste</a>
@@ -51,6 +51,10 @@
         <label id="order-label" hidden>Sortierung<select id="rank-order"><option value="top">Höchste Anteile</option><option value="bottom">Niedrigste Anteile</option></select></label>
       </div>
       <dl class="geography-stats" id="geography-stats" hidden></dl>
+      <div id="english-group" class="english-group" hidden>
+        <label>Englischer Sprachraum<select id="english-rule" aria-describedby="english-summary"><option value="wide">Weit gefasst</option><option value="strict">Eng gefasst</option></select></label>
+        <div><p id="english-summary"></p><a href="#namensregel">Wie werden die Namen zugeordnet?</a></div>
+      </div>
       <p class="geography-note" id="coverage-note" hidden></p>
       <div class="ranking-scale" id="ranking-scale" hidden><span>Rang und Details</span><span>Anteil in der Auswahl</span><span>Gewicht</span></div>
       <ol class="geo-ranking" id="geo-ranking"></ol>
@@ -100,7 +104,13 @@
       <div class="method-grid">
         <div><h3>Familienherkunft</h3><p>Bei allen Linien zählt jede Person einmal, gleichmäßig auf die belegten Gebiete verteilt. Das ist eine Zählregel. Sie beschreibt keine genetischen Anteile. Bei Elterngeburtsorten zählt jeder gewählte Elternteil einzeln, auch wenn Angaben fehlen. Ein weiter zurückliegender Familienbeleg bleibt davon getrennt.</p></div>
         <div><h3>Geburtsländer</h3><p>Diese Ansicht nutzt das heutige Land des belegten Geburtsorts. Die Zeitachse zeigt je nach Beleg das Jahr der Erfindung, der US-Veröffentlichung oder der niederländischen Erteilung. Bei Patentfamilien stammt der Erfindername aus der zugehörigen US-Schrift.</p></div>
-        <div><h3>Namenshinweise</h3><p>Wörterbücher beschreiben Schreibweisen und mögliche sprachliche Wurzeln. Gleichlautende Namen mit mehreren plausiblen Wurzeln bleiben mehrdeutig. Die Abdeckung variiert nach Sprache und Jahr. Patentakten liefern für diese Ansicht Jahr und Erfindernamen. Die Herkunft der Person lässt sich aus einem Nachnamen allein nicht belegen.</p></div>
+        <div id="namensregel"><h3>Englischer Sprachraum</h3>
+          <p>Die enge Ansicht bündelt englische, schottische und walisische Formen. Bei konkurrierenden Namensräumen bleibt die Zuordnung offen. Die weite Ansicht ergänzt 69 einzeln geprüfte Schreibweisen, darunter Young, Patterson und Moore. Alle haben einen Fachbeleg für eine britische Namensform und stehen unter den <a href="https://surnames.fpgenealogy.co.uk/tables/gbr">500 häufigsten Nachnamen in Großbritannien 1881</a>.</p>
+          <p>Für 13 dieser Namen aus den britischen Top 100 lag zunächst nur eine irische Entsprechung vor. Ein zusätzlicher Wörterbuchbeleg zeigt etwa für <a href="https://en.geneanet.org/surnames/HARRISON">Harrison</a> auch eine nordenglische Herleitung. Bei weiteren Namen liegt bisher nur die irische Quelle vor. Dadurch kann der irische Anteil zu hoch ausfallen.</p>
+          <p>Die Auswahl ist eine Annahme für den Vergleich. Die historische Häufigkeit allein genügt dafür nicht. International verbreitete Formen wie Lee, Park, Martin und Thomas bleiben mehrdeutig. Irische Namen wie Sullivan behalten ihre eigene Gruppe. Bei Hall und Young sind trotz der weiten Zuordnung auch andere Herleitungen möglich.</p>
+          <p>Pro Schreibweise zählt jede Erfindernennung in genau einer Gruppe. Ein Klick auf eine Zeile öffnet die Namen und Quellen. Die Balken beziehen sich auf alle Nennungen, auch auf solche ohne Namenshinweis. Die Abdeckung variiert nach Sprache und Jahr. Weltregionen, Geburtsländer und belegte Familienlinien sind unabhängig von der Wahl der Sprachgruppe.</p>
+          <a href="#verlauf">Zurück zur Zeitleiste ↑</a>
+        </div>
       </div>
       <div class="source-list" aria-label="Weitere Quellen">
         <a href="/erfinder/bestand#quellen">Patentbestände</a>
@@ -119,6 +129,11 @@
     <div class="geo-dialog-body">
       <p id="rank-detail-status" role="status"></p>
       <p id="rank-detail-note" class="geo-detail-note" hidden>Die Liste enthält Nachnamensformen aus der Auswahl. Eine gemeinsame Schreibweise kann bei unterschiedlichen Familien vorkommen.</p>
+      <div class="surname-filters" id="surname-filters" hidden>
+        <label>Nachname suchen<input type="search" id="surname-search" maxlength="80" placeholder="z. B. Young" aria-controls="rank-detail-names"></label>
+        <label id="review-filter" hidden><input type="checkbox" id="only-reviewed">Nur zusätzlich zugeordnete Namen</label>
+      </div>
+      <p class="geo-detail-note" id="surname-result" role="status" hidden></p>
       <div id="surname-head" class="geo-surname-head" hidden><span>Nachname</span><span>Nennungen</span><span>Quellen</span></div>
       <ol id="rank-detail-names" class="geo-surname-list"></ol>
       <ul id="rank-detail-people" class="geo-person-list" hidden></ul>
