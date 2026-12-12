@@ -7,8 +7,8 @@
   <meta name="description" content="Interaktive Zeitleiste zu belegten Familienwurzeln, Geburtsländern und sprachlichen Familiennamenshinweisen bei Erfindern.">
   <link rel="canonical" href="https://biest.com/erfinder/herkunft">
   <link rel="stylesheet" href="/erfinder/atlas.css">
-  <link rel="stylesheet" href="/erfinder/laenderverlauf.css?v=26-12b">
-  <script type="module" src="/erfinder/laenderverlauf.js?v=26-12c"></script>
+  <link rel="stylesheet" href="/erfinder/laenderverlauf.css?v=26-12d">
+  <script type="module" src="/erfinder/laenderverlauf.js?v=26-12d"></script>
 </head>
 <body>
   <a class="skip" href="#verlauf">Zur Zeitleiste</a>
@@ -51,9 +51,43 @@
         <label id="order-label" hidden>Sortierung<select id="rank-order"><option value="top">Höchste Anteile</option><option value="bottom">Niedrigste Anteile</option></select></label>
       </div>
       <dl class="geography-stats" id="geography-stats" hidden></dl>
+      <section id="audit" aria-label="Datenqualität" hidden>
+        <div id="quality-bar" aria-hidden="true"></div>
+        <div id="quality-key"></div>
+        <p id="doc-quality"></p>
+        <details id="audit-info">
+          <summary>Datenqualität prüfen · Häufige Lücken und US-Vergleich</summary>
+          <div class="history-head"><h3>Abdeckung nach Jahr</h3><span>Ab 100 Dokumenten pro Jahr · alle Belegstufen · ab 2023 lückenhaft</span></div>
+          <div class="history-key"><span>Dokumente mit Erfindername</span><span>Nennungen mit Nachname</span><span>Nennungen mit Wörterbuchtreffer</span></div>
+          <div id="quality-history"></div>
+          <label class="audit-slider">Einzeljahr prüfen<input type="range" id="audit-year" min="1837" max="2025" aria-label="Einzeljahr der Qualitätsprüfung"></label>
+          <p id="audit-year-stats"></p>
+          <div class="audit-table">
+            <table aria-label="Namensqualität je Patentamt im Endjahr">
+              <thead><tr><th>Amt</th><th>Dokumente</th><th>Nennungen</th><th>Nachname nicht auswertbar</th><th>Wörterbuchtreffer</th></tr></thead>
+              <tbody id="audit-offices"></tbody>
+            </table>
+          </div>
+          <p>Das Kürzel bezeichnet das Patentamt. Die Zuordnung der Namen verwendet keine Adressen. Fehlende Nachnamen können auch an der Texterkennung oder der Aufteilung des vollen Namens liegen.</p>
+          <p id="audit-work"></p>
+          <p>Ein voller Name zählt pro Patentdokument und Bezugsjahr einmal. Dieselbe Person kann in mehreren Dokumenten stehen. Das Jahr richtet sich je nach Quelle nach Priorität, Anmeldung, Veröffentlichung oder Erteilung. Bei mehreren Jahren werden die Jahreswerte summiert.</p>
+          <p id="doc-detail"></p>
+          <p id="spelling-detail"></p>
+          <ol id="gap-list"></ol>
+          <p id="gap-outlook"></p>
+          <p id="us-control"></p>
+          <p>Der US-Abgleich vergleicht die Summen von Utility-, Design-, Plant- und Reissue-Erteilungen nach Erteilungsjahr. <a href="https://doi.org/10.5281/zenodo.15783125">PatentsView</a> zählt hier Dokumente mit Erfinderangabe ohne zurückgezogene Erteilungen. Gegenüber der <a href="https://ptacts.uspto.gov/ptacts/public-informations/petitions/1557691/download-documents?artifactId=a--CQutSRC7LJrkF_dh12MecskvRCwydkGpWmP8Hi-fT_QLzsBhLBd0#page=1">USPTO-Tabelle</a> können sich durch verschiedene Archivstände auch Werte über 100 % ergeben. Gleiche Summen garantieren keine identischen Dokumente.</p>
+          <p>Wie viele Erfindungen weltweit erfasst sind, bleibt offen. Der Bestand deckt Ämter und Jahre unterschiedlich ab. Mehrere Schriften können dieselbe Erfindung betreffen. Die <a href="https://www.wipo.int/web-publications/world-intellectual-property-indicators-2026/en/patent-statistics.html">WIPO</a> fasst solche Anmeldungen in Patentfamilien zusammen.</p>
+          <a href="/erfinder/datenqualitaet.csv" download>Jahresquoten als CSV ↓</a> · <a href="/erfinder/patentaemter.csv" download>Patentämter als CSV ↓</a> · <a href="/erfinder/us-erteilungen.csv" download>US-Erteilungen 1976–2020 als CSV ↓</a>
+        </details>
+      </section>
       <div id="english-group" class="english-group" hidden>
         <label>Englischer Sprachraum<select id="english-rule" aria-describedby="english-summary"><option value="wide">Weit gefasst</option><option value="strict">Eng gefasst</option></select></label>
-        <div><p id="english-summary"></p><a href="#namensregel">Wie werden die Namen zugeordnet?</a></div>
+        <div><p id="english-summary"></p><a href="#namensregel">Zuordnung prüfen</a> · <button type="button" class="profile-link" id="try-model">Weite Weltregionen testen ↗</button></div>
+      </div>
+      <div id="region-group" class="english-group" hidden>
+        <label>Mehrdeutige Namen<select id="region-rule"><option value="eng">Offen lassen</option><option value="weit">Grob bündeln</option></select></label>
+        <div><p id="region-summary"></p>Das Modell zählt Lee, Kim, Park und Chang zu Asien sowie Fischer und Meyer zu Europa. Choi und Yu sind bereits unter Asien enthalten. Diese Annahme gilt für alle Jahre und ist besonders bei älteren Einträgen unsicher. <a href="https://en.geneanet.org/surnames/LEE">Beispiel Lee ↗</a></div>
       </div>
       <p class="geography-note" id="coverage-note" hidden></p>
       <div class="ranking-scale" id="ranking-scale" hidden><span>Rang und Details</span><span>Anteil in der Auswahl</span><span>Gewicht</span></div>
@@ -93,6 +127,7 @@
     <section class="family-section" id="berufe" aria-labelledby="roles-title">
       <p class="eyebrow">Verwandtschaft · Zwei Beispiele</p>
       <h2 id="roles-title">Familien und Berufe</h2>
+      <p><a href="/erfinder/berufsvergleich">Nachnamen bei Erfindern, Wissenschaftlern, CEOs und Schriftstellern vergleichen ↗</a></p>
       <div class="family-cases">
         <article><h3>Ford</h3><p>Auf den Erfinder Henry Ford folgte sein Sohn Edsel als Präsident des Unternehmens. Enkel Henry Ford II war von 1945 bis 1979 CEO. Die Ämter werden getrennt erfasst.</p><a href="https://askus.thehenryford.org/FMCpersonalities/faq/346392">Familienarchiv bei The Henry Ford ↗</a></article>
         <article><h3>Curie</h3><p>Marie und Pierre Curies Töchter arbeiteten in verschiedenen Bereichen. Irène Joliot-Curie forschte in der Chemie. Ève Curie schrieb die Biografie ihrer Mutter. Dieses Beispiel steht außerhalb der Erfinderstichprobe.</p><a href="https://musee.curie.fr/.uploads/2022-10/5257_curie-expo-10-ans_ok_ok-rvb-ce9c3f83.pdf#page=1">Musée Curie ↗</a> · <a href="https://catalogue.bnf.fr/ark%3A/12148/cb37373495n">Buchnachweis ↗</a></article>

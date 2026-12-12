@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nachnamen in vier Berufsgruppen · BIEST.COM</title>
+  <meta name="description" content="Vergleiche, wie oft Nachnamen in US-Patenten, unter viel zitierten Forschern, CEOs und Bestsellern vorkommen.">
+  <link rel="canonical" href="https://biest.com/erfinder/berufsvergleich">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/berufsvergleich.css?v=1">
+  <script type="module" src="/erfinder/berufsvergleich.js?v=1"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/herkunft?basis=names#verlauf">Zeitleiste</a><a href="/erfinder/namensvergleich#zeitbild">US-Zensus</a></nav></div></header>
+  <main class="wrap">
+    <section class="opening">
+      <div>
+        <p class="eyebrow">Familiennamen · Vier Stichproben</p>
+        <h1>Welche Namen fallen auf?</h1>
+      </div>
+      <p>Wie häufig kommt ein Nachname im Vergleich zur US-Bevölkerung vor? <b>2×</b> bedeutet einen doppelt so hohen Anteil in der jeweiligen Auswahl. Gemeinsame Namen belegen keine Verwandtschaft. <a href="#methodik">Quellen und Grenzen ↓</a></p>
+    </section>
+    <div class="options">
+      <label>US-Volkszählung<select id="census"><option>2020</option><option>2010</option><option>2000</option></select></label>
+      <label>Erstes erfasstes Ereignis<select id="window"><option value="all">Alle Jahrgänge</option><option value="same">1992–2020</option></select></label>
+      <label>Wissenschaft<select id="study"><option value="3">Laufbahn bis 2025</option><option value="4">Top 100.000 ohne Selbstzitate</option><option value="5">Laufbahn · US-Institution</option><option value="6">Nur Zitationen im Jahr 2025</option></select></label>
+    </div>
+    <p id="coverage" role="status">Die vier Stichproben werden geladen …</p>
+    <section class="profile" id="profile" hidden>
+      <div class="pick">
+        <label>Nachname suchen<input type="search" id="query" list="suggest" autocomplete="off" placeholder="z. B. Meyer" maxlength="70"></label>
+        <datalist id="suggest"></datalist>
+        <button type="button" id="find">Vergleichen</button>
+        <p id="feedback" role="status"></p>
+      </div>
+      <div class="result">
+        <div class="headline"><h2 id="who"></h2><p id="base"></p></div>
+        <div id="chart"></div>
+        <p id="foot"></p>
+      </div>
+    </section>
+    <div class="notice">US-Patente und Zitationslisten umfassen Personen aus aller Welt. Die US-Bevölkerung dient als einheitliche Referenz. Unterschiede können auch aus den Ländern, Jahrgängen und Auswahlregeln der Quellen entstehen.</div>
+    <section id="matrix">
+      <div class="headline"><h2>Häufigkeit im Vergleich</h2><a id="download" href="#matrix" download="berufsvergleich.csv">Auswahl als CSV ↓</a></div>
+      <div class="options">
+        <label>Zeilen<select id="mode"><option value="names">Einzelne Nachnamen</option><option value="groups">Namensräume</option></select></label>
+        <label id="group-label">Namensraum<select id="filter"><option value="all">Alle Nachnamen</option></select></label>
+        <label>Minimum je Bereich<select id="minimum"><option value="5">5 Fälle</option><option value="10">10 Fälle</option><option value="20">20 Fälle</option><option value="1">1 Fall</option></select></label>
+        <label>Sortieren nach<select id="order"><option value="all">Bereiche über 1×</option><option value="0">Erfindern</option><option value="1">Wissenschaft</option><option value="2">CEOs</option><option value="3">Literatur</option></select></label>
+      </div>
+      <p id="caption"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th id="entity">Nachname</th><th>Erfinder</th><th>Forschung</th><th>CEOs</th><th>Literatur</th><th>Über 1×</th></tr></thead>
+          <tbody id="matrix-rows"></tbody>
+        </table>
+      </div>
+      <div class="actions"><button type="button" id="more" hidden>Weitere 25 anzeigen</button><a href="#profile">Zur Einzelsuche ↑</a></div>
+    </section>
+    <section id="methodik">
+      <p class="eyebrow">Quellen und Grenzen</p><h2>Was wird gezählt?</h2>
+      <div class="methods">
+        <article><h3>Erfinder</h3><p>US-Erteilungen 1976–2024. Jede algorithmisch gebildete Erfinderkennung mit auswertbarem Namen zählt einmal, auch bei vielen Patenten. Bei mehreren Schreibweisen zählt die häufigste, bei Gleichstand die alphabetisch erste. Das erste erfasste Erteilungsjahr bestimmt die Zeitgruppe. Kennungen können Personen verwechseln oder trennen.</p><a href="https://doi.org/10.5281/zenodo.15783125">USPTO · PatentsView, Archiv v2 ↗</a></article>
+        <article><h3>Wissenschaft</h3><p>Scopus-Profile mit hoher Zitationswirkung. Die Auswahl umfasst die ersten 100.000 nach zusammengesetztem Zitationsindikator mit oder ohne Selbstzitate sowie die oberen 2 % je Teilgebiet. Laufbahn und Zitationen 2025 sind getrennte Listen. Die US-Option filtert nach Institution. Zeitgruppe nach erster Publikation. Ein Profil zählt einmal. Profile können doppelt oder zusammengeführt sein.</p><a href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/9">J. P. A. Ioannidis · Elsevier, v9 ↗</a> · <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></article>
+        <article><h3>CEOs</h3><p>Erfasste Amtswechsel in ExecuComp 1992–2023. Berücksichtigt sind die Abgangscodes 1 bis 6 einschließlich Ruhestand, ohne Interimsposten. Co-CEOs zählen mit. Zeitgruppe nach erstem erfassten Ausscheiden. Die letzten Jahre sind unvollständig. Gleiche bereinigte Vollnamen werden zusammengefasst. Namensvarianten und Namensgleichheit können die Zahl verändern.</p><a href="https://zenodo.org/records/17725939">Gentry, Harrison, Quigley und Boivie · 10.10.2024 ↗</a></article>
+        <article><h3>Schriftsteller</h3><p>Gebundene Belletristik auf der Bestsellerliste der New York Times 1931–2020. Jede VIAF-Kennung zählt einmal, mit dem häufigsten zum Autorennamen passenden Nachnamen aus dem Normeintrag. Zeitgruppe nach erstem passenden Listeneintrag. Pseudonyme können erhalten bleiben. Titel ohne passende Kennung und Namensform fallen heraus.</p><a href="https://data.post45.org/posts/nyt_hardcover_fiction_bestsellers/index.html">Jordan Pruett · Post45 Data Collective, 2022 ↗</a></article>
+        <article><h3>Erwartungswert</h3><p>Die Stichprobengröße multipliziert mit dem Anteil des Namens an der gesamten US-Wohnbevölkerung ergibt die erwartete Zahl. Für den Faktor teilen wir die beobachtete durch die erwartete Zahl. Alle auswertbaren Einträge bleiben im Nenner, auch ohne veröffentlichten Zensuswert. Die Suche umfasst Namen mit Zensuseintrag und Vorkommen in den Daten oder im festen Vergleich der Namensräume.</p><p>Die Volkszählungen veröffentlichen Nachnamen ab 100 Vorkommen. Datenschutzverfahren, Schreibweisen und US-Bezug schränken den Vergleich ein. Andere Ansichten können die Summe der veröffentlichten Namen als Bezugsgröße verwenden.</p><a href="https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html">US-Wohnbevölkerung ↗</a> · <a href="https://www.census.gov/topics/population/genealogy/data/2000_surnames.html">2000</a> · <a href="https://www.census.gov/topics/population/genealogy/data/2010_surnames.html">2010</a> · <a href="https://www.census.gov/topics/population/genealogy/data/2020_names.html">2020</a></article>
+        <article><h3>Schreibweisen und Auswahl</h3><p>Die Suche vereinheitlicht Großschreibung, Akzente und Satzzeichen auf A–Z. Varianten können zusammenfallen. Die Gruppen enthalten 1.439 Schreibweisen aus der <a href="/erfinder/namensvergleich#zeitbild">konstanten Vergleichsliste</a> mit Zensuswerten 1990–2020. Britische Formen und die weit zugeordneten Namen zählen zum weiteren englischen Sprachraum. Ein Klick öffnet die enthaltenen Namen.</p><p>Alle Angaben sind eigene Aggregationen für einen explorativen Vergleich. Die Mindestzahl ist ein Anzeigefilter. Sie ist kein Signifikanztest. Viele parallel verglichene Namen und kleine Stichproben begünstigen Zufallstreffer.</p></article>
+      </div>
+      <p>Für die wissenschaftlichen Daten gilt CC BY-NC 3.0. Die verwendeten Patent-, CEO- und Literaturdaten stehen unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><a href="/erfinder/herkunft?basis=names#verlauf">Zur Zeitleiste ↗</a></footer>
+</body>
+</html>

@@ -19,6 +19,41 @@
 .time-ticks{display:flex;justify-content:space-between;color:var(--muted);font:500 .69rem var(--mono);gap:4px}
 .geography-heading h2{font-size:clamp(2rem,4vw,3.15rem)}
 #year-description{margin:8px 0 0;color:var(--muted);font-size:.89rem}
+.history-head,.history-key,.audit-slider{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
+.history-head{margin:22px 0 10px}
+.history-key{font-size:.8rem;margin-bottom:8px;color:#99aacb}
+.history-key span:nth-child(2){color:#81c6b7}
+.history-key span:nth-child(3){color:#ddbc7c}
+.history-key span:before{content:"";display:inline-block;width:15px;height:2px;vertical-align:middle;background:currentColor;margin-right:6px}
+#quality-history svg{width:100%;height:160px;display:block}
+#audit .audit-slider{flex-direction:row;align-items:center;color:var(--ink)}
+#audit .audit-slider input{flex:1;min-width:140px;padding:0;min-height:26px;accent-color:var(--gold);cursor:ew-resize}
+#audit-year-stats,#audit-work{color:var(--head)}
+.audit-table{overflow:auto}
+#audit table{display:table;min-width:575px}
+#audit table :is(th,td){display:table-cell;width:auto;text-align:right;padding:8px;border-bottom:1px solid var(--line);font-size:.8rem}
+#audit table th{background:#1b1814;color:var(--gold);text-transform:none;letter-spacing:normal}
+#audit table :first-child:is(th,td){text-align:left}
+#audit thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+#audit tbody{display:table-row-group}
+#audit tr{display:table-row}
+#audit .audit-table + p{font-size:.78rem}
+
+#audit{font-size:.84rem;line-height:1.55;font-variant-numeric:tabular-nums}
+#quality-bar{display:flex;height:9px;overflow:hidden;border-radius:2px}
+#quality-bar span,#quality-key i{background:var(--swatch)}
+#quality-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(179px,100%),1fr));gap:12px;margin:10px 0 13px}
+#quality-key i{display:inline-block;width:8px;height:8px;margin-right:.45rem}
+#quality-key strong{display:block;color:var(--head);font-size:.92rem;margin-left:15px}
+#quality-key span{color:var(--muted);font-size:.78rem}
+#audit p{margin:8px 0}
+#audit-info{color:var(--muted);padding-bottom:3px}
+#audit-info summary{color:var(--gold);cursor:pointer}
+#gap-list{columns:2;padding-left:1.5rem;color:var(--ink);overflow-wrap:anywhere;max-width:45rem}
+#gap-list li{break-inside:avoid}
+#us-control{color:var(--head);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:640px){#quality-key{grid-template-columns:1fr 1fr;gap:6px}#quality-key strong{margin:0;font-size:.81rem}#gap-list{columns:1}#quality-key span{font-size:.72rem}}
+
 .geography-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0 6px}
 .geography-stats div{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column}
 .geography-stats dt{color:var(--muted);font-size:.78rem;line-height:1.35;order:1}

@@ -112,6 +112,134 @@ function addCount(counts, code, count) {
   counts.set(code, (counts.get(code) || 0) + count);
 }
 
+const regionRule = get("region-rule");
+const fmt = value => number.format(value);
+const auditInfo = get("audit-info");
+const auditYear = get("audit-year");
+let plotId;
+function drawQuality() {
+  if (!auditInfo.open || basis.value !== "names") return;
+  const scope = source.value, year = state.year;
+  const all = state.audit.scopes[scope];
+  const series = Object.entries(all).filter(([,v])=>v.docs>=100);
+  const first = Number(series[0][0]), last = Number(series.at(-1)[0]);
+  const chart = get("quality-history");
+  const width = Math.max(256,chart.clientWidth);
+  const x = t => 41 + (t-first)/(last-first)*(width-61);
+  const y = r => 133-r*122;
+  const key = scope + "/" + width;
+  if (plotId !== key) {
+    plotId = key;
+    chart.replaceChildren();
+    function svg(parent,tag,attributes,label) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for (const [k,v] of Object.entries(attributes)) element.setAttribute(k,v);
+      if (label!==undefined) element.textContent=label;
+      parent.append(element);
+      return element;
+    }
+    const graph = svg(chart,"svg",{viewBox:`0 0 ${width} 160`,role:"img","aria-label":`Anteil der Dokumente mit Namen und Anteil der Nennungen mit Nachname und Treffer, ${first} bis ${last}. Einzelwerte über den Regler abrufbar.`});
+    for (const p of [0,.5,1]) {
+      svg(graph,"line",{x1:41,x2:width-20,y1:y(p),y2:y(p),stroke:"#514b41"});
+      svg(graph,"text",{x:34,y:y(p)+4,"text-anchor":"end","font-size":11,fill:"#c0b49f"},percent.format(p));
+    }
+    const ticks = width>560 ? [first,1870,1900,1930,1960,1990,last] : [first,1900,1960,last];
+    for (const tick of ticks) svg(graph,"text",{x:x(tick),y:154,"text-anchor":"middle","font-size":11,fill:"#c0b49f"},tick);
+    for (const [a,b,color] of [["doc_named","docs","#99aacb"],["usable","mentions","#81c6b7"],["matched","mentions","#ddbc7c"]]) {
+      let path="", prev;
+      for (const [t,v] of series) {
+        if (!v[b]) continue;
+        path += (Number(t)===prev+1 ? "L":"M")+x(t)+" "+y(v[a]/v[b]);
+        prev = Number(t);
+      }
+      svg(graph,"path",{d:path,stroke:color,fill:"none","stroke-width":2,"stroke-linejoin":"round"});
+    }
+    svg(graph,"line",{id:"quality-marker",stroke:"#fff4da","stroke-width":1,y1:3,y2:136});
+  }
+  const marker = get("quality-marker");
+  marker.style.display = all[year]?.docs>=100 ? "" : "none";
+  marker.setAttribute("x1",x(year));
+  marker.setAttribute("x2",x(year));
+  auditYear.min=first;
+  auditYear.max=last;
+  auditYear.value=year;
+  auditYear.setAttribute("aria-valuetext",String(auditYear.value));
+  const v=all[year];
+  get("audit-year-stats").textContent=v ? `${year} · ${percent.format(v.doc_named/v.docs)} der Dokumente mit Namen`+
+    (v.mentions ? ` · ${percent.format(v.usable/v.mentions)} der Nennungen mit auswertbarem Nachnamen · ${percent.format(v.matched/v.mentions)} mit Wörterbuchtreffer` : " · keine Nennungen")+
+    (v.docs<100?" · unter 100 Dokumente, außerhalb der Grafik":"")+(year>=2023?" · lückenhafter Jahrgang":"") : `${year} · keine Daten`;
+  const rows=(state.audit.offices[year] || []).filter(r=>scope==="all" || r[0]==="US");
+  get("audit-offices").parentNode.hidden=!rows.length;
+  get("audit-offices").replaceChildren(...rows.map(([office,docs,n,s,m])=>{
+    const row=node("tr");
+    for (const value of [office,fmt(docs),fmt(n),fmt(n-s),n ? fmt(m)+" ("+percent.format(m/n)+")":"–"]) row.append(node("td",value));
+    return row;
+  }));
+  get("audit-work").textContent = v?.mentions ? "Wie viele zusätzliche Schreibweisen bräuchten wir im besten Fall? "+
+    [50,80,90].map((p,i)=>p+" % → "+(v.need[i]===null?"mit diesen Nachnamen unerreichbar":fmt(v.need[i]))).join(" · ")+
+    ". Gerechnet für "+year+" nach absteigender Häufigkeit, wenn sich jede Lücke klären ließe." : "";
+}
+auditInfo.addEventListener("toggle",drawQuality);
+auditYear.addEventListener("input",()=>{
+  stopPlayback();
+  span.value="1";
+  goTo(Number(auditYear.value));
+});
+new ResizeObserver(drawQuality).observe(get("quality-history"));
+
+function showQuality(data, known, year, start) {
+  const {audit: a, documents, mentions, counts} = data;
+  const share = (n, base = mentions) => base ? percent.format(n/base) : "–";
+  const captions = get("geography-stats").querySelectorAll("dt");
+  captions[1].append(" · " + share(a.usable));
+  captions[2].append(" · " + share(known));
+  const amount = (n, base) => `${fmt(n)} (${share(n, base)})`;
+  const ambiguous = (counts.get("multi") || 0) + (counts.get("transregional") || 0);
+  const items = [
+    ["Einer Gruppe zugeordnet", known - ambiguous, "#81c6b7"],
+    ["Mehrdeutig oder ohne Gebiet", ambiguous, "#ddbc7c"],
+    ["Nachname fehlt im Wörterbuch", a.usable - a.matched, "#898579"],
+    ["Nachname nicht auswertbar", mentions - a.usable, "#ef8c74"]
+  ];
+  if (tier.value === "primary") items.splice(2, 0, ["Durch Belegfilter ausgeblendet", a.matched - known, "#95a9d8"]);
+  const bar = get("quality-bar"), legend = get("quality-key");
+  bar.replaceChildren();
+  legend.replaceChildren();
+  for (const [label, n, color] of items) {
+    const strip = node("span");
+    strip.style.width = mentions ? (n * 100 / mentions) + "%" : "0";
+    strip.style.setProperty("--swatch", color);
+    bar.append(strip);
+    const key = node("span", label);
+    key.style.setProperty("--swatch", color);
+    key.prepend(node("i"));
+    key.append(node("strong", amount(n)));
+    legend.append(key);
+  }
+  const primary = tier.value === "primary";
+  const any = primary ? a.doc_primary : a.doc_any;
+  const all = primary ? a.doc_all_primary : a.doc_all;
+  get("doc-quality").textContent = documents
+    ? `Von ${fmt(documents)} Patentdokumenten enthalten ${share(a.doc_named, documents)} einen Erfindernamen. Bei ${share(any, documents)} gibt es für mindestens eine Nennung einen ${primary ? "Fachbeleg" : "Wörterbuchtreffer"}, bei ${share(all, documents)} für alle. Eine Person kann mehrfach vorkommen.`
+    : "Keine Dokumente für die Auswahl.";
+  get("doc-detail").textContent = `${fmt(documents-a.doc_named)} Dokumente ohne Erfindernamen im Datenbestand · ${fmt(a.doc_surname)} mit auswertbarem Nachnamen · ${fmt(any)} mit mindestens einem Treffer · ${fmt(all)} mit Treffern für alle genannten Erfinder. Mehrdeutige Einträge zählen als Treffer. Die Lücken beziehen sich auf das gesamte Wörterbuch.`;
+  const last = state.audit.scopes[source.value][year];
+  get("spelling-detail").textContent = last
+    ? `${year === start ? "Jahr" : "Nur Endjahr"} ${year} · Für ${fmt(last.forms_known)} von ${fmt(last.forms)} verschiedenen Schreibweisen gibt es einen Eintrag. Das Wörterbuch entstand vor allem aus den jährlichen Top 100. ` +
+      (last.top_n ? `Die Top 100 des Gesamtbestands stehen hier für ${amount(last.top_n,last.mentions)} Nennungen. ` : "") +
+      (last.gaps.length ? "Häufigste fehlende Schreibweisen nach Nennungen, teils aus automatischer Texterkennung" : "")
+    : "Keine Angaben zum Endjahr.";
+  get("gap-list").replaceChildren(...(last?.gaps || []).map(([name,n,c]) =>
+    node("li", `${name} · ${fmt(n)}${c ? " (" + fmt(c) + " unsicher)" : ""}`)));
+  get("gap-outlook").textContent = last?.more
+    ? `Selbst bei vollständiger Zuordnung der bis zu 2.000 häufigsten Lücken von ${year} stiege der Anteil der Wörterbuchtreffer von ${share(last.matched,last.mentions)} auf höchstens ${share(last.matched+last.more,last.mentions)}. Einzelne Vielanmelder und Lesefehler können die Liste prägen.` : "";
+  const us = state.audit.grants[year];
+  get("us-control").textContent = us
+    ? `Separate Kontrolle für das US-Erteilungsjahr ${year} · ${fmt(us[1])} Erteilungen im Archiv gegenüber ${fmt(us[0])} laut USPTO (${share(us[1],us[0])}).`
+    : "Der separate US-Abgleich liegt für die Erteilungsjahre 1976 bis 2020 vor.";
+  get("region-summary").textContent = `Grobe Einteilung · ${fmt(a.asia)} zusätzliche Nennungen für Asien und ${fmt(a.eu)} für Europa. Die Zahl der Wörterbuchtreffer bleibt gleich.`;
+}
+
 function namePeriod(start, end) {
   const counts = new Map();
   let extra = 0;
@@ -119,9 +247,13 @@ function namePeriod(start, end) {
   let documents = 0;
   let traditions = 0;
   const index = area.value === "region" ? 4 : 3;
+  const audit = {usable:0, matched:0, doc_any:0, doc_named:0, doc_surname:0, doc_all:0, doc_primary:0, doc_all_primary:0, asia:0, eu:0};
+  const coarse = index === 4 && regionRule.value === "weit";
   for (const row of state.names[source.value]) {
     const [year, documentCount, mentionCount] = row;
     if (year < start || year > end) continue;
+    const annual = state.audit.scopes[source.value][year];
+    for (const key of Object.keys(audit)) audit[key] += annual[key];
     if (index === 3) extra += state.englishReview.years[source.value][year] || 0;
     documents += documentCount;
     mentions += mentionCount;
@@ -140,7 +272,14 @@ function namePeriod(start, end) {
     if (!counts.get("multi")) counts.delete("multi");
     addCount(counts, "british", extra);
   }
-  return {counts, mentions, documents, traditions, wide, narrowCount, extra};
+  if (coarse) {
+    for (const code of ["asia","eu"]) if (audit[code]) {
+      addCount(counts, "multi", -audit[code]);
+      addCount(counts, code, audit[code]);
+    }
+    if (!counts.get("multi")) counts.delete("multi");
+  }
+  return {counts, mentions, documents, traditions, wide, narrowCount, extra, audit, coarse};
 }
 
 function personPeriod(start, end) {
@@ -328,6 +467,7 @@ async function openRank(entry, selection) {
   status.textContent = "Nachnamen werden geladen …";
   try {
     const groups = selection.wide && entry.code === "british" ? ["british", "multi"] : [entry.code];
+    if (selection.coarse && ["asia","eu"].includes(entry.code)) groups.push("multi");
     const datasets = await Promise.all(groups.map(async code => {
       const file = `herkunftslisten/${regionView ? "region" : "space"}-${code}.json?v=26-12c`;
       if (!nameLists.has(file)) nameLists.set(file, await load(file));
@@ -345,9 +485,13 @@ async function openRank(entry, selection) {
       }
       for (const [index, count] of counts) {
         const [name, primary, sources] = data.names[index];
-        const added = selection.wide && groups[i] === "multi" && state.englishReview.names[name.toLowerCase()]?.include;
-        if ((added ? "british" : groups[i]) !== entry.code) continue;
-        hits.push({name, primary, sources, count, added});
+        let target = groups[i];
+        if (target === "multi") {
+          if (selection.wide && state.englishReview.names[name.toLowerCase()]?.include) target = "british";
+          if (selection.coarse) target = state.audit.mapping[name.toLowerCase()] || "multi";
+        }
+        if (target !== entry.code) continue;
+        hits.push({name, primary, sources, count, added: target !== groups[i]});
       }
     }
     const total = hits.reduce((sum, hit) => sum + hit.count, 0);
@@ -407,10 +551,14 @@ function render(year) {
   get("ranking-scale").children[1].textContent = data.parentView ? "Anteil aller gewählten Elternteile" : nameView ? "Anteil der Erfindernennungen" : "Anteil der belegten Fälle";
   get("ranking-scale").lastElementChild.textContent = data.parentView ? "Anzahl" : {family: "Gewicht", birth: "Personen", names: "Nennungen"}[mode];
   stats(data.parentView ? [["Elternteile", data.mentions], ["Geburtsort belegt", known], ["Geburtsort offen", data.mentions-known]]
-    : nameView ? [["Erfindernennungen", data.mentions], ["Mit Namenshinweis", known], ["Ohne zugeordneten Namensraum", data.mentions - known]]
+    : nameView ? [["Erfindernennungen", data.mentions], ["Nachname auswertbar", data.audit.usable], [tier.value === "all" ? "Mit Wörterbuchtreffer" : "Mit Fachbeleg", known]]
     : [["Personen in der Auswahl", data.mentions], [mode === "family" ? "Mit Familienbeleg" : "Mit Geburtsland", known], ["Zahl der angezeigten Gebiete", data.counts.size]]);
 
   const showRule = nameView && area.value !== "region";
+  get("audit").hidden = !nameView;
+  if (nameView) showQuality(data, known, year, start);
+  if (nameView) drawQuality();
+  get("region-group").hidden = !nameView || showRule;
   get("english-group").hidden = !showRule;
   if (showRule) {
     const share = count => data.mentions ? percent.format(count / data.mentions) : "–";
@@ -423,11 +571,11 @@ function render(year) {
   if (mode === "birth") notes.push("Biografische Auswahl. Die Zeitachse zeigt die Erfindung oder das Patentereignis.");
   if (nameView) {
     notes.push("Die Balken zeigen Wörterbuchhinweise zur Schreibweise. Die tatsächliche Familienherkunft der Personen bleibt offen.");
-    if (!showRule) notes.push("Die weite englische Sprachgruppe gilt nur für die Ansicht „Namensräume“.");
+    if (data.coarse) notes.push("Die grobe Bündelung ist eine Modellannahme. Sie zeigt, wie stark die Verteilung auf diese Wahl reagiert.");
     if (data.documents > 0 && data.documents < 100) notes.push("Weniger als 100 Patentdokumente im gewählten Zeitraum.");
     if (year >= 2023) notes.push("Die jüngsten Jahrgänge sind lückenhaft.");
   }
-  if (data.mentions && data.mentions !== known) notes.push(`${percent.format((data.mentions - known) / data.mentions)} ohne Zuordnung in dieser Ansicht.`);
+  if (!nameView && data.mentions && data.mentions !== known) notes.push(`${percent.format((data.mentions - known) / data.mentions)} ohne Zuordnung in dieser Ansicht.`);
   const note = get("coverage-note");
   note.hidden = !notes.length;
   note.textContent = notes.join(" ");
@@ -435,7 +583,7 @@ function render(year) {
   empty.hidden = known > 0;
   empty.textContent = data.mentions ? "Für diesen Zeitraum liegt in dieser Ansicht kein zugeordneter Herkunftshinweis vor." : "Für diesen Zeitraum liegen in der Auswahl keine Einträge vor.";
   renderRanks(data.counts, nameView || data.parentView ? data.mentions : known, {mode, start, end: year, scope: source.value, primaryOnly: tier.value === "primary",
-    regionView: area.value === "region", wide: data.wide, description: `${date} · ${scope}`, people: data.people});
+    regionView: area.value === "region", wide: data.wide, coarse: data.coarse, description: `${date} · ${scope}`, people: data.people});
   const tradition = get("tradition-footnote");
   tradition.hidden = !nameView || !data.traditions;
   tradition.textContent = data.traditions ? `${number.format(data.traditions)} Nennungen mit aschkenasischer Namenstradition als möglicher Herleitung. Diese Fälle sind bereits in der Rangliste enthalten. Geografisch mehrdeutige Schreibweisen behalten ihre Kategorie.` : "";
@@ -460,6 +608,8 @@ function syncUrl() {
   else url.searchParams.delete("beleg");
   if (nameView && englishRule.value === "strict") url.searchParams.set("einteilung", "eng");
   else url.searchParams.delete("einteilung");
+  if (nameView && area.value === "region" && regionRule.value === "weit") url.searchParams.set("modell", "weit");
+  else url.searchParams.delete("modell");
   history.replaceState(null, "", url);
 }
 
@@ -620,6 +770,8 @@ try {
   const [data, grouping, comparison] = await Promise.all([load("herkunftsverlauf-daten.json?v=26-12c"), load("laenderverlauf-regionen.json"), load("familienvergleich.json")]);
   state = {...data, regions: {...grouping, "GB-ENG": "150", "GB-SCT": "150", "east-europe": "150"}};
   state.family = comparison.profiles;
+  state.audit = await load("datenqualitaet.json?v=1");
+  selectOption(regionRule, url.searchParams.get("modell"));
   const knownBirths = new Set(state.birth.map(person => person.name));
   for (const p of state.family) if (p.birth && !knownBirths.has(p.name)) state.birth.push(p.birth);
   state.birth.sort((a,b) => a.year-b.year);
@@ -675,7 +827,14 @@ try {
     buildAxis();
     goTo(state.year);
   });
-  for (const control of [span, area, order, tier, line, englishRule]) control.addEventListener("change", () => {
+  get("try-model").addEventListener("click", () => {
+    stopPlayback();
+    area.value = "region";
+    regionRule.value = "weit";
+    render(state.year);
+    regionRule.focus({preventScroll:true});
+  });
+  for (const control of [span, area, order, tier, line, englishRule, regionRule]) control.addEventListener("change", () => {
     stopPlayback();
     render(state.year);
   });
@@ -685,6 +844,10 @@ try {
   });
   new ResizeObserver(() => drawContext(state.year)).observe(context);
   initializeComparison(comparison);
+  if (basis.value === "names" && url.hash === "#audit-info") {
+    auditInfo.open = true;
+    requestAnimationFrame(() => auditInfo.scrollIntoView({behavior:"instant"}));
+  }
 } catch (error) {
   get("year-description").textContent = "Die Herkunftsdaten konnten nicht geladen werden.";
   console.error(error);
