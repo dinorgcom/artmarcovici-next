@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/arbeit-nach-der-arbeit/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        ],
+      },
+      {
         source: "/wien-sonne-temperatur",
         headers: [
           {
@@ -52,6 +58,10 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [
+        {
+          source: "/arbeit-nach-der-arbeit",
+          destination: "/arbeit-nach-der-arbeit/index.html",
+        },
         {
           source: "/erfinder/niederlande-1947",
           destination: "/erfinder/niederlande-1947.html",
