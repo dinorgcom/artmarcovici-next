@@ -118,6 +118,7 @@ async function initialize() {
     nameField.disabled = false;
     sortField.disabled = false;
     render();
+    if (location.hash === "#patentfamilien" && supplement.length) get("patentfamilien").scrollIntoView();
   } catch (error) {
     get("nl-scope").textContent = "Die Vergleichsdaten konnten nicht geladen werden. Lade die Seite erneut.";
     console.error(error);
