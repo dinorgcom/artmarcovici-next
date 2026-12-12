@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
       // The proxied response keeps the origin's Cache-Control headers.
       beforeFiles: [
         {
+          source: "/erfinder/namensatlas",
+          destination: "/erfinder/namensatlas.html",
+        },
+        {
           // Vercel Web Analytics of the gapminder project (cookie-free visit
           // and story counts): its script and endpoint live at the origin's
           // root /_vercel/insights, so this rule must come before the generic
@@ -65,10 +69,6 @@ const nextConfig: NextConfig = {
         {
           source: "/erfinder/niederlande-1947",
           destination: "/erfinder/niederlande-1947.html",
-        },
-        {
-          source: "/erfinder/namensatlas",
-          destination: "/erfinder/namensatlas.html",
         },
         {
           source: "/erfinder/berufsvergleich",

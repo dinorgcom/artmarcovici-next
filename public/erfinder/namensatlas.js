@@ -282,7 +282,7 @@ async function openName(input){
   }catch(e){get("body").textContent="Profil konnte nicht geladen werden. Bitte erneut versuchen.";console.error(e)}
 }
 try{
-  [data,people]=await Promise.all([file("index.json"),file("profile.json")]);
+  [data,people]=await Promise.all([file("uebersicht.json"),file("profile.json")]);
   years=Object.keys(data.years).map(Number).filter(y=>y&&data.years[y].d>=100);
   const from=query.searchParams.get("jahr"),k=query.searchParams.get("liste");
   if(["1000","50000","500000","alle"].includes(k))get("limit").value=k;

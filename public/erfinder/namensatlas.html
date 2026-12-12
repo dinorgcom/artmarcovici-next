@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://biest.com/erfinder/namensatlas">
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/namensatlas.css?v=1">
-  <script type="module" src="/erfinder/namensatlas.js?v=1"></script>
+  <script type="module" src="/erfinder/namensatlas.js?v=2"></script>
 </head>
 <body>
   <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/herkunft?basis=names#verlauf">Herkunft</a><a href="/erfinder/berufsvergleich">Berufe</a><a href="#daten">Daten ↓</a></nav></div></header>
@@ -46,6 +46,13 @@
     <section id="rang">
       <div class="section-title"><h2 id="rank-title">Die häufigsten Namen</h2><a href="/erfinder/namensatlas/top-1000.csv" download>1.000 Gesamtprofile als CSV ↓</a></div>
       <p id="rank-text" class="muted"></p>
+      <details class="checks">
+        <summary>Welche Namen fallen bei Erfindern und in der Wissenschaft auf?</summary>
+        <p>Wir haben die 1.000 Gesamtprofile mit drei Bevölkerungslisten verglichen. Müller und Muller fallen in der normalisierten Schreibweise zusammen. Von 999 Schlüsseln erfüllen 604 die gewählten Mindestzahlen. Bei 225 liegt der Anteil in allen neun Vergleichen über dem Anteil in der US-Bevölkerung.</p>
+        <p>Verglichen werden US-Erfinderkennungen, weltweit viel zitierte Forschungsprofile und deren Teilmenge mit US-Institution. Jede Auswahl wird mit den US-Volkszählungen 2000, 2010 und 2020 verglichen. Pro Name sind mindestens 100 Kennungen und je zehn Profile in den beiden Forschungsgruppen sowie alle drei Zensuswerte erforderlich.</p>
+        <p>Das ist eine Kontrolle der gewählten Referenzjahre. Die Forschungsgruppen überlappen sich und die Namen sind nach Patentnennungen vorausgewählt. Die Häufung allein belegt weder statistische Signifikanz noch Verwandtschaft.</p>
+        <a href="/erfinder/namensatlas/referenzvergleich.csv" download>Alle neun Vergleiche, CEOs und Literatur als CSV ↓</a>
+      </details>
       <div class="filters">
         <label>In der Rangliste suchen<input type="search" id="filter" placeholder="Teil eines Nachnamens"></label>
         <label>Reihenfolge<select id="sort"><option value="rank">Häufigste zuerst</option><option value="peak">Ein Vollname dominiert</option><option value="support">Wenig gestützte Fälle</option><option value="people">US-Erfinderkennungen</option><option value="factor">US-Faktor · ab 100 Kennungen</option></select></label>
