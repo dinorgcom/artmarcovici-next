@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Niederlande 1947 · Namensvergleich · BIEST.COM</title>
+  <meta name="description" content="Namensvergleich für eine Stichprobe niederländischer Patenterteilungen und die niederländische Volkszählung von 1947.">
+  <link rel="canonical" href="https://biest.com/erfinder/niederlande-1947">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/namensvergleich.css">
+  <script type="module" src="/erfinder/niederlande-1947.js"></script>
+</head>
+<body>
+  <a class="skip" href="#vergleich">Zum Namensvergleich</a>
+  <header class="top">
+    <div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav aria-label="Seitennavigation"><a href="/erfinder/namensvergleich">US-Namensvergleich</a><a href="#methodik">Methodik</a></nav></div>
+  </header>
+  <main class="wrap">
+    <section class="intro comparison-intro" aria-labelledby="page-title">
+      <h1 id="page-title">Niederlande 1947</h1>
+      <p class="lede">Nachnamen in einer Stichprobe niederländischer Patenterteilungen im Vergleich zur Volkszählung vom 31. Mai 1947.</p>
+    </section>
+    <section class="timeline comparison" id="vergleich" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Nachnamen im Vergleich</h2>
+      <p class="comparison-caption" id="nl-scope" role="status">Vergleichsdaten werden geladen …</p>
+      <dl class="comparison-stats" id="nl-stats" hidden>
+        <div><dt>Patente in der Stichprobe</dt><dd id="nl-patents"></dd></div>
+        <div><dt>Erfindernennungen mit auswertbarem Nachnamen</dt><dd id="nl-mentions"></dd></div>
+        <div><dt>Nachnamen mit Zensuswert</dt><dd id="nl-matches"></dd></div>
+      </dl>
+      <form class="compare-controls compare-controls-lookup" id="nl-form" role="search" aria-label="Nachname und Sortierung">
+        <label>Nachname<input id="nl-name" type="search" name="name" placeholder="z. B. Jansen" maxlength="80" autocomplete="off" disabled></label>
+        <label>Sortierung<select id="nl-sort" disabled><option value="mentions">Meiste Nennungen</option><option value="factor">Höchster Faktor</option><option value="name">Nachname A–Z</option></select></label>
+      </form>
+      <p class="comparison-caption" id="nl-result-count" role="status" hidden></p>
+      <div class="comparison-table-shell" id="nl-results" tabindex="0" role="region" aria-label="Namensvergleich Niederlande 1947" hidden>
+        <table class="comparison-table comparison-table-dutch">
+          <thead><tr><th scope="col">Nachname</th><th scope="col">Erfindernennungen</th><th scope="col">Namensträger im Zensus</th><th scope="col">Faktor in der Stichprobe</th></tr></thead>
+          <tbody id="nl-rows"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="nl-pagination" hidden>
+        <button type="button" id="nl-previous">← Zurück</button><span id="nl-page"></span><button type="button" id="nl-next">Weiter →</button>
+      </div>
+      <noscript><p>Für die interaktive Namensliste ist JavaScript nötig.</p></noscript>
+    </section>
+    <section class="method comparison-method" id="methodik" aria-labelledby="method-title">
+      <h2 id="method-title">Vergleichsgrundlage</h2>
+      <div class="method-grid">
+        <div><h3>Patenterteilungen</h3><p>Die Auswahl richtet sich nach dem Erfinderfeld im Register. Jeder erfasste Erfinder zählt je Patent einmal. Ein Erfinder kann in mehreren Patenten vorkommen. Maßgeblich ist das Erteilungsdatum.</p></div>
+        <div><h3>Volkszählung</h3><p>Die Volkszählung erfasste 9.625.499 Menschen. Die verfügbaren Nachnamenszahlen umfassen eine Auswahl. Historische Sammelschreibweisen werden ausgewiesen. Geschätzte Aufteilungen auf einzelne Schreibweisen sind gekennzeichnet.</p></div>
+        <div><h3>Faktor in der Stichprobe</h3><p>Der Faktor teilt den Anteil eines Namens an den Erfindernennungen mit auswertbarem Nachnamen durch seinen Anteil in der Volkszählung. Bei wenigen Nennungen können schon einzelne Patente den Faktor stark verändern.</p></div>
+      </div>
+      <div class="source-list" aria-label="Datenquellen">
+        <a href="https://mijnoctrooi.rvo.nl/fo-eregister-view/search/advanced#/query/KHZlcmxlbmluZ3NkYXR1bTpbMTk0Ny0wMS0wMSBUTyAxOTQ3LTEyLTMxXSBBTkQgdWl0dmluZGVyOlswKiBUTyB6Kl0pIEFORCBwYXRlbnRSZWNvcmRTZXE6MQ==">Niederländisches Patentregister · Stichprobe 1947</a>
+        <a href="https://www.dbnl.org/arch/_bev001bevo23_01/pag/_bev001bevo23_01.pdf#page=11">CBS · Bevölkerungszahl 1947</a>
+        <a href="https://www.naamkunde.net/?page_id=294">Namenszahlen · Gerrit Bloothooft, 2009, aufbereitet</a>
+        <a href="https://www.meertens.knaw.nl/nfb/documenten/top100.pdf#page=4">Historische Zählwerte · Leendert Brouwer</a>
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/nl/">Datensatzlizenz · CC BY-SA 3.0 NL</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><span>Art Marcovici</span></footer>
+</body>
+</html>
