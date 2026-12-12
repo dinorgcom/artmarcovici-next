@@ -3,6 +3,8 @@
 .comparison-intro .lede{max-width:69ch;margin:10px 0 0}
 .comparison h2,.comparison-register h2{font-size:clamp(1.95rem,3.8vw,3rem)}
 .compare-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) max-content;gap:12px;align-items:end;max-width:760px;margin:18px 0 12px}
+.compare-controls-regional{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) max-content;max-width:1050px}
+.compare-controls [hidden]{display:none}
 .compare-controls input,.compare-controls select{background:#1b1814}
 .compare-action{min-height:43px;padding:7px 15px;border:1px solid var(--gold);background:var(--gold);color:#181613;font-weight:700;cursor:pointer}
 .compare-action:hover{background:#f5dbad}
@@ -20,7 +22,9 @@
 .comparison-series>label{margin-top:5px}
 .comparison-legend{display:flex;flex-wrap:wrap;gap:4px 17px;margin:8px 0;color:var(--muted);font-size:.77rem}
 .comparison-legend span{display:inline-flex;align-items:center;gap:6px}
+.comparison-legend span[hidden]{display:none}
 .comparison-legend span::before{content:"";display:inline-block;width:14px;border-top:2px solid #7ac8bc}
+.comparison-legend .county-point::before{width:9px;height:8px;background:#a1d9ee;border:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .comparison-legend .regional-point::before{width:7px;height:7px;background:#b9a3ec;border:0;border-radius:1px}
 .comparison-legend .regional-line::before{border-top:2px dashed #b9a3ec}
 .comparison-legend .census-point::before{width:7px;height:7px;background:var(--gold);border:0;border-radius:50%}
@@ -47,6 +51,7 @@
 @media(max-width:650px){
   .comparison-intro h1{font-size:clamp(2.6rem,10vw,4.5rem)}
   .compare-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #comparison-county-control{grid-column:1/-1}
   .compare-action{grid-column:1/-1;justify-self:start}
   .comparison-stats{gap:7px}.comparison-stats dt{font-size:.72rem}
   .comparison-table,.comparison-table thead,.comparison-table tbody,.comparison-table tr,.comparison-table th,.comparison-table td{display:revert}

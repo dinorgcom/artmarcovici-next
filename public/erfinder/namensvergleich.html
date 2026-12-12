@@ -19,7 +19,7 @@
     <section class="intro comparison-intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Nachnamen im Vergleich</h1>
-        <p class="lede">Vergleiche Nachnamen auf US-Patenten mit Bevölkerungsanteilen. Für 1940 bis 1950 dient Massachusetts als Referenz. Für 1990 und 2000 bis 2024 gilt die US-Bevölkerungsbasis.</p>
+        <p class="lede">Vergleiche Nachnamen auf US-Patenten mit Bevölkerungsanteilen. Für 1940 bis 1950 dient Massachusetts als Referenz. Für 1940 stehen zusätzlich drei County-Vergleiche zur Auswahl. Die US-Bevölkerungsbasis gilt für 1990 und 2000 bis 2024.</p>
       </div>
     </section>
     <section class="timeline comparison" id="vergleich" aria-labelledby="comparison-title">
@@ -27,11 +27,13 @@
       <form class="compare-controls" id="compare-form" role="search" aria-label="Nachname und Vergleichsjahr">
         <label>Nachname<input id="compare-name" type="search" name="name" placeholder="z. B. Suzuki" maxlength="80" autocomplete="off"></label>
         <label>Vergleichsjahr<select id="compare-year" name="jahr" disabled><option value="2020">2020</option></select></label>
+        <label id="comparison-county-control" hidden>Bevölkerungsbasis<select id="compare-county" name="gebiet"><option value="">Massachusetts</option></select></label>
         <button type="submit" class="compare-action">Vergleichen</button>
       </form>
       <p class="comparison-caption" id="comparison-scope" role="status">Vergleichsdaten werden geladen …</p>
       <p class="comparison-caption comparison-sample-note" id="comparison-sample-note" hidden>Die Namensstatistik von 1990 beruht auf rund 6,29 Millionen gültigen Stichprobeneinträgen. Einige Bevölkerungsgruppen sind in der Stichprobe überrepräsentiert. Die veröffentlichten Anteile sind gerundet. <a href="https://www2.census.gov/topics/genealogy/1990surnames/nam_meth.txt">Methodik der Stichprobe</a></p>
       <p class="comparison-caption comparison-sample-note" id="comparison-regional-note" hidden>Die Bevölkerungsbasis umfasst Massachusetts. Die Zensusabschriften von 1940 und 1950 können Lesefehler enthalten. Von 1941 bis 1949 ist der Bevölkerungsanteil linear geschätzt. Die Erfindernennungen stammen aus dem jeweiligen Veröffentlichungsjahr.</p>
+      <p class="comparison-caption comparison-sample-note" id="comparison-counties-note" hidden>Die Bevölkerungsbasis umfasst <strong id="comparison-county-total"></strong> Namenszeilen aus diesem County. Die maschinelle Abschrift kann Lesefehler enthalten. Auf der Patentseite stehen Erfindernennungen auf US-Patenten von 1940. <a href="https://opencensus.us/archive/v0.1">OpenCensus-Archiv</a></p>
       <div id="comparison-result" hidden>
         <h3 id="result-title" tabindex="-1"></h3>
         <dl class="comparison-stats" id="comparison-stats"></dl>
@@ -41,7 +43,7 @@
           <canvas id="comparison-chart" role="img"></canvas>
           <label>Jahr verschieben<input id="compare-slider" type="range" step="1" disabled></label>
           <div class="comparison-legend" aria-label="Legende">
-            <span class="regional-point">Massachusetts 1940 und 1950</span><span class="regional-line">Massachusetts geschätzt</span><span class="sample-point">US-Stichprobe 1990</span><span class="census-point">US Census</span><span class="estimate-line">US-Anteil geschätzt</span><span class="fixed-line">Feste Referenz 2020</span>
+            <span class="county-point" id="comparison-county-point" hidden>Ausgewähltes County 1940</span><span class="regional-point">Massachusetts-Abschrift</span><span class="regional-line">Massachusetts geschätzt</span><span class="sample-point">US-Stichprobe 1990</span><span class="census-point">US Census</span><span class="estimate-line">US-Anteil geschätzt</span><span class="fixed-line">Feste Referenz 2020</span>
           </div>
           <details class="comparison-series-details">
             <summary>Jahreswerte anzeigen</summary>
@@ -78,6 +80,7 @@
       </div>
       <div class="source-list" aria-label="Datenquellen">
         <a href="https://opencensus.us/api">OpenCensus · Massachusetts 1940 und 1950 (CC0)</a>
+        <a href="https://opencensus.us/archive/v0.1">OpenCensus v0.1 · New Haven, New Castle und Sussex 1940 (CC0)</a>
         <a href="https://doi.org/10.7910/DVN/PG6THV">PatentCity · Bergeaud und Verluise</a>
         <a href="https://creativecommons.org/licenses/by/4.0/">PatentCity-Lizenz · CC BY 4.0</a>
         <a href="https://doi.org/10.5281/zenodo.15783125">PatentsView · US-Erteilungen bis 2024</a>

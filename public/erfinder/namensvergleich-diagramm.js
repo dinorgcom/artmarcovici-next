@@ -1,5 +1,6 @@
 const ticks = new Intl.NumberFormat("de-DE", {maximumFractionDigits: 2});
 const regionalColor = "#b9a3ec";
+const countyColor = "#a1d9ee";
 
 export function drawTrend(canvas, series, selectedYear) {
   const width = canvas.clientWidth;
@@ -64,6 +65,7 @@ export function drawTrend(canvas, series, selectedYear) {
     const previous = series[index - 1];
     const point = series[index];
     if (previous.factor === null || point.factor === null || point.year - previous.year > 1 || Boolean(previous.historical) !== Boolean(point.historical)) continue;
+    if (previous.county || point.county) continue;
     ctx.strokeStyle = point.historical ? regionalColor : point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
     ctx.setLineDash(point.mode === "fixed" ? [2, 5] : [6, 4]);
     ctx.beginPath();
@@ -92,9 +94,14 @@ export function drawTrend(canvas, series, selectedYear) {
     }
     ctx.beginPath();
     const size = selected ? 5 : 3.5;
-    if (point.historical && point.mode === "census") ctx.rect(px - size, py - size, size * 2, size * 2);
+    if (point.county) {
+      ctx.moveTo(px, py - size - 1);
+      ctx.lineTo(px + size + 1, py + size);
+      ctx.lineTo(px - size - 1, py + size);
+      ctx.closePath();
+    } else if (point.historical && point.mode === "census") ctx.rect(px - size, py - size, size * 2, size * 2);
     else ctx.arc(px, py, size, 0, Math.PI * 2);
-    ctx.fillStyle = point.historical ? regionalColor : point.mode === "census" || point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
+    ctx.fillStyle = point.county ? countyColor : point.historical ? regionalColor : point.mode === "census" || point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
     ctx.fill();
     if (selected) {
       ctx.strokeStyle = "#f2e7d4";
