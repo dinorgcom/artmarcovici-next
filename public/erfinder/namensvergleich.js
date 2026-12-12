@@ -1,4 +1,4 @@
-import {drawTrend} from "./namensvergleich-diagramm.js";
+import {drawTrend} from "./namensvergleich-diagramm.js?v=zeit2";
 
 const get = id => document.getElementById(id);
 const form = get("compare-form");
@@ -33,7 +33,7 @@ function node(tag, value) {
   return element;
 }
 
-function spelling(value) {
+export function spelling(value) {
   return value.normalize("NFD").replace(/\p{M}/gu, "").trim().toUpperCase()
     .replace(/[\s,.]+(?:JR|SR|III|II|IV)\.?$/u, "").replace(/[^A-Z]/g, "");
 }
@@ -47,9 +47,9 @@ function factorLabel(value) {
   return value > 0 && value < .01 ? "< 0,01×" : `${factors.format(value)}×`;
 }
 
-function load(file) {
+export function load(file) {
   if (!files.has(file)) {
-    const pending = fetch(`/erfinder/namensvergleich-daten/${file}.json`).then(response => {
+    const pending = fetch(`/erfinder/namensvergleich-daten/${file}.json?v=zeit2`).then(response => {
       if (!response.ok) throw new Error(`Name comparison HTTP ${response.status}: ${file}`);
       return response.json();
     }).catch(error => {
@@ -64,6 +64,8 @@ function load(file) {
 function referenceFor(selectedYear, {census, sample, massachusetts}) {
   if (selectedYear === sample?.year) return {mode: "sample", label: `US Census ${selectedYear} · Stichprobe`};
   const historical = Object.hasOwn(massachusetts?.mentions ?? {}, selectedYear);
+  if (!historical && selectedYear < sample.year) return {mode: "early", label: "Feste Referenz · US-Stichprobe 1990"};
+  if (!historical && selectedYear < census[0].year) return {mode: "bridge", label: "Aus Stichprobe 1990 und Census 2000 geschätzt", weight: (selectedYear - 1990) / 10};
   const censuses = historical ? massachusetts.census : census;
   const upper = censuses.findIndex(item => item.year >= selectedYear);
   if (upper < 0) {
@@ -92,10 +94,11 @@ function measure(anchors, selectedYear, inventors, sampleDensity = null) {
   const inventorShare = inventors / counts[selectedYear];
   const source = county ? `${county.name} ${selectedYear} · Abschrift` : label;
   const point = {year: selectedYear, inventors, inventorShare, mode, historical, county, label: source, populationShare: null, factor: null};
-  if (mode === "sample") {
+  if (["early", "bridge", "sample"].includes(mode)) {
     point.sampleDensity = sampleDensity;
-    if (sampleDensity > 0) {
+    if (sampleDensity > 0 && (mode !== "bridge" || anchors[0] > 0)) {
       point.populationShare = sampleDensity / 100000;
+      if (mode === "bridge") point.populationShare = point.populationShare * (1 - weight) + weight * anchors[0] / censuses[0].total;
       point.factor = inventorShare / point.populationShare;
     }
     return point;
@@ -148,7 +151,7 @@ function renderName() {
   if (!point) return;
   const {mode, historical, county, inventors, inventorShare, populationShare, censusCount, factor} = point;
   get("result-title").textContent = `${spelling(submittedName)} · ${year}`;
-  const populationLabels = {sample: "Je 100.000 Personen in der Stichprobe", estimate: "Geschätzt je 100.000 Census-Personen",
+  const populationLabels = {early: "Je 100.000 in der Stichprobe 1990", bridge: "Geschätzt je 100.000 Personen", sample: "Je 100.000 Personen in der Stichprobe", estimate: "Geschätzt je 100.000 Census-Personen",
     fixed: "Namensträger im Census 2020", census: `Namensträger im Census ${year}`};
   const populationLabel = county ? `Erfasste Namensträger im ${county.name}` : historical
     ? mode === "estimate" ? "Geschätzt je 100.000 in Massachusetts" : `Erfasste Namensträger in Massachusetts ${year}`
@@ -162,8 +165,9 @@ function renderName() {
   ]);
   let explanation = `${perHundredThousand(inventorShare)} je 100.000 ${historical ? "Erfindernennungen" : "erfasste Erfinder"}.`;
   if (populationShare === null) {
-    if (mode === "sample" && point.sampleDensity === 0) explanation += " Der veröffentlichte Stichprobenanteil rundet auf 0,000 % und ist für einen Faktor zu ungenau.";
-    else if (mode === "sample") explanation += " Die Schreibweise fehlt in der veröffentlichten Stichprobentabelle.";
+    if (point.sampleDensity === 0) explanation += " Der veröffentlichte Stichprobenanteil rundet auf 0,000 % und ist für einen Faktor zu ungenau.";
+    else if (mode === "bridge") explanation += " Für eine Schätzung fehlen der Stichprobenwert 1990 oder der Census-Wert 2000.";
+    else if (mode === "sample" || mode === "early") explanation += " Die Schreibweise fehlt in der veröffentlichten Stichprobentabelle.";
     else if (county) explanation += ` Für diese Schreibweise liegt in der Abschrift für ${county.name} kein Zählwert vor.`;
     else if (historical && mode === "estimate") explanation += " Für die Schätzung braucht es einen Namensanteil aus beiden Massachusetts-Abschriften.";
     else if (historical) explanation += " Für diese Schreibweise liegt in der Massachusetts-Abschrift kein Zählwert vor.";
@@ -181,7 +185,7 @@ function renderName() {
   }
 }
 
-function nameSeries([anchors = [], sparse = []] = []) {
+export function nameSeries([anchors = [], sparse = []] = []) {
   const counts = new Map();
   for (let index = 0; index < sparse.length; index += 2) counts.set(sparse[index], sparse[index + 1]);
   return {anchors, counts};
@@ -207,14 +211,16 @@ async function selectName(focus = false) {
   explanation.textContent = "Die Zeitreihe wird geladen …";
   try {
     const letter = key[0].toLowerCase();
-    const [names, sample, regional, county] = await Promise.all([
+    const [names, sample, regional, county, early] = await Promise.all([
       catalog.letters.includes(letter) ? load(`namen-${letter}`) : {},
       catalog.sample ? load(`stichprobe-${catalog.sample.year}`) : {},
       catalog.massachusetts?.letters.includes(letter) ? load(`massachusetts-${letter}`) : {},
       countyId ? load(`county-${countyId}`) : null,
+      load(`frueh-${letter}`),
     ]);
     if (nameRequest !== currentRequest) return;
     const national = nameSeries(names[key]);
+    for (const [yr, count] of nameSeries([[], early[key]]).counts) national.counts.set(yr, count);
     const historical = nameSeries(regional[key]);
     const [sampleInventors, sampleDensity] = sample[key] || [0, null];
     series = years.map(value => {
@@ -222,7 +228,7 @@ async function selectName(focus = false) {
       if (reference.mode === "sample") return measure([], value, sampleInventors, sampleDensity);
       const data = reference.historical ? historical : national;
       const anchors = county && value === catalog.counties.year ? [county.names[key]] : data.anchors;
-      return measure(anchors, value, data.counts.get(value) || 0);
+      return measure(anchors, value, data.counts.get(value) || 0, sampleDensity);
     });
     get("comparison-series").hidden = !series.some(point => point.factor !== null);
     if (!get("comparison-series").hidden) renderSeriesTable();
@@ -265,7 +271,8 @@ async function updateRanking(selectedYear, currentRequest) {
     const records = countyId ? (await load(`county-${countyId}`)).ranking : await load(`jahr-${selectedYear}`);
     if (rankRequest !== currentRequest) return;
     const isSample = selectedYear === catalog.sample?.year;
-    ranked = records.map(([name, count, reference]) => ({name, ...measure(isSample ? [] : reference, selectedYear, count, isSample ? reference : null)}))
+    const early = ["bridge", "early"].includes(references.get(selectedYear).mode);
+    ranked = records.map(([name, count, reference]) => ({name, ...measure(early ? [reference[1]] : isSample ? [] : reference, selectedYear, count, early ? reference[0] : isSample ? reference : null)}))
       .filter(point => point.factor !== null);
     ranked.sort((a, b) => b.factor - a.factor || a.name.localeCompare(b.name, "de"));
     renderRanking();
@@ -292,7 +299,7 @@ function selectYear(value, requestedCounty = countyId) {
   const counts = reference.historical ? catalog.massachusetts.mentions : catalog.inventors;
   const countLabel = reference.historical ? "Erfindernennungen mit Nachnamen" : "Erfinder mit Nachnamen";
   get("comparison-scope").textContent = `${year} · ${numbers.format(counts[year])} ${countLabel} auf US-Patenten · ${referenceLabel}. Die US-Patente erfassen Erfinder aus aller Welt.`;
-  get("comparison-sample-note").hidden = reference.mode !== "sample";
+  get("comparison-sample-note").hidden = !["early", "bridge", "sample"].includes(reference.mode);
   get("comparison-regional-note").hidden = !reference.historical || Boolean(county);
   get("comparison-counties-note").hidden = !county;
   get("comparison-county-point").hidden = !county;
@@ -322,7 +329,7 @@ async function initialize() {
       if (value === catalog.counties?.year) return new Option(`${value} · Regionalvergleich`, String(value));
       const {historical, mode} = references.get(value);
       const place = historical ? " · Massachusetts" : "";
-      const quality = mode === "sample" ? " · Stichprobe" : historical && mode === "estimate" ? " · geschätzt" : "";
+      const quality = mode === "sample" ? " · Stichprobe" : mode === "early" ? " · Basis 1990" : mode === "fixed" ? " · Basis 2020" : ["estimate","bridge"].includes(mode) ? " · geschätzt" : "";
       return new Option(`${value}${place}${quality}`, String(value));
     }));
     countyField.replaceChildren(new Option("Massachusetts", ""), ...Object.entries(catalog.counties?.areas ?? {})
@@ -333,7 +340,8 @@ async function initialize() {
     slider.disabled = false;
     const initialYear = Number(url.searchParams.get("jahr"));
     selectYear(references.has(initialYear) ? initialYear : 2020, url.searchParams.get("gebiet") ?? "");
-    selectName();
+    await selectName();
+    if (submittedName && !location.hash) get("vergleich").scrollIntoView({behavior: "instant"});
   } catch (error) {
     get("comparison-scope").textContent = "Die Vergleichsdaten konnten nicht geladen werden. Versuche es erneut.";
     console.error(error);

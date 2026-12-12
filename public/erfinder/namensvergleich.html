@@ -7,8 +7,10 @@
   <meta name="description" content="Vergleiche, wie häufig Nachnamen unter Erfindern auf US-Patenten und in der US-Volkszählung vorkommen.">
   <link rel="canonical" href="https://biest.com/erfinder/namensvergleich">
   <link rel="stylesheet" href="/erfinder/atlas.css">
-  <link rel="stylesheet" href="/erfinder/namensvergleich.css">
-  <script type="module" src="/erfinder/namensvergleich.js"></script>
+  <link rel="stylesheet" href="/erfinder/namensvergleich.css?v=zeit2">
+  <link rel="stylesheet" href="/erfinder/zeitbild.css?v=2">
+  <script type="module" src="/erfinder/namensvergleich.js?v=zeit2"></script>
+  <script type="module" src="/erfinder/zeitbild.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#vergleich">Zum Namensvergleich</a>
@@ -19,8 +21,40 @@
     <section class="intro comparison-intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Nachnamen im Vergleich</h1>
-        <p class="lede">Vergleiche Nachnamen auf US-Patenten mit Bevölkerungsanteilen. Für 1940 bis 1950 dient Massachusetts als Referenz. Für 1940 stehen zusätzlich drei County-Vergleiche zur Auswahl. Die US-Bevölkerungsbasis gilt für 1990 und 2000 bis 2024.</p>
+        <p class="lede">Wie häufig erscheint ein Name auf US-Patenten im Verhältnis zu seinem Anteil in der Bevölkerung? Vergleiche einzelne Namen und ganze Namensräume über 49 Erteilungsjahre.</p>
+        <nav class="time-nav"><a href="#zeitbild">Zeitvergleich und 3D ↓</a><a href="#vergleich">Einzelnen Namen suchen ↓</a><a href="#rangfolge">Jahresrangliste ↓</a></nav>
       </div>
+    </section>
+    <section class="timeline time-map" id="zeitbild" aria-labelledby="time-title">
+      <div class="time-heading">
+        <div><p class="eyebrow">US-Patente · <span id="time-extent">1976–2024</span></p><h2 id="time-title">Namen im Zeitverlauf</h2></div>
+        <div role="group" class="time-buttons" aria-label="Ansicht"><button type="button" aria-pressed="true" id="time-flat">Farbmatrix</button><button type="button" aria-pressed="false" id="time-depth">3D-Ansicht</button></div>
+      </div>
+      <div class="time-controls">
+        <label>Auswahl<select id="time-set"><option value="groups">Namensräume</option><option value="examples">Zehn Beispielnamen</option><option value="irish">Irische Gegenprüfung</option><option value="personal">Eigene Namensliste</option></select></label>
+        <label>Bevölkerungsbasis<select id="time-ref"><option value="moving">USA · nach Jahr</option><option value="constant">USA · konstant 2000</option><option value="ma">Massachusetts · 1940–1950</option></select></label>
+        <label id="time-rule-box">Englischer Sprachraum<select id="time-rule"><option value="wide">Weit gefasst</option><option value="strict">Eng gefasst</option></select></label>
+      </div>
+      <form id="time-custom" hidden><label>Bis zu zehn Nachnamen, durch Kommas getrennt<input type="text" maxlength="400" id="time-names" value="Young, Patterson, Harris, Scott, Parker, Hall, Turner, Lewis, White, Moore"></label><button type="submit">Anzeigen</button></form>
+      <p class="time-note" id="time-status" role="status">Die Zeitreihen werden geladen …</p>
+      <div class="time-palette"><span>Unterrepräsentiert</span><i></i><span>1×</span><i></i><span>Überrepräsentiert</span></div>
+      <div id="time-scroll"><canvas tabindex="0" id="time-view" role="img" aria-label="Zeitvergleich, mit den Pfeiltasten Jahr und Zeile auswählen"></canvas></div>
+      <div id="time-angles" hidden><label>Ansicht drehen<input id="time-yaw" type="range" min="14" max="68" value="32"></label><label>Neigung<input id="time-pitch" type="range" min="18" max="65" value="35"></label><button type="button" id="time-reset">Zurücksetzen</button></div>
+      <div class="time-handle"><button id="time-back" type="button" aria-label="Vorjahr">←</button><output id="time-year" for="time-slide">2020</output><input id="time-slide" aria-label="Vergleichsjahr" type="range" min="1976" max="2024" value="2020"><button id="time-forward" type="button" aria-label="Folgejahr">→</button></div>
+      <div id="time-detail">
+        <label>Zeile auswählen<select id="time-row"></select></label>
+        <div><span id="time-unit">Erfinder je 100.000</span><strong id="time-patent">–</strong></div>
+        <div><span>Bevölkerung je 100.000</span><strong id="time-pop">–</strong></div>
+        <div><span>Faktor</span><strong id="time-factor">–</strong></div>
+      </div>
+      <p id="time-readout" class="time-note" aria-live="polite"></p>
+      <details id="time-method"><summary>Messwerte, Schätzungen und enthaltene Namen</summary><p id="time-members"></p>
+        <p>Der Faktor vergleicht den Anteil einer Schreibweise oder Namensgruppe im Patentbestand mit ihrem Anteil in der Bevölkerungsreferenz. 1× bedeutet gleiche Anteile. Die Farbskala vergrößert Unterschiede nahe 1× und komprimiert Extremwerte logarithmisch. Ab 64× und unter 1/64× bleibt die Farbe gleich. Grau kennzeichnet fehlende Werte. In 3D zeigt die Höhe über oder unter der Grundfläche denselben begrenzten Wert. Die genaue Zahl steht unter der Grafik.</p>
+        <p>Beide US-Ansichten verwenden für die Gruppen dieselben 1.439 normalisierten Schreibweisen mit positivem Wert in der Stichprobe 1990 und in den drei Zensustabellen. Bezugsgröße sind alle erfassten Erfinder-IDs mit Nachnamen im jeweiligen Jahr und alle Personen der jeweiligen Bevölkerungsbasis. Die häufigsten Gruppen im Patentbestand stehen oben. Schon wenige Namen können eine kleine Gruppe stark beeinflussen. Die Einzelansicht nutzt alle verfügbaren Jahreswerte je Name.</p>
+        <p>Von 1940 bis 1950 vergleichen wir US-Patentnennungen separat mit den Abschriften für Massachusetts. Beide regionalen Zählwerte müssen für eine Gruppe vorhanden sein. Für 1951 bis 1975 bleibt eine Lücke. Die 1990er Stichprobe ist gerundet und verzerrt die Anteile mancher Bevölkerungsgruppen. Die feste Basis 2000 zeigt, wie stark die Wahl der Referenz den Verlauf verändert.</p>
+        <p>Der Patentbestand umfasst Personen aus aller Welt. Die Vergleichsbevölkerung ist regional begrenzt. Namensgruppen sind sprachliche Hinweise. Der Faktor misst weder die individuelle Wahrscheinlichkeit einer Erfindung noch die Abstammung einer Familie.</p>
+      </details>
+      <details id="time-table"><summary>Werte im gewählten Jahr</summary><div class="comparison-table-shell"><table class="comparison-table"><thead><tr><th>Auswahl</th><th>Anzahl</th><th>Bevölkerung je 100.000</th><th>Faktor</th></tr></thead><tbody id="time-rows"></tbody></table></div></details>
     </section>
     <section class="timeline comparison" id="vergleich" aria-labelledby="comparison-title">
       <h2 id="comparison-title">Nachnamen nachschlagen</h2>
@@ -43,7 +77,7 @@
           <canvas id="comparison-chart" role="img"></canvas>
           <label>Jahr verschieben<input id="compare-slider" type="range" step="1" disabled></label>
           <div class="comparison-legend" aria-label="Legende">
-            <span class="county-point" id="comparison-county-point" hidden>Ausgewähltes County 1940</span><span class="regional-point">Massachusetts-Abschrift</span><span class="regional-line">Massachusetts geschätzt</span><span class="sample-point">US-Stichprobe 1990</span><span class="census-point">US Census</span><span class="estimate-line">US-Anteil geschätzt</span><span class="fixed-line">Feste Referenz 2020</span>
+            <span class="county-point" id="comparison-county-point" hidden>Ausgewähltes County 1940</span><span class="regional-point">Massachusetts-Abschrift</span><span class="regional-line">Massachusetts geschätzt</span><span class="sample-point">US-Stichprobe 1990</span><span class="census-point">US Census</span><span class="estimate-line">US-Anteil geschätzt</span><span class="fixed-line">Feste Referenz 1990 oder 2020</span>
           </div>
           <details class="comparison-series-details">
             <summary>Jahreswerte anzeigen</summary>
@@ -75,8 +109,8 @@
       <h2 id="method-title">So entsteht der Vergleich</h2>
       <div class="method-grid">
         <div><h3>Massachusetts 1940 bis 1950</h3><p>Die Bevölkerungsanteile beruhen 1940 auf 4.330.776 und 1950 auf 4.622.374 Namenszeilen. In den Zwischenjahren schätzen wir den Anteil linear, wenn beide Zählwerte vorliegen. Auf der Patentseite zählt ein bereinigter Vollname je Patent und Veröffentlichungsjahr einmal. Dieselbe Person kann in mehreren Patenten vorkommen.</p></div>
-        <div><h3>USA ab 1990</h3><p>Eine PatentsView-Personen-ID zählt einmal je Erteilungsjahr. 1990 beruht auf einer Stichprobe. Zwischen den US-Census-Werten 2000, 2010 und 2020 schätzen wir die Namensanteile linear. Für 2021 bis 2024 gilt der Anteil aus dem Census 2020. Dessen Werte enthalten statistisches Rauschen zum Datenschutz.</p></div>
-        <div><h3>Repräsentationsfaktor</h3><p>Der Faktor teilt den Anteil eines Nachnamens unter den Erfindern oder Nennungen durch seinen Anteil an der jeweiligen Bevölkerungsbasis. Ein Faktor von 2 steht für den doppelten Anteil im Patentbestand. Für den Prozentsatz der Namensträger, die persönlich Erfinder waren, wäre eine Verknüpfung der einzelnen Personen nötig. Zwischen Massachusetts 1950 und der landesweiten Stichprobe 1990 liegt ein Wechsel der Bevölkerungsbasis.</p></div>
+        <div><h3>USA ab 1976</h3><p>Eine PatentsView-Personen-ID zählt einmal je Erteilungsjahr. Für 1976 bis 1989 dient die gerundete Stichprobe von 1990 als feste Referenz. Zwischen 1990, 2000, 2010 und 2020 schätzen wir die Bevölkerungsanteile linear. Für 2021 bis 2024 gilt der Anteil aus dem Census 2020. Dessen Werte enthalten statistisches Rauschen zum Datenschutz. Die alternative Basis 2000 hält die Vergleichsanteile über 49 Jahre konstant.</p></div>
+        <div><h3>Repräsentationsfaktor</h3><p>Der Faktor teilt den Anteil eines Nachnamens unter den Erfindern oder Nennungen durch seinen Anteil an der jeweiligen Bevölkerungsbasis. Für Gruppen summieren wir vor der Division die Anteile der enthaltenen Namen. Ein Faktor von 2 steht für den doppelten Anteil im Patentbestand. Für den Prozentsatz der Namensträger, die persönlich Erfinder waren, wäre eine Verknüpfung der einzelnen Personen nötig.</p></div>
       </div>
       <div class="source-list" aria-label="Datenquellen">
         <a href="https://opencensus.us/api">OpenCensus · Massachusetts 1940 und 1950 (CC0)</a>

@@ -329,7 +329,7 @@ async function openRank(entry, selection) {
   try {
     const groups = selection.wide && entry.code === "british" ? ["british", "multi"] : [entry.code];
     const datasets = await Promise.all(groups.map(async code => {
-      const file = `herkunftslisten/${regionView ? "region" : "space"}-${code}.json?v=26-12b`;
+      const file = `herkunftslisten/${regionView ? "region" : "space"}-${code}.json?v=26-12c`;
       if (!nameLists.has(file)) nameLists.set(file, await load(file));
       return nameLists.get(file);
     }));
@@ -358,7 +358,7 @@ async function openRank(entry, selection) {
     status.textContent = `${number.format(total)} ${mentions} · ${number.format(hits.length)} ${spellings}${primaryOnly ? " · nur Fachbelege" : ""}`;
     get("rank-detail-note").hidden = false;
     get("surname-head").hidden = false;
-    const benchmark = start === end && (end >= 1940 && end <= 1950 || end === 1990 || end >= 2000 && end <= 2024) ? end : null;
+    const benchmark = start === end && (end >= 1940 && end <= 1950 || end >= 1976 && end <= 2024) ? end : null;
     hits.forEach((hit, i) => { hit.rank = i + 1; });
     get("surname-filters").hidden = false;
     get("review-filter").hidden = !hits.some(hit => hit.added);
@@ -617,7 +617,7 @@ function updateModeControls() {
 }
 
 try {
-  const [data, grouping, comparison] = await Promise.all([load("herkunftsverlauf-daten.json?v=26-12b"), load("laenderverlauf-regionen.json"), load("familienvergleich.json")]);
+  const [data, grouping, comparison] = await Promise.all([load("herkunftsverlauf-daten.json?v=26-12c"), load("laenderverlauf-regionen.json"), load("familienvergleich.json")]);
   state = {...data, regions: {...grouping, "GB-ENG": "150", "GB-SCT": "150", "east-europe": "150"}};
   state.family = comparison.profiles;
   const knownBirths = new Set(state.birth.map(person => person.name));

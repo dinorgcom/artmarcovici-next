@@ -41,7 +41,7 @@ export function drawTrend(canvas, series, selectedYear) {
     ctx.stroke();
     ctx.fillText(`${ticks.format(value)}×`, left - 6, lineY);
   }
-  const years = [start, end, 1950, 1990, 2010, 2000, 2020, 2005, 2015];
+  const years = [start, end, 1950, 1976, 1990, 2010, 2000, 2020, 2005, 2015];
   const labels = [];
   ctx.textAlign = "center";
   for (const year of new Set(years)) {
@@ -66,8 +66,9 @@ export function drawTrend(canvas, series, selectedYear) {
     const point = series[index];
     if (previous.factor === null || point.factor === null || point.year - previous.year > 1 || Boolean(previous.historical) !== Boolean(point.historical)) continue;
     if (previous.county || point.county) continue;
-    ctx.strokeStyle = point.historical ? regionalColor : point.mode === "fixed" ? "#ddbc7c" : "#7ac8bc";
-    ctx.setLineDash(point.mode === "fixed" ? [2, 5] : [6, 4]);
+    const fixed = point.mode === "fixed" || previous.mode === "early";
+    ctx.strokeStyle = point.historical ? regionalColor : fixed ? "#ddbc7c" : "#7ac8bc";
+    ctx.setLineDash(fixed ? [2, 5] : [6, 4]);
     ctx.beginPath();
     ctx.moveTo(x(previous.year), y(previous.factor));
     ctx.lineTo(x(point.year), y(point.factor));
