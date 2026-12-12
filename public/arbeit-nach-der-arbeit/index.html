@@ -22,6 +22,7 @@ details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px so
 @media(max-width:780px){.wrap{width:90%}.top{flex-wrap:wrap;padding:16px 0 12px;min-height:auto}.top nav{width:100%;margin:0;gap:12px 19px;flex-wrap:wrap}.top nav a{font-size:.9rem}.top .tag{display:block}.mast,.split,.chapter,.old{grid-template-columns:minmax(0,1fr);gap:26px}.mast{padding:48px 0;gap:38px}h1{font-size:clamp(4rem,14vw,6.6rem)}h2{font-size:clamp(2.3rem,8vw,3.8rem)}.rail h2{max-width:none;margin-bottom:0}.cover{padding:14px 0}.testGrid{gap:32px}.actions a{margin-left:0}.measure{gap:12px}.measure div{font-size:.92rem}.toolbar{gap:18px}#rows summary{grid-template-columns:1fr 58px 58px 18px;gap:5px 10px}#rows summary strong{grid-row:1;grid-column:1/4}#rows summary:after{grid-column:4;grid-row:1/3}#rows summary b{font-size:.92rem}.twobar{grid-column:1}.chooser{gap:10px}#net{grid-template-columns:1fr 1fr}.old .actions{margin-top:16px}.grid{gap:18px}.tabs button,.dark .tabs button,.actions button{font-size:.92rem;padding:10px 12px}}
 @media(max-width:540px){.grid{grid-template-columns:1fr}.measure{grid-template-columns:1fr}.measure div{display:grid;grid-template-columns:108px 1fr;align-items:center}.measure b{margin:0}.cover figcaption{font-size:.74rem;gap:4px;flex-wrap:wrap}.bars{grid-template-columns:49px 1fr 61px}.tiles,.people{gap:2px}.story p:not(.note),.split p:not(.lead,.note),.old p{font-size:1.06rem}.tabs{gap:6px}.dark .tabs button{flex-grow:1}.callout{padding:5px 0 5px 18px}.result strong{font-size:2.9rem}.result span{font-size:.94rem}.result{flex-wrap:wrap;gap:8px 16px}.actions a{width:100%}.eyebrow{letter-spacing:.035em}.top nav{gap:10px 14px}.top nav a{font-size:.875rem}.keys{font-size:.875rem;gap:10px}.calc{padding:18px 14px}}
 @media(max-width:540px){.top nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mast .eyebrow{font-size:.77rem;letter-spacing:0;word-spacing:-1px}}
+.bars{grid-template-columns:57px minmax(0,1fr) 48px}.bars span{white-space:nowrap}.bars .tiles{gap:2px}.dark .tabs a{font-size:.94rem;color:var(--muted);margin-left:auto}.dark .tabs a:hover{color:var(--paper)}@media(max-width:780px){.dark .tabs a{margin:8px 0 0;width:100%}.bars .tiles{gap:1px}}
 @media print{body{background:white}header nav,.tabs,.actions,button{display:none!important}.dark,.calc{background:white;color:black;--muted:#333;--accent:#962412}section,.dark{padding:28px 0}.chapter,.split,.mast,.old{display:block}.rail,.mastcopy{margin-bottom:20px}.measure,#profile,figure,.callout{break-inside:avoid}*{print-color-adjust:exact}}
 </style>
 </head>
@@ -127,6 +128,9 @@ const drawCover=()=>document.querySelectorAll('.tiles').forEach(el=>el.innerHTML
 const state=roles.map(()=>[3,0,100]);
 let active=0;
 const inputs=['vol','keep','time'];
+const roleIds=['webdesign','buchhaltung','first-level-support'];
+const roleLink=document.createElement('a');
+roleLink.textContent='Direktlink zum Beruf';
 function recalc(){
  const [v,s,t]=inputs.map(i=>Number($(i).value));
  state[active]=[v,s,t];
@@ -141,13 +145,15 @@ function setInputs(row){inputs.forEach((v,i)=>$(v).value=row[i]);recalc()}
 function showRole(i){
  active=i;
  ['roleTitle','roleTxt','roleCounter','roleCheck','roleData'].forEach((id,j)=>txt(id,roles[i][j+1]));
- Array.from($('roles').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i?'true':'false'));
+ Array.from($('roles').querySelectorAll('button')).forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i?'true':'false'));
+ roleLink.href='#'+roleIds[i];
  setInputs(state[i]);
 }
 roles.forEach((role,i)=>{const b=document.createElement('button');b.textContent=role[0];b.onclick=()=>showRole(i);$('roles').append(b)});
 inputs.forEach(id=>$(id).oninput=recalc);
 $('zero').onclick=()=>setInputs([+$('vol').value,0,+$('time').value]);
 $('example').onclick=()=>setInputs([3,15,40]);$('base').onclick=()=>setInputs([1,100,100]);
+$('roles').append(roleLink);
 drawCover();showRole(0);
 let kind=5;
 const titles={3:'Arbeitsstätten',4:'Beschäftigte insgesamt',5:'Unselbständig Beschäftigte'};
@@ -187,6 +193,8 @@ function filter(id){
  profile();
 }
 function deepLink(){
+ const role=roleIds.indexOf(location.hash.slice(1));
+ if(role>=0){showRole(role);$('test').scrollIntoView();return}
  const m=location.hash.match(/^#these-(\d{2})$/);
  if(!m)return;
  $('search').value='';filter(m[1]);$('branchen').scrollIntoView();
@@ -220,6 +228,7 @@ $('atPick').value=data.at.findIndex(v=>v[0].includes('Recht, Steuer'));
 $('atPick').onchange=fillAT;oldInputs.forEach(k=>$(k).oninput=atRecalc);
 $('resetOne').onclick=()=>{let i=+$('atPick').value;local[i]=init()[i];fillAT()};
 $('resetAll').onclick=()=>{local=init();fillAT()};
+roleLink.onclick=()=>{if(location.hash===roleLink.hash)deepLink()};
 fillAT();addEventListener('hashchange',deepLink);deepLink();
 </script>
 </body></html>
