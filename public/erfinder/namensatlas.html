@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Namensatlas der Erfinder · BIEST.COM</title>
+  <meta name="description" content="Erfindernamen aus 228 Jahrgängen. Ranglisten, Quellen und Häufigkeiten nach Jahr und im gesamten Patentbestand.">
+  <link rel="canonical" href="https://biest.com/erfinder/namensatlas">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/namensatlas.css?v=1">
+  <script type="module" src="/erfinder/namensatlas.js?v=1"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/herkunft?basis=names#verlauf">Herkunft</a><a href="/erfinder/berufsvergleich">Berufe</a><a href="#daten">Daten ↓</a></nav></div></header>
+  <main class="wrap">
+    <section class="atlas-intro">
+      <div><p class="eyebrow">Patentbestände · 1617–2025</p><h1>Namensatlas<br>der Erfinder</h1></div>
+      <div><p>Wie weit kommt man mit den 50.000 häufigsten Nachnamen? Vergleiche einzelne Jahre mit der Gesamtliste und prüfe, welche Namen durch wenige Vielanmelder auffallen.</p>
+        <form id="lookup"><label>Nachname aus den Top 500.000<input type="search" id="term" placeholder="z. B. Meyer, Koyama oder Silverbrook" required maxlength="80"></label><button class="gold">Suchen</button></form>
+        <p id="message" role="status"></p>
+      </div>
+    </section>
+    <section id="zeit" aria-label="Abdeckung im Zeitverlauf">
+      <div class="head"><div class="switch"><button id="annual" aria-pressed="true">Einzeljahr</button><button id="total" aria-pressed="false">Alle Jahre</button></div>
+        <label id="yearbox">Jahr<input type="number" step="1" id="year" min="1837" max="2025" value="2000"></label>
+        <label>Feste Gesamtliste<select id="limit"><option value="alle">Alle Schreibweisen</option><option value="500000">Top 500.000</option><option value="50000">Top 50.000</option><option value="1000">Top 1.000</option></select></label>
+      </div>
+      <div class="figures" id="figures" aria-live="polite">Jahresdaten werden geladen …</div>
+      <div class="legend"><span>Nachname auswertbar</span><span>In der gewählten Liste</span><span>Mit Sprachhinweis in der Liste</span></div>
+      <div id="trend"></div>
+      <label id="scrub" aria-label="Jahresregler"><input type="range" min="1837" max="2025" value="2000" step="1" id="slider" aria-label="Einzeljahr auswählen"></label>
+      <p class="muted" id="comparison"></p>
+      <details class="checks"><summary>Wie viel bringt eine größere Liste?</summary>
+        <p>Alle Anteile beziehen sich auf sämtliche Nennungen der Auswahl. Die feste Liste verwendet den Gesamtrang. Eine jährliche Liste bestimmt den Rang für jedes Jahr neu. In der Gesamtansicht wird jede Schreibweise der Jahreslisten einmal gezählt.</p>
+        <div id="breakdown"></div>
+        <p id="old"></p>
+        <a href="/erfinder/herkunft?basis=names&amp;jahr=2000&amp;fenster=1#audit-info" id="older">Bisherige Zuordnung und Prüfung der Patentämter ↗</a>
+      </details>
+    </section>
+    <section id="gruppen">
+      <div class="section-title"><h2>Sprachliche Hinweise</h2><label>Gliederung<select id="level"><option value="spaces">Namensräume</option><option value="worlds">Weltregionen</option></select></label></div>
+      <p id="scope" class="muted"></p><div id="groupbars"></div>
+      <button id="allgroups" class="flat">Alle Gruppen anzeigen ↓</button>
+      <p class="muted">Die Quellen sind sprachlich ungleich verteilt. Besonders viele japanische Umschriften sind dokumentiert. Eine Namensform belegt weder das Herkunftsland einer Person noch eine Verwandtschaft. <a href="#daten">Was zählt als Hinweis?</a></p>
+    </section>
+    <section id="rang">
+      <div class="section-title"><h2 id="rank-title">Die häufigsten Namen</h2><a href="/erfinder/namensatlas/top-1000.csv" download>1.000 Gesamtprofile als CSV ↓</a></div>
+      <p id="rank-text" class="muted"></p>
+      <div class="filters">
+        <label>In der Rangliste suchen<input type="search" id="filter" placeholder="Teil eines Nachnamens"></label>
+        <label>Reihenfolge<select id="sort"><option value="rank">Häufigste zuerst</option><option value="peak">Ein Vollname dominiert</option><option value="support">Wenig gestützte Fälle</option><option value="people">US-Erfinderkennungen</option><option value="factor">US-Faktor · ab 100 Kennungen</option></select></label>
+        <label>Belegart<select id="evidence"><option value="all">Alle Belege</option><option value="single">Ein Namensraum</option><option value="multi">Mehrere Namensräume</option><option value="none">Ohne Sprachhinweis</option></select></label>
+      </div>
+      <div id="rows" aria-live="polite"></div><div class="pager"><button class="flat" id="back">← Zurück</button><span id="position"></span><button class="flat" id="next">Weiter →</button></div>
+    </section>
+    <section id="daten">
+      <p class="eyebrow">Bestand und Methode</p><h2>Daten zum Nachprüfen</h2>
+      <div class="downloads"><a href="/erfinder/namensatlas/jahre.csv" download>Jahresquoten · CSV ↓</a><a href="/erfinder/namensatlas/top-50000.zip" download>Top 50.000 · ZIP ↓</a><a href="/erfinder/namensatlas/top-500000.zip" download>Top 500.000 · ZIP ↓</a><a href="/erfinder/namensatlas/top-1000.csv" download>1.000 Profile · CSV ↓</a></div>
+      <div class="notes">
+        <article><h3>Wer zählt wie oft?</h3><p>Ein normalisierter Vollname zählt einmal pro Dokument und Jahr. Derselbe Mensch kann häufig vorkommen. Unterschiedliche Menschen können gleich heißen. Das Jahr bezeichnet je nach Quelle Priorität, Anmeldung, Veröffentlichung oder Erteilung.</p><p>228 Jahre fließen in die Gesamtliste ein. Für die Jahresansicht sind es 189 mit mindestens 100 Dokumenten. Ab 2023 ist der Bestand lückenhaft. 2025 enthält nur 114 Dokumente. Die Quellen decken die Welt unterschiedlich gut ab.</p><a href="/erfinder/bestand">Patentbestände ↗</a></article>
+        <article><h3>Was gilt als Nachname?</h3><p>Großschreibung, Unicode und Leerzeichen werden vereinheitlicht. Akzente bleiben bestehen. „Gestützt“ bedeutet eigenes Datenfeld, kuratierter Eintrag oder Aufteilung am Komma. Die übrigen Kandidaten können Lesefehler enthalten. Bei gleicher Häufigkeit entscheidet die Reihenfolge der Schreibweisen nach Unicode. Auf Rang 500.000 stehen vier Nennungen, ebenso bei vielen weiteren Namen.</p><p>Die Gesamtränge bleiben unverändert. Die vertiefte Liste überspringt „AG“ auf Rang 870, weil dort fast nur unsichere Formen stehen, und schließt Rang 1.001 ein.</p></article>
+        <article><h3>Was ist ein Sprachhinweis?</h3><p>Die enge Wörterbuchzuordnung und Einzelbelege haben Vorrang. Zusätzlich zählen explizite Herleitungen aus dem englischen Wiktionary, Sprachangaben aus Wikidata, Namenwörterbücher und Umschriften. Mehrere mögliche Namensräume zählen einmal. Im Regionalvergleich können sie unter eine gemeinsame Region fallen. Die optionale grobe Einteilung der älteren Zeitleiste ist hier ausgeschaltet.</p><p>Eine Sprachsektion ohne Herleitung und reine Registertreffer bleiben ohne Zuordnung. Kein Patentstandort wird zur Herleitung verwendet.</p></article>
+        <article><h3>Wie lesen sich die Profile?</h3><p>Für US-Erteilungen 1976–2024 zählt jede PatentsView-Kennung einmal unter ihrer häufigsten Schreibweise. Der Anteil der stärksten Kennung zeigt, wie sehr eine einzige Kennung das Ergebnis prägt. Die Verknüpfung kann Personen zusammenlegen oder aufteilen.</p><p>Für Berufsvergleiche werden die Namen zusätzlich auf A–Z vereinheitlicht. Der Faktor teilt den Anteil in einer Stichprobe durch den Anteil an der US-Wohnbevölkerung 2020. Die internationalen Stichproben sind keine repräsentativen Bevölkerungsgruppen. Ein hoher Faktor belegt keine Familientradition.</p><a href="/erfinder/berufsvergleich#methodik">Berufe und Datenquellen ↗</a></article>
+      </div>
+      <details class="checks"><summary>Quellen, Bearbeitung und Lizenzen</summary>
+        <p>Die Zuordnungen sind eigene Gruppierungen auf Basis der jeweils angezeigten Quelle. Die von BIEST bearbeiteten Daten aus Wiktionary, JMnedict und CC-CEDICT stehen unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+        <p><a href="https://www.edrdg.org/enamdict/enamdict_doc.html">JMnedict</a> der Electronic Dictionary Research and Development Group (EDRDG). <a href="https://www.edrdg.org/edrdg/licence.html">Lizenz</a>. Die Umschrift muss als Nachname markiert sein. Als japanischen Hinweis werten wir nur Formen mit mindestens vier Zeichen und einem japanischen Schrifteintrag im Feld keb.</p>
+        <p><a href="https://www.mdbg.net/chinese/dictionary?page=cedict">CC-CEDICT</a> der CC-CEDICT-Mitwirkenden über MDBG. <a href="https://www.gaois.ie/en/surnames/info">Gaois</a> der Dublin City University, 2020, <a href="/erfinder/jahresnamen-gaois-lizenz.txt">MIT</a>. Die irische Entsprechung ist eine mögliche Lesart.</p>
+        <p><a href="https://recordatlas.org/data/">Record Atlas</a> mit <a href="https://www.wikidata.org/wiki/Property:P407">Wikidata P407</a> (CC0) und Beiträgen der <a href="https://en.wiktionary.org/wiki/Template:surname">englischen Wiktionary-Autoren</a> (CC BY-SA 4.0). Berücksichtigt werden explizite Sprachangaben der Nachnamenvorlage und exakte Schreibweisen in den folgenden Registern. Länder bezeichnen nur die Register.</p>
+        <ul id="registers"></ul>
+        <p><a href="https://doi.org/10.5281/zenodo.15783125">PatentsView v2</a>, <a href="https://zenodo.org/records/17725939">Gentry, Harrison, Quigley und Boivie</a> sowie <a href="https://data.post45.org/posts/nyt_hardcover_fiction_bestsellers/index.html">Jordan Pruett · Post45</a> unter CC BY 4.0. Zitationsauswahl nach <a href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/9">J. P. A. Ioannidis, Elsevier v9</a>, CC BY-NC 3.0.</p>
+      </details>
+    </section>
+  </main>
+  <dialog id="detail" aria-labelledby="name-title"><form method="dialog"><button class="close" aria-label="Schließen">×</button></form><h2 id="name-title"></h2><div id="body"></div></dialog>
+  <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><a href="/erfinder/herkunft?basis=names#verlauf">Zur bisherigen Zeitleiste ↗</a></footer>
+</body>
+</html>

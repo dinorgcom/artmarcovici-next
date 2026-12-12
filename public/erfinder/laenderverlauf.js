@@ -188,6 +188,7 @@ auditYear.addEventListener("input",()=>{
 new ResizeObserver(drawQuality).observe(get("quality-history"));
 
 function showQuality(data, known, year, start) {
+  get("larger-list").href = "/erfinder/namensatlas?jahr=" + (year>=1837 ? year : "alle") + "#zeit";
   const {audit: a, documents, mentions, counts} = data;
   const share = (n, base = mentions) => base ? percent.format(n/base) : "–";
   const captions = get("geography-stats").querySelectorAll("dt");

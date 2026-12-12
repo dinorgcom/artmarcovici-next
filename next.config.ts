@@ -67,6 +67,10 @@ const nextConfig: NextConfig = {
           destination: "/erfinder/niederlande-1947.html",
         },
         {
+          source: "/erfinder/namensatlas",
+          destination: "/erfinder/namensatlas.html",
+        },
+        {
           source: "/erfinder/berufsvergleich",
           destination: "/erfinder/berufsvergleich.html",
         },
