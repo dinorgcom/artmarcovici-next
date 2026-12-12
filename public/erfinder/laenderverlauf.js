@@ -1,5 +1,6 @@
 const get = id => document.getElementById(id);
 const basis = get("basis");
+const line = get("line");
 const source = get("patent-source");
 const tier = get("tier");
 const area = get("area");
@@ -17,7 +18,7 @@ const number = new Intl.NumberFormat("de-DE");
 const percent = new Intl.NumberFormat("de-DE", {style: "percent", maximumFractionDigits: 2});
 const regions = new Intl.DisplayNames(["de"], {type: "region"});
 const regionNames = {"002": "Afrika", "019": "Amerika", "142": "Asien", "150": "Europa", "009": "Ozeanien", other: "Region offen"};
-const defaults = {family: {year: 1998, span: "all"}, birth: {year: 1983, span: "50"}, names: {year: 2019, span: "5"}};
+const defaults = {family: {year: 1998, span: "all"}, birth: {year: 1998, span: "all"}, names: {year: 2019, span: "5"}};
 const url = new URL(location.href);
 let state;
 let timer;
@@ -133,7 +134,20 @@ function namePeriod(start, end) {
 
 function personPeriod(start, end) {
   const counts = new Map();
-  const people = state[basis.value].filter(person => person.year >= start && person.year <= end);
+  let people = state[basis.value].filter(person => person.year >= start && person.year <= end);
+  if (basis.value === "family" && line.value !== "all") {
+    const roles = line.value === "both" ? ["mother", "father"] : [line.value];
+    const slots = people.length * roles.length;
+    people = people.map(person => {
+      const roots = roles.map(role => person.parents[role]?.code).filter(Boolean);
+      return {...person, roots};
+    });
+    const documented = people.reduce((n, p) => n + p.roots.length, 0);
+    for (const p of people) for (const code of p.roots) {
+      addCount(counts, area.value === "region" ? state.regions[code] || "other" : code, 1);
+    }
+    return {counts, mentions: slots, people, documented, parentView: true};
+  }
   let documented = 0;
   for (const person of people) {
     if (!person.roots.length) continue;
@@ -192,7 +206,8 @@ function renderRanks(counts, denominator, selection) {
   ranks.forEach((rank, index) => { rank.rank = index + 1; });
   if (order.value === "bottom") ranks.reverse();
   get("geo-ranking").replaceChildren(...(expanded ? ranks : ranks.slice(0, 12)).map(rank => makeRank(rank, denominator, selection)));
-  get("rank-title").textContent = {family: "Familienwurzeln", birth: "Geburtsländer", names: "Namensräume"}[basis.value];
+  get("rank-title").textContent = basis.value === "family" && line.value !== "all"
+    ? line.selectedOptions[0].textContent : {family: "Familienherkunft", birth: "Eigene Geburtsländer", names: "Namensräume"}[basis.value];
   get("ranking-scale").hidden = !ranks.length;
   get("order-label").hidden = ranks.length < 2;
   toggle.hidden = ranks.length <= 12;
@@ -211,6 +226,17 @@ function personEvidence(person, family) {
   item.append(node("strong", person.name), ` · ${yearLabel(person.year)} · ${person.work}`, node("p", person.note));
   if (person.source) item.append(evidenceLink(family ? "Familienbeleg" : "Geburtsbeleg", person.source), " · ");
   item.append(evidenceLink("Beleg zur Erfindung", person.work_source));
+  const profile = state.family.find(p => p.name === person.name);
+  if (profile) {
+    if (family && line.value !== "all") addParents(item, profile);
+    const link = node("button", "Familie vergleichen ↘", "profile-link");
+    link.type = "button";
+    link.addEventListener("click", () => {
+      if (detail.open) detail.close();
+      showProfile(profile.name);
+    });
+    item.append(" · ", link);
+  }
   return item;
 }
 
@@ -260,7 +286,7 @@ async function openRank(entry, selection) {
 
   if (mode !== "names") {
     const matches = people.filter(person => person.roots.some(code => (regionView ? state.regions[code] || "other" : code) === entry.code));
-    status.textContent = `${number.format(matches.length)} ${matches.length === 1 ? "belegte Person" : "belegte Personen"} in der Auswahl`;
+    status.textContent = `${number.format(matches.length)} ${matches.length === 1 ? "belegte Person" : "belegte Personen"} in der Auswahl` + (mode === "family" && line.value !== "all" ? ` · ${entry.count} Elternteile` : "");
     personList.replaceChildren(...matches.map(person => personEvidence(person, mode === "family")));
     personList.hidden = false;
     return;
@@ -324,14 +350,16 @@ function render(year) {
   const date = start === year ? yearLabel(year) : `${yearLabel(start)}–${yearLabel(year)}`;
   const scope = nameView ? (source.value === "all" ? "Alle erfassten Patentbestände" : "US-Patentakten") : "Biografisch recherchierte Auswahl";
   get("year-description").textContent = `${date} · ${scope}`;
-  get("ranking-scale").children[1].textContent = nameView ? "Anteil der Erfindernennungen" : "Anteil der belegten Fälle";
-  get("ranking-scale").lastElementChild.textContent = {family: "Gewicht", birth: "Personen", names: "Nennungen"}[mode];
-  stats(nameView ? [["Erfindernennungen", data.mentions], ["Mit Namenshinweis", known], ["Ohne zugeordneten Namensraum", data.mentions - known]]
+  get("ranking-scale").children[1].textContent = data.parentView ? "Anteil aller gewählten Elternteile" : nameView ? "Anteil der Erfindernennungen" : "Anteil der belegten Fälle";
+  get("ranking-scale").lastElementChild.textContent = data.parentView ? "Anzahl" : {family: "Gewicht", birth: "Personen", names: "Nennungen"}[mode];
+  stats(data.parentView ? [["Elternteile", data.mentions], ["Geburtsort belegt", known], ["Geburtsort offen", data.mentions-known]]
+    : nameView ? [["Erfindernennungen", data.mentions], ["Mit Namenshinweis", known], ["Ohne zugeordneten Namensraum", data.mentions - known]]
     : [["Personen in der Auswahl", data.mentions], [mode === "family" ? "Mit Familienbeleg" : "Mit Geburtsland", known], ["Zahl der angezeigten Gebiete", data.counts.size]]);
 
   const notes = [];
-  if (mode === "family") notes.push("Gezielt recherchierte Beispiele. Eine belegte Linie beschreibt einen Teil der Familiengeschichte.");
-  if (mode === "birth") notes.push("Kleine biografische Auswahl. Das Jahr bezeichnet die dokumentierte Erfindung.");
+  if (data.parentView) notes.push("Pro Person zählt jeder ausgewählte Elternteil einmal. Offene Geburtsorte bleiben im Nenner.");
+  else if (mode === "family") notes.push("Gezielt recherchierte Beispiele. Eine belegte Linie beschreibt einen Teil der Familiengeschichte.");
+  if (mode === "birth") notes.push("Biografische Auswahl. Die Zeitachse zeigt die Erfindung oder das Patentereignis.");
   if (nameView) {
     notes.push("Die Balken zeigen Wörterbuchhinweise zur Schreibweise. Die tatsächliche Familienherkunft der Personen bleibt offen.");
     if (data.documents > 0 && data.documents < 100) notes.push("Weniger als 100 Patentdokumente im gewählten Zeitraum.");
@@ -344,7 +372,7 @@ function render(year) {
   const empty = get("geo-empty");
   empty.hidden = known > 0;
   empty.textContent = data.mentions ? "Für diesen Zeitraum liegt in dieser Ansicht kein zugeordneter Herkunftshinweis vor." : "Für diesen Zeitraum liegen in der Auswahl keine Einträge vor.";
-  renderRanks(data.counts, nameView ? data.mentions : known, {mode, start, end: year, scope: source.value, primaryOnly: tier.value === "primary",
+  renderRanks(data.counts, nameView || data.parentView ? data.mentions : known, {mode, start, end: year, scope: source.value, primaryOnly: tier.value === "primary",
     regionView: area.value === "region", description: `${date} · ${scope}`, people: data.people});
   const tradition = get("tradition-footnote");
   tradition.hidden = !nameView || !data.traditions;
@@ -360,6 +388,8 @@ function syncUrl() {
   const nameView = basis.value === "names";
   url.searchParams.set("jahr", String(state.year));
   url.searchParams.set("basis", basis.value);
+  if (basis.value === "family" && line.value !== "all") url.searchParams.set("linie", line.value);
+  else url.searchParams.delete("linie");
   url.searchParams.set("fenster", span.value);
   url.searchParams.set("gebiete", area.value);
   if (!nameView || source.value === "all") url.searchParams.delete("quelle");
@@ -368,6 +398,8 @@ function syncUrl() {
   else url.searchParams.delete("beleg");
   history.replaceState(null, "", url);
 }
+
+window.addEventListener("hashchange", () => { url.hash = location.hash; });
 
 function stopPlayback() {
   clearInterval(timer);
@@ -389,8 +421,131 @@ function goTo(year) {
   render(Math.max(state.first, Math.min(state.last, year)));
 }
 
+function addParents(parent, profile) {
+  for (const [role,label] of [["father","Vater"],["mother","Mutter"]]) {
+    const relative = profile.parents[role];
+    const row = node("p");
+    row.append(node("strong", label + " · "));
+    if (relative) {
+      row.append(evidenceLink(relative.name, relative.source), relative.code
+        ? " · " + [...new Set([relative.place, countryLabel(relative.code)])].join(", ")
+        : " · Geburtsort offen");
+    } else row.append("Geburtsort offen");
+    parent.append(row);
+  }
+}
+
+function showProfile(name) {
+  stopPlayback();
+  get("profile-search").value = name;
+  get("profile-filter").value = "all";
+  renderProfiles();
+  const panel = get("profile-list").querySelector("details");
+  if (panel) {
+    panel.open = true;
+    panel.querySelector("summary").focus({preventScroll:true});
+  }
+  url.hash = "familienvergleich";
+  syncUrl();
+  get("familienvergleich").scrollIntoView();
+}
+
+function profileRow(p) {
+  const panel = node("details", undefined, "profile-row");
+  const heading = node("summary", undefined, "compare-grid");
+  const who = node("span", p.name);
+  who.append(node("small", p.year + " · " + p.kind));
+  heading.append(who);
+  for (const [title,value] of [
+    ["Familienlinien", p.roots.map(countryLabel).join(" · ")],
+    ["Geburtsland", p.birth?.roots.map(countryLabel).join(" · ")],
+    ["Name", p.surname?.[1]]]) {
+    const cell = node("span",value || "Offen");
+    cell.dataset.title = title;
+    heading.append(cell);
+  }
+  const body = node("div",undefined,"profile-body");
+  const family = node("div");
+  family.append(node("h3","Familiengeschichte"),node("p",p.note),evidenceLink("Familienbeleg ↗",p.source));
+  addParents(family,p);
+  const own = node("div");
+  own.append(node("h3","Person und Dokumente"));
+  const born = node("p","Geburt · ");
+  born.append(p.birth ? evidenceLink(p.birth.note || p.birth.roots.map(countryLabel).join(", "),p.birth.source) : "Ort offen");
+  const surname = node("p","Namensform · ");
+  surname.append(p.surname ? evidenceLink(p.surname[0] + " · " + p.surname[1],p.surname[2]) : "Kein gesicherter Wörterbucheintrag in dieser Auswahl");
+  const event = node("p",p.year+" · ");
+  event.append(evidenceLink(p.work,p.work_source));
+  own.append(born,surname,event);
+  for (const [caption,href] of p.references) {
+    const link = node("p");
+    link.append(evidenceLink(caption+" ↗",href));
+    own.append(link);
+  }
+  body.append(family,own);
+  panel.append(heading,body);
+  return panel;
+}
+
+function renderProfiles(all=false) {
+  const key = text => text.toLocaleLowerCase("de").normalize("NFD").replace(/\p{M}/gu,"").trim();
+  const query = get("profile-search").value.trim();
+  const scope = get("profile-filter").value;
+  const profiles = state.family.filter(p => {
+    if (scope === "us" && !p.birth?.roots.includes("US")) return false;
+    if (scope === "parents" && !(p.parents.mother?.code && p.parents.father?.code)) return false;
+    if (scope === "three" && !(p.birth?.roots.length && p.surname && p.roots.length)) return false;
+    if (scope === "pilot" && p.kind !== "US-Patent") return false;
+    if (scope === "nl" && !p.kind.startsWith("NL-")) return false;
+    return key([p.name,p.note,...Object.values(p.parents).map(r=>r.name)].join(" ")).includes(key(query));
+  });
+  const button = get("more-profiles");
+  button.hidden = profiles.length <= 6;
+  button.textContent = all ? "Weniger anzeigen" : "Alle " + profiles.length + " Profile anzeigen";
+  button.onclick = () => renderProfiles(!all);
+  button.setAttribute("aria-expanded",String(all));
+  get("profile-count").textContent = profiles.length + " von " + state.family.length + " Profilen";
+  const list = get("profile-list");
+  list.replaceChildren(...(all ? profiles : profiles.slice(0,6)).map(profileRow));
+  if (profiles.length === 1) list.firstElementChild.open = true;
+  if (!profiles.length) list.append(node("p","Kein Profil gefunden. Ändere die Suche oder die Auswahl."));
+  if (query) url.searchParams.set("person",query);
+  else url.searchParams.delete("person");
+  if (scope !== "all") url.searchParams.set("profile",scope);
+  else url.searchParams.delete("profile");
+  syncUrl();
+}
+
+function initializeComparison({windows}) {
+  const search = get("profile-search");
+  search.value = (url.searchParams.get("person") || "").slice(0,80);
+  selectOption(get("profile-filter"),url.searchParams.get("profile"));
+  search.addEventListener("input",() => renderProfiles());
+  get("profile-filter").addEventListener("change",() => renderProfiles());
+  renderProfiles();
+  const max = Math.max(...windows.map(w => w.nine_years));
+  for (const w of windows) {
+    const row = node("div",undefined,"cohort-row");
+    const count = node("span",number.format(w.nine_years),"cohort-count");
+    const track = node("span",undefined,"cohort-track");
+    const fill = node("span");
+    fill.style.width = (100*w.nine_years/max)+"%";
+    const strict = node("span");
+    strict.style.width = (100*w.nine_years_strict/w.nine_years)+"%";
+    fill.append(strict);
+    track.append(fill);
+    count.prepend(track);
+    row.append(node("span",w.wave),count,node("span",number.format(w.nine_years_strict)));
+    get("cohorts").append(row);
+  }
+  if (["#familienvergleich","#usa-1930","#berufe","#methode"].includes(url.hash)) {
+    requestAnimationFrame(() => get(url.hash.slice(1)).scrollIntoView({behavior:"instant"}));
+  }
+}
+
 function updateModeControls() {
   const nameView = basis.value === "names";
+  get("line-label").hidden = basis.value !== "family";
   get("source-label").hidden = !nameView;
   get("tier-label").hidden = !nameView;
   get("geography-controls").dataset.basis = basis.value;
@@ -398,9 +553,14 @@ function updateModeControls() {
 }
 
 try {
-  const [data, grouping] = await Promise.all([load("herkunftsverlauf-daten.json"), load("laenderverlauf-regionen.json")]);
+  const [data, grouping, comparison] = await Promise.all([load("herkunftsverlauf-daten.json"), load("laenderverlauf-regionen.json"), load("familienvergleich.json")]);
   state = {...data, regions: {...grouping, "GB-ENG": "150", "GB-SCT": "150", "east-europe": "150"}};
+  state.family = comparison.profiles;
+  const knownBirths = new Set(state.birth.map(person => person.name));
+  for (const p of state.family) if (p.birth && !knownBirths.has(p.name)) state.birth.push(p.birth);
+  state.birth.sort((a,b) => a.year-b.year);
   selectOption(basis, url.searchParams.get("basis"));
+  selectOption(line, url.searchParams.get("linie"));
   selectOption(source, url.searchParams.get("quelle"));
   selectOption(tier, url.searchParams.get("beleg"));
   selectOption(area, url.searchParams.get("gebiete"));
@@ -450,7 +610,7 @@ try {
     buildAxis();
     goTo(state.year);
   });
-  for (const control of [span, area, order, tier]) control.addEventListener("change", () => {
+  for (const control of [span, area, order, tier, line]) control.addEventListener("change", () => {
     stopPlayback();
     render(state.year);
   });
@@ -459,6 +619,7 @@ try {
     render(state.year);
   });
   new ResizeObserver(() => drawContext(state.year)).observe(context);
+  initializeComparison(comparison);
 } catch (error) {
   get("year-description").textContent = "Die Herkunftsdaten konnten nicht geladen werden.";
   console.error(error);

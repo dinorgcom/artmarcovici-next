@@ -7,8 +7,8 @@
   <meta name="description" content="Interaktive Zeitleiste zu belegten Familienwurzeln, Geburtsländern und sprachlichen Familiennamenshinweisen bei Erfindern.">
   <link rel="canonical" href="https://biest.com/erfinder/herkunft">
   <link rel="stylesheet" href="/erfinder/atlas.css">
-  <link rel="stylesheet" href="/erfinder/laenderverlauf.css">
-  <script type="module" src="/erfinder/laenderverlauf.js"></script>
+  <link rel="stylesheet" href="/erfinder/laenderverlauf.css?v=26-12">
+  <script type="module" src="/erfinder/laenderverlauf.js?v=26-12"></script>
 </head>
 <body>
   <a class="skip" href="#verlauf">Zur Zeitleiste</a>
@@ -19,13 +19,15 @@
     <section class="intro geography-intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Herkunft der Erfinder</h1>
-        <p class="lede">Vergleiche belegte Familienwurzeln, Geburtsländer und Namensformen über die Zeit.</p>
+        <p class="lede">Woher kamen die Eltern und Großeltern? Vergleiche die Familiengeschichte mit dem eigenen Geburtsort und den sprachlichen Wurzeln des Nachnamens.</p>
+        <div class="family-nav"><a href="#familienvergleich">Personen vergleichen ↓</a><a href="#usa-1930">US-Zensus 1930 ↓</a><a href="#berufe">Familien und Berufe ↓</a></div>
       </div>
       <div class="geography-intro-note"><a class="intro-link" href="/erfinder/namensvergleich">Namenshäufigkeit vergleichen <span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="timeline geography" id="verlauf" aria-labelledby="rank-title">
       <form class="geography-controls" id="geography-controls" aria-label="Zeitleiste filtern">
-        <label>Datengrundlage<select id="basis"><option value="family">Belegte Familienwurzeln</option><option value="birth">Belegte Geburtsländer</option><option value="names">Sprachliche Namenshinweise</option></select></label>
+        <label>Datengrundlage<select id="basis"><option value="family">Familienherkunft</option><option value="birth">Eigenes Geburtsland</option><option value="names">Sprachliche Namenshinweise</option></select></label>
+        <label id="line-label">Familienbeleg<select id="line"><option value="all">Alle belegten Linien</option><option value="both">Geburtsorte der Eltern</option><option value="mother">Geburtsort der Mutter</option><option value="father">Geburtsort des Vaters</option></select></label>
         <label id="source-label" hidden>Nennungen aus<select id="patent-source"><option value="all">Allen Patentbeständen</option><option value="us">US-Patentakten</option></select></label>
         <label id="tier-label" hidden>Wörterbuchbelege<select id="tier"><option value="all">Auch Wörterbuchhinweise</option><option value="primary">Nur Fachquellen</option></select></label>
         <label>Gebiete<select id="area"><option value="country">Länder und Gebiete</option><option value="region">Weltregionen</option></select></label>
@@ -58,11 +60,45 @@
       <details class="geo-details" id="person-details" hidden><summary id="person-summary">Personen und Familienbelege</summary><ul id="origin-people"></ul></details>
       <noscript><p>Die Zeitleiste braucht JavaScript.</p></noscript>
     </section>
+    <section class="family-section" id="familienvergleich" aria-labelledby="compare-title">
+      <p class="eyebrow">Einzelbelege · Alle Jahrgänge</p>
+      <h2 id="compare-title">Familien im Vergleich</h2>
+      <p>Wähle einen Namen, um die Generationen und Quellen zu sehen. Diese Auswahl umfasst alle recherchierten Familienprofile, unabhängig vom Zeitfenster oben.</p>
+      <div class="compare-controls">
+        <label>Person oder Familienname<input id="profile-search" type="search" placeholder="z. B. Wright oder Koerner" maxlength="80"></label>
+        <label>Auswahl<select id="profile-filter"><option value="all">Alle Profile</option><option value="us">In den USA geboren</option><option value="parents">Beide Elterngeburtsorte belegt</option><option value="three">Alle drei Kriterien belegt</option><option value="pilot">US-Patente von 1930</option><option value="nl">NL-Erteilungen von 1947</option></select></label>
+        <p id="profile-count" role="status"></p>
+      </div>
+      <div class="compare-grid compare-head" aria-hidden="true"><span>Person und Jahr</span><span>Familienlinien</span><span>Eigene Geburt</span><span>Sprachlicher Hinweis</span></div>
+      <div id="profile-list"></div>
+      <button id="more-profiles" class="all-ranks" type="button" aria-controls="profile-list" hidden>Alle Profile anzeigen</button>
+    </section>
+    <section class="family-section" id="usa-1930" aria-labelledby="census-title">
+      <p class="eyebrow">USA · Stand der Quellenprüfung</p>
+      <h2 id="census-title">Vom Patent zum Zensus</h2>
+      <p>1930 lassen sich 45.185 von 476.869 Patentnennungen aus den Jahren 1925 bis 1935 mit 16.050 verschiedenen Zensuseinträgen verknüpfen. Die Zahlen zeigen die Auswahl für die Recherche. Die Geburtsorte aus dem Zensus stehen noch aus.</p>
+      <div class="cohort-head"><span>Zensus</span><span>Personeneinträge</span><span>Strengere Auswahl</span></div>
+      <div id="cohorts"></div>
+      <p class="cohort-note">Für die Grafik zählen nur Patentjahre bis vier Jahre vor und nach dem Zensus. Dadurch überschneiden sich die Zeitfenster nicht. Je Zensus zählt eine Kennung einmal. Der helle Balken zeigt einen Modellwert ab 0,90, der dunklere Teil davon den Anteil ab 0,95. Die Werte sind keine gemessenen Trefferquoten.</p>
+      <details class="geo-details"><summary>Wie zuverlässig ist der Vergleich?</summary>
+        <p>Im größeren Zeitfenster von 1925 bis 1935 gelingt die Zuordnung für 5,46 % der Patentnennungen mit einmal vorkommendem vollem Namen. Bei mindestens zehn Vorkommen sind es 14,31 %. Deshalb lässt die Auswahl noch keinen Schluss auf die Anteile unter allen Erfindern zu. Die Einzelfälle oben beruhen auf Biografien und Registern.</p>
+        <div class="source-list"><a href="https://doi.org/10.5281/zenodo.24132285">Patentverknüpfungen</a><a href="https://usa.ipums.org/usa-action/variables/MBPL">Geburtsort der Mutter</a><a href="https://usa.ipums.org/usa-action/variables/FBPL">Geburtsort des Vaters</a></div>
+      </details>
+    </section>
+    <section class="family-section" id="berufe" aria-labelledby="roles-title">
+      <p class="eyebrow">Verwandtschaft · Zwei Beispiele</p>
+      <h2 id="roles-title">Familien und Berufe</h2>
+      <div class="family-cases">
+        <article><h3>Ford</h3><p>Auf den Erfinder Henry Ford folgte sein Sohn Edsel als Präsident des Unternehmens. Enkel Henry Ford II war von 1945 bis 1979 CEO. Die Ämter werden getrennt erfasst.</p><a href="https://askus.thehenryford.org/FMCpersonalities/faq/346392">Familienarchiv bei The Henry Ford ↗</a></article>
+        <article><h3>Curie</h3><p>Marie und Pierre Curies Töchter arbeiteten in verschiedenen Bereichen. Irène Joliot-Curie forschte in der Chemie. Ève Curie schrieb die Biografie ihrer Mutter. Dieses Beispiel steht außerhalb der Erfinderstichprobe.</p><a href="https://musee.curie.fr/.uploads/2022-10/5257_curie-expo-10-ans_ok_ok-rvb-ce9c3f83.pdf#page=1">Musée Curie ↗</a> · <a href="https://catalogue.bnf.fr/ark%3A/12148/cb37373495n">Buchnachweis ↗</a></article>
+      </div>
+      <p class="cohort-note">Diese Beispiele belegen Verwandtschaft. Für eine Aussage über Überrepräsentation brauchen wir eine Vergleichsgruppe mit ähnlicher Familiengröße, Generation und Quellenabdeckung. Bei wissenschaftlichen Arbeiten sind zusätzlich Fachgebiet, Publikationsjahr und Dokumenttyp zu berücksichtigen. <a href="https://help.openalex.org/data/works/attributes/">Zitationsmaße bei OpenAlex</a></p>
+    </section>
     <section class="method geography-method" id="methode" aria-labelledby="method-title">
       <h2 id="method-title">Was die Quellen belegen</h2>
       <div class="method-grid">
-        <div><h3>Familienwurzeln</h3><p>Biografien, Archive und Familienzeugnisse belegen einzelne Linien. Eine Person zählt einmal. Sind mehrere Gebiete belegt, verteilt sich dieser Zählwert gleichmäßig. Unbelegte Familienzweige sind offen. Die Auswahl ist klein und gezielt recherchiert.</p></div>
-        <div><h3>Geburtsländer</h3><p>Diese Ansicht nutzt das heutige Land des quellenbelegten Geburtsorts. Bei biografischen Einträgen steht auf der Zeitleiste das Jahr der dokumentierten Erfindung.</p></div>
+        <div><h3>Familienherkunft</h3><p>Bei allen Linien zählt jede Person einmal, gleichmäßig auf die belegten Gebiete verteilt. Das ist eine Zählregel. Sie beschreibt keine genetischen Anteile. Bei Elterngeburtsorten zählt jeder gewählte Elternteil einzeln, auch wenn Angaben fehlen. Ein weiter zurückliegender Familienbeleg bleibt davon getrennt.</p></div>
+        <div><h3>Geburtsländer</h3><p>Diese Ansicht nutzt das heutige Land des belegten Geburtsorts. Die Zeitachse zeigt je nach Beleg das Jahr der Erfindung, der US-Veröffentlichung oder der niederländischen Erteilung. Bei Patentfamilien stammt der Erfindername aus der zugehörigen US-Schrift.</p></div>
         <div><h3>Namenshinweise</h3><p>Wörterbücher beschreiben Schreibweisen und mögliche sprachliche Wurzeln. Gleichlautende Namen mit mehreren plausiblen Wurzeln bleiben mehrdeutig. Die Abdeckung variiert nach Sprache und Jahr. Patentakten liefern für diese Ansicht Jahr und Erfindernamen. Die Herkunft der Person lässt sich aus einem Nachnamen allein nicht belegen.</p></div>
       </div>
       <div class="source-list" aria-label="Weitere Quellen">

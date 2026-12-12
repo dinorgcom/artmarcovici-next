@@ -1,0 +1,972 @@
+{
+  "profiles": [
+    {
+      "name": "Vincent Bendix",
+      "year": 1930,
+      "work": "Bremsbacke · US1756936A",
+      "work_source": "https://patents.google.com/patent/US1756936A/en",
+      "roots": [
+        "SE"
+      ],
+      "note": "Beide Eltern wurden in Schweden geboren. Die Biografie nennt zwei unterschiedliche Landschaften.",
+      "source": "https://libsysdigi.library.illinois.edu/oca/Books2009-06/chicagosaccompli00bish/chicagosaccompli00bish.pdf#page=53",
+      "birth": {
+        "name": "Vincent Bendix",
+        "year": 1930,
+        "work": "Bremsbacke · US1756936A",
+        "work_source": "https://patents.google.com/patent/US1756936A/en",
+        "roots": [
+          "US"
+        ],
+        "note": "Moline, Illinois",
+        "source": "https://libsysdigi.library.illinois.edu/oca/Books2009-06/chicagosaccompli00bish/chicagosaccompli00bish.pdf#page=53"
+      },
+      "parents": {
+        "father": {
+          "name": "John Bendix",
+          "place": "Småland",
+          "code": "SE",
+          "source": "https://libsysdigi.library.illinois.edu/oca/Books2009-06/chicagosaccompli00bish/chicagosaccompli00bish.pdf#page=53"
+        },
+        "mother": {
+          "name": "Alma M. Bendix",
+          "place": "Östergötland",
+          "code": "SE",
+          "source": "https://libsysdigi.library.illinois.edu/oca/Books2009-06/chicagosaccompli00bish/chicagosaccompli00bish.pdf#page=53"
+        }
+      },
+      "references": [],
+      "surname": [
+        "Bendix",
+        "Mehrdeutig, unter anderem norddeutsch und dänisch",
+        "https://de.geneanet.org/familiennamen/BENDIX"
+      ],
+      "kind": "US-Patent"
+    },
+    {
+      "name": "Henry Ford",
+      "year": 1896,
+      "roots": [
+        "IE"
+      ],
+      "note": "Sein Vater William Ford kam aus County Cork in Irland und wanderte 1847 aus.",
+      "source": "https://corporate.ford.com/corporate/corporate/articles/history/henry-ford-biography/",
+      "work": "Quadricycle, Fords erster selbst gebauter Benzinwagen",
+      "work_source": "https://www.thehenryford.org/collections/explore/artifact/252049",
+      "birth": {
+        "name": "Henry Ford",
+        "year": 1896,
+        "work": "Quadricycle, Fords erster selbst gebauter Benzinwagen",
+        "work_source": "https://www.thehenryford.org/collections/explore/artifact/252049",
+        "roots": [
+          "US"
+        ],
+        "note": "Springwells Township, Michigan",
+        "source": "https://corporate.ford.com/corporate/corporate/articles/history/henry-ford-biography/"
+      },
+      "parents": {
+        "father": {
+          "name": "William Ford",
+          "place": "County Cork",
+          "code": "IE",
+          "source": "https://corporate.ford.com/corporate/corporate/articles/history/henry-ford-biography/"
+        },
+        "mother": {
+          "name": "Mary Litogot",
+          "place": null,
+          "code": null,
+          "source": "https://corporate.ford.com/corporate/corporate/articles/history/henry-ford-biography/"
+        }
+      },
+      "references": [
+        [
+          "Sohn und Enkel bei Ford",
+          "https://askus.thehenryford.org/FMCpersonalities/faq/346392"
+        ]
+      ],
+      "surname": [
+        "Ford",
+        "Mehrdeutig, unter anderem englisch und irisch",
+        "https://en.geneanet.org/surnames/FORD"
+      ],
+      "kind": "Biografie"
+    },
+    {
+      "name": "Thomas Alva Edison",
+      "year": 1880,
+      "roots": [
+        "NL"
+      ],
+      "note": "Die American National Biography beschreibt die väterliche Familie als niederländischer Herkunft. Edisons Vater wanderte aus Kanada in die USA ein.",
+      "source": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570361784?login=false",
+      "work": "Elektrische Glühlampe mit Kohlefaden",
+      "work_source": "https://www.invent.org/inductees/thomas-alva-edison",
+      "birth": {
+        "year": 1880,
+        "name": "Thomas Alva Edison",
+        "roots": [
+          "US"
+        ],
+        "note": "Milan, Ohio",
+        "source": "https://www.invent.org/inductees/thomas-alva-edison",
+        "work": "Elektrische Glühlampe mit Kohlefaden",
+        "work_source": "https://www.invent.org/inductees/thomas-alva-edison"
+      },
+      "parents": {
+        "father": {
+          "name": "Samuel Edison",
+          "place": "Kanada",
+          "code": "CA",
+          "source": "https://www.nps.gov/edis/faqs.htm"
+        },
+        "mother": {
+          "name": "Nancy Elliott Edison",
+          "place": "New Berlin, New York",
+          "code": "US",
+          "source": "https://muse.jhu.edu/pub/1/oa_edited_volume/chapter/974305"
+        }
+      },
+      "references": [],
+      "surname": [
+        "Edison",
+        "Englisch – Vatername",
+        "https://en.wiktionary.org/w/index.php?title=Edison&oldid=92132989"
+      ],
+      "kind": "Biografie"
+    },
+    {
+      "name": "Orville Wright",
+      "year": 1903,
+      "roots": [
+        "DE"
+      ],
+      "note": "Sein mütterlicher Großvater John Gottlieb Koerner war ein deutscher Einwanderer. Belegt ist hier diese Familienlinie.",
+      "source": "https://www.hillsborova.gov/koerner-wright-memorial-rededicated",
+      "work": "Wright Flyer, gemeinsam mit Wilbur Wright",
+      "work_source": "https://home.nps.gov/wrbr/learn/historyculture/theroadtothefirstflight.htm",
+      "birth": {
+        "name": "Orville Wright",
+        "year": 1903,
+        "work": "Wright Flyer, gemeinsam mit Wilbur Wright",
+        "work_source": "https://home.nps.gov/wrbr/learn/historyculture/theroadtothefirstflight.htm",
+        "roots": [
+          "US"
+        ],
+        "note": "Dayton, Ohio",
+        "source": "https://www.nps.gov/articles/wright-brothers.htm"
+      },
+      "parents": {
+        "father": {
+          "name": "Milton Wright",
+          "place": "Indiana",
+          "code": "US",
+          "source": "https://www.nps.gov/people/milton-wright.htm"
+        },
+        "mother": {
+          "name": "Susan Koerner",
+          "place": "Virginia",
+          "code": "US",
+          "source": "https://www.nps.gov/people/susan-catherine-koerner-wright.htm"
+        }
+      },
+      "references": [],
+      "surname": [
+        "Wright",
+        "Englisch, Schottisch",
+        "https://www.familysearch.org/en/search/discovery/results/?q.surname=wright&tab=preview"
+      ],
+      "kind": "Biografie"
+    },
+    {
+      "name": "Wilbur Wright",
+      "year": 1903,
+      "roots": [
+        "DE"
+      ],
+      "note": "Sein mütterlicher Großvater John Gottlieb Koerner war ein deutscher Einwanderer. Belegt ist hier diese Familienlinie.",
+      "source": "https://www.hillsborova.gov/koerner-wright-memorial-rededicated",
+      "work": "Wright Flyer, gemeinsam mit Orville Wright",
+      "work_source": "https://home.nps.gov/wrbr/learn/historyculture/theroadtothefirstflight.htm",
+      "birth": {
+        "name": "Wilbur Wright",
+        "year": 1903,
+        "work": "Wright Flyer, gemeinsam mit Orville Wright",
+        "work_source": "https://home.nps.gov/wrbr/learn/historyculture/theroadtothefirstflight.htm",
+        "roots": [
+          "US"
+        ],
+        "note": "Millville, Indiana (Umgebung)",
+        "source": "https://www.nps.gov/articles/wright-brothers.htm"
+      },
+      "parents": {
+        "father": {
+          "name": "Milton Wright",
+          "place": "Indiana",
+          "code": "US",
+          "source": "https://www.nps.gov/people/milton-wright.htm"
+        },
+        "mother": {
+          "name": "Susan Koerner",
+          "place": "Virginia",
+          "code": "US",
+          "source": "https://www.nps.gov/people/susan-catherine-koerner-wright.htm"
+        }
+      },
+      "references": [],
+      "surname": [
+        "Wright",
+        "Englisch, Schottisch",
+        "https://www.familysearch.org/en/search/discovery/results/?q.surname=wright&tab=preview"
+      ],
+      "kind": "Biografie"
+    },
+    {
+      "name": "Alexander Graham Bell",
+      "year": 1876,
+      "roots": [
+        "GB-SCT"
+      ],
+      "note": "Sein Vater Alexander Melville Bell wurde wie Bell selbst in Edinburgh geboren. Belegt ist hier die väterliche Linie.",
+      "source": "https://tile.loc.gov/storage-services/service/mss/eadxmlmss/eadpdfmss/2000/ms000011.pdf#page=5",
+      "work": "Telefon",
+      "work_source": "https://americanhistory.si.edu/collections/object/nmah_689864",
+      "birth": {
+        "year": 1876,
+        "name": "Alexander Graham Bell",
+        "roots": [
+          "GB"
+        ],
+        "note": "Edinburgh, Scotland",
+        "source": "https://lemelson.mit.edu/resources/alexander-bell",
+        "work": "Elektrische Übertragung von Sprache (Telefon)",
+        "work_source": "https://lemelson.mit.edu/resources/alexander-bell"
+      },
+      "parents": {
+        "father": {
+          "name": "Alexander Melville Bell",
+          "place": "Edinburgh",
+          "code": "GB-SCT",
+          "source": "https://tile.loc.gov/storage-services/service/mss/eadxmlmss/eadpdfmss/2000/ms000011.pdf#page=5"
+        },
+        "mother": {
+          "name": "Eliza Symonds Bell",
+          "place": null,
+          "code": null,
+          "source": "https://www.loc.gov/collections/alexander-graham-bell-papers/articles-and-essays/timeline/1847-to-1868/"
+        }
+      },
+      "references": [],
+      "surname": [
+        "Bell",
+        "Mehrere sprachliche Herleitungen",
+        "https://www.familysearch.org/en/surname?surname=bell"
+      ],
+      "kind": "Biografie"
+    },
+    {
+      "name": "Benjamin Franklin",
+      "year": 1742,
+      "roots": [
+        "GB-ENG"
+      ],
+      "note": "Franklin beschreibt in seiner Autobiografie die Herkunft seiner väterlichen Familie aus Ecton in Northamptonshire.",
+      "source": "https://anthologydev.lib.virginia.edu/work/Franklin/franklin-autobiography.pdf/1000",
+      "work": "Franklin-Ofen",
+      "work_source": "https://www.gutenberg.org/files/148/148-h/148-h.htm",
+      "birth": {
+        "name": "Benjamin Franklin",
+        "year": 1742,
+        "work": "Franklin-Ofen",
+        "work_source": "https://www.gutenberg.org/files/148/148-h/148-h.htm",
+        "roots": [
+          "US"
+        ],
+        "note": "Boston, Massachusetts",
+        "source": "https://fi.edu/en/science-and-education/benjamin-franklin/faq"
+      },
+      "parents": {
+        "father": {
+          "name": "Josiah Franklin",
+          "place": "Northamptonshire",
+          "code": "GB-ENG",
+          "source": "https://fi.edu/en/science-and-education/benjamin-franklin/faq"
+        },
+        "mother": {
+          "name": "Abiah Folger",
+          "place": "Nantucket, Massachusetts",
+          "code": "US",
+          "source": "https://www.nantucket-ma.gov/DocumentCenter/View/24173/A-Day-on-Nantucket---Option-5#page=2"
+        }
+      },
+      "references": [],
+      "surname": [
+        "Franklin",
+        "Englisch – Beiname",
+        "https://en.wiktionary.org/w/index.php?title=Franklin&oldid=92082791"
+      ],
+      "kind": "Biografie"
+    },
+    {
+      "name": "Herbert Eugene Ives",
+      "year": 1930,
+      "work": "Übertragung farbiger Bilder · US1742543A",
+      "work_source": "https://patents.google.com/patent/US1742543A/en",
+      "roots": [
+        "US"
+      ],
+      "note": "Vater und Sohn waren Erfinder. Der Geburtsort des Vaters ist in Connecticut dokumentiert. Die frühere Familiengeschichte bleibt offen.",
+      "source": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570445514",
+      "birth": {
+        "name": "Herbert Eugene Ives",
+        "year": 1930,
+        "work": "Übertragung farbiger Bilder · US1742543A",
+        "work_source": "https://patents.google.com/patent/US1742543A/en",
+        "roots": [
+          "US"
+        ],
+        "note": "Philadelphia, Pennsylvania",
+        "source": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570445514"
+      },
+      "parents": {
+        "father": {
+          "name": "Frederic Eugene Ives",
+          "place": "Litchfield, Connecticut",
+          "code": "US",
+          "source": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570432980"
+        },
+        "mother": {
+          "name": "Mary Elizabeth Olmstead",
+          "place": null,
+          "code": null,
+          "source": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570445514"
+        }
+      },
+      "references": [],
+      "surname": [
+        "Ives",
+        "Englisch oder französisch",
+        "https://en.geneanet.org/surnames/IVES"
+      ],
+      "kind": "US-Patent"
+    },
+    {
+      "name": "Irving Langmuir",
+      "year": 1930,
+      "work": "Lichtbogenschweißen · US1746196A",
+      "work_source": "https://patents.google.com/patent/US1746196A/en",
+      "roots": [
+        "GB-SCT"
+      ],
+      "note": "Die National Academy of Sciences beschreibt die Familie des Vaters als schottisch. Die Geburtsorte der Eltern sind in dieser Quelle offen.",
+      "source": "https://www.nasonline.org/wp-content/uploads/2024/06/langmuir-irving.pdf#page=20",
+      "birth": {
+        "name": "Irving Langmuir",
+        "year": 1930,
+        "work": "Lichtbogenschweißen · US1746196A",
+        "work_source": "https://patents.google.com/patent/US1746196A/en",
+        "roots": [
+          "US"
+        ],
+        "note": "Brooklyn, New York",
+        "source": "https://www.nasonline.org/wp-content/uploads/2024/06/langmuir-irving.pdf#page=20"
+      },
+      "parents": {
+        "father": {
+          "name": "Charles Langmuir",
+          "place": null,
+          "code": null,
+          "source": "https://www.nasonline.org/wp-content/uploads/2024/06/langmuir-irving.pdf#page=20"
+        },
+        "mother": {
+          "name": "Sadie Langmuir",
+          "place": null,
+          "code": null,
+          "source": "https://www.nasonline.org/wp-content/uploads/2024/06/langmuir-irving.pdf#page=20"
+        }
+      },
+      "references": [
+        [
+          "Nobelvortrag 1932",
+          "https://www.nobelprize.org/uploads/2018/06/langmuir-lecture.pdf#page=1"
+        ]
+      ],
+      "surname": null,
+      "kind": "US-Patent"
+    },
+    {
+      "name": "Elihu Thomson",
+      "year": 1930,
+      "work": "Elektrisches Schweißen · US1746202A",
+      "work_source": "https://patents.google.com/patent/US1746202A/en",
+      "roots": [
+        "GB-SCT"
+      ],
+      "note": "Die Biografie beschreibt beide Eltern als schottisch. Ihr jeweiliger Geburtsort ist damit noch offen.",
+      "source": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570586963?login=false",
+      "birth": {
+        "name": "Elihu Thomson",
+        "year": 1930,
+        "work": "Elektrisches Schweißen · US1746202A",
+        "work_source": "https://patents.google.com/patent/US1746202A/en",
+        "roots": [
+          "GB"
+        ],
+        "note": "Manchester, England",
+        "source": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570586963?login=false"
+      },
+      "parents": {
+        "father": {
+          "name": "Daniel Thomson",
+          "place": null,
+          "code": null,
+          "source": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570586963?login=false"
+        },
+        "mother": {
+          "name": "Mary Ann Rhodes",
+          "place": null,
+          "code": null,
+          "source": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570586963?login=false"
+        }
+      },
+      "references": [],
+      "surname": [
+        "Thomson",
+        "Mehrere Linien, unter anderem schottisch und englisch",
+        "https://en.geneanet.org/surnames/THOMSON"
+      ],
+      "kind": "US-Patent"
+    },
+    {
+      "name": "Carbon P. Dubbs",
+      "year": 1930,
+      "work": "Verarbeitung von Kohlenwasserstoffen · US1744109A",
+      "work_source": "https://patents.google.com/patent/US1744109A/en",
+      "roots": [
+        "NL"
+      ],
+      "note": "Laut der UOP-Firmengeschichte stammte Vater Jesse aus einer niederländischen Chemikerfamilie. Er selbst wurde in Pennsylvania geboren.",
+      "source": "https://uop.honeywell.com/en/uop-history/founding-years",
+      "birth": null,
+      "parents": {
+        "father": {
+          "name": "Jesse Dubbs",
+          "place": "Pennsylvania",
+          "code": "US",
+          "source": "https://uop.honeywell.com/en/uop-history/founding-years"
+        }
+      },
+      "references": [
+        [
+          "American Chemical Society",
+          "https://www.acs.org/education/whatischemistry/landmarks/uoplaboratory.html"
+        ]
+      ],
+      "surname": null,
+      "kind": "US-Patent"
+    },
+    {
+      "name": "Alan Dower Blumlein",
+      "year": 1947,
+      "work": "NL-Erteilung NL59466C · US2132933A",
+      "work_source": "https://patentimages.storage.googleapis.com/54/ee/ff/dea9f9af296450/US2132933.pdf#page=3",
+      "roots": [
+        "DE",
+        "GB-SCT"
+      ],
+      "note": "Der Vater wurde in Offenbach geboren, der mütterliche Großvater William Dower war Schotte. Die NL-Erteilung 1947 folgte der britischen Priorität von 1934 und Blumleins Tod 1942.",
+      "source": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/579645424",
+      "birth": {
+        "name": "Alan Dower Blumlein",
+        "year": 1947,
+        "work": "NL-Erteilung NL59466C · US2132933A",
+        "work_source": "https://patentimages.storage.googleapis.com/54/ee/ff/dea9f9af296450/US2132933.pdf#page=3",
+        "roots": [
+          "GB"
+        ],
+        "note": "Hampstead, London",
+        "source": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/579645424"
+      },
+      "parents": {
+        "father": {
+          "name": "Semmy Joseph Blumlein",
+          "place": "Offenbach",
+          "code": "DE",
+          "source": "https://www.ioa.org.uk/system/files/publications/2003%20Sep-Oct%20Vol.28%20Pt.5.pdf#page=38"
+        },
+        "mother": {
+          "name": "Jessie Edward Dower",
+          "place": null,
+          "code": null,
+          "source": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/579645424"
+        }
+      },
+      "references": [
+        [
+          "NL-Register",
+          "https://mijnoctrooi.rvo.nl/fo-eregister-view/search/details/75292_NP1910/0/0/1/100/0/0/0/null_en_null/KHZlcmxlbmluZ3NkYXR1bTpbMTk0Ny0wMS0wMSBUTyAxOTQ3LTEyLTMxXSkgQU5EIHBhdGVudFJlY29yZFNlcTox"
+        ]
+      ],
+      "surname": null,
+      "kind": "NL-Patentfamilie"
+    },
+    {
+      "name": "Ernst Ruska",
+      "year": 1947,
+      "work": "NL-Erteilung NL59600C · US2359290A",
+      "work_source": "https://patentimages.storage.googleapis.com/dd/30/68/b3edcaaf669878/US2359290.pdf#page=2",
+      "roots": [
+        "DE"
+      ],
+      "note": "Sein Vater Julius wurde in Bühl geboren. Auch der Miterfinder Bodo von Borries gehörte zur Familie. Er war mit Ruskas Schwester Hedwig verheiratet.",
+      "source": "https://www.deutsche-biographie.de/gnd118750437.html#ndbcontent",
+      "birth": {
+        "name": "Ernst Ruska",
+        "year": 1947,
+        "work": "NL-Erteilung NL59600C · US2359290A",
+        "work_source": "https://patentimages.storage.googleapis.com/dd/30/68/b3edcaaf669878/US2359290.pdf#page=2",
+        "roots": [
+          "DE"
+        ],
+        "note": "Heidelberg",
+        "source": "https://www.deutsche-biographie.de/gnd118750437.html#ndbcontent"
+      },
+      "parents": {
+        "father": {
+          "name": "Julius Ruska",
+          "place": "Bühl bei Baden-Baden",
+          "code": "DE",
+          "source": "https://www.deutsche-biographie.de/gnd118604260.html#ndbcontent"
+        },
+        "mother": {
+          "name": "Elisabeth Merx",
+          "place": null,
+          "code": null,
+          "source": "https://www.deutsche-biographie.de/gnd118750437.html#ndbcontent"
+        }
+      },
+      "references": [
+        [
+          "NL-Register",
+          "https://mijnoctrooi.rvo.nl/fo-eregister-view/search/details/98392_NP1910/0/0/1/100/0/0/0/null_en_null/KHZlcmxlbmluZ3NkYXR1bTpbMTk0Ny0wMS0wMSBUTyAxOTQ3LTEyLTMxXSkgQU5EIHBhdGVudFJlY29yZFNlcTox"
+        ],
+        [
+          "Nobelvortrag",
+          "https://www.nobelprize.org/uploads/2018/06/ruska-lecture.pdf#page=1"
+        ],
+        [
+          "Zweite US-Schrift",
+          "https://patentimages.storage.googleapis.com/31/ee/6c/4c9c1e66b96f8f/US2277024.pdf#page=2"
+        ]
+      ],
+      "surname": null,
+      "kind": "NL-Patentfamilie"
+    },
+    {
+      "name": "Aldert van der Ziel",
+      "year": 1947,
+      "work": "NL-Erteilung NL60141C",
+      "work_source": "https://mijnoctrooi.rvo.nl/fo-eregister-view/search/details/100092_NP1910/0/0/1/50/1/1/0/null_en_null/KHZlcmxlbmluZ3NkYXR1bTpbMTk0Ny0wMS0wMSBUTyAxOTQ3LTEyLTMxXSBBTkQgdWl0dmluZGVyOlswKiBUTyB6Kl0pIEFORCBwYXRlbnRSZWNvcmRTZXE6MQ==",
+      "roots": [
+        "NL"
+      ],
+      "note": "Großeltern väterlicherseits waren Aldert van der Ziel und Cornelia van den Berg. Mütterlicherseits waren es Albert Kiel und Anna Everts Marema.",
+      "source": "https://www.openarchieven.nl/gra:9fb2432f-5d55-236c-1975-928a730bf3b2",
+      "birth": {
+        "name": "Aldert van der Ziel",
+        "year": 1947,
+        "work": "NL-Erteilung NL60141C",
+        "work_source": "https://mijnoctrooi.rvo.nl/fo-eregister-view/search/details/100092_NP1910/0/0/1/50/1/1/0/null_en_null/KHZlcmxlbmluZ3NkYXR1bTpbMTk0Ny0wMS0wMSBUTyAxOTQ3LTEyLTMxXSBBTkQgdWl0dmluZGVyOlswKiBUTyB6Kl0pIEFORCBwYXRlbnRSZWNvcmRTZXE6MQ==",
+        "roots": [
+          "NL"
+        ],
+        "note": "Zandeweer",
+        "source": "https://www.openarchieven.nl/gra:0d592486-7f60-84c7-22f9-d298bdfcca1e"
+      },
+      "parents": {
+        "father": {
+          "name": "Jan van der Ziel",
+          "place": "Zandeweer",
+          "code": "NL",
+          "source": "https://www.openarchieven.nl/gra:9fb2432f-5d55-236c-1975-928a730bf3b2"
+        },
+        "mother": {
+          "name": "Henderika Kiel",
+          "place": "Uithuizen",
+          "code": "NL",
+          "source": "https://www.openarchieven.nl/gra:9fb2432f-5d55-236c-1975-928a730bf3b2"
+        }
+      },
+      "references": [
+        [
+          "Berufsbiografie",
+          "https://www.worldradiohistory.com/Archive-IRE/60s/IRE-Directory-1960-Members.pdf#page=64"
+        ],
+        [
+          "Gleichnamiges Kind von 1906",
+          "https://www.openarchieven.nl/gra:dbc4acb3-ea74-99b0-4d79-7ec4548c89ae"
+        ]
+      ],
+      "surname": null,
+      "kind": "NL-Register"
+    },
+    {
+      "name": "Kornelis Swier Knol",
+      "year": 1947,
+      "work": "NL58997C · US2285372A",
+      "work_source": "https://patentimages.storage.googleapis.com/fd/53/6f/66b40b8a3d9ffe/US2285372.pdf#page=2",
+      "roots": [
+        "NL"
+      ],
+      "note": "Großeltern väterlicherseits waren Menke Knol und Magdalena van Dijken. Mütterlicherseits waren es Kornelis Koning und Tunske Helder.",
+      "source": "https://www.openarchieven.nl/gra:2d44ee76-9ad4-e246-1a5b-f0f7c06bd77f",
+      "birth": {
+        "name": "Kornelis Swier Knol",
+        "year": 1947,
+        "work": "NL58997C · US2285372A",
+        "work_source": "https://patentimages.storage.googleapis.com/fd/53/6f/66b40b8a3d9ffe/US2285372.pdf#page=2",
+        "roots": [
+          "NL"
+        ],
+        "note": "Eenrum",
+        "source": "https://www.openarchieven.nl/gra:ca414b37-cad1-d926-ee88-7a88f326b7dc"
+      },
+      "parents": {
+        "father": {
+          "name": "Anko Jan Knol",
+          "place": "Eenrum",
+          "code": "NL",
+          "source": "https://www.openarchieven.nl/gra:2d44ee76-9ad4-e246-1a5b-f0f7c06bd77f"
+        },
+        "mother": {
+          "name": "Hilje Koning",
+          "place": "Eenrum",
+          "code": "NL",
+          "source": "https://www.openarchieven.nl/gra:2d44ee76-9ad4-e246-1a5b-f0f7c06bd77f"
+        }
+      },
+      "references": [
+        [
+          "Berufsbiografie",
+          "https://www.cursor.tue.nl/fileadmin/user_upload/magazine/jaargangen/1/nl/mededelingen_04.pdf#page=19"
+        ],
+        [
+          "Eigene Heirat",
+          "https://www.openarchieven.nl/gra:bd4c7314-af35-45e4-cfd9-b80331f90754"
+        ]
+      ],
+      "surname": null,
+      "kind": "NL-Patentfamilie"
+    },
+    {
+      "name": "Herre Rinia",
+      "year": 1947,
+      "work": "NL-Erteilung NL58999C",
+      "work_source": "https://mijnoctrooi.rvo.nl/fo-eregister-view/search/details/101260_NP1910/0/7/1/50/1/1/0/null_en_null/KHZlcmxlbmluZ3NkYXR1bTpbMTk0Ny0wMS0wMSBUTyAxOTQ3LTEyLTMxXSBBTkQgdWl0dmluZGVyOlswKiBUTyB6Kl0pIEFORCBwYXRlbnRSZWNvcmRTZXE6MQ==",
+      "roots": [
+        "NL"
+      ],
+      "note": "Großeltern väterlicherseits waren Herre Tjeerds Rinia und Antje Jans Yntema. Mütterlicherseits waren es Johannes Jans Bokma und Grietje Gerbens van der Meer.",
+      "source": "https://www.openarchieven.nl/frl:13ee6d2e-f1f5-0733-b2f8-c44f16f8ee8c",
+      "birth": {
+        "name": "Herre Rinia",
+        "year": 1947,
+        "work": "NL-Erteilung NL58999C",
+        "work_source": "https://mijnoctrooi.rvo.nl/fo-eregister-view/search/details/101260_NP1910/0/7/1/50/1/1/0/null_en_null/KHZlcmxlbmluZ3NkYXR1bTpbMTk0Ny0wMS0wMSBUTyAxOTQ3LTEyLTMxXSBBTkQgdWl0dmluZGVyOlswKiBUTyB6Kl0pIEFORCBwYXRlbnRSZWNvcmRTZXE6MQ==",
+        "roots": [
+          "NL"
+        ],
+        "note": "Cornwerd",
+        "source": "https://www.openarchieven.nl/frl:9ba26e08-09ce-11e5-bf7d-43aacaf3831a"
+      },
+      "parents": {
+        "father": {
+          "name": "Tjeerd Rinia",
+          "place": "Cornwerd",
+          "code": "NL",
+          "source": "https://www.openarchieven.nl/frl:13ee6d2e-f1f5-0733-b2f8-c44f16f8ee8c"
+        },
+        "mother": {
+          "name": "Trijntje Bokma",
+          "place": "Lollum",
+          "code": "NL",
+          "source": "https://www.openarchieven.nl/frl:13ee6d2e-f1f5-0733-b2f8-c44f16f8ee8c"
+        }
+      },
+      "references": [
+        [
+          "Berufsbiografie",
+          "https://www.worldradiohistory.com/Archive-IRE/40s/50s/IRE-1956-02.pdf#page=4"
+        ]
+      ],
+      "surname": null,
+      "kind": "NL-Register"
+    },
+    {
+      "name": "Hedy Lamarr",
+      "year": 1942,
+      "roots": [
+        "UA",
+        "HU"
+      ],
+      "note": "Das Jüdische Museum Wien dokumentiert die väterliche Familie aus Lemberg im damaligen Galizien, heute Lwiw in der Ukraine, und die mütterliche Familie aus Budapest.",
+      "source": "https://www.jsmuseum.org/en/person/hedy-lamarr/",
+      "work": "Patent für ein Frequenzsprungverfahren mit George Antheil",
+      "work_source": "https://patents.google.com/patent/US2292387A/en",
+      "birth": {
+        "year": 1942,
+        "name": "Hedy Lamarr",
+        "roots": [
+          "AT"
+        ],
+        "note": "Vienna",
+        "source": "https://sirismm.si.edu/EADpdfs/NMAH.AC.1590.pdf#page=4",
+        "work": "Frequency-hopping radio communication system (with George Antheil)",
+        "work_source": "https://www.invent.org/inductees/hedy-lamarr"
+      },
+      "parents": {},
+      "references": [],
+      "surname": null,
+      "kind": "Biografie"
+    },
+    {
+      "name": "Jonas Salk",
+      "year": 1955,
+      "roots": [
+        "BY",
+        "east-europe"
+      ],
+      "note": "Die Familienquelle nennt Minsk für die mütterliche Herkunft und beschreibt osteuropäische Vorfahren auf der väterlichen Seite. Für die väterliche Linie bleibt die Länderzuordnung offen.",
+      "source": "https://www.jonas-salk.org/docs/InterviewFAQ.html",
+      "work": "Zulassung des Polioimpfstoffs in den USA",
+      "work_source": "https://historyofvaccines.org/history/jonas-salk-md/timeline/",
+      "birth": {
+        "name": "Jonas Salk",
+        "year": 1955,
+        "work": "Zulassung des Polioimpfstoffs in den USA",
+        "work_source": "https://historyofvaccines.org/history/jonas-salk-md/timeline/",
+        "roots": [
+          "US"
+        ],
+        "note": "New York City",
+        "source": "https://www.salk.edu/about/history-of-salk/jonas-salk/"
+      },
+      "parents": {},
+      "references": [],
+      "surname": null,
+      "kind": "Biografie"
+    },
+    {
+      "name": "Candido Jacuzzi",
+      "year": 1956,
+      "roots": [
+        "IT"
+      ],
+      "note": "Die Firmengeschichte dokumentiert die aus Italien eingewanderte Familie Jacuzzi.",
+      "source": "https://www.jacuzzi.com/en-it/our-brand/heritage.html",
+      "work": "Markteinführung der therapeutischen J-300-Pumpe",
+      "work_source": "https://www.jacuzzi.com/en-us/alleviate-arthritis.html",
+      "birth": null,
+      "parents": {},
+      "references": [],
+      "surname": null,
+      "kind": "Biografie"
+    },
+    {
+      "name": "Tony Verna",
+      "year": 1963,
+      "roots": [
+        "IT"
+      ],
+      "note": "Verna berichtet selbst von seinen aus Italien eingewanderten Eltern.",
+      "source": "https://repository.si.edu/server/api/core/bitstreams/9bd806bf-3160-468f-a859-7f7e569006f6/content#page=84",
+      "work": "Erste Fernseh-Sofortwiederholung seiner Methode",
+      "work_source": "https://invention.si.edu/invention-stories/invention-instant-replay",
+      "birth": {
+        "name": "Tony Verna",
+        "year": 1963,
+        "work": "Erste Fernseh-Sofortwiederholung seiner Methode",
+        "work_source": "https://invention.si.edu/invention-stories/invention-instant-replay",
+        "roots": [
+          "US"
+        ],
+        "note": "Philadelphia, Pennsylvania",
+        "source": "https://www.televisionacademy.com/bios/tony-verna"
+      },
+      "parents": {},
+      "references": [],
+      "surname": null,
+      "kind": "Biografie"
+    },
+    {
+      "name": "Paul Terasaki",
+      "year": 1964,
+      "roots": [
+        "JP"
+      ],
+      "note": "Seine Eltern waren aus Japan in die Vereinigten Staaten eingewandert.",
+      "source": "https://www.invent.org/inductees/paul-terasaki",
+      "work": "Gewebeverträglichkeitstest (Mikrolymphozytotoxizitätstest)",
+      "work_source": "https://www.international.ucla.edu/japan/people/advisors/1652",
+      "birth": {
+        "name": "Paul Terasaki",
+        "year": 1964,
+        "work": "Gewebeverträglichkeitstest (Mikrolymphozytotoxizitätstest)",
+        "work_source": "https://www.international.ucla.edu/japan/people/advisors/1652",
+        "roots": [
+          "US"
+        ],
+        "note": "Los Angeles, Kalifornien",
+        "source": "https://www.invent.org/blog/inventors/paul-terasaki-tissue-typing"
+      },
+      "parents": {},
+      "references": [],
+      "surname": null,
+      "kind": "Biografie"
+    },
+    {
+      "name": "Ralph Baer",
+      "year": 1968,
+      "roots": [
+        "DE"
+      ],
+      "note": "Das Smithsonian dokumentiert seine deutsch-jüdische Familie und deren Flucht aus NS-Deutschland.",
+      "source": "https://postalmuseum.si.edu/object-group/the-father-of-the-video-game-the-ralph-baer-prototypes-and-electronic-games/biography",
+      "work": "Brown Box, Prototyp einer Heimspielkonsole",
+      "work_source": "https://repository.si.edu/server/api/core/bitstreams/47e80915-5cce-4ff6-afed-cf5356ecfbc6/content#page=5",
+      "birth": {
+        "name": "Ralph Baer",
+        "year": 1968,
+        "work": "Brown Box, Prototyp einer Heimspielkonsole",
+        "work_source": "https://repository.si.edu/server/api/core/bitstreams/47e80915-5cce-4ff6-afed-cf5356ecfbc6/content#page=5",
+        "roots": [
+          "DE"
+        ],
+        "note": "Deutschland",
+        "source": "https://repository.si.edu/server/api/core/bitstreams/47e80915-5cce-4ff6-afed-cf5356ecfbc6/content#page=1"
+      },
+      "parents": {},
+      "references": [],
+      "surname": [
+        "Baer",
+        "Deutsch",
+        "https://en.wiktionary.org/w/index.php?title=Baer&oldid=83888590"
+      ],
+      "kind": "Biografie"
+    },
+    {
+      "name": "Evelyn Berezin",
+      "year": 1971,
+      "roots": [
+        "east-europe"
+      ],
+      "note": "Berezin beschreibt in ihrer mündlichen Familiengeschichte Eltern aus dem damaligen Russland. Der Eintrag bleibt bei der groben Region Osteuropa.",
+      "source": "https://archive.computerhistory.org/resources/access/text/2015/04/102746876-05-01-acc.pdf#page=2",
+      "work": "Data Secretary, ein frühes Textverarbeitungssystem",
+      "work_source": "https://www.invent.org/blog/inventors/evelyn-berezin",
+      "birth": {
+        "name": "Evelyn Berezin",
+        "year": 1971,
+        "work": "Data Secretary, ein frühes Textverarbeitungssystem",
+        "work_source": "https://www.invent.org/blog/inventors/evelyn-berezin",
+        "roots": [
+          "US"
+        ],
+        "note": "Bronx, New York",
+        "source": "https://www.invent.org/inductees/evelyn-berezin"
+      },
+      "parents": {},
+      "references": [],
+      "surname": null,
+      "kind": "Biografie"
+    },
+    {
+      "name": "Steve Wozniak",
+      "year": 1977,
+      "roots": [
+        "PL"
+      ],
+      "note": "Wozniak spricht in einem Museumsinterview über seine polnische Familienherkunft.",
+      "source": "https://www.thehenryford.org/collections/explore/videos/steve-wozniak",
+      "work": "Apple II",
+      "work_source": "https://www.computerhistory.org/revolution/personal-computers/17/300",
+      "birth": {
+        "name": "Steve Wozniak",
+        "year": 1977,
+        "work": "Apple II",
+        "work_source": "https://www.computerhistory.org/revolution/personal-computers/17/300",
+        "roots": [
+          "US"
+        ],
+        "note": "San José, Kalifornien",
+        "source": "https://collection.sciencemuseumgroup.org.uk/people/cp50118/steve-wozniak"
+      },
+      "parents": {},
+      "references": [],
+      "surname": null,
+      "kind": "Biografie"
+    },
+    {
+      "name": "Henry Samueli",
+      "year": 1998,
+      "roots": [
+        "PL"
+      ],
+      "note": "Seine Eltern wanderten 1950 aus Polen in die Vereinigten Staaten ein.",
+      "source": "https://www.invent.org/inductees/henry-samueli",
+      "work": "Patent zur Verarbeitung quadraturamplitudenmodulierter Signale",
+      "work_source": "https://patents.google.com/patent/US5754591A/en",
+      "birth": {
+        "name": "Henry Samueli",
+        "year": 1998,
+        "work": "Patent zur Verarbeitung quadraturamplitudenmodulierter Signale",
+        "work_source": "https://patents.google.com/patent/US5754591A/en",
+        "roots": [
+          "US"
+        ],
+        "note": "Buffalo, New York",
+        "source": "https://www.invent.org/inductees/henry-samueli"
+      },
+      "parents": {},
+      "references": [],
+      "surname": null,
+      "kind": "Biografie"
+    }
+  ],
+  "windows": [
+    {
+      "wave": 1880,
+      "pilot": 2980,
+      "nine_years": 2521,
+      "nine_years_strict": 1296,
+      "multiple_core": 829
+    },
+    {
+      "wave": 1900,
+      "pilot": 5939,
+      "nine_years": 5153,
+      "nine_years_strict": 2787,
+      "multiple_core": 1719
+    },
+    {
+      "wave": 1910,
+      "pilot": 10069,
+      "nine_years": 8688,
+      "nine_years_strict": 4929,
+      "multiple_core": 2916
+    },
+    {
+      "wave": 1920,
+      "pilot": 12106,
+      "nine_years": 10242,
+      "nine_years_strict": 5935,
+      "multiple_core": 3623
+    },
+    {
+      "wave": 1930,
+      "pilot": 16050,
+      "nine_years": 14065,
+      "nine_years_strict": 8239,
+      "multiple_core": 5463
+    }
+  ]
+}

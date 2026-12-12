@@ -81,6 +81,59 @@
   .geo-surname-head,.geo-surname-list>li{grid-template-columns:minmax(0,1.35fr) minmax(60px,.6fr) minmax(0,1fr);gap:6px}
   .geo-surname{font-size:.85rem}
 }
+.family-nav,.compare-controls{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:end}
+.family-nav{margin-top:16px;gap:8px 20px}
+.family-nav a{font-size:.87rem;font-weight:600;text-decoration:none}
+.family-nav a:hover,.profile-link:hover{text-decoration:underline}
+.family-section{margin:clamp(38px,6vw,80px) 0}
+.family-section h2{font-size:clamp(2.1rem,4.2vw,3.8rem)}
+.family-section>p:not(.eyebrow){max-width:84ch;color:var(--ink)}
+.family-section .cohort-note{font-size:.88rem;color:var(--muted)}
+.compare-controls{margin:24px 0}
+.compare-controls label{width:min(310px,100%);min-width:0}
+.compare-controls input,.compare-controls select{width:100%;margin-top:5px}
+.compare-controls p{margin:0 0 12px auto;font:500 .84rem var(--mono);color:var(--gold)}
+.compare-grid{display:grid;grid-template-columns:1.2fr 1fr .8fr 1.2fr;gap:18px;padding:15px 40px 15px 0;align-items:center;font-size:.95rem;overflow-wrap:anywhere}
+.compare-head,.cohort-head{color:var(--muted);font-size:.8rem;padding-block:6px}
+.profile-row,.cohort-row,.family-cases article{border-top:1px solid var(--line)}
+.profile-row summary{cursor:pointer;list-style:none;position:relative}
+.profile-row summary::-webkit-details-marker{display:none}
+.profile-row summary:after{content:"+";position:absolute;right:9px;top:50%;transform:translateY(-50%);font:500 1.35rem var(--mono);color:var(--gold)}
+.profile-row[open] summary:after{content:"−"}
+.profile-row summary span:first-child{color:var(--head);font-weight:650}
+.profile-row summary small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
+.profile-row summary span:nth-child(2){color:var(--gold)}
+.profile-row summary:hover{background:#ddbc7c0e}
+.profile-body,.family-cases{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px}
+.profile-body{background:var(--panel);padding:24px;font-size:.9rem;overflow-wrap:anywhere}
+.profile-body p{margin:10px 0}
+.profile-link{display:inline;padding:0;border:0;background:none;color:var(--gold);cursor:pointer}
+.family-cases{margin-top:24px}
+.family-cases article{padding-top:20px}
+.cohort-row,.cohort-head{display:grid;align-items:center;grid-template-columns:80px minmax(0,1fr) minmax(115px,20%);gap:18px}
+.cohort-head{margin-top:24px}
+.cohort-row{padding:10px 0;font:500 .93rem var(--mono)}
+.cohort-count{display:grid;grid-template-columns:1fr 7ch;align-items:center;text-align:right}
+.cohort-track,.cohort-track span{height:12px;display:block;background:var(--line)}
+.cohort-track>span{background:#ddbc7c}
+.cohort-track>span>span{background:#549b90}
+.cohort-row>span:last-child,.cohort-head>span:last-child{text-align:right}
+.cohort-row>span:last-child{color:#7ac8bc}
+@media(min-width:901px){.geography-controls[data-basis="family"]{grid-template-columns:1.05fr 1.2fr 1fr .75fr}}
+@media(max-width:900px){.geography-controls[data-basis="family"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+  .family-nav{gap:6px 12px}.family-nav a{font-size:.78rem}
+  .compare-head{display:none}.compare-controls{gap:12px}.compare-controls label{width:100%}.compare-controls p{margin:0}
+  .compare-grid:not(.compare-head){grid-template-columns:1fr;gap:3px;padding-right:25px;font-size:.86rem}
+  .profile-row summary span[data-title]{display:grid;grid-template-columns:7.3rem 1fr;gap:6px}
+  .profile-row summary span[data-title]:before{content:attr(data-title);font-size:.78rem;color:var(--muted)}
+  .profile-row summary span:first-child{font-size:1.05rem;margin-bottom:6px}
+  .profile-row summary:after{top:25px;right:2px}
+  .profile-body,.family-cases{grid-template-columns:minmax(0,1fr);gap:18px}.profile-body{padding:17px}
+  .cohort-row,.cohort-head{grid-template-columns:48px minmax(0,1fr) 75px;gap:7px;font-size:.76rem;overflow-wrap:anywhere}
+  .cohort-row{font-size:.8rem}.cohort-count{grid-template-columns:1fr 6.5ch}
+}
+
 @media(max-width:365px){
   .geography-time-heading{gap:7px}.time-buttons{gap:4px}.time-buttons button{padding-inline:7px}
   .time-buttons .play{min-width:78px;font-size:.82rem}#go-to-year{width:5.5ch;padding-inline:4px}
