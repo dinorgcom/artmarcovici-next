@@ -1,6 +1,7 @@
 .comparison-intro{display:block;padding:clamp(25px,3vw,40px) 0 24px}
 .comparison-intro h1{font-size:clamp(3rem,6.1vw,4.9rem)}
 .comparison-intro .lede{max-width:69ch;margin:10px 0 0}
+.comparison-nav nav{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
 .comparison h2,.comparison-register h2{font-size:clamp(1.95rem,3.8vw,3rem)}
 .compare-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) max-content;gap:12px;align-items:end;max-width:760px;margin:18px 0 12px}
 .compare-controls-regional{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) max-content;max-width:1050px}
@@ -51,6 +52,8 @@
 .comparison-table-dutch{min-width:415px}
 .comparison-table-dutch td:first-child{width:auto}
 .comparison-table-dutch td small{display:block;color:var(--muted);font-size:.77em}
+.comparison-family-table a,#nl-result-count a{color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
+.comparison-family-table th:nth-child(n+3),.comparison-family-table td:nth-child(n+3){text-align:left}
 .comparison-method{margin-top:55px}
 @media(max-width:650px){
   .comparison-intro h1{font-size:clamp(2.6rem,10vw,4.5rem)}
