@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wer trägt wie viel zu den Patenten bei? · BIEST.COM</title>
+  <meta name="description" content="Wie sich 9 Millionen US-Patente auf Erfinder verteilen, wer an der Spitze bleibt und was über Eltern und Kinder belegt ist. Interaktive Grafiken ab 1976.">
+  <link rel="canonical" href="https://biest.com/erfinder/konzentration">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/konzentration.css?v=1">
+  <script type="module" src="/erfinder/konzentration.js?v=1"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/zeitreise">3D-Zeitreise</a><a href="/erfinder/namensatlas">Namensatlas</a><a href="#daten">Daten ↓</a></nav></div></header>
+  <main class="wrap">
+    <div class="hero"><div><p class="eyebrow">US-Erteilungen · 1976–2024</p><h1>Wer trägt die Hälfte?</h1></div>
+    <p>Auf <b>7,01 % der Erfinderkennungen</b> entfällt die Hälfte der Patentanteile. Das sind 291.406 von 4,15 Millionen Kennungen. Jedes Patent wird zu gleichen Teilen auf sein Team verteilt.</p></div>
+    <div class="jump"><a href="#verteilung">01 · Konzentration</a><a href="#regionen">02 · Namensräume</a><a href="#resonanz">03 · Zitate</a><a href="#wechsel">04 · Wechsel an der Spitze</a><a href="#jahrgaenge">05 · 225 Namen</a><a href="#familien">06 · Generationen</a></div>
+    <p id="error" role="status">Die Auswertung wird geladen …</p>
+    <section id="verteilung">
+      <div class="flex">
+        <h2>Wie viel entfällt auf wenige?</h2>
+        <div class="tools">
+          <label>Namensgruppe<select id="group"></select></label>
+          <label>Zählweise<select id="method"><option value="f">Patentanteile</option><option value="uf">Nur technische Patente</option><option value="c">Volle Nennungen</option></select></label>
+        </div>
+      </div>
+      <div class="night split">
+        <div><p class="kicker">Gesamtbestand · 1976–2024</p>
+          <h3 id="measure">Anteil am Patentaufkommen</h3>
+          <div id="topbars" role="group" aria-label="Spitzengruppe für den Zeitverlauf wählen"></div>
+          <p class="small">Klicke auf eine Zeile für den Zeitverlauf. Die goldene Marke zeigt den Anteil bei Gleichverteilung.</p>
+        </div>
+        <div><p class="kicker">Gleitende Zehnjahresfenster</p>
+          <div class="flex"><h3 id="topline"></h3><span id="change" class="teal"></span></div>
+          <div id="trend"></div>
+          <div class="strip"><span id="current"></span><input aria-label="Endjahr des Zehnjahresfensters" type="range" id="until" min="1985" max="2024" value="2024"></div>
+          <p class="small" id="current-n"></p>
+        </div>
+        <div class="standfirst" id="dist-summary"></div>
+      </div>
+      <p class="small">Die Spitzengruppe wird in jedem Zeitraum innerhalb der gewählten Namensgruppe neu bestimmt. Die Kurve zeigt jeweils die zehn Jahre bis zum markierten Endjahr. Aufeinanderfolgende Werte teilen sich neun von zehn Jahren. Bei weniger als 100 Kennungen entfällt die Konzentrationsangabe.</p>
+    </section>
+    <section id="regionen">
+      <p class="eyebrow">02 · Geografischer Wandel der Namensformen</p>
+      <div class="flex"><h2>Wie verschieben sich die Anteile?</h2><a href="/erfinder/zeitreise">Historischer Vergleich ab 1837 ↗</a></div>
+      <p class="copy">Wir vergleichen sprachliche Hinweise in Nachnamen. Sie lassen offen, wo einzelne Menschen oder ihre Vorfahren geboren wurden. Adressdaten spielen hier keine Rolle.</p>
+      <div class="tools second">
+        <label>Ansicht<select id="level"><option value="broad">Regionen</option><option value="narrow">Namensräume</option></select></label>
+        <label>Messgröße<select id="variable"><option value="2">Anteil an allen Patenten</option><option value="3">Anteil an der gesamten Top-1-%-Gruppe</option><option value="0">Anteil an aktiven Kennungen</option><option value="5">Top 1 % innerhalb jeder Gruppe</option><option value="7">Top 10 % innerhalb jeder Gruppe</option></select></label>
+        <label>Zeitraum<select id="resolution"><option value="t">10 Jahre gleitend</option><option value="y">Einzeljahr</option></select></label>
+        <label id="langbox" hidden>Zusätzliche Reihe<select id="language"></select></label>
+      </div>
+      <div class="night area">
+        <div class="viz">
+          <div class="flex"><div id="scale"></div><div class="actions"><button id="switch3">2D zeigen</button><button id="reset">Zurücksetzen</button></div></div>
+          <div id="plot" tabindex="0" role="group" aria-label="Zeitdiagramm. Pfeiltasten ändern das Jahr. Umschalt und Pfeiltasten drehen das Relief."><canvas></canvas><canvas></canvas><canvas></canvas></div>
+          <p id="gesture" class="small">Ziehen dreht die Ansicht. Ein Klick wählt das Jahr.</p>
+        </div>
+        <aside><h3 id="geoyear"></h3><p class="small" id="geolabel"></p><div id="georank"></div></aside>
+        <div class="strip"><button id="auto">Abspielen</button><input id="geoslider" type="range" min="1985" max="2024" value="2024" aria-label="Endjahr der regionalen Ansicht"><output id="geonow"></output></div>
+      </div>
+      <p id="geo-desc" class="copy"></p><p id="balance" class="small"></p>
+      <details><summary>Wie gut lässt sich die regionale Verschiebung belegen?</summary>
+        <p>Jede Kennung erhält die häufigste Schreibweise ihres Nachnamens im Bestand. Bei Gleichstand entscheidet die alphabetische Reihenfolge. Die Zuordnung stammt aus dem <a href="/erfinder/namensatlas#gruppen">Namensatlas</a>. „Übrige“ umfasst gebietsübergreifende und die wenigen afrikanischen Hinweise. Wenn mehrere Sprachen derselben Region infrage kommen, bleibt die regionale Zuordnung erhalten. Die Sprachansicht zeigt eine Auswahl. Die Anteile beziehen sich weiterhin auf alle Kennungen oder alle Patente.</p>
+        <p id="sensitivity"></p><p>Die Grafik verwendet immer die anteilige Zählung aller Patentarten. Bei Gleichstand an der Schwelle zum obersten Prozent werden die restlichen Plätze anteilig vergeben. Fehlende Hinweise und Veränderungen der Schreibweise, der Patentpraxis und der erfassten Personen können Trends verschieben.</p>
+      </details>
+    </section>
+    <section id="resonanz">
+      <p class="eyebrow">03 · Technische US-Patente · 1976–2019</p>
+      <h2>Wessen Patente werden später zitiert?</h2>
+      <p class="copy">Wie stark unterscheiden sich Menge und Resonanz? Für 6.558.539 technische Patente zählen wir Verweise in später erteilten technischen US-Patenten. Jedes Patent hat fünf volle Folgejahre Zeit, bis spätestens Ende 2024.</p>
+      <div class="tools second">
+        <label>Erteilungsjahre<select id="vintage"><option value="full">1976–2019</option><option value="1980">1980–1989</option><option value="1990">1990–1999</option><option value="2000">2000–2009</option><option value="2010">2010–2019</option></select></label>
+        <label>Spitzengruppe<select class="percentiles" id="impact-top"></select></label>
+        <label>Prüfung<select id="adjust"><option value="impact">Alle Verweise</option><option value="capped">Extremwerte begrenzen</option><option value="examiner">Nur Prüfer · 2010–2019</option></select></label>
+      </div>
+      <div class="night"><div id="impactChart"></div><p id="why" class="standfirst"></p><p class="small" id="impactBase"></p></div>
+      <details><summary>Zählung, Zeitfenster und Grenzen</summary>
+        <p>Ein späteres Patent kann ein früheres nur einmal zählen. Wir erfassen die fünf Kalenderjahre nach dem Erteilungsjahr. Verweise aus dem Erteilungsjahr selbst entfallen. Jedes frühere Patent erhält die Zahl seiner späteren Zitate geteilt durch den Durchschnitt seines Erteilungsjahres. Dieses Gewicht teilen wir gleichmäßig auf die Kennungen im Team auf. So sind Jahrgänge mit vielen Verweisen vergleichbarer.</p>
+        <p>Bei der Gegenprobe mit begrenzten Extremwerten deckeln wir die Zahl je Patent am 99. Perzentil seines Jahrgangs und berechnen das Jahresmittel neu. Die zweite Gegenprobe zählt nur als „cited by examiner“ markierte Verweise. Alle Ranggruppen werden anhand der jeweiligen Kennzahl neu berechnet. Die Verweise können aus demselben Unternehmen oder von Beteiligten stammen. Fachgebiete und Patentfamilien sind nicht bereinigt. Der <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2009/02/oecd-patent-statistics-manual_g1gh9fa4/9789264056442-en.pdf#page=123">OECD-Leitfaden</a> erläutert die unterschiedlichen Quellen von Patentverweisen.</p>
+      </details>
+      <div class="pair research"><div><h3>Und in der Wissenschaft?</h3>
+        <p>Eine unabhängige Studie zu über vier Millionen Autoren fand eine steigende Konzentration der Zitationen im obersten Prozent. Die Balken reichen von 0 bis 25 %. Die Patentdaten oben folgen einer anderen Zählweise. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7896328/">Nielsen und Andersen ↗</a></p>
+        <div class="meter"><span>2000</span><i style="--v:56%"></i><b>14 %</b></div><div class="meter"><span>2015</span><i style="--v:84%"></i><b>21 %</b></div>
+      </div><div><h3>Wie groß ist die Vergleichsgruppe?</h3><p id="science"></p><p>Die Auswahllisten überschneiden sich. Mit ihnen allein lässt sich der Anteil aller Zitate der gesamten Forschung nicht berechnen. <a href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/9">Scopus-Auswertung · Tabellen 1 und 2 ↗</a></p></div></div>
+    </section>
+    <section id="wechsel">
+      <p class="eyebrow">04 · Wiederkehrende Erfinderkennungen</p><h2>Wer bleibt an der Spitze?</h2>
+      <div class="tools second"><label>Frühere und spätere Dekade<select id="periods"></select></label><label>Spitzengruppe<select id="flow-top" class="percentiles"></select></label></div>
+      <div class="night">
+        <div id="flows"></div><div id="flow-key"></div>
+        <p id="return" class="standfirst"></p>
+      </div>
+      <p class="small">Die Grafik verfolgt dieselben Kennungen in zwei getrennten Zeiträumen. Bei einem geteilten Rang werden Plätze anteilig gezählt. „Zuvor ohne Patent“ bezieht sich nur auf das erste ausgewählte Zeitfenster. Eine Kennung kann vor oder zwischen diesen Jahren aktiv gewesen sein.</p>
+    </section>
+    <section id="jahrgaenge">
+      <p class="eyebrow">05 · Die 225 vorausgewählten Namen</p><h2>Neue Erfinder, derselbe Nachname</h2>
+      <p class="copy">Hier erscheint jede Kennung nur einmal. Wir vergleichen die ersten fünf Erteilungsjahre ab dem ersten Eintrag mit allen, die im selben Jahr anfingen. Ein Wert von 1 entspricht dem Durchschnitt dieses Eintrittsjahres.</p>
+      <div class="tools second">
+        <label>Mindestzahl je Zeitraum<select id="minimum"><option>30</option><option selected>50</option><option>100</option></select></label>
+        <label>Pro Namensgruppe<select id="reduce"><option value="2">Alle Kennungen</option><option value="4">Ohne die jeweils stärkste</option></select></label>
+        <label>Nachname<select id="surname"></select></label>
+      </div>
+      <div class="night split">
+        <div><h3 id="count-title"></h3><div id="cohort-grid"></div><div id="cohort-key"></div></div>
+        <div><div class="flex"><h3 id="cohort-name"></h3><a id="example" href="/erfinder/zeitreise#profile">Zum Namensprofil ↗</a></div><div id="cohort-bars"></div><p class="small" id="cohort-result"></p></div>
+      </div>
+      <p class="small">Jedes Feld links steht für einen Namen und lässt sich anklicken. Die Vergleichsbasis umfasst 3.347.679 erstmals erfasste Kennungen aller Namen. Das Ergebnis beschreibt eine Vorauswahl häufiger Namen. Es belegt keine familiäre Verbindung. <a href="/erfinder/zeitreise#profile">Wie die 225 Namen ausgewählt wurden ↗</a></p>
+    </section>
+    <section id="familien">
+      <p class="eyebrow">06 · Tatsächlich verknüpfte Generationen</p><h2>Was zeigen Eltern und Kinder?</h2>
+      <div class="pair research">
+        <div><h3>USA · 1980–1984 geboren</h3><p>Wie viele von 1.000 Kindern wurden bis 2014 selbst als Erfinder erfasst? Jeder farbige Punkt steht für einen Fall je 1.000.</p>
+          <div id="familydots"></div>
+          <p>Die US-Studie verknüpft Steuer- und Patentdaten. Sie findet Hinweise darauf, dass der frühe Kontakt zu bestimmten Technologien eine Rolle spielt. Die Kinder waren am Ende der Beobachtung erst 30 bis 34 Jahre alt. <a href="https://opportunityinsights.org/wp-content/uploads/2018/10/inventors_paper_NBER_long.pdf#page=19">Bell und Kollegen · Abschnitt IV.A ↗</a></p></div>
+        <div><h3>Schweden · 1880 und 1910</h3><p>Für 284.644 Vater-Sohn-Paare untersuchte eine zweite Studie, wie viel häufiger Söhne von Erfindern selbst Erfinder wurden. Die Grafik zeigt geschätzte Unterschiede in Prozentpunkten.</p>
+          <div id="sweden"></div>
+          <p>Die Modelle berücksichtigen schrittweise weitere Merkmale. Die schwedischen Schätzungen lassen sich nicht direkt mit den US-Rohquoten vergleichen. <a href="https://www.ifn.se/media/3fyfd2zf/2024-berger-prawitz-investors-among-the-impoverished-sophisticate.pdf#page=23">Berger und Prawitz · Tabelle 3 ↗</a></p></div>
+      </div>
+      <h3>Vier Generationen der Familie Becquerel</h3>
+      <div class="lineage"><div>Antoine-César <small>1788–1878</small></div><div>Edmond <small>1820–1891</small></div><div>Henri <small>1852–1908</small></div><div>Jean <small>1878–1953</small></div></div>
+      <p class="copy">Vier Generationen hatten nacheinander den Physiklehrstuhl am Pariser Naturkundemuseum inne. Das ist ein belegter Einzelfall. Für die 225 Nachnamen fehlen durchgängige Stammbäume und Vergleichszahlen für sämtliche Kinder. <a href="https://www.persee.fr/doc/inrp_0298-5632_1994_ant_19_1_8404">Biografischer Nachweis ↗</a> · <a href="/erfinder/zeitreise#linien">Sechs weitere Familienbelege ↗</a></p>
+    </section>
+    <section id="daten"><h2>Quellen und Daten</h2>
+      <div class="downloads"><a download href="/erfinder/konzentration/ueberblick.svg">Grafik als SVG ↓</a><a download href="/erfinder/konzentration/verteilung.csv">Konzentration und Regionen ↓</a><a download href="/erfinder/konzentration/wechsel.csv">Wechsel ↓</a><a download href="/erfinder/konzentration/jahrgaenge.csv">225 Namen ↓</a><a download href="/erfinder/konzentration/zitate.csv">Patentzitate ↓</a><a download href="/erfinder/konzentration/zitationsfenster.csv">Zitate je Jahrgang ↓</a><a download href="/erfinder/konzentration/daten.json">Diagrammdaten · JSON ↓</a></div>
+      <p>Eigene Auswertung von <a href="https://zenodo.org/records/15783125">USPTO PatentsView, Archiv v2</a> mit Erfinderkennungen, Patentdaten und Verweisen (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Die wissenschaftlichen Vergleichszahlen stammen aus <a href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/9">J. P. A. Ioannidis, Elsevier v9</a> (<a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>).</p>
+      <p>Eine Kennung ist eine algorithmische Zuordnung. Personen können zusammengefasst oder getrennt worden sein. Eine Kennung zählt pro Dokument einmal. Bei voller Zählung ergibt ein Team aus vier Erfindern vier Nennungen, bei anteiliger Zählung vier Viertel. Die Gesamtansicht enthält auch Design- und Pflanzenpatente. Die technische Teilmenge entspricht der Kategorie „Utility“. Für die Zitationsanalyse müssen beide Dokumente eine numerische Patentnummer und eine auswertbare Kennung haben.</p>
+      <p>Wir runden die Größe einer Spitzengruppe auf ganze Kennungen auf. Die Ranglisten beziehen sich auf aktive Erfinderkennungen weltweit in US-Schriften. Zahl und Zitate der Patente messen weder den tatsächlichen Arbeitsanteil noch den gesellschaftlichen Wert einer Erfindung.</p>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="/erfinder/zeitreise">Zur 3D-Zeitreise</a><a href="#verteilung">Nach oben ↑</a></footer>
+</body>
+</html>

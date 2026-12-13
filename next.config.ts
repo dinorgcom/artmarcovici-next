@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
       // The proxied response keeps the origin's Cache-Control headers.
       beforeFiles: [
         {
+          source: "/erfinder/konzentration",
+          destination: "/erfinder/konzentration.html",
+        },
+        {
           source: "/erfinder/zeitreise",
           destination: "/erfinder/zeitreise.html",
         },
