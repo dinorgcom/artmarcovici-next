@@ -47,7 +47,75 @@ function additions(){
   const [more,thomas]=review.years[whole?0:year][limit()];
   return {more,thomas,delta:rule()==="eng"?0:more+(rule()==="test"?thomas:0)};
 }
+let regional;
+const rg=()=>get("rg").value;
+const regionalData=()=>regional.years[whole?0:year][limit()];
+const groups=["eu","asia","africa","americas","oceania"];
+function showRegions(tag){
+  const show=tag==="worlds";
+  get("rg-info").hidden=get("rg-label").hidden=!show;
+  get("eng-label").hidden=get("eng-result").hidden=show;
+  if(!show)return;
+  const by=regionalData(),v=slot();
+  const total=d=>groups.reduce((s,k)=>s+(d[k]||0),0);
+  get("rg-compare").replaceChildren(...[1,0,2].map(i=>{
+    const opt=get("rg").options[i];
+    const d=by[opt.value],item=el("button"),n=total(d);
+    item.type="button";
+    item.setAttribute("aria-pressed",String(opt.selected));
+    item.onclick=()=>{get("rg").value=opt.value;figures();get("rg-compare").querySelector(".current").focus({preventScroll:true})};
+    item.classList.toggle("current",opt.selected);
+    item.append(el("small",opt.textContent),el("strong",num(n)+" · "+pct(n,v.n)),el("small","Europa "+num(d.eu||0)+" · Asien "+num(d.asia||0)));
+    return item;
+  }));
+  const bonus=k=>num((by.dest[k]||0)-(by.extended[k]||0));
+  const lead=d=>Math.sign((d.eu||0)-(d.asia||0));
+  get("rg-shift").textContent=`Die erweiterten Belege ordnen ${num(total(by.extended)-total(by.old))} zusätzliche Nennungen einer Region zu. Schreibmuster und Varianten ergänzen ${bonus("eu")} in Europa und ${bonus("asia")} in Asien.`+(lead(by.extended)*lead(by.dest)<0?" Die Reihenfolge von Europa und Asien hängt hier von der Regel ab.":"");
+  get("rg-time").href="/erfinder/zeitreise?blick=worlds&stufe="+rg()+"&jahr="+(whole?2022:Math.min(year,2022))+"&fenster=1#zeit";
+  get("rg-time").textContent="Zeitverlauf · alle Namen bis 2022 ↗";
+}
+async function regionalProfile(body,k,rank,initial){
+  const box=el("div",undefined,"rg-profile");
+  body.append(box);
+  try{
+    const pack=await file("regionen/e"+Math.min(10,Math.floor((rank-1)/50000))+".bin");
+    const base=initial||"open";
+    const [more,model,method,ref]=pack[rank]||[base,base,"same",null];
+    const label=a=>data.labels.worlds[a];
+    const why={
+      same:base==="open"?"Kein ausreichender Beleg für eine Region.":"Die regionale Einteilung bleibt in allen drei Varianten gleich.",
+      anglo:"Die weite englische Lesart liefert den regionalen Hinweis.",
+      branch:"Die konkret benannten Sprachräume liegen in derselben Region. Weitere Lesarten bleiben möglich.",
+      also:"Eine regional eingrenzbare Lesart steht neben einer gebietsübergreifenden Alternative.",
+      book:"Eine Wörterbuchlesart stützt diese Zuordnung. Andere Herleitungen sind möglich.",
+      crossbook:"Das Wörterbuch führt mehrere regionale Lesarten.",
+      kaikki:"Wörterbuchhinweis oder Umschrift · "+ref?.replace("|"," · "),
+      usage:"Sprachgebrauch im Wörterbuch · "+ref?.replace("|"," · "),
+      pattern:"Namensanfang oder Endung „"+ref+"“.",
+      suffix:"Form ohne Generationszusatz · "+ref,
+      accent:"Mögliche Zeichenvariante von "+ref,
+      double:"Zwei Bestandteile mit demselben regionalen Hinweis · "+ref,
+      jvar:"Mögliche Variante einer japanischen Umschrift · "+ref,
+      slavic:"Slawische Endung und mögliche russische Umschrift · "+ref,
+      nl:"Niederländischer Namenszusatz mit Registerbeleg von 1947.",
+      bardsley:"Möglicher Stichworttreffer bei Bardsley · Scan "+ref,
+      conflict:"Die ergänzenden Hinweise widersprechen sich.",
+      flag:"Die Erfassung des Nachnamens ist fraglich.",
+      unusual:"Schreibung oder Trennzeichen erfordern eine Einzelprüfung.",
+      short:"Die Form ist für eine Zuordnung über Schreibmuster zu kurz.",
+      weak:"Schreibmuster und Datengrundlage reichen für eine Zuordnung nicht aus."
+    };
+    box.append(el("h3","Regionalprüfung"),el("p","Erweiterte Belege · "+label(more)+(model!==more?"\nMit Schreibmustern · "+label(model):"")),el("p",why[method],"muted"));
+    if(method==="book"||method==="crossbook"){
+      const url=["saxena","krishnamurthy"].includes(k)?"https://www.familysearch.org/en/surname?surname="+k:k==="raghavan"?"https://en.wiktionary.org/wiki/Raghavan":"https://en.geneanet.org/surnames/"+encodeURIComponent(k.toUpperCase());
+      box.append(link("Namenseintrag ↗",url));
+    }
+    if(["kaikki","usage"].includes(method))box.append(link("Wiktionary ↗","https://en.wiktionary.org/wiki/"+encodeURIComponent(ref.split("|").at(-1))));
+    if(method==="slavic")box.append(link("Liste der Umschriften ↗","https://huggingface.co/datasets/rustemgareev/russian-surnames"));
+  }catch{box.textContent="Die regionale Prüfung konnte nicht geladen werden."}
+}
 function counts(tag){
+  if(tag==="worlds")return regionalData()[rg()];
   const values={...slot()[tag][limit()]};
   const {delta}=additions();
   if(tag==="spaces"&&delta){
@@ -58,10 +126,11 @@ function counts(tag){
   return values;
 }
 function explainRule(tag){
+  showRegions(tag);
   const {more,thomas,delta}=additions(),base=slot().spaces[limit()].british||0;
   const unit=n=>num(n)+" ("+pct(n,slot().n)+")";
   const test=rule()==="test"?` · Mit Thomas ${unit(base+more+thomas)}`:"";
-  get("eng-result").textContent=tag==="worlds"?"Die Weltregionen sind unabhängig von der englischen Sprachregel. Die Rangliste unten verwendet die ausgewählte Regel.":`Englischer Sprachraum · Eng ${unit(base)} · Weit ${unit(base+more)}${test}. ${num(delta)} Nennungen wechseln aus „Mehrere Namensräume“.${thomas?" Auf Thomas entfallen "+num(thomas)+" Nennungen.":""}`;
+  get("eng-result").textContent=`Englischer Sprachraum · Eng ${unit(base)} · Weit ${unit(base+more)}${test}. ${num(delta)} Nennungen wechseln aus „Mehrere Namensräume“.${thomas?" Auf Thomas entfallen "+num(thomas)+" Nennungen.":""}`;
   get("review-names").disabled=!(more+(rule()==="test"?thomas:0));
   get("eng-notes").hidden=tag==="worlds";
 }
@@ -79,6 +148,8 @@ function sync(){
   else query.searchParams.delete("region");
   if(rule()==="weit")query.searchParams.delete("einteilung");
   else query.searchParams.set("einteilung",rule());
+  if(rg()==="extended")query.searchParams.delete("stufe");
+  else query.searchParams.set("stufe",rg());
   query.hash=location.hash;
   history.replaceState(null,"",query);
 }
@@ -134,13 +205,18 @@ function figures(){
   explainRule(tag);
   const entries=Object.entries(counts(tag)).sort((a,b)=>b[1]-a[1]);
   get("scope").textContent=`${title()} · ${listName(limit())} · Anteil an allen ${num(v.n)} Nennungen. ${num(entries.find(([g])=>g==="multi")?.[1]||0)} sind mehrdeutig. ${num(c-l)} in der Liste haben keinen Sprachhinweis.`;
+  if(tag==="worlds")get("scope").textContent=title()+" · "+listName(limit())+" · Anteile an allen "+num(v.n)+" Nennungen. Davon haben "+num(v.n-v.s)+" keinen auswertbaren Nachnamen."+(v.s>c?" Weitere "+num(v.s-c)+" liegen außerhalb der ausgewählten Liste.":"")+" Ein Klick öffnet die häufigsten Schreibweisen.";
+  if(tag==="worlds"&&counts(tag).open){
+    const uncertain=counts(tag).open-(regional.openSupported[whole?0:year][limit()][rg()]||0);
+    if(uncertain>0)get("scope").textContent+=" Bei "+num(uncertain)+" der "+num(counts(tag).open)+" Nennungen ohne regionalen Hinweis ist schon die Erfassung des Nachnamens unsicher.";
+  }
   get("groupbars").replaceChildren(...entries.slice(0,expanded?entries.length:7).map(([k,n])=>{
     const row=el("button",undefined,"group");
     row.setAttribute("aria-haspopup","dialog");
     row.onclick=()=>openGroup(tag,k);
     const rail=el("div"),fill=el("i");
     fill.style.width=(100*n/entries[0][1])+"%";
-    if(k==="multi")fill.style.backgroundColor="#9b9589";
+    if(["multi","open","transregional"].includes(k))fill.style.backgroundColor="#9b9589";
     rail.append(fill);
     row.append(el("span",(tag==="spaces"?nameLabel(k):data.labels[tag][k]||k)+" ↗"),rail,el("span",num(n)),el("strong",pct(n,v.n)));
     return row;
@@ -159,13 +235,17 @@ async function openGroup(tag,k){
   dialog.showModal();
   dialog.scrollTop=0;
   try{
-    const rows=await groupRows(y,tag==="spaces"&&(audit||rule()!=="eng"));
+    const rows=tag==="worlds"?(await file("regionen/r"+Math.floor(y/10)+".bin"))[y].filter(r=>limit()==="alle"||r[2]<=Number(limit())):await groupRows(y,audit||rule()!=="eng");
     if(id!==req)return;
-    const matches=audit?rows.filter(r=>r[4]==="multi"&&included(r[0])):rows.filter(r=>(tag==="spaces"?chosen(r[0],r[4]):r[5])===k).slice(0,100);
+    const matches=audit?rows.filter(r=>r[4]==="multi"&&included(r[0])):rows.filter(r=>(tag==="spaces"?chosen(r[0],r[4]):r[{old:4,extended:5,dest:6}[rg()]])===k).slice(0,100);
     const total=audit?additions().more+(rule()==="test"?additions().thomas:0):counts(tag)[k];
     const count=matches.reduce((s,r)=>s+r[1],0);
     body.replaceChildren(el("p",title()+" · "+listName(limit())+" · "+num(total)+" Nennungen","eyebrow"),
       el("p",audit?`${matches.length} Schreibweisen in der Auswahl. Ein Klick öffnet die Begründung und die Belege.${rule()==="eng"?" In der engen Ansicht bleiben diese Namen mehrdeutig.":""}`:`Die ${matches.length} häufigsten Schreibweisen decken ${pct(count,total)} der Gruppe ab. Rechts steht der Anteil innerhalb der Gruppe.`));
+    if(tag==="worlds"&&k==="open"){
+      const supported=regional.openSupported[y][limit()][rg()]||0;
+      body.append(el("p",num(supported)+" Nennungen haben ein eigenes Namensfeld, eine kuratierte Angabe oder eine Trennung am Komma. Bei den übrigen "+num(total-supported)+" ist die Erfassung unsicher. Darunter können Lesefehler sein.","muted"));
+    }
     const list=el("div",undefined,"group-detail");
     for(const [i,[k,n,r,yr]] of matches.entries()){
       const available=r<=500000||yr<=1000;
@@ -284,6 +364,7 @@ function profile(k,row){
     if(note.rank)links.append(" · ",link("Großbritannien 1881 · Rang "+note.rank+" ↗","https://surnames.fpgenealogy.co.uk/name/"+encodeURIComponent(k)));
     body.append(links);
   }
+  regionalProfile(body,k,rank,region);
   const chart=el("div",undefined,"smallchart");
   body.append(chart);
   plot(chart,[["#ddbc7c",y=>values.get(y)||0]],Math.max(1,...years.map(y=>values.get(y)||0)),whole?0:year);
@@ -333,7 +414,9 @@ async function openName(input){
   }catch(e){get("body").textContent="Profil konnte nicht geladen werden. Bitte erneut versuchen.";console.error(e)}
 }
 try{
-  [data,people,review]=await Promise.all([file("uebersicht.json"),file("profile.json"),file("englisch.json")]);
+  [data,people,review,regional]=await Promise.all([file("uebersicht.json"),file("profile.json"),file("englisch.json"),file("regionen.json")]);
+  Object.assign(data.labels.worlds,{open:"Ohne regionalen Hinweis",oceania:"Namensräume Ozeaniens"});
+  if(["old","dest"].includes(query.searchParams.get("stufe")))get("rg").value=query.searchParams.get("stufe");
   if(["test","eng"].includes(query.searchParams.get("einteilung")))get("eng").value=query.searchParams.get("einteilung");
   years=Object.keys(data.years).map(Number).filter(y=>y&&data.years[y].d>=100);
   const from=query.searchParams.get("jahr"),k=query.searchParams.get("liste");
@@ -346,7 +429,7 @@ try{
   get("slider").oninput=e=>setPeriod(false,Number(e.target.value));
   get("year").onchange=e=>setPeriod(false,Number(e.target.value)||year);
   get("limit").onchange=figures;
-  get("level").onchange=figures;
+  get("rg").onchange=get("level").onchange=figures;
   get("eng").onchange=()=>{figures();filter()};
   get("review-names").onclick=()=>openGroup("spaces","audit");
   get("allgroups").onclick=()=>{expanded=!expanded;figures()};
@@ -354,7 +437,7 @@ try{
   get("evidence").onchange=get("sort").onchange=filter;
   for(const [key,delta] of [["next",1],["back",-1]])get(key).onclick=()=>{page+=delta;renderRows();get("rang").scrollIntoView()};
   get("lookup").onsubmit=e=>{e.preventDefault();openName(get("term").value)};
-  get("detail").onclose=()=>{req++;query.searchParams.delete("name");sync()};
+  get("detail").onclose=()=>{if(get("detail").open)return;req++;query.searchParams.delete("name");sync()};
   for(const r of Object.values(data.registers)){
     const li=el("li");li.append(link(r.name,r.url)," · "+r.licence);get("registers").append(li);
   }

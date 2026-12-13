@@ -14,10 +14,10 @@ button:not(:disabled):hover{color:white;background:#ffffff0b}
 .tabs button{font-weight:550;font-size:.88rem;color:var(--muted);padding:11px 15px;border-bottom:2px solid transparent}
 .tabs button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
 .toolbar{align-items:end;flex-wrap:wrap}
-#eng[hidden],#eng-note[hidden]{display:none}
+#rg[hidden],#eng[hidden],#eng-note[hidden]{display:none}
 @media(max-width:620px){
   .toolbar .selects{flex-wrap:wrap}
-  .toolbar .selects #eng{flex:1 0 100%}
+  .toolbar .selects #rg,.toolbar .selects #eng{flex:1 0 100%}
 }
 .selects{gap:8px;padding:0 0 9px}
 .selects select{min-height:34px;font-size:.81rem;width:auto}

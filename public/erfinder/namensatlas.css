@@ -1,4 +1,21 @@
 body{font-variant-numeric:tabular-nums}
+#gruppen [hidden]{display:none}
+.rg-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.rg-compare>button{text-align:left;border-top:2px solid var(--line);padding:10px 0 0;font:inherit}
+.rg-compare>button:hover{border-color:var(--gold)}
+.rg-compare strong,.rg-compare small{display:block}
+.rg-compare strong{font:500 clamp(1.05rem,2.1vw,1.66rem)/1.4 var(--serif);margin:4px 0}
+.rg-compare small{color:var(--muted)}
+.rg-compare .current{border-color:var(--gold);color:var(--gold)}
+#rg-shift,.rg-profile{font-size:.92rem}
+.rg-profile p{white-space:pre-line}
+#rg-info details p{max-width:90ch}
+@media(max-width:720px){
+ .rg-compare{grid-template-columns:1fr;gap:8px}
+ .rg-compare>button{display:grid;grid-template-columns:1fr auto;align-items:center;padding-top:5px}
+ .rg-compare small:last-child{grid-column:1/-1}
+ .rg-compare strong{font-size:1rem}
+}
 .atlas-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:46px 0}
 .atlas-intro h1{font-size:clamp(3.8rem,7.3vw,6.8rem)}
 .atlas-intro>div:last-child>p:first-child{margin:0 0 22px;max-width:51ch;font-size:1.1rem}
