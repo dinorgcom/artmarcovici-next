@@ -13,7 +13,12 @@ button:not(:disabled):hover{color:white;background:#ffffff0b}
 .tabs{gap:0;flex-wrap:wrap}
 .tabs button{font-weight:550;font-size:.88rem;color:var(--muted);padding:11px 15px;border-bottom:2px solid transparent}
 .tabs button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
-.toolbar{align-items:end}
+.toolbar{align-items:end;flex-wrap:wrap}
+#eng[hidden],#eng-note[hidden]{display:none}
+@media(max-width:620px){
+  .toolbar .selects{flex-wrap:wrap}
+  .toolbar .selects #eng{flex:1 0 100%}
+}
 .selects{gap:8px;padding:0 0 9px}
 .selects select{min-height:34px;font-size:.81rem;width:auto}
 #observatory{background:var(--cool);border:1px solid var(--edge);display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,25%,340px);color:var(--text);--muted:var(--gray);position:relative}

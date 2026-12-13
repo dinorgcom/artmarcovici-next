@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://biest.com/erfinder/namensatlas">
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/namensatlas.css?v=1">
-  <script type="module" src="/erfinder/namensatlas.js?v=2"></script>
+  <script type="module" src="/erfinder/namensatlas.js?v=3"></script>
 </head>
 <body>
   <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/herkunft?basis=names#verlauf">Herkunft</a><a href="/erfinder/berufsvergleich">Berufe</a><a href="#daten">Daten ↓</a></nav></div></header>
@@ -38,13 +38,19 @@
       </details>
     </section>
     <section id="gruppen">
-      <div class="section-title"><h2>Sprachliche Hinweise</h2><label>Gliederung<select id="level"><option value="spaces">Namensräume</option><option value="worlds">Weltregionen</option></select></label></div>
+      <div class="section-title"><h2>Sprachliche Hinweise</h2><div class="section-title"><label>Sprachregel<select id="eng" aria-label="Zuordnung zum englischen Sprachraum"><option value="weit">Englisch · weit</option><option value="eng">Englisch · eng</option><option value="test">Weit + Thomas (Test)</option></select></label><label>Gliederung<select id="level"><option value="spaces">Namensräume</option><option value="worlds">Weltregionen</option></select></label></div></div>
+      <p class="muted" id="eng-result" aria-live="polite"></p>
+      <details class="checks" id="eng-notes"><summary>Welche Namen wechseln die Gruppe?</summary>
+        <p>Die weite Ansicht zählt 175 zusätzliche Schreibweisen zum englischen Sprachraum. Dazu gehören auch walisische und schottische Formen. Für jede gibt es eine passende Herleitung und einen Platz unter den <a href="https://surnames.fpgenealogy.co.uk/tables/gbr">500 häufigsten Nachnamen in Großbritannien 1881</a>. Die Auswahl umfasst 145 bereits geprüfte Formen und 30 weitere Wörterbuchprüfungen im erweiterten Atlas. Die britische Häufigkeit allein entscheidet die Zuordnung nicht.</p>
+        <p>Thomas ist in Wales und Cornwall häufig. Im Deutschen und Französischen gibt es eigenständige Linien. „Weit + Thomas“ zeigt die Folgen einer probeweisen Zuordnung. In der engen und der weiten Ansicht zählt Thomas zu „Mehrere Namensräume“.</p>
+        <p><button id="review-names" type="button" class="flat">Zusätzliche Namen dieser Auswahl ansehen ↗</button> · <a href="/erfinder/namensatlas/pruefung-1905.csv" download>100 geprüfte Fälle aus 1905 ↓ CSV</a></p>
+      </details>
       <p id="scope" class="muted"></p><div id="groupbars"></div>
       <button id="allgroups" class="flat">Alle Gruppen anzeigen ↓</button>
-      <p class="muted">Die Quellen sind sprachlich ungleich verteilt. Besonders viele japanische Umschriften sind dokumentiert. Eine Namensform belegt weder das Herkunftsland einer Person noch eine Verwandtschaft. <a href="#daten">Was zählt als Hinweis?</a></p>
+      <p class="muted">Die weite Regel erweitert nur den englischen Sprachraum. Für einen Vergleich mit anderen Gruppen lohnt sich ein Blick auf beide Einstellungen. Die Quellen sind sprachlich ungleich verteilt. Eine Namensform belegt weder das Herkunftsland einer Person noch eine Verwandtschaft. <a href="#daten">Was zählt als Hinweis?</a></p>
     </section>
     <section id="rang">
-      <div class="section-title"><h2 id="rank-title">Die häufigsten Namen</h2><a href="/erfinder/namensatlas/top-1000.csv" download>1.000 Gesamtprofile als CSV ↓</a></div>
+      <div class="section-title"><h2 id="rank-title">Die häufigsten Namen</h2><a href="/erfinder/namensatlas/top-1000.csv" download>1.000 Gesamtprofile · enge Einteilung ↓ CSV</a></div>
 <p><a href="/erfinder/zeitreise#profile">225 auffällige Namen im Detail ↗</a> · <a href="/erfinder/zeitreise?blick=names">Rangwechsel seit 1837 in 3D ↗</a></p>
 
       <p id="rank-text" class="muted"></p>
@@ -58,7 +64,7 @@
       <div class="filters">
         <label>In der Rangliste suchen<input type="search" id="filter" placeholder="Teil eines Nachnamens"></label>
         <label>Reihenfolge<select id="sort"><option value="rank">Häufigste zuerst</option><option value="peak">Ein Vollname dominiert</option><option value="support">Wenig gestützte Fälle</option><option value="people">US-Erfinderkennungen</option><option value="factor">US-Faktor · ab 100 Kennungen</option></select></label>
-        <label>Belegart<select id="evidence"><option value="all">Alle Belege</option><option value="single">Ein Namensraum</option><option value="multi">Mehrere Namensräume</option><option value="none">Ohne Sprachhinweis</option></select></label>
+        <label>Zuordnung<select id="evidence"><option value="all">Alle Zuordnungen</option><option value="single">Ein Namensraum</option><option value="moved">Englisch nur bei weiter Zählung</option><option value="multi">Mehrere Namensräume</option><option value="none">Ohne Sprachhinweis</option></select></label>
       </div>
       <div id="rows" aria-live="polite"></div><div class="pager"><button class="flat" id="back">← Zurück</button><span id="position"></span><button class="flat" id="next">Weiter →</button></div>
     </section>
@@ -68,7 +74,7 @@
       <div class="notes">
         <article><h3>Wer zählt wie oft?</h3><p>Ein normalisierter Vollname zählt einmal pro Dokument und Jahr. Derselbe Mensch kann häufig vorkommen. Unterschiedliche Menschen können gleich heißen. Das Jahr bezeichnet je nach Quelle Priorität, Anmeldung, Veröffentlichung oder Erteilung.</p><p>228 Jahre fließen in die Gesamtliste ein. Für die Jahresansicht sind es 189 mit mindestens 100 Dokumenten. Ab 2023 ist der Bestand lückenhaft. 2025 enthält nur 114 Dokumente. Die Quellen decken die Welt unterschiedlich gut ab.</p><a href="/erfinder/bestand">Patentbestände ↗</a></article>
         <article><h3>Was gilt als Nachname?</h3><p>Großschreibung, Unicode und Leerzeichen werden vereinheitlicht. Akzente bleiben bestehen. „Gestützt“ bedeutet eigenes Datenfeld, kuratierter Eintrag oder Aufteilung am Komma. Die übrigen Kandidaten können Lesefehler enthalten. Bei gleicher Häufigkeit entscheidet die Reihenfolge der Schreibweisen nach Unicode. Auf Rang 500.000 stehen vier Nennungen, ebenso bei vielen weiteren Namen.</p><p>Die Gesamtränge bleiben unverändert. Die vertiefte Liste überspringt „AG“ auf Rang 870, weil dort fast nur unsichere Formen stehen, und schließt Rang 1.001 ein.</p></article>
-        <article><h3>Was ist ein Sprachhinweis?</h3><p>Die enge Wörterbuchzuordnung und Einzelbelege haben Vorrang. Zusätzlich zählen explizite Herleitungen aus dem englischen Wiktionary, Sprachangaben aus Wikidata, Namenwörterbücher und Umschriften. Mehrere mögliche Namensräume zählen einmal. Im Regionalvergleich können sie unter eine gemeinsame Region fallen. Die optionale grobe Einteilung der älteren Zeitleiste ist hier ausgeschaltet.</p><p>Eine Sprachsektion ohne Herleitung und reine Registertreffer bleiben ohne Zuordnung. Kein Patentstandort wird zur Herleitung verwendet.</p></article>
+        <article><h3>Was ist ein Sprachhinweis?</h3><p>Die enge Wörterbuchzuordnung und Einzelbelege haben Vorrang. Zusätzlich zählen explizite Herleitungen aus dem englischen Wiktionary, Sprachangaben aus Wikidata, Namenwörterbücher und Umschriften. Mehrere mögliche Namensräume zählen einmal. Im Regionalvergleich können sie unter eine gemeinsame Region fallen. Für die Namensräume und die Rangliste gilt die oben gewählte Sprachregel. Die Weltregionen, der US-Konzentrationsvergleich und die ursprünglichen Datenexporte behalten die enge Einteilung. Die ältere Herkunftsseite arbeitet mit dem kleineren Wörterbuch und 145 Ergänzungen.</p><p>Eine Sprachsektion ohne Herleitung und reine Registertreffer bleiben ohne Zuordnung. Kein Patentstandort wird zur Herleitung verwendet.</p></article>
         <article><h3>Wie lesen sich die Profile?</h3><p>Für US-Erteilungen 1976–2024 zählt jede PatentsView-Kennung einmal unter ihrer häufigsten Schreibweise. Der Anteil der stärksten Kennung zeigt, wie sehr eine einzige Kennung das Ergebnis prägt. Die Verknüpfung kann Personen zusammenlegen oder aufteilen.</p><p>Für Berufsvergleiche werden die Namen zusätzlich auf A–Z vereinheitlicht. Der Faktor teilt den Anteil in einer Stichprobe durch den Anteil an der US-Wohnbevölkerung 2020. Die internationalen Stichproben sind keine repräsentativen Bevölkerungsgruppen. Ein hoher Faktor belegt keine Familientradition.</p><a href="/erfinder/berufsvergleich#methodik">Berufe und Datenquellen ↗</a></article>
       </div>
       <details class="checks"><summary>Quellen, Bearbeitung und Lizenzen</summary>

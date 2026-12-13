@@ -33,16 +33,52 @@ let data,people,years,year,whole,items=[],filtered=[],page=0,expanded=false,toke
 const limit=()=>get("limit").value;
 const slot=()=>data.years[whole?0:year];
 const title=()=>whole?"1617–2025":String(year);
-const nameLabel=g=>data.labels.spaces[g]||"Offen";
+const nameLabel=g=>g==="british"&&rule()!=="eng"?"Weiterer englischer Sprachraum":data.labels.spaces[g]||"Offen";
 const grade=g=>data.labels.stages[g];
 const listName=k=>k==="alle"?"Alle Schreibweisen":(k.startsWith("je")?"Je Jahr · ":"Fest · ")+num(Number(k.replace("je","")));
 const size=25;
 let yearCache=new Map();
+let review,extraRows;
+const rule=()=>get("eng").value;
+const included=k=>!!review.names[k]?.include||(k==="thomas"&&rule()==="test");
+const shifted=(k,g)=>g==="multi"&&rule()!=="eng"&&included(k);
+const chosen=(k,g)=>shifted(k,g)?"british":g;
+function additions(){
+  const [more,thomas]=review.years[whole?0:year][limit()];
+  return {more,thomas,delta:rule()==="eng"?0:more+(rule()==="test"?thomas:0)};
+}
+function counts(tag){
+  const values={...slot()[tag][limit()]};
+  const {delta}=additions();
+  if(tag==="spaces"&&delta){
+    values.british=(values.british||0)+delta;
+    values.multi-=delta;
+    if(!values.multi)delete values.multi;
+  }
+  return values;
+}
+function explainRule(tag){
+  const {more,thomas,delta}=additions(),base=slot().spaces[limit()].british||0;
+  const unit=n=>num(n)+" ("+pct(n,slot().n)+")";
+  const test=rule()==="test"?` · Mit Thomas ${unit(base+more+thomas)}`:"";
+  get("eng-result").textContent=tag==="worlds"?"Die Weltregionen sind unabhängig von der englischen Sprachregel. Die Rangliste unten verwendet die ausgewählte Regel.":`Englischer Sprachraum · Eng ${unit(base)} · Weit ${unit(base+more)}${test}. ${num(delta)} Nennungen wechseln aus „Mehrere Namensräume“.${thomas?" Auf Thomas entfallen "+num(thomas)+" Nennungen.":""}`;
+  get("review-names").disabled=!(more+(rule()==="test"?thomas:0));
+  get("eng-notes").hidden=tag==="worlds";
+}
+async function groupRows(y,wide){
+  const original=file("g"+Math.floor(y/10)+".bin");
+  if(wide&&!extraRows)extraRows=file("englisch.bin").catch(e=>{extraRows=null;throw e});
+  const [a,b]=await Promise.all([original,wide?extraRows:null]);
+  const all=b?[...a[y],...b[y]].sort((i,j)=>i[3]-j[3]):a[y];
+  return all.filter(r=>limit()==="alle"||r[2]<=Number(limit()));
+}
 function sync(){
   query.searchParams.set("jahr",whole?"alle":year);
   query.searchParams.set("liste",limit());
   if(get("level").value==="worlds")query.searchParams.set("region","1");
   else query.searchParams.delete("region");
+  if(rule()==="weit")query.searchParams.delete("einteilung");
+  else query.searchParams.set("einteilung",rule());
   query.hash=location.hash;
   history.replaceState(null,"",query);
 }
@@ -95,7 +131,8 @@ function figures(){
   get("old").textContent=`Das bisherige Wörterbuch deckt ${pct(v.m,v.n)} ab, der erweiterte Abgleich über alle Schreibweisen ${pct(v.sums.alle[3],v.n)}. Davon beruhen ${num(v.sums.alle[7])} Nennungen allein auf Sprachgebrauch, Entsprechungen oder Umschriften. Die größere Reichweite bringt zusätzliche Unsicherheit mit sich.`;
   get("older").href="/erfinder/herkunft?basis=names&jahr="+year+"&fenster=1#audit-info";
   const tag=get("level").value;
-  const entries=Object.entries(v[tag][limit()]||{}).sort((a,b)=>b[1]-a[1]);
+  explainRule(tag);
+  const entries=Object.entries(counts(tag)).sort((a,b)=>b[1]-a[1]);
   get("scope").textContent=`${title()} · ${listName(limit())} · Anteil an allen ${num(v.n)} Nennungen. ${num(entries.find(([g])=>g==="multi")?.[1]||0)} sind mehrdeutig. ${num(c-l)} in der Liste haben keinen Sprachhinweis.`;
   get("groupbars").replaceChildren(...entries.slice(0,expanded?entries.length:7).map(([k,n])=>{
     const row=el("button",undefined,"group");
@@ -105,7 +142,7 @@ function figures(){
     fill.style.width=(100*n/entries[0][1])+"%";
     if(k==="multi")fill.style.backgroundColor="#9b9589";
     rail.append(fill);
-    row.append(el("span",(data.labels[tag][k]||k)+" ↗"),rail,el("span",num(n)),el("strong",pct(n,v.n)));
+    row.append(el("span",(tag==="spaces"?nameLabel(k):data.labels[tag][k]||k)+" ↗"),rail,el("span",num(n)),el("strong",pct(n,v.n)));
     return row;
   }));
   get("allgroups").hidden=entries.length<=7;
@@ -116,18 +153,19 @@ function figures(){
 async function openGroup(tag,k){
   const y=whole?0:year,id=++req;
   const dialog=get("detail"),body=get("body");
-  get("name-title").textContent=data.labels[tag][k];
+  const audit=k==="audit";
+  get("name-title").textContent=audit?"Zusätzliche englische Schreibweisen":tag==="spaces"?nameLabel(k):data.labels[tag][k];
   body.textContent="Nachnamen werden geladen …";
   dialog.showModal();
   dialog.scrollTop=0;
   try{
-    const rows=(await file("g"+Math.floor(y/10)+".bin"))[y];
+    const rows=await groupRows(y,tag==="spaces"&&(audit||rule()!=="eng"));
     if(id!==req)return;
-    const matches=rows.filter(r=>r[tag==="spaces"?4:5]===k&&(limit()==="alle"||r[2]<=Number(limit()))).slice(0,100);
-    const total=slot()[tag][limit()][k];
+    const matches=audit?rows.filter(r=>r[4]==="multi"&&included(r[0])):rows.filter(r=>(tag==="spaces"?chosen(r[0],r[4]):r[5])===k).slice(0,100);
+    const total=audit?additions().more+(rule()==="test"?additions().thomas:0):counts(tag)[k];
     const count=matches.reduce((s,r)=>s+r[1],0);
     body.replaceChildren(el("p",title()+" · "+listName(limit())+" · "+num(total)+" Nennungen","eyebrow"),
-      el("p",`Die ${matches.length} häufigsten Schreibweisen decken ${pct(count,total)} der Gruppe ab. Rechts steht der Anteil innerhalb der Gruppe.`));
+      el("p",audit?`${matches.length} Schreibweisen in der Auswahl. Ein Klick öffnet die Begründung und die Belege.${rule()==="eng"?" In der engen Ansicht bleiben diese Namen mehrdeutig.":""}`:`Die ${matches.length} häufigsten Schreibweisen decken ${pct(count,total)} der Gruppe ab. Rechts steht der Anteil innerhalb der Gruppe.`));
     const list=el("div",undefined,"group-detail");
     for(const [i,[k,n,r,yr]] of matches.entries()){
       const available=r<=500000||yr<=1000;
@@ -150,7 +188,7 @@ function renderRows(){
   for(const r of filtered.slice(start,start+size)){
     const b=el("button",undefined,"result");b.type="button";b.setAttribute("aria-haspopup","dialog");
     const label=el("span",cap(r.name));
-    label.append(el("small",r.stage==="flag"?"Prüffall":nameLabel(r.g)));
+    label.append(el("small",r.stage==="flag"?"Prüffall":nameLabel(chosen(r.name,r.g))));
     const parts=[num(r.rank),label,num(r.n),whole?num(r.us):num(r.r),pct(r.peak,r.n),whole?(r.factor!==null?dec.format(r.factor)+"×":"–"):pct(r.s,r.n)];
     parts.forEach((v,i)=>{
       const cell=typeof v==="string"?el("span",v):v;
@@ -168,7 +206,11 @@ function renderRows(){
 function filter(){
   page=0;
   const term=key(get("filter").value),sort=get("sort").value,ev=get("evidence").value;
-  filtered=items.filter(r=>r.name.includes(term)&&(ev==="all"||ev==="none"&&!r.g||ev==="multi"&&r.g==="multi"||ev==="single"&&r.g&&r.g!=="multi")&&(sort!=="factor"||r.factor!==null&&r.normal>=100));
+  filtered=items.filter(r=>{
+    const g=chosen(r.name,r.g);
+    const matches=ev==="all"||ev==="none"&&!g||ev==="multi"&&g==="multi"||ev==="single"&&g&&g!=="multi"||ev==="moved"&&r.g==="multi"&&included(r.name);
+    return r.name.includes(term)&&matches&&(sort!=="factor"||r.factor!==null&&r.normal>=100);
+  });
   const score=r=>({rank:-r.rank,peak:r.peak/r.n,support:1-r.s/r.n,people:r.us,factor:r.factor})[sort];
   filtered.sort((a,b)=>score(b)-score(a)||a.rank-b.rank);
   renderRows();
@@ -232,7 +274,16 @@ function profile(k,row){
   for(let i=0;i<sequence.length;i+=2){t+=sequence[i];values.set(t,sequence[i+1])}
   const [best,amount]=[...values].sort((a,b)=>b[1]-a[1])[0];
   body.replaceChildren(el("p","Gesamtrang "+num(rank)+" · "+num(n)+" Nennungen · "+num(values.size)+" Jahre","eyebrow"));
-  body.append(el("h3",nameLabel(g)),el("p",grade(stage)+(region?" · "+data.labels.worlds[region]:"")+". Die Zuordnung gilt für die Schreibweise."));
+  body.append(el("h3",nameLabel(chosen(k,g))),el("p",grade(stage)+(region?" · Weltregion der engen Ansicht · "+data.labels.worlds[region]:"")+". Die Zuordnung gilt für die Schreibweise."));
+  const note=review.names[k];
+  if(note&&g==="multi"){
+    const why=note.include?"Eng gefasst bleibt der Name mehrdeutig. Die weite Ansicht zählt ihn zum englischen Sprachraum.":k==="thomas"?"Nur die Testansicht zählt Thomas zum englischen Sprachraum.":"Diese Schreibweise bleibt auch in der weiten Ansicht mehrdeutig.";
+    body.append(el("p",note.note+" "+why));
+    const links=el("p");
+    links.append(link("Dictionary of American Family Names ↗","https://en.geneanet.org/surnames/"+encodeURIComponent(k.toUpperCase())));
+    if(note.rank)links.append(" · ",link("Großbritannien 1881 · Rang "+note.rank+" ↗","https://surnames.fpgenealogy.co.uk/name/"+encodeURIComponent(k)));
+    body.append(links);
+  }
   const chart=el("div",undefined,"smallchart");
   body.append(chart);
   plot(chart,[["#ddbc7c",y=>values.get(y)||0]],Math.max(1,...years.map(y=>values.get(y)||0)),whole?0:year);
@@ -282,7 +333,8 @@ async function openName(input){
   }catch(e){get("body").textContent="Profil konnte nicht geladen werden. Bitte erneut versuchen.";console.error(e)}
 }
 try{
-  [data,people]=await Promise.all([file("uebersicht.json"),file("profile.json")]);
+  [data,people,review]=await Promise.all([file("uebersicht.json"),file("profile.json"),file("englisch.json")]);
+  if(["test","eng"].includes(query.searchParams.get("einteilung")))get("eng").value=query.searchParams.get("einteilung");
   years=Object.keys(data.years).map(Number).filter(y=>y&&data.years[y].d>=100);
   const from=query.searchParams.get("jahr"),k=query.searchParams.get("liste");
   if(["1000","50000","500000","alle"].includes(k))get("limit").value=k;
@@ -295,6 +347,8 @@ try{
   get("year").onchange=e=>setPeriod(false,Number(e.target.value)||year);
   get("limit").onchange=figures;
   get("level").onchange=figures;
+  get("eng").onchange=()=>{figures();filter()};
+  get("review-names").onclick=()=>openGroup("spaces","audit");
   get("allgroups").onclick=()=>{expanded=!expanded;figures()};
   get("filter").oninput=filter;
   get("evidence").onchange=get("sort").onchange=filter;

@@ -9,6 +9,7 @@ const cap=s=>s[0].toUpperCase()+s.slice(1).toLowerCase()
 const modes=['spaces','worlds','names','us']
 const params=new URLSearchParams(location.search)
 let mode=modes.includes(params.get('blick'))?params.get('blick'):'spaces'
+let english
 let pin=null,solo=false,at,view,timer,d,flat=false
 const colors=['#efba69','#65d8c6','#83aeff','#fd8976','#cf9deb','#b3d97b','#eb94c5','#cbab82','#79cbf6','#bad0c3']
 const fixed={british:0,german:1,japanese:2,chinese:3,eu:0,asia:1,africa:2,smith:0,suzuki:1,lee:2,kim:3,wang:4,chen:5,zhang:6,li:7}
@@ -30,16 +31,21 @@ function series(){
   const length=+$('smooth').value
   const dates=Array.from({length:end-start+1},(_,i)=>start+i)
   const raw=us?Object.fromEntries(Object.entries(d.profiles).map(([k,p])=>[k,p.activeYears])):d[mode]
+  const wide=mode==='spaces'&&$('eng').value!=='eng'
+  const extra=wide?raw.british.map((n,i)=>{
+    const [more,thomas]=english.years[first+i].alle
+    return more+($('eng').value==='test'?thomas:0)
+  }):[]
   const de=new Intl.Collator('de')
   const keys=Object.keys(raw).sort(de.compare)
-  const label=k=>group?d.labels[k]:cap(k)
+  const label=k=>wide&&k==='british'?'Englisch (weit)':group?d.labels[k]:cap(k)
   const decimalPlaces=group?1:2
   const pct=n=>n>0&&n<.005?'&lt;0,01 %':decimal(n,n>0&&n<.1?2:decimalPlaces)+' %'
   const roll=arr=>arr.map((n,i)=>total(arr.slice(Math.max(0,i-length+1),i+1)))
   const all=roll(us?d.us.map(r=>r.active):d.n)
   const share={},series={},rank=[],leaders=[],runs=[],lead={},longest={},latest={},counts={}
   for(const k of keys){
-    counts[k]=roll(raw[k])
+    counts[k]=roll(wide&&k==='british'?raw[k].map((n,i)=>n+extra[i]):raw[k])
     share[k]=counts[k].map((n,i)=>n*100/all[i])
     series[k]=share[k].slice(start-first)
     lead[k]=0
@@ -82,11 +88,11 @@ function series(){
   const max=Math.max(...lanes.map(k=>Math.max(...series[k])))
   const step=max<.1?.01:max<1?.1:group?2:.1
   const limit=+(Math.max(1,Math.ceil(max/step))*step).toFixed(3)
-  return {us,group,first,start,end,length,dates,label,color,decimalPlaces,pct,all,series,rank,leaders,runs,lead,longest,winning,lanes,limit,share,counts,latest}
+  return {us,group,first,start,end,length,dates,label,color,decimalPlaces,pct,all,series,rank,leaders,runs,lead,longest,winning,lanes,limit,share,counts,latest,added:roll(extra)}
 }
 function slug(){
   const url=new URL(location.href)
-  for(const [k,v] of Object.entries({blick:mode,zeit:$('range').value,fenster:$('smooth').value,jahr:view.dates[at],spur:pin,solo:solo&&pin?1:null})){
+  for(const [k,v] of Object.entries({blick:mode,einteilung:$('eng').value==='weit'?null:$('eng').value,zeit:$('range').value,fenster:$('smooth').value,jahr:view.dates[at],spur:pin,solo:solo&&pin?1:null})){
     if(v==null)url.searchParams.delete(k)
     else url.searchParams.set(k,v)
   }
@@ -99,6 +105,7 @@ function render(year){
   at=Math.min(end,Math.max(start,year||end))-start
   for(const el of document.querySelectorAll('[data-mode]'))el.setAttribute('aria-pressed',String(mode===el.dataset.mode))
   $('range').options[1].disabled=us
+  $('eng').hidden=$('eng-note').hidden=mode!=='spaces'
   $('span').textContent=(us?'US-Erteilungen':'Patentbestand')+' · '+start+'–'+end
   $('axis').textContent='Höhe · 0–'+num(limit)+' % '+(us?'der aktiven Kennungen':'aller Nennungen')
   $('slider').min=start;$('slider').max=end
@@ -158,9 +165,14 @@ function select(i){
   const rankTitle=us?'Aktive Kennungen · 225 Namen':group?'Sprachliche Hinweise':'Schreibweisen im Bestand'
   $('ranking').innerHTML=`<h3>${years}</h3><p>${rankTitle}<br><b style="color:${color(leader)}">${label(leader)}</b> · ${record} in Folge auf Platz 1</p><div class="r-row r-head"><span>Rang</span><span>Anteil</span><span>${then>=0?'Δ zu '+(y-20):'Δ 20 J.'}</span></div>${rows}<p>${then>=0?'Δ in Prozentpunkten.':'Noch keine 20 Vergleichsjahre.'} Zeile anklicken, um die Reihe im Diagramm zu fixieren.</p>`
   const n=all[j]
-  const extra=group?` ${pct(total(Object.values(v.counts).map(a=>a[j]))*100/n)} davon haben einen Hinweis auf genau ${mode==='spaces'?'einen Namensraum':'eine Region'}. Mehrdeutiges und Fehlendes bleibt im Nenner. Die Gruppen bezeichnen Namensformen, keine Herkunftsländer von Personen.`:' Die historischen Dokumente können dieselbe Person mehrmals enthalten.'
+  const extra=group?` ${pct(total(Object.values(v.counts).map(a=>a[j]))*100/n)} davon sind nach der gewählten Regel ${mode==='spaces'?'einem Namensraum':'einer Region'} zugeordnet. Offene Fälle bleiben im Nenner. Die Gruppen bezeichnen Namensformen, keine Herkunftsländer von Personen.`:' Die historischen Dokumente können dieselbe Person mehrmals enthalten.'
   $('coverage').textContent=us?`${years} · ${num(n)} ${y===from?'aktive Erfinderkennungen':'Kennungen über die Jahre summiert'}. Pro US-Erteilungsjahr zählt jede aktive Kennung einmal. Die Rangliste vergleicht 225 Namen, der Anteil bezieht sich auf alle aktiven Kennungen.`:
     `${years} · ${num(n)} Nennungen in ${num(total(d.docs.slice(from-first,j+1)))} Dokumenten.`+extra+' Der Quellenmix ändert sich. Ab 2023 wird der Bestand deutlich dünner.'
+  if(mode==='spaces'){
+    const rule=$('eng').value
+    $('eng-link').textContent=(rule==='eng'?'Enge Zuordnung':(rule==='test'?'Weit mit Thomas als Test':'Weite Zuordnung')+' · '+num(v.added[j])+' zusätzliche englische Nennungen')+' · Namensliste für '+y+' im Atlas ↗'
+    $('eng-link').href=`/erfinder/namensatlas?jahr=${y}&einteilung=${rule}#gruppen`
+  }
   chart.select(at)
   if(!timer)slug()
 }
@@ -176,13 +188,13 @@ function switchMode(next,k=null,isolate=false){
 }
 function init(){
   const choice=(el,key)=>{if([...$(el).options].some(o=>o.value===params.get(key)))$(el).value=params.get(key)}
-  choice('smooth','fenster');choice('range','zeit')
+  choice('eng','einteilung');choice('smooth','fenster');choice('range','zeit')
   if(mode==='us'&&$('range').value==='1976')$('range').value='all'
   if(Object.hasOwn(mode==='us'?d.profiles:d[mode],params.get('spur')))pin=params.get('spur')
   solo=!!pin&&params.get('solo')==='1'
   render(Number(params.get('jahr')))
   for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>switchMode(button.dataset.mode)
-  for(const id of ['smooth','range'])$(id).onchange=()=>render(view.dates[at])
+  for(const id of ['smooth','range','eng'])$(id).onchange=()=>render(view.dates[at])
   $('flat').onclick=()=>chart.toggle()
   $('reset').onclick=()=>chart.reset()
   $('full').onclick=()=>{
@@ -225,10 +237,11 @@ function init(){
   })
   if(location.hash&&$(location.hash.slice(1)))$(location.hash.slice(1)).scrollIntoView({behavior:'instant'})
 }
-fetch('/erfinder/zeitreise/daten.json?v=1').then(r=>{
+Promise.all(['/erfinder/zeitreise/daten.json?v=1','/erfinder/namensatlas/englisch.json?v=1'].map(async url=>{
+  const r=await fetch(url)
   if(!r.ok)throw Error('HTTP '+r.status)
   return r.json()
-}).then(data=>{d=data;init()}).catch(e=>{
+})).then(([data,review])=>{d=data;english=review;init()}).catch(e=>{
   $('lead').textContent='Die Zeitreihe konnte nicht geladen werden. Bitte lade die Seite erneut.'
   console.error(e)
 })
