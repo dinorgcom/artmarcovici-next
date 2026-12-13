@@ -93,7 +93,7 @@ function model(parent,w,h,data,flat,angle,tilt){
     for(let i=0;i<=4;i++){
       const v=i/4,[x,b]=P(0,v,0)
       base.fillStyle='#b3c2ca'
-      base.fillText(+(limit*v).toFixed(4)+'%',x-6,b,38)
+      base.fillText(data.formatTick?data.formatTick(limit*v):+(limit*v).toFixed(4)+'%',x-6,b,38)
       path(base,[[x,b],P(1,v,0)],'#bdd1df33',1)
     }
   }else{

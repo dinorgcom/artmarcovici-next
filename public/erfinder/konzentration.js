@@ -1,4 +1,4 @@
-import {createChart} from './zeitreise/relief.js?v=1'
+import {createChart} from './zeitreise/relief.js?v=2'
 
 const $=id=>document.getElementById(id)
 const num=(n,d=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})
@@ -84,38 +84,44 @@ function geography(){
   const color=k=>colors[keys.indexOf(k)]
   for(const k of keys)series[k]=dates.map(y=>{
     const row=d.f[u+y][k]
-    return z===0?row[0]*100/d.f[u+y].all[0]:row[z]
+    return z===-1?row[0]:z===0?row[0]*100/d.f[u+y].all[0]:row[z]
   })
-  const limit=Math.ceil(Math.max(...Object.values(series).flat())/5)*5
+  const absolute=z===1||z===-1
+  const peak=Math.max(...Object.values(series).flat())
+  const step=absolute?Math.pow(10,Math.floor(Math.log10(peak))-1)*5:5
+  const limit=Math.ceil(peak/step)*step
+  const formatTick=absolute?v=>v>=1000000?num(v/1e6,2)+' M':v>=1000?num(v/1000,1)+' T':num(v):null
   const lanes=keys.slice().sort((a,b)=>Math.max(...series[b])-Math.max(...series[a]))
-  regional={lanes,keys,dates,series,limit,color,label:rankName,z,u}
+  regional={lanes,keys,dates,series,limit,color,label:rankName,z,u,absolute,formatTick}
   const index=$('geoslider')
   index.min=dates[0];index.max=dates.at(-1)
   if(+index.value<dates[0])index.value=dates[0]
-  say('scale','0–'+limit+' % · '+(u==='t'?'10 Jahre bis zum Endjahr':'Einzeljahr'))
+  say('scale','0–'+num(limit)+(absolute?(z===1?' Patentanteile':' Kennungen'):' %')+' · '+(u==='t'?'10 Jahre bis zum Endjahr':'Einzeljahr'))
   scene.show(regional,dates.indexOf(+index.value))
   selectTime()
 }
 function selectTime(){
   const y=+$('geoslider').value
-  const {keys,dates,series,z,u,color}=regional
+  const {keys,dates,series,z,u,color,absolute,limit}=regional
   const i=dates.indexOf(y)
   scene.select(i)
   const data=d.f[u+y],base=data.all
   say('geoyear',u==='t'?(y-9)+'–'+y:y)
   say('geonow',y)
-  const message={0:'Verteilung der aktiven Kennungen',2:'Anteil an allen Patentanteilen',3:'Zusammensetzung des obersten Prozents',5:'Anteil des obersten Prozents in der Gruppe',7:'Anteil der oberen 10 % in der Gruppe'}
-  say('geolabel',message[z]+' · Δ zu '+dates[0]+' in Prozentpunkten')
+  const message={'-1':'Aktive Kennungen',1:'Summe der Patentanteile',0:'Verteilung der aktiven Kennungen',2:'Anteil an allen Patentanteilen',3:'Zusammensetzung des obersten Prozents',5:'Anteil des obersten Prozents in der Gruppe',7:'Anteil der oberen 10 % in der Gruppe'}
+  say('geolabel',message[z]+' · Δ zu '+(u==='t'?(dates[0]-9)+'–':'')+dates[0]+(absolute?'':' in Prozentpunkten'))
   set('georank',keys.slice().sort((a,b)=>series[b][i]-series[a][i]).map(k=>{
     const v=series[k][i]
-    return `<button class="area-row" data-compare="${k}" ${attrs(color(k),v)} title="Konzentration dieser Gruppe ansehen"><span>${rankName(k)}</span><b>${pct(v,2)} <small>${signed(v-series[k][0])}</small></b><i></i></button>`
+    const value=absolute?num(v):pct(v,2)
+    const delta=absolute?signed(Math.round(v)-Math.round(series[k][0]),0):signed(v-series[k][0])
+    return `<button class="area-row" data-compare="${k}" ${attrs(color(k),absolute?v*100/limit:v)} title="Konzentration dieser Gruppe ansehen"><span>${rankName(k)}</span><b>${value} <small>${delta}</small></b><i></i></button>`
   }).join(''))
   const desc=z===3?`Das oberste Prozent umfasst ${num(Math.ceil(base[0]/100))} Kennungen im gesamten Bestand. Die Prozentwerte zeigen, wie sich diese Spitze auf Namensgruppen verteilt.`:z>3?`Jede Reihe hat ihre eigene Rangliste. Die angezeigten Werte beziehen sich auf die Patentanteile innerhalb der jeweiligen Gruppe. Für jede sichtbare Reihe sind mindestens 100 Kennungen erforderlich.`:`Im Fenster sind ${num(base[0])} Erfinderkennungen auf ${num(base[1])} Dokumenten erfasst. Eine Kennung zählt pro Fenster einmal, auch wenn sie in mehreren Jahren aktiv war.`
   const [left,right]=keys.includes('asia')?['asia','eu']:['chinese','japanese']
   const first=dates.findIndex((_,j)=>series[left][j]>series[right][j])
   const shift=first<0?`${rankName(left)} liegt im gesamten Verlauf unter oder gleichauf mit ${rankName(right)}.`:
     `${rankName(left)} liegt ${first===0?'bereits zu Beginn':'erstmals '+(u==='t'?'im Fenster '+(dates[first]-9)+'–':'im Jahr ')+dates[first]} vor ${rankName(right)}.`
-  say('geo-desc',shift+' '+desc)
+  say('geo-desc',shift+' '+desc+(z===1?' Jedes Patent zählt insgesamt eins und wird zu gleichen Teilen auf das Team verteilt. Die Summen sind gerundet.':''))
   say('balance',`Von allen Patentanteilen sind ${pct(data.open[2])} ohne regionalen Hinweis und ${pct(data.multi[2])} mehrdeutig. Bei den Namensräumen siehst du eine Auswahl. Klicke auf eine Gruppe, um ihre Konzentration zu prüfen.`)
   say('sensitivity',`Ohne die nur durch Sprach- oder Umschrifthinweise der Stufe „lex“ gestützten Einträge verbleiben in diesem Zeitfenster ${pct(data.eu.at(-1))} europäische und ${pct(data.asia.at(-1))} asiatische Namensformen bezogen auf alle Patentanteile. Die Zuordnungsabdeckung unterscheidet sich nach Sprache.`)
   if(!timer)url()
@@ -206,7 +212,7 @@ function init(){
     s.innerHTML=fractions.map((f,i)=>asOption(i,top(i))).join('')
     s.value='1'
   }
-  for(const el of document.querySelectorAll('select,input[type="range"]')){
+  for(const el of document.querySelectorAll('section:not(#forschung) select,input[type="range"]')){
     const v=params.get(el.id)
     if(v!==null&&(el.type==='range'||[...el.options].some(o=>o.value===v)))el.value=v
   }

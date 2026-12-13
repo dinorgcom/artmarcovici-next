@@ -8,14 +8,16 @@
   <link rel="canonical" href="https://biest.com/erfinder/konzentration">
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/konzentration.css?v=1">
-  <script type="module" src="/erfinder/konzentration.js?v=1"></script>
+  <link rel="stylesheet" href="/erfinder/konzentration/forschung.css?v=1">
+  <script type="module" src="/erfinder/konzentration.js?v=2"></script>
+  <script type="module" src="/erfinder/konzentration/forschung.js?v=1"></script>
 </head>
 <body>
   <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/zeitreise">3D-Zeitreise</a><a href="/erfinder/namensatlas">Namensatlas</a><a href="#daten">Daten ↓</a></nav></div></header>
   <main class="wrap">
     <div class="hero"><div><p class="eyebrow">US-Erteilungen · 1976–2024</p><h1>Wer trägt die Hälfte?</h1></div>
     <p>Auf <b>7,01 % der Erfinderkennungen</b> entfällt die Hälfte der Patentanteile. Das sind 291.406 von 4,15 Millionen Kennungen. Jedes Patent wird zu gleichen Teilen auf sein Team verteilt.</p></div>
-    <div class="jump"><a href="#verteilung">01 · Konzentration</a><a href="#regionen">02 · Namensräume</a><a href="#resonanz">03 · Zitate</a><a href="#wechsel">04 · Wechsel an der Spitze</a><a href="#jahrgaenge">05 · 225 Namen</a><a href="#familien">06 · Generationen</a></div>
+    <div class="jump"><a href="#verteilung">01 · Konzentration</a><a href="#regionen">02 · Namensräume</a><a href="#forschung">02b · Forschung in Zahlen</a><a href="#resonanz">03 · Zitate</a><a href="#wechsel">04 · Wechsel an der Spitze</a><a href="#jahrgaenge">05 · 225 Namen</a><a href="#familien">06 · Generationen</a></div>
     <p id="error" role="status">Die Auswertung wird geladen …</p>
     <section id="verteilung">
       <div class="flex">
@@ -43,11 +45,11 @@
     </section>
     <section id="regionen">
       <p class="eyebrow">02 · Geografischer Wandel der Namensformen</p>
-      <div class="flex"><h2>Wie verschieben sich die Anteile?</h2><a href="/erfinder/zeitreise">Historischer Vergleich ab 1837 ↗</a></div>
+      <div class="flex"><h2>Wie verändern sich Zahl und Anteil?</h2><a href="/erfinder/zeitreise">Historischer Vergleich ab 1837 ↗</a></div>
       <p class="copy">Wir vergleichen sprachliche Hinweise in Nachnamen. Sie lassen offen, wo einzelne Menschen oder ihre Vorfahren geboren wurden. Adressdaten spielen hier keine Rolle.</p>
       <div class="tools second">
         <label>Ansicht<select id="level"><option value="broad">Regionen</option><option value="narrow">Namensräume</option></select></label>
-        <label>Messgröße<select id="variable"><option value="2">Anteil an allen Patenten</option><option value="3">Anteil an der gesamten Top-1-%-Gruppe</option><option value="0">Anteil an aktiven Kennungen</option><option value="5">Top 1 % innerhalb jeder Gruppe</option><option value="7">Top 10 % innerhalb jeder Gruppe</option></select></label>
+        <label>Messgröße<select id="variable"><option value="2">Anteil an allen Patenten</option><option value="1">Patentanteile absolut</option><option value="-1">Aktive Kennungen absolut</option><option value="3">Anteil an der gesamten Top-1-%-Gruppe</option><option value="0">Anteil an aktiven Kennungen</option><option value="5">Top 1 % innerhalb jeder Gruppe</option><option value="7">Top 10 % innerhalb jeder Gruppe</option></select></label>
         <label>Zeitraum<select id="resolution"><option value="t">10 Jahre gleitend</option><option value="y">Einzeljahr</option></select></label>
         <label id="langbox" hidden>Zusätzliche Reihe<select id="language"></select></label>
       </div>
@@ -66,6 +68,38 @@
         <p id="sensitivity"></p><p>Die Grafik verwendet immer die anteilige Zählung aller Patentarten. Bei Gleichstand an der Schwelle zum obersten Prozent werden die restlichen Plätze anteilig vergeben. Fehlende Hinweise und Veränderungen der Schreibweise, der Patentpraxis und der erfassten Personen können Trends verschieben.</p>
       </details>
     </section>
+<section id="forschung">
+      <p class="eyebrow">02b · Wissenschaft nach Forschungsstandort</p>
+      <div class="flex"><h2>Weniger Anteil, weniger Forschung?</h2><a href="/erfinder/konzentration/forschung.csv" download>Jahresdaten ↓ CSV</a></div>
+      <p class="copy">Von 2002 bis 2024 verdoppelte sich die Zahl der Publikationen mit deutscher Beteiligung annähernd. Für das Vereinigte Königreich war die Entwicklung ähnlich. Weltweit verdreifachte sich die Zahl. Die Zuordnung beruht auf den Forschungseinrichtungen und lässt die familiäre Herkunft offen.</p>
+      <div class="tools second">
+        <label>Messgröße<select id="rdMetric">
+          <option value="whole">Publikationen mit Beteiligung</option>
+          <option value="weighted">Publikationen anteilig</option>
+          <option value="international">Mit internationaler Zusammenarbeit</option>
+          <option value="domestic">Nur inländische Einrichtungen</option>
+          <option value="spending">Reale Forschungsausgaben</option>
+        </select></label>
+        <label>Von<select id="rdFrom"></select></label>
+        <label>Bis<select id="rdTo"></select></label>
+        <div id="rdPresets" class="actions"><button type="button" data-start="all">Gesamtzeit</button><button type="button" data-start="2019">Seit 2019</button><button type="button" data-start="2021">Seit 2021</button></div>
+      </div>
+      <div class="night rd">
+        <div class="flex"><h3 id="rdHeading">Publikationen pro Jahr</h3><span class="kicker" id="rdScale"></span></div>
+        <div id="rdTable" aria-live="polite">Die Jahresdaten werden geladen …</div>
+        <p id="rdRead" class="small"></p>
+        <p class="standfirst" id="rdInsight"></p>
+      </div>
+      <p id="rdNote" class="copy"></p>
+      <details><summary>Quellen, Zählweise und Grenzen</summary>
+        <p>Die <a href="https://ncses.nsf.gov/pubs/nsbsep20261/table/S17">NSF-Tabelle S17</a> erfasst wissenschaftliche und technische Publikationen in Scopus für 2002–2024. Eine Veröffentlichung mit Forschenden aus zwei Ländern zählt in beiden Ländern je einmal und weltweit einmal. Der Weltanteil gibt an, an wie viel Prozent der weltweit erfassten Arbeiten das Land beteiligt war. Bei den beiden Teilmengen bezieht sich der Nenner jeweils auf die entsprechende weltweite Teilmenge. Manche Arbeiten lassen sich keiner der beiden Teilmengen zuordnen.</p>
+        <p>In der <a href="https://ncses.nsf.gov/pubs/nsbsep20261/figure/5">anteiligen NSF-Zählung</a> wird eine Arbeit nach der Zahl der Autorinnen und Autoren an den jeweiligen Einrichtungen auf die Länder verteilt. Die Quelle weist Südkorea hier nicht separat aus. Die Weltzahl bleibt gleich. Der <a href="https://ncses.nsf.gov/pubs/nsbsep20261/figure/29">Abgleich ab 2014</a> ergibt dieselben Werte. Die Datenbankabdeckung verändert sich im Zeitverlauf. Publikationszahlen allein messen weder die Qualität noch die Wirkung der Forschung.</p>
+        <p>Die <a href="https://www.oecd.org/en/data/datasets/main-science-and-technology-indicators.html">OECD-Reihe MSTI</a> umfasst die inländischen Bruttoausgaben für Forschung und Entwicklung aller Sektoren in Milliarden kaufkraftbereinigten US-Dollar zu Preisen von 2020. Der letzte gemeinsame Jahrgang ist 2023. Die CSV enthält zusätzlich die verfügbaren Werte von 2024. Die OECD kennzeichnet Brüche (B), abweichende Definitionen (D), Schätzungen (E) und vorläufige Werte (P). Leere Felder bedeuten fehlende Angaben. Änderungen beruhen auf ungerundeten Werten.</p>
+        <p>Die Vergleichsgruppe umfasst das gesamte Vereinigte Königreich einschließlich Englands. Die Daten zu Forschungsstandorten sind unabhängig von der Namenszuordnung bei den US-Patenten.</p>
+      </details>
+      <p class="small"><a href="?level=narrow&amp;variable=1&amp;resolution=y&amp;language=korean#regionen">Zum 3D-Vergleich der absoluten Patentanteile nach Namensraum ↑</a></p>
+    </section>
+
     <section id="resonanz">
       <p class="eyebrow">03 · Technische US-Patente · 1976–2019</p>
       <h2>Wessen Patente werden später zitiert?</h2>
