@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wer lag wann vorn? 3D-Zeitreise der Erfindernamen · BIEST.COM</title>
+  <meta name="description" content="Verfolge die häufigsten Nachnamen und Namensräume in historischen Patentdaten ab 1837. Prüfe 225 Namen anhand von Erfinderkennungen, Forschung und US-Zensus.">
+  <link rel="canonical" href="https://biest.com/erfinder/zeitreise">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/zeitreise.css?v=1">
+  <script type="module" src="/erfinder/zeitreise.js?v=1"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/namensatlas">Namensatlas</a><a href="#profile">225 Namen</a><a href="#linien">Familien</a><a href="#methode">Methode</a></nav></div></header>
+  <main class="wrap">
+    <section id="zeit" aria-labelledby="heading">
+      <div class="opening"><div><p class="eyebrow" id="span">Erfindernamen · 1837–2022</p><h1 id="heading">Wer lag wann vorn?</h1></div>
+        <p id="lead">Die Patentdaten werden geladen …</p></div>
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Was vergleichen?">
+          <button data-mode="spaces" aria-pressed="true">Namensräume</button><button data-mode="worlds">Regionen</button><button data-mode="names">Nachnamen</button><button data-mode="us">225 Namen · US</button>
+        </div>
+        <div class="selects"><select id="range" aria-label="Gezeigter Zeitraum"><option value="all">Gesamte Zeit</option><option value="1976">Ab 1976</option><option value="30">Letzte 30 Jahre</option></select>
+          <select id="smooth" aria-label="Jahresfenster"><option value="1">Einzeljahr</option><option value="5" selected>5 Jahre gleitend</option><option value="10">10 Jahre gleitend</option></select></div>
+      </div>
+      <div id="observatory">
+        <div class="stage">
+          <div class="tools"><span id="axis"></span><div><select id="focus-key" aria-label="Reihe für das Diagramm auswählen"><option value="">Reihen wählen</option></select><button id="flat" aria-pressed="false">2D</button><button id="reset" title="Kamera zurücksetzen" aria-label="Kamera zurücksetzen">↺</button><button id="full" title="Ansicht vergrößern" aria-label="Ansicht vergrößern" aria-pressed="false">⛶</button></div></div>
+          <div id="plot" tabindex="0" role="group" aria-label="Zeitdiagramm. Mit den Pfeiltasten Jahr ändern, mit Umschalt und Pfeiltasten drehen.">
+            <canvas id="ground"></canvas><canvas id="relief"></canvas><canvas id="ink"></canvas>
+          </div>
+          <div class="caption"><span id="hint"></span><div><button id="solo" hidden>Einzeln zeigen</button><button id="unpin" hidden></button></div></div>
+        </div>
+        <aside id="ranking" aria-label="Rangliste zum gewählten Jahr"></aside>
+        <div class="playback">
+          <div class="transport"><button id="play" aria-label="Abspielen" title="Abspielen">▶</button><button id="prev" aria-label="Ein Jahr zurück">‹</button><output id="year" for="slider"></output><button id="next" aria-label="Ein Jahr vor">›</button></div>
+          <div class="track"><div id="bands" aria-hidden="true"></div><input type="range" id="slider" aria-label="Endjahr wählen" min="1837" max="2022" value="2022"><div id="ticks"></div></div>
+        </div>
+      </div>
+      <div class="under"><h3 id="leaders-title">Jahre an der Spitze</h3><span>Die Farbe auf der Zeitleiste zeigt Platz 1. Klicke auf einen Zeitraum.</span></div>
+      <div id="eras"></div>
+      <details id="runs"><summary>Alle Führungswechsel und längsten Serien</summary><div id="duration"></div><div id="history"></div></details>
+      <p class="note" id="coverage"></p>
+    </section>
+    <section id="profile" aria-labelledby="p-title">
+      <p class="eyebrow">225 Nachnamen · Patente, Wissenschaft und Berufe</p>
+      <h2 id="p-title">Wie viel hängt an Einzelnen?</h2>
+      <p class="copy">Bei allen 225 Namen liegt der Anteil an Erfinderkennungen und an zwei Gruppen viel zitierter Forschender über dem Anteil am US-Zensus von 2000, 2010 und 2020. Wie stabil ist dieses Ergebnis?</p>
+      <div class="checks225">
+        <button data-filter="all"><strong>489.910</strong>Erfinderkennungen in 225 Namensgruppen</button>
+        <button data-filter="ten"><strong>222 <small>von 225</small></strong>bleiben nach Abzug der zehn produktivsten Kennungen je Name über dem US-Vergleichswert</button>
+        <button data-filter="same"><strong>109 <small>von 114</small></strong>liegen auch bei ersten Einträgen 1992–2020 in allen neun Vergleichen über dem Referenzwert</button>
+      </div>
+      <div class="look"><label>Nachname<input id="search" type="search" maxlength="60" placeholder="z. B. Müller oder Luo"></label>
+        <label>Auswahl<select id="subset"><option value="all">Alle 225 Namen</option><option value="ten">Über 1 ohne zehn Kennungen</option><option value="below">Grenzfälle nach Abzug</option><option value="same">1992–2020 · alle neun über 1</option><option value="weak">1992–2020 · nicht alle über 1</option><option value="few">1992–2020 · zu wenige Fälle</option><option value="utility">Grenzfälle bei technischen Patenten</option><option value="family">Mit Familienbeleg</option></select></label>
+        <label>Sortieren nach<select id="order"><option value="people">Meiste Erfinderkennungen</option><option value="highest">Anteil der stärksten Kennung</option><option value="top10">Anteil der ersten zehn</option><option value="ten">Faktor ohne die ersten zehn</option><option value="narrow">Kleinster Faktor 1992–2020</option><option value="cmax">Anteil am Zitationsvolumen · Top 1</option><option value="az">Name A–Z</option></select></label>
+      </div>
+      <div class="explore" id="explore">
+        <div class="directory"><div class="entry guide"><span>Name</span><span>Kennungen</span><span>Top 1</span><span>Top 10</span></div><div id="index"></div><p id="results" role="status"></p></div>
+        <article id="portrait" aria-live="polite"></article>
+      </div>
+      <p class="note">Der engere Zeitvergleich ist bei 111 Namen wegen zu weniger Beobachtungen offen. Die drei Grenzfälle nach Abzug der zehn stärksten Kennungen sind <button class="action" data-filter="below">Bernstein, Haas und Kessler</button>. Beschränkt man den Patentvergleich auf Kennungen mit mindestens einem technischen US-Patent („Utility“), bleiben 223 von 225 Namen über dem Vergleichswert. <button class="action" data-filter="utility">Beide Grenzfälle anzeigen</button></p>
+      <div class="downloads"><a href="/erfinder/zeitreise/profile-225.csv" download>225 Profile als CSV ↓</a><a href="/erfinder/zeitreise/jahre-225.csv" download>11.025 Jahreswerte als CSV ↓</a><a href="/erfinder/zeitreise/daten.json" download>Diagrammdaten als JSON ↓</a></div>
+    </section>
+    <section id="linien">
+      <p class="eyebrow">Biografien · Sechs dokumentierte Beispiele</p><h2>Wer ist tatsächlich verwandt?</h2>
+      <p class="copy">Diese Quellen belegen einzelne Beziehungen. Sie erlauben keine Zuordnung der übrigen Namensträger zu einer Familie. Die biografischen Beispiele sind unabhängig von der Zählung der Patentkennungen.</p>
+      <div id="families"></div>
+    </section>
+    <section id="methode">
+      <p class="eyebrow">Datengrundlage</p><h2>Was wird gezählt?</h2>
+      <div class="method">
+        <article><h3>Historische Zeitreihe</h3><p>1837–2022 sind durchgehend mindestens 100 Dokumente je Jahr erfasst. Pro Dokument und Bezugsjahr zählt jede Vollnamensform einmal. Das Jahr bezeichnet je nach Quelle Priorität, Anmeldung, Veröffentlichung oder Erteilung. Die Ämter, ihre Abdeckung und die Qualität der Abschriften ändern sich. Die stark ausgedünnten Jahrgänge 2023–2025 bleiben im <a href="/erfinder/namensatlas">Namensatlas</a> einsehbar.</p><p>Die Höhe ist der Anteil an allen Nennungen. Mehrdeutiges und Fehlendes bleibt im Nenner. Die Gruppen beschreiben sprachliche Hinweise in Nachnamen. Herkunft, Wohnort, Religion und Verwandtschaft einzelner Personen lassen sich daraus nicht ableiten. „Britisch“ fasst englische, schottische und walisische Formen zusammen. <a href="/erfinder/herkunft?basis=names#verlauf">Quellen und Zuordnungen</a></p></article>
+        <article><h3>Zeitfenster und Rang</h3><p>Ein gleitendes Fenster summiert Zähler und Nenner über das Endjahr und die vorangegangenen Jahre. Am Anfang der Quelle ist das Fenster kürzer. Ein Zoom ändert nur den sichtbaren Ausschnitt. Bei Gleichstand auf Platz 1 bekommen alle Führenden das Jahr gutgeschrieben. Auf der Zeitleiste erscheint der alphabetisch erste Name.</p><p>Die historische Rangliste vergleicht Schreibweisen separat, ohne markierte Prüffälle. Die sechs höchsten Werte je Zeitfenster sind gegen die übrigen Namen geprüft. Das Relief zeigt eine Auswahl der führenden Reihen, die Rangliste berücksichtigt weitere. Die 2D-Ansicht zeigt dieselben Reihen auf einer gemeinsamen Grundlinie.</p></article>
+        <article><h3>US-Erfinderkennungen</h3><p>PatentsView benennt für US-Erteilungen 1976–2024 insgesamt 4.154.385 unterscheidbare Kennungen im auswertbaren Bestand. Darunter sind auch Erfinder außerhalb der USA. Fehlende Trennungen und Doppelkennungen sind möglich. Eine Kennung erhält ihre häufigste vereinheitlichte Schreibweise, bei Gleichstand die alphabetisch erste. Akzente und Satzzeichen entfallen.</p><p>Im Diagramm zählt eine Kennung einmal je aktivem Erteilungsjahr, im Profil insgesamt einmal. Top 1 und Top 10 beziehen sich auf die Paare aus Kennung und Patent. Mehrere Kennungen können im selben Dokument stehen. Der Test entfernt die produktivsten Kennungen eines Namens jeweils aus Zähler und Grundgesamtheit.</p></article>
+        <article><h3>Vergleich mit der Bevölkerung</h3><p>Der Faktor teilt den Anteil eines Namens in der Berufsgruppe durch seinen Anteil an der gesamten US-Bevölkerung im jeweiligen Zensus. 2× entspricht dem doppelten Anteil. Die Gruppen sind international unterschiedlich zusammengesetzt. Die US-Forschungsgruppe ist eine Teilmenge der weltweiten Auswahl. Die Ergebnisse sind beschreibend und erlauben keine Aussage über den Anteil an Erfindern innerhalb einer Familie.</p><p>Von 999 Schlüsseln der 1.000 häufigsten Schreibweisen erfüllen 604 die Mindestzahlen von 100 Kennungen, je zehn Forschungsprofilen und drei Zensuswerten. 225 liegen in allen neun Vergleichen über 1. CEO- und Literaturstichproben dienen zur Ergänzung. <a href="/erfinder/berufsvergleich#methodik">Berufsquellen und Definitionen</a></p></article>
+      </div>
+    </section>
+    <p class="note">Die statistischen Auswertungen beruhen unter anderem auf <a href="https://doi.org/10.5281/zenodo.15783125">PatentsView</a> und auf den Zitationsdaten von <a href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/9">J. P. A. Ioannidis, Elsevier v9</a> (<a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>). Die Quellen für Patente, CEOs und Literatur stehen unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/erfinder/berufsvergleich#methodik">Vollständige Nachweise</a></p>
+  </main>
+  <footer class="wrap footer"><a href="/erfinder/namensvergleich#zeitbild">US-Zensus im Zeitverlauf</a><a href="#zeit">Nach oben ↑</a></footer>
+</body>
+</html>
