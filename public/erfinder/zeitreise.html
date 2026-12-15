@@ -8,7 +8,8 @@
   <link rel="canonical" href="https://biest.com/erfinder/zeitreise">
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/zeitreise.css?v=3">
-  <script type="module" src="/erfinder/zeitreise.js?v=3"></script>
+  <link rel="stylesheet" href="/erfinder/bereinigung.css?v=1">
+  <script type="module" src="/erfinder/zeitreise.js?v=4"></script>
 </head>
 <body>
   <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/namensatlas">Namensatlas</a><a href="#profile">225 Namen</a><a href="#linien">Familien</a><a href="#methode">Methode</a></nav></div></header>
@@ -22,6 +23,25 @@
         </div>
         <div class="selects"><select id="rg" hidden aria-label="Regionale Zuordnung"><option value="extended">Erweiterte Belege</option><option value="old">Bisherige Einteilung</option><option value="dest">Inkl. Schreibmuster</option></select><select id="eng" aria-label="Zuordnung zum englischen Sprachraum"><option value="weit">Englisch · weit</option><option value="eng">Englisch · eng</option><option value="test">Weit + Thomas (Test)</option></select><select id="range" aria-label="Gezeigter Zeitraum"><option value="all">Gesamte Zeit</option><option value="1976">Ab 1976</option><option value="30">Letzte 30 Jahre</option></select>
           <select id="smooth" aria-label="Jahresfenster"><option value="1">Einzeljahr</option><option value="5" selected>5 Jahre gleitend</option><option value="10">10 Jahre gleitend</option></select></div>
+      </div>
+      <div id="repair" aria-label="Datenstand und Bereinigung">
+        <div class="r-inner">
+          <label>Datenstand<select id="stand"><option value="clean">Bereinigt</option><option value="test">Strenger Rollentest</option><option value="roh">Ursprünglich</option></select></label>
+          <div class="r-impact"><div class="r-span"></div><div class="r-short"></div></div>
+          <div>
+            <div class="r-meter"><b>Ursprünglich</b><span><i></i></span><strong></strong></div>
+            <div class="r-meter"><b>Bereinigt</b><span><i></i></span><strong></strong></div>
+          </div>
+        </div>
+        <details><summary>Welche Namen und Rollen wurden geprüft?</summary>
+          <p class="r-count"></p><p class="r-out"></p>
+          <p><b>Namensabgleich.</b> Alle 228 verfügbaren Jahrgänge wurden neu gezählt. Für die US-Patente von 1840 bis 1950 dient die Patenttabelle von <a href="https://doi.org/10.5281/zenodo.24132285">Breschi et al.</a> als zweite Lesart. Für Großbritannien kommen die Titelseiten von <a href="https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents">Chen et al. · 300 Years of British Patents</a> hinzu. Beide Datensätze wurden für den Abgleich aufbereitet (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Je Patentnummer werden die vollständigen Namen verglichen. Eindeutige beste Treffer, wiederholt verifizierte Varianten und die <a href="/erfinder/pruefung-1905.html">Einzelprüfung 1905</a> können Lesefehler berichtigen. Regeln ergänzen unter anderem Nachnamen nach Initialen. Örtliche Angaben fließen in diese Zuordnung nicht ein.</p>
+          <p><b>Zählweise.</b> Stimmen Dokument, Bezugsjahr und der bereinigte mehrteilige Vollname überein, bleibt eine Nennung erhalten. Mehrere Patente derselben Person und Veröffentlichungen in anderen Ländern zählen weiterhin einzeln. Der Dokumentumfang und die Auswahl der Jahrgänge beziehen sich auf den Ausgangsbestand. Die Sprachhinweise verwenden in allen Ansichten dasselbe Wörterbuch. Neu gewonnene Schreibweisen ohne Eintrag bleiben regional offen.</p>
+          <p><b>Vertreter und Zeugen.</b> Der Standardfilter nutzt Rollenangaben, britische Berufsangaben und einzeln geprüfte Patenttexte. Auch jemand mit dem Beruf Patentanwalt kann selbst erfunden haben. Eine Berufsangabe allein lässt daher Fehlzuordnungen zu. Der strengere Test entfernt zusätzlich zeitnahe Vollnamenstreffer aus <a href="https://www.uspto.gov/learning-and-resources/patent-and-trademark-practitioners/historical-rosters">19 US-Berufsverzeichnissen</a> und bei häufig genannten britischen Patentvertretern. Der Abgleich verlangt mindestens drei Namensteile. In den USA liegt der Abstand zum Verzeichnisjahr bei höchstens zwölf Jahren. In Großbritannien werden auch eindeutige Kurzformen mit einer Initiale berücksichtigt, von vier Jahren vor dem ersten bis 25 Jahre nach dem letzten Berufsbeleg. Die Verzeichnisse und Abschriften sind lückenhaft.</p>
+          <p>Unter 64 gezielt geprüften US-Treffern fanden sich 23 Vertreter, 24 Zeugen und drei Prüfer. Fünf Einträge blieben als Erfinder erhalten. Neun blieben offen. Die Auswahl ist keine Zufallsstichprobe. Beispiele sind <a href="https://patents.google.com/patent/US190629A/en">John E. Earle als Zeuge</a> und <a href="https://patents.google.com/patent/US3362770A/en">Karl F. Ross als Erfinder</a>.</p>
+          <p><b>Gegenprobe.</b> Bei 108 von 138 regelbasiert ergänzten Nennungen kommt der Nachname in derselben Schreibweise im Erfinderfeld von Google Patents vor. Die Vergleichsdokumente wurden nach Land, Jahr und Erfassungsart ausgewählt. Ein Worttreffer bestätigt keine Identität. Abweichungen können auch von Schreibvarianten oder unvollständigen Indexeinträgen herrühren.</p>
+          <div class="r-links"><a href="/erfinder/namensatlas/bereinigt/gegenprobe.csv" download>Gegenprobe · CSV ↓</a><a href="/erfinder/namensatlas/bereinigt/jahresvergleich.csv" download>Alle 228 Jahre · CSV ↓</a><a href="/erfinder/namensatlas/bereinigt/rollenprobe.csv" download>64 Patentbelege · CSV ↓</a></div>
+        </details>
       </div>
       <div id="observatory">
         <div class="stage">

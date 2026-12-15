@@ -1,3 +1,5 @@
+import {stand,adjusted,root,install} from "./bereinigung.js?v=1"
+let showRepair
 import {createChart} from './zeitreise/relief.js?v=1'
 import {profiles} from './zeitreise/profile.js?v=1'
 
@@ -149,6 +151,7 @@ function select(i){
   at=Math.max(0,Math.min(v.dates.length-1,i))
   const {dates,first,length,us,group,color,label,pct,all,series,share,rank,lanes}=v
   const y=dates[at],j=y-first,from=Math.max(first,y-length+1),then=j-20
+  showRepair(from,y,us)
   const show=rank[at].slice(0,6)
   if(pin&&!show.includes(pin))show[show.length-1]=pin
   $('year').textContent=y;$('slider').value=y
@@ -174,11 +177,11 @@ function select(i){
   const n=all[j]
   const extra=group?` ${pct(total(Object.values(v.counts).map(a=>a[j]))*100/n)} davon sind nach der gewählten Regel ${mode==='spaces'?'einem Namensraum':'einer Region'} zugeordnet. Offene Fälle bleiben im Nenner. Die Gruppen bezeichnen Namensformen, keine Herkunftsländer von Personen.`:' Die historischen Dokumente können dieselbe Person mehrmals enthalten.'
   $('coverage').textContent=us?`${years} · ${num(n)} ${y===from?'aktive Erfinderkennungen':'Kennungen über die Jahre summiert'}. Pro US-Erteilungsjahr zählt jede aktive Kennung einmal. Die Rangliste vergleicht 225 Namen, der Anteil bezieht sich auf alle aktiven Kennungen.`:
-    `${years} · ${num(n)} Nennungen in ${num(total(d.docs.slice(from-first,j+1)))} Dokumenten.`+extra+' Der Quellenmix ändert sich. Ab 2023 wird der Bestand deutlich dünner.'
+    `${years} · ${num(n)} Nennungen · ${num(total(d.docs.slice(from-first,j+1)))} Dokumente im Ausgangsbestand.`+extra+' Der Quellenmix ändert sich. Ab 2023 wird der Bestand deutlich dünner.'
   if(mode==='spaces'){
     const rule=$('eng').value
     $('eng-link').textContent=(rule==='eng'?'Enge Zuordnung':(rule==='test'?'Weit mit Thomas als Test':'Weite Zuordnung')+' · '+num(v.added[j])+' zusätzliche englische Nennungen')+' · Namensliste für '+y+' im Atlas ↗'
-    $('eng-link').href=`/erfinder/namensatlas?jahr=${y}&einteilung=${rule}#gruppen`
+    $('eng-link').href=`/erfinder/namensatlas?jahr=${y}&einteilung=${rule}&stand=${stand}#gruppen`
   }
   if(mode==='worlds'){
     const rule=$('rg').value
@@ -193,7 +196,7 @@ function select(i){
     const gaps=['old','extended','dest'].map(gap)
     if(Math.min(...gaps)<0&&Math.max(...gaps)>0)$('coverage').textContent+=' In diesem Zeitraum hängt die Reihenfolge von Europa und Asien von der gewählten Zuordnung ab.'
     $('eng-link').textContent=$('rg').selectedOptions[0].textContent+(rule==='dest'?' · Schreibmuster begünstigen europäische Formen':'')+' · Namenslisten und Vergleich für '+y+' ↗'
-    $('eng-link').href='/erfinder/namensatlas?jahr='+y+'&region=1&stufe='+rule+'#gruppen'
+    $('eng-link').href='/erfinder/namensatlas?jahr='+y+'&region=1&stufe='+rule+'&stand='+stand+'#gruppen'
   }
   chart.select(at)
   if(!timer)slug()
@@ -260,11 +263,23 @@ function init(){
   })
   if(location.hash&&$(location.hash.slice(1)))$(location.hash.slice(1)).scrollIntoView({behavior:'instant'})
 }
-Promise.all(['/erfinder/zeitreise/daten.json?v=1','/erfinder/namensatlas/englisch.json?v=1','/erfinder/namensatlas/regionen.json?v=1'].map(async url=>{
+const folder='/erfinder/namensatlas/'
+Promise.all(['/erfinder/zeitreise/daten.json?v=1',folder+'bereinigt/schritte.json?v=1',
+  ...(adjusted?[folder+root+'zeit.json?v=1']:[folder+'englisch.json?v=1',folder+'regionen.json?v=1'])
+].map(async url=>{
   const r=await fetch(url)
   if(!r.ok)throw Error('HTTP '+r.status)
   return r.json()
-})).then(([data,review,regions])=>{d=data;d.labels.oceania='Ozeanien';english=review;regional=regions;init()}).catch(e=>{
+ })).then(([data,steps,review,regions])=>{
+  d=data
+  d.labels.oceania='Ozeanien'
+  if(adjusted){
+    d.names=review.names;d.n=review.n;d.spaces=review.spaces
+    english={years:review.eng};regional={years:review.rg}
+  }else{english=review;regional=regions}
+  showRepair=install(steps)
+  init()
+}).catch(e=>{
   $('lead').textContent='Die Zeitreihe konnte nicht geladen werden. Bitte lade die Seite erneut.'
   console.error(e)
 })

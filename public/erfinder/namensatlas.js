@@ -1,3 +1,5 @@
+import {stand,adjusted,root,install} from "./bereinigung.js?v=1";
+let showRepair,profileCache,rare,original;
 const get=id=>document.getElementById(id);
 const query=new URL(location.href);
 const fmt=new Intl.NumberFormat("de-DE");
@@ -71,7 +73,7 @@ function showRegions(tag){
   const bonus=k=>num((by.dest[k]||0)-(by.extended[k]||0));
   const lead=d=>Math.sign((d.eu||0)-(d.asia||0));
   get("rg-shift").textContent=`Die erweiterten Belege ordnen ${num(total(by.extended)-total(by.old))} zusätzliche Nennungen einer Region zu. Schreibmuster und Varianten ergänzen ${bonus("eu")} in Europa und ${bonus("asia")} in Asien.`+(lead(by.extended)*lead(by.dest)<0?" Die Reihenfolge von Europa und Asien hängt hier von der Regel ab.":"");
-  get("rg-time").href="/erfinder/zeitreise?blick=worlds&stufe="+rg()+"&jahr="+(whole?2022:Math.min(year,2022))+"&fenster=1#zeit";
+  get("rg-time").href="/erfinder/zeitreise?blick=worlds&stufe="+rg()+"&jahr="+(whole?2022:Math.min(year,2022))+"&fenster=1&stand="+stand+"#zeit";
   get("rg-time").textContent="Zeitverlauf · alle Namen bis 2022 ↗";
 }
 async function regionalProfile(body,k,rank,initial){
@@ -141,6 +143,11 @@ async function groupRows(y,wide){
   const all=b?[...a[y],...b[y]].sort((i,j)=>i[3]-j[3]):a[y];
   return all.filter(r=>limit()==="alle"||r[2]<=Number(limit()));
 }
+async function updatedRows(y) {
+  const part=Math.floor(y/10);
+  if(!yearCache.has(part))yearCache.set(part,file(root+"h"+part+".bin").catch(e=>{yearCache.delete(part);throw e}));
+  return (await yearCache.get(part))[y]||[];
+}
 function sync(){
   query.searchParams.set("jahr",whole?"alle":year);
   query.searchParams.set("liste",limit());
@@ -170,20 +177,21 @@ function plot(parent,lines,max=1,selected=0){
   for(const y of width>510?[1837,1870,1900,1930,1960,1990,2025]:[1837,1900,1960,2025]){
     graph.append(svg("text",{x:x(y),y:height-4,"text-anchor":"middle"},y));
   }
-  for(const [color,f] of lines){
+  for(const [color,f,dashed] of lines){
     const points=years.map(y=>[x(y),py(f(y))].join(",")).join(" ");
-    graph.append(svg("polyline",{fill:"none",points,stroke:color,"stroke-width":2,"stroke-linejoin":"round"}));
+    graph.append(svg("polyline",{fill:"none",points,stroke:color,"stroke-width":2,"stroke-linejoin":"round","stroke-dasharray":dashed?"4 5":"none"}));
   }
   if(selected)graph.append(svg("line",{x1:x(selected),x2:x(selected),y1:3,y2:height-24,stroke:"#fff3d4"}));
   parent.replaceChildren(graph);
 }
 function draw(){
-  plot(get("trend"),[["#a29c91",y=>data.years[y].s/data.years[y].n],["#8fb9df",y=>data.years[y].sums[limit()][1]/data.years[y].n],["#e5bf7c",y=>data.years[y].sums[limit()][3]/data.years[y].n]],1,whole?0:year);
+  plot(get("trend"),[...(adjusted?[["#e39577",y=>original[y].s/original[y].n,true]]:[]),["#a29c91",y=>data.years[y].s/data.years[y].n],["#8fb9df",y=>data.years[y].sums[limit()][1]/data.years[y].n],["#e5bf7c",y=>data.years[y].sums[limit()][3]/data.years[y].n]],1,whole?0:year);
 }
 function figures(){
+  showRepair(whole?0:year);
   const v=slot(),[f,c,s,l,m,u,flag,lex,known]=v.sums[limit()];
   const rows=[
-    [title()+" · Nennungen",num(v.n),num(v.d)+" Dokumente"],
+    [title()+" · Nennungen",num(v.n),num(v.d)+" Originaldokumente"],
     ["Nachname auswertbar",pct(v.s,v.n),num(v.s)+" Nennungen"],
     ["In der Liste",pct(c,v.n),num(f)+" Schreibweisen"],
     ["Mit Sprachhinweis",pct(l,v.n),num(known)+" Schreibweisen"]
@@ -195,11 +203,13 @@ function figures(){
   const table=get("breakdown");
   table.replaceChildren();
   for(const k of ["1000","50000","500000","alle","je1000","je50000","je500000"]){
+    if(!v.sums[k])continue;
     const a=v.sums[k],r=el("div");
     r.append(el("strong",listName(k)),el("span",num(a[0])+" Formen"),el("span",pct(a[1],v.n)+" erfasst"),el("span",pct(a[3],v.n)+" mit Hinweis"));
     table.append(r);
   }
-  get("old").textContent=`Das bisherige Wörterbuch deckt ${pct(v.m,v.n)} ab, der erweiterte Abgleich über alle Schreibweisen ${pct(v.sums.alle[3],v.n)}. Davon beruhen ${num(v.sums.alle[7])} Nennungen allein auf Sprachgebrauch, Entsprechungen oder Umschriften. Die größere Reichweite bringt zusätzliche Unsicherheit mit sich.`;
+  get("old").hidden=adjusted;
+  if(!adjusted)get("old").textContent=`Das bisherige Wörterbuch deckt ${pct(v.m,v.n)} ab, der erweiterte Abgleich über alle Schreibweisen ${pct(v.sums.alle[3],v.n)}. Davon beruhen ${num(v.sums.alle[7])} Nennungen allein auf Sprachgebrauch, Entsprechungen oder Umschriften. Die größere Reichweite bringt zusätzliche Unsicherheit mit sich.`;
   get("older").href="/erfinder/herkunft?basis=names&jahr="+year+"&fenster=1#audit-info";
   const tag=get("level").value;
   explainRule(tag);
@@ -209,6 +219,7 @@ function figures(){
   if(tag==="worlds")get("scope").textContent=title()+" · "+listName(limit())+" · Anteile an allen "+num(v.n)+" Nennungen. Davon haben "+num(v.n-v.s)+" keinen auswertbaren Nachnamen."+(v.s>c?" Weitere "+num(v.s-c)+" liegen außerhalb der ausgewählten Liste.":"")+" Ein Klick öffnet die häufigsten Schreibweisen.";
   if(tag==="worlds"&&counts(tag).open){
     const uncertain=counts(tag).open-(regional.openSupported[whole?0:year][limit()][rg()]||0);
+    get("scope").textContent+=" Ohne regionalen Hinweis bleiben "+num(counts(tag).open)+" von "+num(c)+" auswertbaren Nennungen der Liste ("+pct(counts(tag).open,c)+").";
     if(uncertain>0)get("scope").textContent+=" Bei "+num(uncertain)+" der "+num(counts(tag).open)+" Nennungen ohne regionalen Hinweis ist schon die Erfassung des Nachnamens unsicher.";
   }
   get("groupbars").replaceChildren(...entries.slice(0,expanded?entries.length:7).map(([k,n])=>{
@@ -236,21 +247,21 @@ async function openGroup(tag,k){
   dialog.showModal();
   dialog.scrollTop=0;
   try{
-    const rows=tag==="worlds"?(await file("regionen/r"+Math.floor(y/10)+".bin"))[y].filter(r=>limit()==="alle"||r[2]<=Number(limit())):await groupRows(y,audit||rule()!=="eng");
+    const rows=adjusted?(await updatedRows(y)).filter(r=>limit()==="alle"||r[2]<=Number(limit())):tag==="worlds"?(await file("regionen/r"+Math.floor(y/10)+".bin"))[y].filter(r=>limit()==="alle"||r[2]<=Number(limit())):await groupRows(y,audit||rule()!=="eng");
     if(id!==req)return;
-    const matches=audit?rows.filter(r=>r[4]==="multi"&&included(r[0])):rows.filter(r=>(tag==="spaces"?chosen(r[0],r[4]):r[{old:4,extended:5,dest:6}[rg()]])===k).slice(0,100);
+    const matches=audit?rows.filter(r=>r[4]==="multi"&&included(r[0])):rows.filter(r=>(tag==="spaces"?chosen(r[0],r[4]):r[{old:4,extended:5,dest:6}[rg()]+Number(adjusted)])===k).slice(0,100);
     const total=audit?additions().more+(rule()==="test"?additions().thomas:0):counts(tag)[k];
     const count=matches.reduce((s,r)=>s+r[1],0);
     body.replaceChildren(el("p",title()+" · "+listName(limit())+" · "+num(total)+" Nennungen","eyebrow"),
       el("p",audit?`${matches.length} Schreibweisen in der Auswahl. Ein Klick öffnet die Begründung und die Belege.${rule()==="eng"?" In der engen Ansicht bleiben diese Namen mehrdeutig.":""}`:`Die ${matches.length} häufigsten Schreibweisen decken ${pct(count,total)} der Gruppe ab. Rechts steht der Anteil innerhalb der Gruppe.`));
     if(tag==="worlds"&&k==="open"){
-      if(y===1905)body.append(link("Prüfliste 1905 · Die 100 häufigsten offenen Formen aus „Inkl. Schreibmuster“ ↗","/erfinder/pruefung-1905.html"));
+      if(y===1905)body.append(link("Ursprüngliche Prüfliste 1905 · Die 100 häufigsten offenen Formen aus „Inkl. Schreibmuster“ ↗","/erfinder/pruefung-1905.html"));
       const supported=regional.openSupported[y][limit()][rg()]||0;
-      body.append(el("p",num(supported)+" Nennungen haben ein eigenes Namensfeld, eine kuratierte Angabe oder eine Trennung am Komma. Bei den übrigen "+num(total-supported)+" ist die Erfassung unsicher. Darunter können Lesefehler sein.","muted"));
+      body.append(el("p",num(supported)+" Nennungen haben einen gestützten Nachnamen. Bei den übrigen "+num(total-supported)+" ist die Erfassung unsicher. Darunter können Lesefehler sein.","muted"));
     }
     const list=el("div",undefined,"group-detail");
     for(const [i,[k,n,r,yr]] of matches.entries()){
-      const available=r<=500000||yr<=1000;
+      const available=adjusted?matches[i][12]||(y>0&&yr<=1000):r<=500000||yr<=1000;
       const line=el(available?"button":"div");
       if(available)line.onclick=()=>openName(k);
       line.append(el("span",i+1),el("span",cap(k)+(available?" ↗":"")),el("span",num(n)),el("span",pct(n,total)));
@@ -265,13 +276,13 @@ function renderRows(){
   const box=get("rows");
   box.replaceChildren();
   const head=el("div",undefined,"result labels");
-  for(const text of ["Rang","Nachname","Nennungen",whole?"US-Kennungen":"Gesamtrang","Stärkster Vollname",whole?"US-Faktor":"Gestützt"])head.append(el("span",text));
+  for(const text of ["Rang","Nachname","Nennungen",whole?"US-Kennungen":adjusted?"Ausgangsrang":"Gesamtrang","Stärkster Vollname",whole?"US-Faktor":"Gestützt"])head.append(el("span",text));
   box.append(head);
   for(const r of filtered.slice(start,start+size)){
     const b=el("button",undefined,"result");b.type="button";b.setAttribute("aria-haspopup","dialog");
     const label=el("span",cap(r.name));
     label.append(el("small",r.stage==="flag"?"Prüffall":nameLabel(chosen(r.name,r.g))));
-    const parts=[num(r.rank),label,num(r.n),whole?num(r.us):num(r.r),pct(r.peak,r.n),whole?(r.factor!==null?dec.format(r.factor)+"×":"–"):pct(r.s,r.n)];
+    const parts=[num(r.rank),label,num(r.n),whole?num(r.us):r.r>2000000?"neu":num(r.r),pct(r.peak,r.n),whole?(r.factor!==null?dec.format(r.factor)+"×":"–"):pct(r.s,r.n)];
     parts.forEach((v,i)=>{
       const cell=typeof v==="string"?el("span",v):v;
       cell.dataset.title=head.children[i].textContent;
@@ -310,9 +321,13 @@ async function setPeriod(aggregate,y){
   figures();
   const curr=++token;
   get("rank-title").textContent=whole?"1.000 Nachnamen im Detail":"Die Top 1.000 von "+year;
-  get("rank-text").textContent=(whole?"Gesamtbestand ohne markierte Prüffälle. US-Kennungen zählen die genaue Schreibweise. Der Faktor vergleicht die normalisierte Schreibweise mit dem US-Zensus 2020.":"Ränge innerhalb dieses Jahres, unabhängig von der oben gewählten Gesamtliste. Gestützt ist ein Nachname aus einem eigenen Feld, einer kuratierten Angabe oder einer Aufteilung am Komma.")+" Der stärkste Vollname zeigt, welcher Anteil auf dieselbe Namensform entfällt. Eine Zeile öffnet das Profil.";
+  get("rank-text").textContent=(whole?"Feste Auswahl der ursprünglichen Gesamtprofile ohne markierte Prüffälle, nach Nennungen im gewählten Datenstand sortiert. US-Kennungen zählen die genaue Schreibweise. Der Faktor vergleicht die normalisierte Schreibweise mit dem US-Zensus 2020.":"Ränge innerhalb dieses Jahres, unabhängig von der oben gewählten Gesamtliste. Gestützt ist ein Nachname aus einem eigenen Feld, einer kuratierten Angabe oder einer Aufteilung am Komma. Bei der Bereinigung kommen Registerabgleich und Einzelprüfung hinzu.")+" Der stärkste Vollname zeigt, welcher Anteil auf dieselbe Namensform entfällt. Eine Zeile öffnet das Profil.";
   try{
-    if(whole)items=people.map(r=>({name:r[0],r:r[1],rank:r[7],n:r[2],s:r[3],stage:r[4],g:r[5],us:r[8],peak:r[17],normal:r[21],factor:r[20]?r[21]*data.jobs[0]/(r[20]*data.jobs[1]):null}));
+    if(adjusted&&!whole){
+      const selected=await updatedRows(year);
+      if(curr!==token)return;
+      items=selected.slice(0,1000).map(([name,n,r,rank,g,,,,s,stage,forms,peak])=>({name,n,s,r,g,stage,forms,peak,rank}));
+    }else if(whole)items=people.map(r=>({name:r[0],r:r[1],rank:r[7],n:r[2],s:r[3],stage:r[4],g:r[5],us:r[8],peak:r[17],normal:r[21],factor:r[20]?r[21]*data.jobs[0]/(r[20]*data.jobs[1]):null}));
     else {
       const fileId=Math.floor(year/10);
       if(!yearCache.has(fileId))yearCache.set(fileId,file("y"+fileId+".bin").catch(e=>{yearCache.delete(fileId);throw e}));
@@ -355,7 +370,7 @@ function profile(k,row){
   let t=1616;
   for(let i=0;i<sequence.length;i+=2){t+=sequence[i];values.set(t,sequence[i+1])}
   const [best,amount]=[...values].sort((a,b)=>b[1]-a[1])[0];
-  body.replaceChildren(el("p","Gesamtrang "+num(rank)+" · "+num(n)+" Nennungen · "+num(values.size)+" Jahre","eyebrow"));
+  body.replaceChildren(el("p",(rank?(adjusted?"Ausgangsrang ":"Gesamtrang ")+num(rank):"Neue Jahresliste")+" · "+num(n)+" Nennungen · "+num(values.size)+" Jahre","eyebrow"));
   body.append(el("h3",nameLabel(chosen(k,g))),el("p",grade(stage)+(region?" · Weltregion der engen Ansicht · "+data.labels.worlds[region]:"")+". Die Zuordnung gilt für die Schreibweise."));
   const note=review.names[k];
   if(note&&g==="multi"){
@@ -366,13 +381,13 @@ function profile(k,row){
     if(note.rank)links.append(" · ",link("Großbritannien 1881 · Rang "+note.rank+" ↗","https://surnames.fpgenealogy.co.uk/name/"+encodeURIComponent(k)));
     body.append(links);
   }
-  regionalProfile(body,k,rank,region);
+  if(rank)regionalProfile(body,k,rank,region);
   const chart=el("div",undefined,"smallchart");
   body.append(chart);
   plot(chart,[["#ddbc7c",y=>values.get(y)||0]],Math.max(1,...years.map(y=>values.get(y)||0)),whole?0:year);
   const stats=[["Erster und letzter Eintrag",sequence[0]+1616+"–"+t],["Höchststand",num(amount)+" im Jahr "+best],["Gestützt",pct(s,n)]];
   if(!whole)stats.unshift(["Nennungen "+year,num(values.get(year)||0)]);
-  if(extra){
+  if(extra&&!adjusted){
     stats.push(["Vollnamensformen",num(extra[0][0])],["Häufigster Vollname",num(extra[0][1])+" · "+pct(extra[0][1],n)]);
   }
   appendValues(body,stats);
@@ -380,6 +395,7 @@ function profile(k,row){
   const grid=el("div",undefined,"annual-values");
   for(const [y,v] of values)grid.append(el("span",y+" · "+num(v)));
   history.append(grid);body.append(history);
+  if(!rank)return;
   body.append(el("h3","US-Erteilungen 1976–2024"));
   if(us){
     appendValues(body,[["Erfinderkennungen",num(us)],["Erste Erteilung vor 2000",num(early)],["Ab 2000",num(late)],["Nennungen dieser Kennungen",num(grants)],["Stärkste einzelne Kennung",num(peak)+" · "+pct(peak,grants)]]);
@@ -407,16 +423,51 @@ async function openName(input){
       if(id!==req)return;
       lastPart={i,records};
     }
-    if(i===-1||!Object.hasOwn(lastPart.records,k)){
+    let row=i===-1?null:lastPart.records[k];
+    if(adjusted&&(!row||!Object.hasOwn(lastPart?.records||{},k))){
+      rare??=await file(root+"neu.bin");
+      if(id!==req)return;
+      row=Object.hasOwn(rare,k)?rare[k]:null;
+    }
+    if(!row||!Array.isArray(row)){
       get("body").textContent="Kein exakter Treffer in den Top 500.000 oder den jährlichen Top 1.000. Akzente und Leerzeichen zählen mit. Seltenere Schreibweisen können im Vollbestand vorkommen.";
       return;
     }
-    profile(k,lastPart.records[k]);
+    if(adjusted&&row[0]){
+      const part=Math.min(20,Math.floor((row[0]-1)/25000));
+      if(profileCache?.part!==part){
+        const records=await file(root+"e"+part+".bin");
+        if(id!==req)return;
+        profileCache={part,records};
+      }
+      const update=profileCache.records[row[0]];
+      if(update){
+        if(!update[0]){
+          get("body").textContent="Für diese Schreibweise verbleibt im gewählten Datenstand keine Nennung.";
+          return;
+        }
+        row=[...row];
+        [row[1],row[2],row[12]]=update;
+      }
+    }
+    profile(k,row);
     query.searchParams.set("name",k);sync();
   }catch(e){get("body").textContent="Profil konnte nicht geladen werden. Bitte erneut versuchen.";console.error(e)}
 }
 try{
-  [data,people,review,regional]=await Promise.all([file("uebersicht.json"),file("profile.json"),file("englisch.json"),file("regionen.json")]);
+  let updates,steps;
+  [data,people,review,regional,updates,steps]=await Promise.all([
+    file("uebersicht.json"),file(adjusted?root+"liste.json":"profile.json"),file("englisch.json"),
+    adjusted?null:file("regionen.json"),adjusted?file(root+"daten.bin"):null,file("bereinigt/schritte.json")
+  ]);
+  if(adjusted){
+    original=data.years;
+    get("prior-line").hidden=false;
+    data.years=updates.years;
+    review.years=updates.english;
+    regional=updates.regional;
+  }
+  showRepair=install(steps);
   Object.assign(data.labels.worlds,{open:"Ohne regionalen Hinweis",oceania:"Namensräume Ozeaniens"});
   if(["old","dest"].includes(query.searchParams.get("stufe")))get("rg").value=query.searchParams.get("stufe");
   if(["test","eng"].includes(query.searchParams.get("einteilung")))get("eng").value=query.searchParams.get("einteilung");

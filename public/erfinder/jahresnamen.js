@@ -1,3 +1,4 @@
+import {adjusted,stand,root} from "./bereinigung.js?v=1";
 const number = new Intl.NumberFormat("de-DE");
 const select = document.querySelector("#year");
 const previous = document.querySelector("#previous-year");
@@ -65,6 +66,7 @@ function render(data, index) {
   previous.disabled = index === 0;
   next.disabled = index === data.years.length - 1;
 
+  document.querySelector("#atlas-year").href="/erfinder/namensatlas?stand="+stand+"&jahr="+current.year+"#rang";
   status.textContent = `${number.format(current.patents)} verschiedene Patentdokumente · ${supported} Namen mit Fach- oder historischen Quellen · ${clues} Hinweise · ${unassigned} offen`;
   rows.replaceChildren(...current.names.map(([name, key, mentions, uncertain], position) => {
     const row = node("tr");
@@ -91,6 +93,26 @@ try {
     return response.json();
   }));
   data.origins = new Map([...Object.entries(data.origins), ...Object.entries(clues.origins)]);
+  if(adjusted){
+    const res=await fetch("/erfinder/namensatlas/"+root+"top100.json?v=1");
+    if(!res.ok)throw Error(res.status);
+    const top=await res.json(),names=new Set();
+    for(const row of data.years){
+      row.names=top[row.year].map(([k,n,uncertain])=>{
+        names.add(k);
+        return [k.toUpperCase(),k,n,uncertain];
+      });
+    }
+    data.unique_names=names.size;
+    data.sourced_names=[...names].filter(k=>["fachquelle","historisch"].includes(data.origins.get(k)?.[0]?.tier)).length;
+  }
+  const version=document.querySelector("#stand");
+  version.value=stand;
+  version.onchange=()=>{
+    const url=new URL(location.href);
+    url.searchParams.set("stand",version.value);
+    location.assign(url);
+  };
   document.querySelector("#year-count").textContent = number.format(data.years.length);
   document.querySelector("#name-count").textContent = number.format(data.unique_names);
   document.querySelector("#origin-count").textContent = number.format(data.sourced_names);
