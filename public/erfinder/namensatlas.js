@@ -203,6 +203,7 @@ function figures(){
   get("older").href="/erfinder/herkunft?basis=names&jahr="+year+"&fenster=1#audit-info";
   const tag=get("level").value;
   explainRule(tag);
+  get("link-1905").hidden=whole||year!==1905;
   const entries=Object.entries(counts(tag)).sort((a,b)=>b[1]-a[1]);
   get("scope").textContent=`${title()} · ${listName(limit())} · Anteil an allen ${num(v.n)} Nennungen. ${num(entries.find(([g])=>g==="multi")?.[1]||0)} sind mehrdeutig. ${num(c-l)} in der Liste haben keinen Sprachhinweis.`;
   if(tag==="worlds")get("scope").textContent=title()+" · "+listName(limit())+" · Anteile an allen "+num(v.n)+" Nennungen. Davon haben "+num(v.n-v.s)+" keinen auswertbaren Nachnamen."+(v.s>c?" Weitere "+num(v.s-c)+" liegen außerhalb der ausgewählten Liste.":"")+" Ein Klick öffnet die häufigsten Schreibweisen.";
@@ -243,6 +244,7 @@ async function openGroup(tag,k){
     body.replaceChildren(el("p",title()+" · "+listName(limit())+" · "+num(total)+" Nennungen","eyebrow"),
       el("p",audit?`${matches.length} Schreibweisen in der Auswahl. Ein Klick öffnet die Begründung und die Belege.${rule()==="eng"?" In der engen Ansicht bleiben diese Namen mehrdeutig.":""}`:`Die ${matches.length} häufigsten Schreibweisen decken ${pct(count,total)} der Gruppe ab. Rechts steht der Anteil innerhalb der Gruppe.`));
     if(tag==="worlds"&&k==="open"){
+      if(y===1905)body.append(link("Prüfliste 1905 · Die 100 häufigsten offenen Formen aus „Inkl. Schreibmuster“ ↗","/erfinder/pruefung-1905.html"));
       const supported=regional.openSupported[y][limit()][rg()]||0;
       body.append(el("p",num(supported)+" Nennungen haben ein eigenes Namensfeld, eine kuratierte Angabe oder eine Trennung am Komma. Bei den übrigen "+num(total-supported)+" ist die Erfassung unsicher. Darunter können Lesefehler sein.","muted"));
     }
