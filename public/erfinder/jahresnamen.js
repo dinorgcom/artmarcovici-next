@@ -1,4 +1,4 @@
-import {adjusted,stand,root} from "./bereinigung.js?v=1";
+import {adjusted,stand,root} from "./bereinigung.js?v=2";
 const number = new Intl.NumberFormat("de-DE");
 const select = document.querySelector("#year");
 const previous = document.querySelector("#previous-year");
@@ -71,7 +71,13 @@ function render(data, index) {
   rows.replaceChildren(...current.names.map(([name, key, mentions, uncertain], position) => {
     const row = node("tr");
     const nameCell = node("td");
-    nameCell.append(node("strong", name));
+    const text=node("strong", name);
+    if(adjusted){
+      const profile=link("", "/erfinder/namensatlas?stand="+stand+"&jahr="+current.year+"&name="+encodeURIComponent(key)+"#rang");
+      profile.append(text);
+      profile.title="Einzelprofil mit Jahreswerten und Quellen";
+      nameCell.append(profile);
+    }else nameCell.append(text);
     const countCell = node("td", number.format(mentions));
     if (uncertain) {
       const count = node("span", `${number.format(uncertain)} Kandidaten`);
@@ -94,8 +100,9 @@ try {
   }));
   data.origins = new Map([...Object.entries(data.origins), ...Object.entries(clues.origins)]);
   if(adjusted){
-    const res=await fetch("/erfinder/namensatlas/"+root+"top100.json?v=1");
-    if(!res.ok)throw Error(res.status);
+    const [res,evidence]=await Promise.all([fetch("/erfinder/namensatlas/"+root+"top100.json?v=2"),fetch("/erfinder/namensatlas/detail/jahresquellen.json?v=1")]);
+    if(!res.ok||!evidence.ok)throw Error(!res.ok?res.status:evidence.status);
+    for(const [key,entries] of Object.entries(await evidence.json()))data.origins.set(key,entries);
     const top=await res.json(),names=new Set();
     for(const row of data.years){
       row.names=top[row.year].map(([k,n,uncertain])=>{

@@ -1,4 +1,5 @@
 import {createChart} from './zeitreise/relief.js?v=2'
+import {makeUS} from './konzentration/vergleich.js?v=1'
 
 const $=id=>document.getElementById(id)
 const num=(n,d=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})
@@ -16,7 +17,7 @@ const change=(ids,cb)=>ids.forEach(id=>$(id).onchange=cb)
 const set=(id,content)=>$(id).innerHTML=content
 const say=(id,content)=>$(id).textContent=content
 const params=new URLSearchParams(location.search)
-let d,chosen=1,regional,timer
+let d,chosen=1,regional,timer,comparison
 function url(){
   const u=new URL(location.href)
   for(const id of ['group','method','until','variable','level','resolution','language','geoslider','surname','minimum','reduce','vintage','impact-top','adjust','periods','flow-top']){
@@ -26,6 +27,10 @@ function url(){
     if(el.type==='range'?v===el.max:v===(fallback[id]??el.options[0]?.value))u.searchParams.delete(id)
     else u.searchParams.set(id,v)
 
+  }
+  for(const [key,value]of Object.entries(comparison?.state($('level').value==='vergleich')||{})){
+    if(value==null)u.searchParams.delete(key)
+    else u.searchParams.set(key,value)
   }
   if(chosen===1)u.searchParams.delete('top')
   else u.searchParams.set('top',chosen)
@@ -76,7 +81,21 @@ const scene=createChart(i=>{
 function geography(){
   stop()
   const b=$('level').value==='broad',u=$('resolution').value,z=+$('variable').value
-  $('langbox').hidden=b
+  const custom=$('level').value==='vergleich'
+  $('langbox').hidden=b||custom
+  if(custom){
+    regional=comparison.chart(u,z,range(u==='t'?1985:1976,2024))
+    const {dates,limit,absolute}=regional,index=$('geoslider')
+    if(dates.length<2){url();return}
+    const at=Math.min(dates.at(-1),Math.max(dates[0],+index.value))
+    index.min=dates[0];index.max=dates.at(-1);index.value=at
+    const cap=limit.toLocaleString('de-DE',{maximumSignificantDigits:4})
+    say('scale','0–'+cap+(absolute?(z===1?' Patentanteile':' Kennungen'):' %')+' · '+(u==='t'?'10 Jahre bis zum Endjahr':'Einzeljahr'))
+    scene.show(regional,dates.indexOf(at))
+    selectTime()
+    return
+  }
+  comparison?.reset()
   const keys=b?['eu','asia','multi','open','other']:['british','german','japanese','chinese',$('language').value]
   const years=range(u==='t'?1985:1976,2024)
   const dates=years.filter(y=>z<5||keys.every(k=>d.f[u+y][k][0]>=100))
@@ -105,6 +124,7 @@ function selectTime(){
   const {keys,dates,series,z,u,color,absolute,limit}=regional
   const i=dates.indexOf(y)
   scene.select(i)
+  if(regional.custom){comparison.select(y);if(!timer)url();return}
   const data=d.f[u+y],base=data.all
   say('geoyear',u==='t'?(y-9)+'–'+y:y)
   say('geonow',y)
@@ -235,10 +255,12 @@ function init(){
   $('reset').onclick=()=>scene.reset()
   $('auto').onclick=play
   $('geoslider').oninput=()=>{stop();selectTime()}
+  $('fallback-count').onclick=()=>{$('variable').value='-1';geography()}
   $('georank').onclick=e=>{
     const b=e.target.closest('button')
     if(!b)return
     stop()
+    if(b.dataset.top){comparison.detail(b.dataset.top,+$('geoslider').value);return}
     $('group').value=b.dataset.compare
     $('method').value='f'
     $('until').value=Math.max(1985,+$('geoslider').value)
@@ -264,7 +286,20 @@ function init(){
 fetch('/erfinder/konzentration/daten.json?v=1').then(r=>{
   if(!r.ok)throw Error('HTTP '+r.status)
   return r.json()
-}).then(data=>{d=data;init()}).catch(e=>{
+}).then(async data=>{
+  d=data
+  try{
+    comparison=await makeUS({params,stop,colors,change:next=>{
+      $('level').value=next==='vergleich'?'vergleich':'broad'
+      geography()
+    }})
+  }catch(error){
+    $('level').querySelector('[value="vergleich"]')?.remove()
+    $('group-picker').textContent='Die Detailsuche ist gerade nicht verfügbar. Lade die Seite bitte erneut.'
+    console.error(error)
+  }
+  init()
+}).catch(e=>{
   $('error').hidden=false
   say('error','Die Daten konnten nicht geladen werden. Bitte lade die Seite erneut.')
   console.error(e)

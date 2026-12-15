@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wer lag wann vorn? 3D-Zeitreise der Erfindernamen · BIEST.COM</title>
-  <meta name="description" content="Verfolge die häufigsten Nachnamen und Namensräume in historischen Patentdaten ab 1837. Prüfe 225 Namen anhand von Erfinderkennungen, Forschung und US-Zensus.">
+  <meta name="description" content="Suche nach Namensgruppen und Regionen und vergleiche bis zu fünf Zeitreihen von 1837 bis 2022. Zu jedem Jahr siehst du die häufigsten Nachnamen.">
   <link rel="canonical" href="https://biest.com/erfinder/zeitreise">
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/zeitreise.css?v=3">
   <link rel="stylesheet" href="/erfinder/bereinigung.css?v=1">
-  <script type="module" src="/erfinder/zeitreise.js?v=4"></script>
+  <link rel="stylesheet" href="/erfinder/zeitreise/vergleich.css?v=1">
+  <script type="module" src="/erfinder/zeitreise.js?v=5"></script>
 </head>
 <body>
   <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/namensatlas">Namensatlas</a><a href="#profile">225 Namen</a><a href="#linien">Familien</a><a href="#methode">Methode</a></nav></div></header>
@@ -19,11 +20,61 @@
         <p id="lead">Die Patentdaten werden geladen …</p></div>
       <div class="toolbar">
         <div class="tabs" role="group" aria-label="Was vergleichen?">
-          <button data-mode="spaces" aria-pressed="true">Namensräume</button><button data-mode="worlds">Regionen</button><button data-mode="names">Nachnamen</button><button data-mode="us">225 Namen · US</button>
+          <button data-mode="spaces" aria-pressed="true">Namensräume</button><button data-mode="worlds">Regionen</button><button data-mode="names">Nachnamen</button><button data-mode="us">225 Namen · US</button><button data-mode="vergleich" aria-pressed="false">Eigener Vergleich</button>
         </div>
         <div class="selects"><select id="rg" hidden aria-label="Regionale Zuordnung"><option value="extended">Erweiterte Belege</option><option value="old">Bisherige Einteilung</option><option value="dest">Inkl. Schreibmuster</option></select><select id="eng" aria-label="Zuordnung zum englischen Sprachraum"><option value="weit">Englisch · weit</option><option value="eng">Englisch · eng</option><option value="test">Weit + Thomas (Test)</option></select><select id="range" aria-label="Gezeigter Zeitraum"><option value="all">Gesamte Zeit</option><option value="1976">Ab 1976</option><option value="30">Letzte 30 Jahre</option></select>
           <select id="smooth" aria-label="Jahresfenster"><option value="1">Einzeljahr</option><option value="5" selected>5 Jahre gleitend</option><option value="10">10 Jahre gleitend</option></select></div>
       </div>
+      <section id="group-picker" aria-label="Eigener Vergleich">
+        <div class="picker-line">
+          <div class="typeahead">
+            <label for="group-term" class="picker-label">Gruppe oder Region suchen</label>
+            <div class="picker-input">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="group-term" type="search" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="group-matches" aria-autocomplete="list" aria-describedby="picker-help" placeholder="Gruppe oder Region suchen …">
+              <button id="browse-groups" aria-controls="group-matches" aria-expanded="false" aria-label="Alle verfügbaren Gruppen anzeigen">Alle ▾</button>
+            </div>
+            <div id="group-menu" hidden>
+              <div id="group-status" role="status"></div>
+              <div id="group-filters" role="group" aria-label="Suche eingrenzen">
+                <button data-region="all" aria-pressed="true">Alle</button>
+                <button data-region="eu" aria-pressed="false">Europa</button>
+                <button data-region="asia" aria-pressed="false">Asien</button>
+                <button data-region="africa" aria-pressed="false">Afrika</button>
+                <button data-region="americas" aria-pressed="false">Amerika</button>
+                <button data-region="oceania" aria-pressed="false">Ozeanien</button>
+                <button data-region="other" aria-pressed="false">Weitere</button>
+              </div>
+              <div id="group-matches" role="listbox" aria-label="Gruppen und Regionen" aria-multiselectable="true"></div>
+              <small id="picker-help">Mit ↑ und ↓ wählen, mit der Eingabetaste übernehmen. Bis zu fünf Reihen.</small>
+            </div>
+          </div>
+          <div id="presets"><span>Vergleiche</span>
+            <button data-set="english,scottish,welsh,irish">Britische Inseln</button>
+            <button data-set="swedish,norwegian,danish,finnish">Nordeuropa</button>
+            <button data-set="chinese,korean,japanese">Ostasien</button>
+            <button data-set="polish,czech,slovak,hungarian">Mitteleuropa</button>
+          </div>
+          <div id="picker-options" hidden>
+            <div class="metric" role="group" aria-label="Höhe der Kurven">
+              <button data-unit="prozent" aria-pressed="true">Anteil</button>
+              <button data-unit="anzahl" aria-pressed="false">Nennungen</button>
+            </div>
+            <label><input id="alternative" type="checkbox"> Weitere Lesarten</label>
+            <label title="Nur Namen mit gestützter Erfassung in den Patentdaten"><input id="backed" type="checkbox"> Nur gestützte Namen</label>
+            <a id="cross-sample" href="/erfinder/konzentration#regionen" title="Ausgewählte Gruppen anhand der US-Erfinderkennungen vergleichen">US-Kennungen ↗</a>
+            <button id="pick-export" title="Alle ausgewählten Reihen als CSV herunterladen">CSV ↓</button>
+          </div>
+        </div>
+        <div id="picked" hidden></div>
+        <div id="picker-msg" role="status"></div>
+      </section>
+      <dialog id="top-dialog" aria-labelledby="tops-label">
+        <form method="dialog"><button aria-label="Fenster schließen">×</button></form>
+        <p id="tops-period" class="eyebrow"></p>
+        <h2 id="tops-label"></h2>
+        <div id="tops-body" aria-live="polite"></div>
+      </dialog>
       <div id="repair" aria-label="Datenstand und Bereinigung">
         <div class="r-inner">
           <label>Datenstand<select id="stand"><option value="clean">Bereinigt</option><option value="test">Strenger Rollentest</option><option value="roh">Ursprünglich</option></select></label>
@@ -36,11 +87,15 @@
         <details><summary>Welche Namen und Rollen wurden geprüft?</summary>
           <p class="r-count"></p><p class="r-out"></p>
           <p><b>Namensabgleich.</b> Alle 228 verfügbaren Jahrgänge wurden neu gezählt. Für die US-Patente von 1840 bis 1950 dient die Patenttabelle von <a href="https://doi.org/10.5281/zenodo.24132285">Breschi et al.</a> als zweite Lesart. Für Großbritannien kommen die Titelseiten von <a href="https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents">Chen et al. · 300 Years of British Patents</a> hinzu. Beide Datensätze wurden für den Abgleich aufbereitet (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Je Patentnummer werden die vollständigen Namen verglichen. Eindeutige beste Treffer, wiederholt verifizierte Varianten und die <a href="/erfinder/pruefung-1905.html">Einzelprüfung 1905</a> können Lesefehler berichtigen. Regeln ergänzen unter anderem Nachnamen nach Initialen. Örtliche Angaben fließen in diese Zuordnung nicht ein.</p>
-          <p><b>Zählweise.</b> Stimmen Dokument, Bezugsjahr und der bereinigte mehrteilige Vollname überein, bleibt eine Nennung erhalten. Mehrere Patente derselben Person und Veröffentlichungen in anderen Ländern zählen weiterhin einzeln. Der Dokumentumfang und die Auswahl der Jahrgänge beziehen sich auf den Ausgangsbestand. Die Sprachhinweise verwenden in allen Ansichten dasselbe Wörterbuch. Neu gewonnene Schreibweisen ohne Eintrag bleiben regional offen.</p>
+          <p><b>Zählweise.</b> Stimmen Dokument, Bezugsjahr und der bereinigte mehrteilige Vollname überein, bleibt eine Nennung erhalten. Mehrere Patente derselben Person und Veröffentlichungen in anderen Ländern zählen weiterhin einzeln. Der Dokumentumfang und die Auswahl der Jahrgänge beziehen sich auf den Ausgangsbestand. Im bereinigten Bestand und im Rollentest wurden auch neu lesbare Schreibweisen mit Namenswörterbüchern abgeglichen. Der ursprüngliche Stand behält seine frühere Einteilung.</p>
           <p><b>Vertreter und Zeugen.</b> Der Standardfilter nutzt Rollenangaben, britische Berufsangaben und einzeln geprüfte Patenttexte. Auch jemand mit dem Beruf Patentanwalt kann selbst erfunden haben. Eine Berufsangabe allein lässt daher Fehlzuordnungen zu. Der strengere Test entfernt zusätzlich zeitnahe Vollnamenstreffer aus <a href="https://www.uspto.gov/learning-and-resources/patent-and-trademark-practitioners/historical-rosters">19 US-Berufsverzeichnissen</a> und bei häufig genannten britischen Patentvertretern. Der Abgleich verlangt mindestens drei Namensteile. In den USA liegt der Abstand zum Verzeichnisjahr bei höchstens zwölf Jahren. In Großbritannien werden auch eindeutige Kurzformen mit einer Initiale berücksichtigt, von vier Jahren vor dem ersten bis 25 Jahre nach dem letzten Berufsbeleg. Die Verzeichnisse und Abschriften sind lückenhaft.</p>
-          <p>Unter 64 gezielt geprüften US-Treffern fanden sich 23 Vertreter, 24 Zeugen und drei Prüfer. Fünf Einträge blieben als Erfinder erhalten. Neun blieben offen. Die Auswahl ist keine Zufallsstichprobe. Beispiele sind <a href="https://patents.google.com/patent/US190629A/en">John E. Earle als Zeuge</a> und <a href="https://patents.google.com/patent/US3362770A/en">Karl F. Ross als Erfinder</a>.</p>
+          <p><b>Getrennte Nachnamen.</b> Bei 21.438 Einträgen ließ sich die vollständige Schreibweise direkt aus dem Namensfeld wiederherstellen. So wird aus „Green wald“ wieder „Greenwald“. Für weitere Fälle wurden Erfinderfelder und Titelblätter verglichen. 3.358 Verbindungen beruhen auf einem sichtbaren Trennstrich und demselben Vollnamen in einem zweiten Patent. Der erneute Abgleich entfernte 515 Doppelzählungen. Die <a href="/erfinder/namensatlas/detail/belege.zip" download>Prüfliste im Quellenpaket</a> enthält die Entscheidungen und ihre Belege.</p>
+          <p><b>Firmen und Fragmente.</b> In unstrukturierten Namensfeldern finden sich auch Firmennamen wie „Audi AG“. Die Nachprüfung hat anhand von Rechtsformen, Firmenwörtern und Sachbegriffen 11.918 weitere Einträge ausgeschlossen. Bei 531 abgeschnittenen Zeilen bleibt der Nachname offen. Wörter wie „Co“ oder „Sa“ allein sind kein Ausschlussgrund. Die Regeln können Firmeneinträge übersehen oder echte Namen ausschließen.</p>
+          <p><b>Britischer Rollentest.</b> In 412 weiteren Nennungen ähnelt der Vollname einem von zwei Einträgen für Patentvertreter im <a href="https://leicester.contentdm.oclc.org/digital/api/collection/p16445coll4/id/29990/download#page=1">Londoner Verzeichnis</a>. Die Hauptansicht zählt sie weiterhin. Eine Berufsangabe allein klärt die Funktion bei einem bestimmten Patent nicht.</p>
+          <p><b>Zwei auffällige Namen.</b> Für Wiedersheim und Squillaro wurden 1.433 US-Einträge einzeln mit Volltexten, Scans und Erfinderverzeichnissen abgeglichen. In 1.167 Fällen stand der Name bei den Zeugen, in 254 bei der Patentvertretung. Zwölf Erfindernennungen blieben erhalten. Im <a href="https://patentimages.storage.googleapis.com/51/df/6c/2f75b52a8ee92a/US586646.pdf">Patent US586646</a> ist Theodore E. Wiedersheim Jr. der Erfinder und John A. Wiedersheim ein Zeuge.</p>
+          <p>Unter 64 zuvor gezielt geprüften US-Treffern fanden sich 23 Vertreter, 24 Zeugen und drei Prüfer. Fünf Einträge blieben als Erfinder erhalten. Neun blieben offen. Die Auswahl ist keine Zufallsstichprobe. Beispiele sind <a href="https://patents.google.com/patent/US190629A/en">John E. Earle als Zeuge</a> und <a href="https://patents.google.com/patent/US3362770A/en">Karl F. Ross als Erfinder</a>.</p>
           <p><b>Gegenprobe.</b> Bei 108 von 138 regelbasiert ergänzten Nennungen kommt der Nachname in derselben Schreibweise im Erfinderfeld von Google Patents vor. Die Vergleichsdokumente wurden nach Land, Jahr und Erfassungsart ausgewählt. Ein Worttreffer bestätigt keine Identität. Abweichungen können auch von Schreibvarianten oder unvollständigen Indexeinträgen herrühren.</p>
-          <div class="r-links"><a href="/erfinder/namensatlas/bereinigt/gegenprobe.csv" download>Gegenprobe · CSV ↓</a><a href="/erfinder/namensatlas/bereinigt/jahresvergleich.csv" download>Alle 228 Jahre · CSV ↓</a><a href="/erfinder/namensatlas/bereinigt/rollenprobe.csv" download>64 Patentbelege · CSV ↓</a></div>
+          <div class="r-links"><a href="/erfinder/namensatlas/bereinigt/gegenprobe.csv" download>Gegenprobe · CSV ↓</a><a href="/erfinder/namensatlas/bereinigt/jahresvergleich.csv" download>Alle 228 Jahre · CSV ↓</a><a href="/erfinder/namensatlas/bereinigt/rollenprobe.csv" download>64 Patentbelege · CSV ↓</a><a href="/erfinder/namensatlas/detail/rollenabgleich.csv" download>1.433 Rollenprüfungen · CSV ↓</a></div>
         </details>
       </div>
       <div id="observatory">
@@ -93,8 +148,8 @@
     <section id="methode">
       <p class="eyebrow">Datengrundlage</p><h2>Was wird gezählt?</h2>
       <div class="method">
-        <article><h3>Historische Zeitreihe</h3><p>1837–2022 sind durchgehend mindestens 100 Dokumente je Jahr erfasst. Pro Dokument und Bezugsjahr zählt jede Vollnamensform einmal. Das Jahr bezeichnet je nach Quelle Priorität, Anmeldung, Veröffentlichung oder Erteilung. Die Ämter, ihre Abdeckung und die Qualität der Abschriften ändern sich. Die stark ausgedünnten Jahrgänge 2023–2025 bleiben im <a href="/erfinder/namensatlas">Namensatlas</a> einsehbar.</p><p>Die Höhe ist der Anteil an allen Nennungen. Mehrdeutiges und Fehlendes bleibt im Nenner. Die Gruppen beschreiben sprachliche Hinweise in Nachnamen. Herkunft, Wohnort, Religion und Verwandtschaft einzelner Personen lassen sich daraus nicht ableiten. „Englisch · weit“ bündelt englische, schottische und walisische Formen und schließt 175 zusätzlich geprüfte Schreibweisen ein. „Englisch · eng“ lässt diese Fälle offen. Die Testansicht zählt auch Thomas mit. Die Regel ändert nur die Ansicht der Namensräume. Für Regionen gibt es eine bisherige Einteilung, erweiterte Belege und eine Variante mit Schreibmustern. Die zusätzlichen Muster erfassen vor allem europäische Formen. Die Reihenfolge kann sich dadurch umkehren. <a href="/erfinder/namensatlas?region=1#gruppen">Regionalprüfung im Atlas</a>. <a href="/erfinder/herkunft?basis=names#verlauf">Quellen und Zuordnungen</a></p></article>
-        <article><h3>Zeitfenster und Rang</h3><p>Ein gleitendes Fenster summiert Zähler und Nenner über das Endjahr und die vorangegangenen Jahre. Am Anfang der Quelle ist das Fenster kürzer. Ein Zoom ändert nur den sichtbaren Ausschnitt. Bei Gleichstand auf Platz 1 bekommen alle Führenden das Jahr gutgeschrieben. Auf der Zeitleiste erscheint der alphabetisch erste Name.</p><p>Die historische Rangliste vergleicht Schreibweisen separat, ohne markierte Prüffälle. Die sechs höchsten Werte je Zeitfenster sind gegen die übrigen Namen geprüft. Das Relief zeigt eine Auswahl der führenden Reihen, die Rangliste berücksichtigt weitere. Die 2D-Ansicht zeigt dieselben Reihen auf einer gemeinsamen Grundlinie.</p></article>
+        <article><h3>Historische Zeitreihe</h3><p>1837–2022 sind durchgehend mindestens 100 Dokumente je Jahr erfasst. Pro Dokument und Bezugsjahr zählt jede Vollnamensform einmal. Das Jahr bezeichnet je nach Quelle Priorität, Anmeldung, Veröffentlichung oder Erteilung. Die Ämter, ihre Abdeckung und die Qualität der Abschriften ändern sich. Die stark ausgedünnten Jahrgänge 2023–2025 bleiben im <a href="/erfinder/namensatlas">Namensatlas</a> einsehbar.</p><p>Standardmäßig zeigt die Höhe den Anteil an allen Nennungen. Im eigenen Vergleich lässt sie sich auf absolute Nennungen umstellen. Mehrdeutiges und Fehlendes bleibt im Nenner. Die Gruppen beschreiben sprachliche Hinweise in Nachnamen. Herkunft, Wohnort, Religion und Verwandtschaft einzelner Personen lassen sich daraus nicht ableiten. „Englisch · weit“ bündelt englische, schottische und walisische Formen und schließt bei den bereinigten Daten 181 zusätzlich geprüfte Schreibweisen ein, im Ausgangsstand 175. „Englisch · eng“ lässt diese Fälle offen. Die Testansicht zählt auch Thomas mit. Die Regel ändert nur die Ansicht der Namensräume. Für Regionen gibt es eine bisherige Einteilung, erweiterte Belege und eine Variante mit Schreibmustern. Die zusätzlichen Muster erfassen vor allem europäische Formen. Die Reihenfolge kann sich dadurch umkehren. <a href="/erfinder/namensatlas?region=1#gruppen">Regionalprüfung im Atlas</a>. <a href="/erfinder/herkunft?basis=names#verlauf">Quellen und Zuordnungen</a></p></article>
+        <article><h3>Zeitfenster und Rang</h3><p><b>Eigener Vergleich.</b> Suche zum Beispiel nach „Schottland“, „Polen“ oder „Südkorea“. Der Ländername dient als Suchwort für eine sprachliche Gruppe. Die feineren Reihen erfassen nur die Schreibweisen, für die das Wörterbuch einen solchen Hinweis enthält. Ihre Abdeckung ist unterschiedlich. Der Klick auf eine Zeile öffnet die zehn häufigsten Schreibweisen im gewählten Zeitfenster.</p><p>Die Hauptansicht nutzt erweiterte Regionalbelege ohne Schreibmuster und die weite englische Regel. Mit „Weitere Lesarten“ zählt eine Schreibweise auch bei anderen in den Quellen genannten Sprachen mit. Jede Nennung zählt pro Reihe höchstens einmal. Obergruppen und Teilgruppen können sich überschneiden. Deshalb dürfen die Reihen nicht addiert werden. <a href="/erfinder/namensatlas/detail/tausend.csv" download>1.000 Einzelprüfungen</a> · <a href="/erfinder/namensatlas/detail/gruppenpruefung.csv" download>501 Gruppenprüfungen ↓ CSV</a> · <a href="/erfinder/namensatlas/detail/belege.zip" download>Quellen und Methoden</a></p><p><b>Nur gestützte Namen.</b> Der Filter verlangt ein separates Nachnamenfeld, eine strukturierte Schreibweise, eine kuratierte Angabe oder einen passenden Eintrag im überprüften Patentregister. Die Quote bezieht sich weiterhin auf alle Nennungen. Damit lässt sich ablesen, wie stark die Kurve von unsicher gelesenen Namen abhängt. Auch gestützte Schreibweisen können Lesefehler enthalten. Die sprachliche Deutung bleibt eine eigene Frage.</p><p>Ein gleitendes Fenster summiert Zähler und Nenner über das Endjahr und die vorangegangenen Jahre. Am Anfang der Quelle ist das Fenster kürzer. Ein Zoom ändert nur den sichtbaren Ausschnitt. Bei Gleichstand auf Platz 1 bekommen alle Führenden das Jahr gutgeschrieben. Auf der Zeitleiste erscheint der alphabetisch erste Name.</p><p>Die historische Rangliste vergleicht Schreibweisen separat, ohne markierte Prüffälle. Die sechs höchsten Werte je Zeitfenster sind gegen die übrigen Namen geprüft. Das Relief zeigt eine Auswahl der führenden Reihen, die Rangliste berücksichtigt weitere. Die 2D-Ansicht zeigt dieselben Reihen auf einer gemeinsamen Grundlinie.</p></article>
         <article><h3>US-Erfinderkennungen</h3><p>PatentsView benennt für US-Erteilungen 1976–2024 insgesamt 4.154.385 unterscheidbare Kennungen im auswertbaren Bestand. Darunter sind auch Erfinder außerhalb der USA. Fehlende Trennungen und Doppelkennungen sind möglich. Eine Kennung erhält ihre häufigste vereinheitlichte Schreibweise, bei Gleichstand die alphabetisch erste. Akzente und Satzzeichen entfallen.</p><p>Im Diagramm zählt eine Kennung einmal je aktivem Erteilungsjahr, im Profil insgesamt einmal. Top 1 und Top 10 beziehen sich auf die Paare aus Kennung und Patent. Mehrere Kennungen können im selben Dokument stehen. Der Test entfernt die produktivsten Kennungen eines Namens jeweils aus Zähler und Grundgesamtheit.</p></article>
         <article><h3>Vergleich mit der Bevölkerung</h3><p>Der Faktor teilt den Anteil eines Namens in der Berufsgruppe durch seinen Anteil an der gesamten US-Bevölkerung im jeweiligen Zensus. 2× entspricht dem doppelten Anteil. Die Gruppen sind international unterschiedlich zusammengesetzt. Die US-Forschungsgruppe ist eine Teilmenge der weltweiten Auswahl. Die Ergebnisse sind beschreibend und erlauben keine Aussage über den Anteil an Erfindern innerhalb einer Familie.</p><p>Von 999 Schlüsseln der 1.000 häufigsten Schreibweisen erfüllen 604 die Mindestzahlen von 100 Kennungen, je zehn Forschungsprofilen und drei Zensuswerten. 225 liegen in allen neun Vergleichen über 1. CEO- und Literaturstichproben dienen zur Ergänzung. <a href="/erfinder/berufsvergleich#methodik">Berufsquellen und Definitionen</a></p></article>
       </div>

@@ -35,6 +35,6 @@ export function install(stats) {
       `${n(a.added-(test?a.padd:0))} Nachnamen ergänzt · ${n(a.fixed-(test?a.pfix:0))} korrigiert · ${n(cut)} Nennungen entfernt`:
       "Die Grafik zeigt den Ausgangsstand. Der Vergleich rechts bzw. unten zeigt die Wirkung der Bereinigung."
     panel.querySelector(".r-count").textContent=`${span} · Vor der Bereinigung hatten ${n(a.named)} von ${n(a.raw)} Nennungen einen auswertbaren Nachnamen. Danach sind es ${n(a.after)} von ${n(a.clean)}. Bei ${n(a.parsed)} der ergänzten Nachnamen beruht die Aufteilung allein auf Schreibregeln. ${n(a.rejected)} zuvor gelesene Nachnamen werden jetzt als unlesbar geführt.`
-    panel.querySelector(".r-out").textContent=`Ausgeschlossen wurden ${n(a.dup)} Doppelzählungen, ${n(a.firms)} Firmenangaben oder Fragmente, ${n(a.role)} Einträge mit Hinweisen auf Patentvertretung, ${n(a.witness)} Zeugen und ${n(a.examiner)} Prüfer. Der strengere Test entfernt zusätzlich ${n(a.possible)} mögliche Rollentreffer, davon ${n(a.uspossible)} aus dem US-Verzeichnisabgleich.`
+    panel.querySelector(".r-out").textContent=`Ausgeschlossen wurden ${n(a.dup)} Doppelzählungen, ${n(a.firms)} Firmenangaben oder Fragmente, ${n(a.role)} Einträge mit Hinweisen auf Patentvertretung, ${n(a.witness)} Zeugen und ${n(a.examiner)} Prüfer.${a.other?` Bei ${n(a.other)} weiteren ${a.other===1?'Eintrag':'Einträgen'} nennt das Original andere Erfinder.`:''} Der strengere Test entfernt zusätzlich ${n(a.possible)} mögliche Rollentreffer, davon ${n(a.uspossible)} aus dem US-Verzeichnisabgleich.`
   }
 }

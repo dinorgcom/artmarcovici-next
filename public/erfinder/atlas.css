@@ -94,4 +94,9 @@ dialog dt{color:var(--muted)}dialog dd{margin:0;overflow-wrap:anywhere}
   .origin{font-size:.79rem}.year{font-size:1.1rem}.method{margin-top:54px}.method-grid{grid-template-columns:1fr;gap:12px}.method-grid p{margin:7px 0 0}
   dialog dl{grid-template-columns:minmax(0,1fr);gap:3px}dialog dd{margin-bottom:6px}
 }
+@media(max-width:470px){
+ .erfinder-index .nav{flex-wrap:wrap;padding:13px 0;gap:8px}
+ .erfinder-index nav{width:100%;gap:6px 12px;flex-wrap:wrap}
+ .erfinder-index .intro-link{display:flex;align-items:baseline;justify-content:space-between}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar span{transition:none}}

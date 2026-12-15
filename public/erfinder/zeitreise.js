@@ -1,5 +1,6 @@
-import {stand,adjusted,root,install} from "./bereinigung.js?v=1"
-let showRepair
+import {stand,adjusted,root,install} from "./bereinigung.js?v=2"
+import {makeComparison} from './zeitreise/vergleich.js?v=1'
+let showRepair,compare
 import {createChart} from './zeitreise/relief.js?v=1'
 import {profiles} from './zeitreise/profile.js?v=1'
 
@@ -8,7 +9,7 @@ const num=n=>n.toLocaleString('de-DE')
 const decimal=(v,d=1)=>v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})
 const total=values=>values.reduce((a,b)=>a+b,0)
 const cap=s=>s[0].toUpperCase()+s.slice(1).toLowerCase()
-const modes=['spaces','worlds','names','us']
+const modes=['spaces','worlds','names','us','vergleich']
 const params=new URLSearchParams(location.search)
 let mode=modes.includes(params.get('blick'))?params.get('blick'):'spaces'
 let english,regional
@@ -31,12 +32,13 @@ function setHint(){
   $('hint').textContent=flat?'Klicke ins Diagramm, um das Jahr zu wechseln.':hint3d
 }
 function series(){
+  const custom=mode==='vergleich',absolute=custom&&compare.absolute
   const us=mode==='us',group=mode==='spaces'||mode==='worlds'
   const first=us?1976:1837,end=us?2024:2022
   const start=$('range').value==='30'?end-29:$('range').value==='1976'?1976:first
   const length=+$('smooth').value
   const dates=Array.from({length:end-start+1},(_,i)=>start+i)
-  const raw=us?Object.fromEntries(Object.entries(d.profiles).map(([k,p])=>[k,p.activeYears])):mode==='worlds'?regionalSeries():d[mode]
+  const raw=custom?compare.raw():us?Object.fromEntries(Object.entries(d.profiles).map(([k,p])=>[k,p.activeYears])):mode==='worlds'?regionalSeries():d[mode]
   if(mode==='worlds'&&pin&&!Object.hasOwn(raw,pin)){pin=null;solo=false}
   const wide=mode==='spaces'&&$('eng').value!=='eng'
   const extra=wide?raw.british.map((n,i)=>{
@@ -45,7 +47,7 @@ function series(){
   }):[]
   const de=new Intl.Collator('de')
   const keys=Object.keys(raw).sort(de.compare)
-  const label=k=>wide&&k==='british'?'Englisch (weit)':group?d.labels[k]:cap(k)
+  const label=k=>custom?compare.label(k):wide&&k==='british'?'Englisch (weit)':group?d.labels[k]:cap(k)
   const decimalPlaces=group?1:2
   const pct=n=>n>0&&n<.005?'&lt;0,01 %':decimal(n,n>0&&n<.1?2:decimalPlaces)+' %'
   const roll=arr=>arr.map((n,i)=>total(arr.slice(Math.max(0,i-length+1),i+1)))
@@ -54,14 +56,14 @@ function series(){
   for(const k of keys){
     counts[k]=roll(wide&&k==='british'?raw[k].map((n,i)=>n+extra[i]):raw[k])
     share[k]=counts[k].map((n,i)=>n*100/all[i])
-    series[k]=share[k].slice(start-first)
+    series[k]=(absolute?counts[k]:share[k]).slice(start-first)
     lead[k]=0
     longest[k]=0
   }
   for(const [i,y] of dates.entries()){
     const ordered=keys.slice().sort((a,b)=>series[b][i]-series[a][i])
     rank.push(ordered)
-    const head=ordered.filter(k=>series[k][i]===series[ordered[0]][i])
+    const head=series[ordered[0]][i]>0?ordered.filter(k=>series[k][i]===series[ordered[0]][i]):[]
     leaders.push(head)
     for(const k of head){
       lead[k]++
@@ -86,26 +88,39 @@ function series(){
     while(n<colors.length&&used.has(n))n++
     colorMap[k]=colors[n++%colors.length]
   }
-  const color=k=>colorMap[k]
+  if(custom)Object.keys(raw).forEach((k,i)=>colorMap[k]=colors[i])
+  const color=k=>colorMap[k]||'#39474e'
   const chosen=[...new Set([...(pin?[pin]:[]),rank.at(-1)[0],...winning,...rank.at(-1)])]
   const lanes=solo&&pin?[pin]:chosen.slice(0,Math.min(keys.length,mode==='spaces'?4:mode==='worlds'?3:5))
   const firstLead=k=>leaders.findIndex(row=>row.includes(k))
   lanes.sort((a,b)=>(firstLead(a)<0?Infinity:firstLead(a))-(firstLead(b)<0?Infinity:firstLead(b))||total(series[b])-total(series[a]))
+  if(custom)lanes.sort((a,b)=>Math.max(...series[b])-Math.max(...series[a]))
   if(pin&&!Object.hasOwn(fixed,pin.toLowerCase()))colorMap[pin]=colors.find(c=>![...lanes,...rank.at(-1).slice(0,5)].some(k=>k!==pin&&color(k)===c))||'#fcebac'
   const max=Math.max(...lanes.map(k=>Math.max(...series[k])))
-  const step=max<.1?.01:max<1?.1:group?2:.1
-  const limit=+(Math.max(1,Math.ceil(max/step))*step).toFixed(3)
-  return {us,group,first,start,end,length,dates,label,color,decimalPlaces,pct,all,series,rank,leaders,runs,lead,longest,winning,lanes,limit,share,counts,latest,added:roll(extra)}
+  const magnitude=max?10**(Math.floor(Math.log10(max))-1):1
+  const step=custom?Math.max(absolute?1:1e-8,magnitude):max<.1?.01:max<1?.1:group?2:.1
+  const limit=+(Math.max(1,Math.ceil(max/step))*step).toFixed(8)
+  const formatTick=custom?(absolute?n=>n>=1e6?num(n/1e6)+' M':n>=1000?num(n/1000)+' T':num(n):n=>n.toLocaleString('de-DE',{maximumSignificantDigits:3})+'%'):null
+  return {custom,absolute,formatTick,us,group,first,start,end,length,dates,label,color,decimalPlaces,pct,all,series,rank,leaders,runs,lead,longest,winning,lanes,limit,share,counts,latest,added:roll(extra)}
 }
 function slug(){
   const url=new URL(location.href)
-  for(const [k,v] of Object.entries({blick:mode,stufe:mode==='worlds'?$('rg').value:null,einteilung:$('eng').value==='weit'?null:$('eng').value,zeit:$('range').value,fenster:$('smooth').value,jahr:view.dates[at],spur:pin,solo:solo&&pin?1:null})){
+  for(const [k,v] of Object.entries({...compare?.state(mode==='vergleich'),blick:mode,stufe:mode==='worlds'?$('rg').value:null,einteilung:$('eng').value==='weit'?null:$('eng').value,zeit:$('range').value,fenster:$('smooth').value,jahr:view.dates[at],spur:pin,solo:solo&&pin?1:null})){
     if(v==null)url.searchParams.delete(k)
     else url.searchParams.set(k,v)
   }
   history.replaceState(null,'',url)
 }
+const compact=matchMedia('(max-width:900px)')
+function placeRepair(){
+  const target=$('repair'),chart=$('observatory')
+  if(compact.matches||mode==='vergleich'){
+    if(chart.nextElementSibling!==target)chart.after(target)
+  }else if(chart.previousElementSibling!==target)chart.before(target)
+}
+compact.addEventListener('change',placeRepair)
 function render(year){
+  placeRepair()
   pause()
   const v=view=series()
   const {first,start,end,dates,lanes,limit,color,length,label,winning,lead,runs,us,group}=v
@@ -115,6 +130,8 @@ function render(year){
   $('eng').hidden=mode!=='spaces'
   $('rg').hidden=mode!=='worlds'
   $('eng-note').hidden=!group
+  $('runs').hidden=false
+  compare?.draw(v,v.custom)
   $('span').textContent=(us?'US-Erteilungen':'Patentbestand')+' · '+start+'–'+end
   $('axis').textContent='Höhe · 0–'+num(limit)+' % '+(us?'der aktiven Kennungen':'aller Nennungen')
   $('slider').min=start;$('slider').max=end
@@ -122,10 +139,10 @@ function render(year){
   $('ticks').innerHTML=Array.from({length:6},(_,i)=>`<span>${Math.round(start+i*(end-start)/5)}</span>`).join('')
   const recent=runs.at(-1),last=recent.keys.map(label).join(' und ')
   const unit=us?'unter den 225 Namen':mode==='names'?'unter den Nachnamen':mode==='worlds'?'bei den regionalen Namensgruppen':'bei den Namensräumen'
-  const text=recent.start===start?`${last} liegt ${unit} im gesamten Ausschnitt vorn.`:
-    `${last} ${recent.keys.length>1?'liegen':'liegt'} ${unit} seit ${recent.start} vorn.${runs.length>1?' Davor führte '+label(runs.at(-2).keys[0])+' '+(runs.at(-2).end-runs.at(-2).start+1)+' Jahre lang.':''}`
+  const text=v.custom?'':!recent.keys.length?'Für das letzte Zeitfenster liegen keine Nennungen vor.':recent.start===start?`${last} liegt ${unit} im gesamten Ausschnitt vorn.`:
+    `${last} ${recent.keys.length>1?'liegen':'liegt'} ${unit} seit ${recent.start} vorn.${runs.length>1&&runs.at(-2).keys.length?' Davor führte '+label(runs.at(-2).keys[0])+' '+(runs.at(-2).end-runs.at(-2).start+1)+' Jahre lang.':''}`
   $('lead').textContent=text+' '+(length>1?`Maßgeblich sind jeweils die letzten ${length} Jahre bis zum markierten Jahr.`:'Jedes Jahr zählt einzeln.')
-  const title=r=>r.keys.map(label).join(' / ')
+  const title=r=>r.keys.map(label).join(' / ')||'Keine Nennungen'
   const years=r=>r.start===r.end?String(r.start):r.start+'–'+r.end
   $('leaders-title').textContent='Jahre an der Spitze'
   const eraRuns=runs.length<=5?runs:winning.slice(0,5).map(k=>runs.filter(r=>r.keys.includes(k)).sort((a,b)=>(b.end-b.start)-(a.end-a.start))[0]).filter((r,i,a)=>a.indexOf(r)===i).sort((a,b)=>a.start-b.start)
@@ -136,6 +153,7 @@ function render(year){
   document.querySelector('.under span').textContent=(runs.length>5?'Auswahl langer Serien. ':'')+'Die Farbe auf der Zeitleiste zeigt Platz 1. Klicke auf einen Zeitraum.'
   $('history').innerHTML=runs.map(r=>`<button data-at="${r.start}" style="--c:${color(r.keys[0])}">${years(r)} · ${title(r)}</button>`).join('')
   $('duration').innerHTML=winning.map(k=>`<div class="dur"><i style="--c:${color(k)}"></i>${label(k)} · ${lead[k]} J.<span>Längste Serie · ${v.longest[k]} J.</span></div>`).join('')
+  if(v.custom)compare.headline(v,at)
   $('unpin').hidden=!pin
   $('solo').hidden=!pin
   $('solo').textContent=solo?'Alle zeigen':'Einzeln zeigen'
@@ -157,6 +175,12 @@ function select(i){
   $('year').textContent=y;$('slider').value=y
   $('next').disabled=y===v.end;$('prev').disabled=y===v.start
   for(const el of document.querySelectorAll('.era'))el.setAttribute('aria-pressed',String(y>=+el.dataset.from&&y<=+el.dataset.at))
+  if(v.custom){
+    compare.rank(v,at)
+    chart.select(at)
+    if(!timer)slug()
+    return
+  }
   const rows=show.map(k=>{
     const current=series[k][at],delta=then>=0?current-share[k][then]:null
     const exact=mode!=='names'||rank[at].indexOf(k)<6
@@ -165,7 +189,7 @@ function select(i){
     const digits=delta&&Math.abs(delta)<.05?3:v.decimalPlaces
     const comparison=delta==null?'—':delta!==0&&Math.abs(delta)<.0005?'≈ 0':(delta>0?'+':'')+decimal(delta,digits)
     const c=color(k)
-    return `<button class="r-row ${pin===k?'selected':''}" style="--c:${c};--pct:${100*current/series[rank[at][0]][at]}%" data-key="${k}" aria-pressed="${pin===k}" title="${label(k)} · ${num(v.counts[k][j])} · Reihe ${pin===k?'lösen':'fixieren'}"><span><i style="${lanes.includes(k)?'':'background:none;border:1px solid var(--c)'}"></i>${exact?numRank+'.':'·'} ${label(k)}</span><b>${pct(current)}</b><em class="${up}">${comparison}</em><small></small></button>`
+    return `<button class="r-row ${pin===k?'selected':''}" style="--c:${c};--pct:${100*current/(series[rank[at][0]][at]||1)}%" data-key="${k}" aria-pressed="${pin===k}" title="${label(k)} · ${num(v.counts[k][j])} · Reihe ${pin===k?'lösen':'fixieren'}"><span><i style="${lanes.includes(k)?'':'background:none;border:1px solid var(--c)'}"></i>${exact?numRank+'.':'·'} ${label(k)}</span><b>${pct(current)}</b><em class="${up}">${comparison}</em><small></small></button>`
   }).join('')
   const years=y===from?y:from+'–'+y
   const leader=rank[at][0]
@@ -207,7 +231,7 @@ function pause(){
 }
 function go(y){pause();select(y-view.start)}
 function switchMode(next,k=null,isolate=false){
-  const keepYear=['spaces','worlds'].includes(mode)&&['spaces','worlds'].includes(next)
+  const keepYear=!!view&&mode!=='us'&&next!=='us'
   mode=next;pin=k;solo=isolate
   if(mode==='us'&&$('range').value==='1976')$('range').value='all'
   render(keepYear?view.dates[at]:undefined)
@@ -216,7 +240,7 @@ function init(){
   const choice=(el,key)=>{if([...$(el).options].some(o=>o.value===params.get(key)))$(el).value=params.get(key)}
   choice('rg','stufe');choice('eng','einteilung');choice('smooth','fenster');choice('range','zeit')
   if(mode==='us'&&$('range').value==='1976')$('range').value='all'
-  if(Object.hasOwn(mode==='us'?d.profiles:mode==='worlds'?regionalSeries():d[mode],params.get('spur')))pin=params.get('spur')
+  if(mode!=='vergleich'&&Object.hasOwn(mode==='us'?d.profiles:mode==='worlds'?regionalSeries():d[mode],params.get('spur')))pin=params.get('spur')
   solo=!!pin&&params.get('solo')==='1'
   render(Number(params.get('jahr')))
   for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>switchMode(button.dataset.mode)
@@ -225,10 +249,12 @@ function init(){
   $('reset').onclick=()=>chart.reset()
   $('full').onclick=()=>{
     const large=$('observatory').classList.toggle('large')
+    if(large)$('observatory').prepend($('group-picker'))
+    else $('top-dialog').before($('group-picker'))
     $('full').setAttribute('aria-pressed',String(large));$('full').textContent=large?'×':'⛶'
     $('full').title=large?'Verkleinern (Esc)':'Ansicht vergrößern';$('full').setAttribute('aria-label',$('full').title)
   }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('observatory').classList.contains('large'))$('full').click()})
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('top-dialog').open&&$('observatory').classList.contains('large'))$('full').click()})
   $('slider').oninput=e=>go(+e.target.value)
   $('next').onclick=()=>go(view.dates[at]+1)
   $('prev').onclick=()=>go(view.dates[at]-1)
@@ -246,6 +272,8 @@ function init(){
     if(b)go(+b.dataset.at)
   }
   $('ranking').onclick=e=>{
+    const top=e.target.closest('[data-top]')
+    if(top){compare.showTop(top.dataset.top,view,at);return}
     const b=e.target.closest('[data-key]')
     if(!b)return
     pin=pin===b.dataset.key?null:b.dataset.key;solo=false
@@ -264,13 +292,13 @@ function init(){
   if(location.hash&&$(location.hash.slice(1)))$(location.hash.slice(1)).scrollIntoView({behavior:'instant'})
 }
 const folder='/erfinder/namensatlas/'
-Promise.all(['/erfinder/zeitreise/daten.json?v=1',folder+'bereinigt/schritte.json?v=1',
-  ...(adjusted?[folder+root+'zeit.json?v=1']:[folder+'englisch.json?v=1',folder+'regionen.json?v=1'])
+Promise.all(['/erfinder/zeitreise/daten.json?v=1',folder+'bereinigt/schritte.json?v=2',
+  ...(adjusted?[folder+root+'zeit.json?v=2']:[folder+'englisch.json?v=1',folder+'regionen.json?v=1'])
 ].map(async url=>{
   const r=await fetch(url)
   if(!r.ok)throw Error('HTTP '+r.status)
   return r.json()
- })).then(([data,steps,review,regions])=>{
+ })).then(async ([data,steps,review,regions])=>{
   d=data
   d.labels.oceania='Ozeanien'
   if(adjusted){
@@ -278,6 +306,14 @@ Promise.all(['/erfinder/zeitreise/daten.json?v=1',folder+'bereinigt/schritte.jso
     english={years:review.eng};regional={years:review.rg}
   }else{english=review;regional=regions}
   showRepair=install(steps)
+  try {
+    compare=await makeComparison({stand,params,change:switchMode,stop:pause})
+  }catch(error){
+    if(mode==='vergleich')mode='spaces'
+    document.querySelector('[data-mode="vergleich"]').hidden=true
+    $('group-picker').textContent='Die Gruppensuche ist vorübergehend nicht verfügbar. Bitte lade die Seite erneut.'
+    console.error(error)
+  }
   init()
 }).catch(e=>{
   $('lead').textContent='Die Zeitreihe konnte nicht geladen werden. Bitte lade die Seite erneut.'
