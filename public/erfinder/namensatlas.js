@@ -1,5 +1,5 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2";
-import {installWorlds} from "./namensatlas/weltregionen.js?v=3";
+import {installWorlds} from "./namensatlas/weltregionen.js?v=4";
 import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=2";
 let showRepair,profileCache,rare,original,revisions,worlds,inspection;
 const get=id=>document.getElementById(id);

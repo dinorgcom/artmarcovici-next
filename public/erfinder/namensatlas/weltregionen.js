@@ -76,6 +76,10 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
       circle.style.opacity=active?'1':k==='assigned'?'.72':'.23'
     }
   }
+  function focusedArea(){
+    const area=document.activeElement?.closest('#world-table tr')?.dataset.area
+    return segments.includes(area)?area:null
+  }
   function drawRing(){
     const circles=[]
     let offset=0
@@ -119,8 +123,12 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
     }
     if(group||toggle){
       action.style.setProperty('--swatch',colors[k])
-      tr.onmouseenter=action.onfocus=()=>paint(k)
-      tr.onmouseleave=action.onblur=()=>paint()
+      action.onfocus=()=>paint(k)
+      action.onblur=()=>paint()
+      // Closing a dialog can fire mouseenter without moving the pointer. Retain the focused row.
+      tr.onmouseenter=()=>paint(focusedArea()||k)
+      tr.onmousemove=e=>{if(e.movementX||e.movementY)paint(k)}
+      tr.onmouseleave=()=>paint(focusedArea())
     }
     rowHead.append(action)
     const inside=group||k==='assigned'?share(n,selected.assigned):'–'
