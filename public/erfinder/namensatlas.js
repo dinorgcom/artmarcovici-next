@@ -1,6 +1,7 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2";
-import {installWorlds} from "./namensatlas/weltregionen.js?v=1";
-let showRepair,profileCache,rare,original,revisions,worlds;
+import {installWorlds} from "./namensatlas/weltregionen.js?v=3";
+import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=2";
+let showRepair,profileCache,rare,original,revisions,worlds,inspection;
 const get=id=>document.getElementById(id);
 const query=new URL(location.href);
 const fmt=new Intl.NumberFormat("de-DE");
@@ -22,7 +23,7 @@ function link(title,url){
   return a;
 }
 const file=async name=>{
-  const r=await fetch("/erfinder/namensatlas/"+name+"?v="+(name.startsWith(root)||name==="bereinigt/schritte.json"?"2":"1"));
+  const r=await fetch("/erfinder/namensatlas/"+name+"?v="+(name.startsWith(root)||name.startsWith("lesarten/")||name==="bereinigt/schritte.json"?"2":"1"));
   if(!r.ok)throw Error(name);
   if(name.endsWith(".bin")){
     const b=await r.blob();
@@ -61,7 +62,7 @@ function showRegions(tag){
   if(!show)return;
   const by=regionalData(),v=slot();
   const total=d=>groups.reduce((s,k)=>s+(d[k]||0),0);
-  get("rg-compare").replaceChildren(...[1,0,2].map(i=>{
+  get("rg-compare").replaceChildren(...[1,0,2,3].filter(i=>get("rg").options[i]).map(i=>{
     const opt=get("rg").options[i];
     const d=by[opt.value],item=el("button"),n=total(d);
     item.type="button";
@@ -74,6 +75,10 @@ function showRegions(tag){
   const bonus=k=>num((by.dest[k]||0)-(by.extended[k]||0));
   const lead=d=>Math.sign((d.eu||0)-(d.asia||0));
   get("rg-shift").textContent=`Die erweiterten Belege ordnen ${num(total(by.extended)-total(by.old))} zusätzliche Nennungen einer Region zu. Schreibmuster und Varianten ergänzen ${bonus("eu")} in Europa und ${bonus("asia")} in Asien.`+(lead(by.extended)*lead(by.dest)<0?" Die Reihenfolge von Europa und Asien hängt hier von der Regel ab.":"");
+  if(rg()==="breit"){
+    const gain=total(by.breit)-total(by.extended);
+    get("rg-shift").textContent="Die breite Schätzung ordnet gegenüber den erweiterten Belegen "+num(gain)+" weitere Nennungen einer Region zu. Die Einzelprüfungen und Modellannahmen stehen bei den Weltregionen.";
+  }
   get("rg-time").href="/erfinder/zeitreise?blick=worlds&stufe="+rg()+"&jahr="+(whole?2022:Math.min(year,2022))+"&fenster=1&stand="+stand+"#zeit";
   get("rg-time").textContent="Zeitverlauf · alle Namen bis 2022 ↗";
 }
@@ -89,7 +94,7 @@ function comparing(keys=[],extra=false){
 }
 function showGains(rec){
   const box=get("gains"),values=rec?.slice(7);
-  box.hidden=!adjusted||!values||!values[0]?.[0];
+  box.hidden=!adjusted||rg()==="breit"||!values||!values[0]?.[0];
   if(box.hidden)return;
   const idx={old:0,extended:1,dest:2}[rg()]??1;
   const label=["Bisherige Einteilung","Erweiterte Belege","Inkl. Schreibmuster"][idx];
@@ -115,7 +120,7 @@ function displayChanges(){
   const p=get("data-changes");
   const button=get("detail-chart");
   button.href=comparing(["english","scottish","irish","welsh"]);
-  if(!adjusted||!revisions||rg()==="old"){p.hidden=true;return}
+  if(!adjusted||!revisions||rg()==="old"||rg()==="breit"){p.hidden=true;return}
   p.hidden=false;
   const [before,after,before2,after2,plus,plus2,ling]=revisions[whole?0:year];
   const pattern=rg()==="dest";
@@ -302,7 +307,9 @@ function draw(){
 }
 function figures(){
   showRepair(whole?0:year);
-  worlds.update({whole,year,limit:limit(),stage:rg()});
+  const selection={whole,year,limit:limit(),stage:rg()};
+  worlds.update(selection);
+  inspection?.update(selection);
   displayChanges();
   const v=slot(),[f,c,s,l,m,u,flag,lex,known]=v.sums[limit()];
   const rows=[
@@ -362,13 +369,15 @@ async function openGroup(tag,k){
   dialog.showModal();
   dialog.scrollTop=0;
   try{
-    const rows=adjusted?(await updatedRows(y)).filter(r=>limit()==="alle"||r[2]<=Number(limit())):tag==="worlds"?(await file("regionen/r"+Math.floor(y/10)+".bin"))[y].filter(r=>limit()==="alle"||r[2]<=Number(limit())):await groupRows(y,audit||rule()!=="eng");
+    const broad=tag==="worlds"&&rg()==="breit";
+    const rows=broad?await inspection.group(y,limit(),k):adjusted?(await updatedRows(y)).filter(r=>limit()==="alle"||r[2]<=Number(limit())):tag==="worlds"?(await file("regionen/r"+Math.floor(y/10)+".bin"))[y].filter(r=>limit()==="alle"||r[2]<=Number(limit())):await groupRows(y,audit||rule()!=="eng");
     if(id!==req)return;
-    const matches=audit?rows.filter(r=>r[4]==="multi"&&included(r[0])):rows.filter(r=>(tag==="spaces"?chosen(r[0],r[4]):r[{old:4,extended:5,dest:6}[rg()]+Number(adjusted)])===k).slice(0,100);
+    const matches=broad?rows:audit?rows.filter(r=>r[4]==="multi"&&included(r[0])):rows.filter(r=>(tag==="spaces"?chosen(r[0],r[4]):r[{old:4,extended:5,dest:6}[rg()]+Number(adjusted)])===k).slice(0,100);
     const total=audit?additions().more+(rule()==="test"?additions().thomas:0):counts(tag)[k];
     const count=matches.reduce((s,r)=>s+r[1],0);
     body.replaceChildren(el("p",title()+" · "+listName(limit())+" · "+num(total)+" Nennungen","eyebrow"),
       el("p",audit?`${matches.length} Schreibweisen in der Auswahl. Ein Klick öffnet die Begründung und die Belege.${rule()==="eng"?" In der engen Ansicht bleiben diese Namen mehrdeutig.":""}`:`Die ${matches.length} häufigsten Schreibweisen decken ${pct(count,total)} der Gruppe ab. Rechts steht der Anteil innerhalb der Gruppe.`));
+    if(broad)body.append(el("p","Breite Schätzung · Die Regionalwerte enthalten sprachliche Näherungen und statistische Vorschläge. Einzelprofile zeigen die bisherigen Belege zur Schreibweise.","muted"));
     if(tag==="worlds"&&k==="open"){
       if(y===1905)body.append(link("Ursprüngliche Prüfliste 1905 · Die 100 häufigsten offenen Formen aus „Inkl. Schreibmuster“ ↗","/erfinder/pruefung-1905.html"));
       const supported=regional.openSupported[y][limit()][rg()]||0;
@@ -376,7 +385,7 @@ async function openGroup(tag,k){
     }
     const list=el("div",undefined,"group-detail");
     for(const [i,[k,n,r,yr]] of matches.entries()){
-      const available=adjusted?matches[i][12]||(y>0&&yr<=1000):r<=500000||yr<=1000;
+      const available=broad?matches[i][8]:adjusted?matches[i][12]||(y>0&&yr<=1000):r<=500000||yr<=1000;
       const line=el(available?"button":"div");
       if(available)line.onclick=()=>openName(k);
       line.append(el("span",i+1),el("span",cap(k)+(available?" ↗":"")),el("span",num(n)),el("span",pct(n,total)));
@@ -581,13 +590,14 @@ async function openName(input){
   }catch(e){get("body").textContent="Profil konnte nicht geladen werden. Bitte erneut versuchen.";console.error(e)}
 }
 try{
-  let updates,steps;
-  [data,people,review,regional,updates,steps,revisions]=await Promise.all([
+  let updates,steps,estimates;
+  [data,people,review,regional,updates,steps,revisions,estimates]=await Promise.all([
     file("uebersicht.json"),file(adjusted?root+"liste.json":"profile.json"),file("englisch.json"),
     adjusted?null:Promise.all([file("regionen.json"),file("regionen/fruehe-jahre.json")]).then(([raw,early])=>{
       Object.assign(raw.years,early);
       return raw;
-    }),adjusted?file(root+"daten.bin"):null,file("bereinigt/schritte.json"),adjusted?file(root+"neuaufteilung.json"):null
+    }),adjusted?file(root+"daten.bin"):null,file("bereinigt/schritte.json"),adjusted?file(root+"neuaufteilung.json"):null,
+    file("lesarten/"+stand+".bin").catch(e=>{console.warn("Breite Schätzung ist nicht verfügbar.",e);return null})
   ]);
   if(adjusted){
     original=data.years;
@@ -601,7 +611,14 @@ try{
   Object.assign(data.labels.stages,{hand:"Einzelprüfung mit Quellen",detail:"Zusätzlicher Sprachhinweis",reginfo:"Zusätzlicher Regionalbeleg"});
   Object.assign(data.labels.spaces,{oceania:"Namensräume Ozeaniens",eu:"Europäische Namensräume"});
   Object.assign(data.labels.worlds,{open:"Ohne regionalen Hinweis",oceania:"Namensräume Ozeaniens"});
-  if(["old","dest"].includes(query.searchParams.get("stufe")))get("rg").value=query.searchParams.get("stufe");
+  if(estimates)attachEstimates(regional,estimates);
+  else{
+    get("rg").querySelector('[value="breit"]').remove();
+    get("namenspruefung").hidden=false;
+    get("namenspruefung").textContent="Die breite Schätzung ist derzeit nicht verfügbar. Bitte die Seite erneut laden.";
+  }
+  const stage=query.searchParams.get("stufe");
+  if(stage&&Array.from(get("rg").options).some(o=>o.value===stage))get("rg").value=stage;
   if(["test","eng"].includes(query.searchParams.get("einteilung")))get("eng").value=query.searchParams.get("einteilung");
   years=Object.keys(data.years).map(Number).filter(y=>y&&data.years[y].d>=100);
   const from=query.searchParams.get("jahr"),k=query.searchParams.get("liste");
@@ -611,6 +628,10 @@ try{
   worlds=installWorlds({
     annual:data.years,regions:regional.years,years,stand,groups,
     onPeriod:setPeriod,onGroup:k=>openGroup("worlds",k),query,onHistory:sync,
+    onRule:value=>{get("rg").value=value;figures()}
+  });
+  if(estimates)inspection=installAudit({
+    annual:data.years,regional,totals:estimates,stand,file,query,onName:openName,onHistory:sync,
     onRule:value=>{get("rg").value=value;figures()}
   });
   await setPeriod(!from||from==="alle",Number(from)||2000);
@@ -633,7 +654,7 @@ try{
   }
   new ResizeObserver(draw).observe(get("trend"));
   if(choice)openName(choice);
-  else if(["#zeit","#regionen","#gruppen","#rang","#daten","#repair","#world-over-time"].includes(location.hash))get(location.hash.slice(1)).scrollIntoView({behavior:"instant"});
+  else if(["#zeit","#regionen","#gruppen","#rang","#daten","#repair","#world-over-time","#namenspruefung"].includes(location.hash))get(location.hash.slice(1)).scrollIntoView({behavior:"instant"});
 }catch(e){
   const message="Die Auswertung konnte nicht geladen werden. Bitte erneut versuchen.";
   get("figures").textContent=message;

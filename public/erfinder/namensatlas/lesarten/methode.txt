@@ -1,0 +1,171 @@
+﻿BIEST.COM · Ungeklärte Nachnamen im Namensatlas der Erfinder
+17. Dezember 2026
+
+Was die Zahlen bedeuten
+
+Die Einheit ist eine bereinigte Erfindernennung pro Patentdokument und Bezugsjahr.
+Eine Person kann auf mehreren Dokumenten stehen. Menschen mit demselben Namen
+können voneinander unabhängig sein. Die Auswertung erfasst die Sprache einer
+Schreibweise. Abstammung, Staatsangehörigkeit, Religion, Wohnort und familiäre
+Beziehungen sind daraus nicht bestimmbar. Die erfassten Patentbestände bilden
+keine repräsentative Stichprobe der gesamten Weltbevölkerung oder aller Erfindungen.
+
+Der bereinigte Bestand umfasst 50.235.333 Nennungen in 228 erfassten Jahrgängen
+von 1617 bis 2025. In 189 Jahren liegen mindestens 100 Dokumente vor. Das
+Bezugsjahr kann je nach Quelle Priorität, Anmeldung, Veröffentlichung oder
+Erteilung bezeichnen. Die Jahrgänge ab 2023 sind lückenhaft. Für den Gesamtwert
+zählt jede Nennung gleich. Anteile sind keine Mittelwerte der Jahresprozente.
+
+Grundlage bleiben die erweiterten Belege. Eine breite Schätzung dient dem
+Vergleich. Beide Regeln verwenden denselben Nenner. Die Zahl ungeklärter Fälle
+enthält auch fehlende Nachnamen, mehrdeutige und gebietsübergreifende Formen.
+Bei einer begrenzten Namensliste kommen Nennungen außerhalb der Liste hinzu.
+Eine rein regionale Rangliste enthält jeweils die lesbaren Schreibweisen.
+Die genaue Sprachgruppe, das Profil eines Namens und sein regionales Szenario
+sind verschiedene Ebenen. Eine Schätzung ändert die einzelnen Sprachbelege nicht.
+
+Die breitere Regel in der Reihenfolge der Prüfung
+
+1. Vorhandene eindeutige regionale Belege bleiben erhalten. Im ursprünglichen
+   Datenstand können nachträglich erfasste Belege für bisher offene Namen
+   hinzukommen. Der strenge Rollentest verwendet dasselbe Namenverzeichnis
+   wie der bereinigte Stand und ändert die Anzahl der Nennungen.
+
+2. Wir haben die ersten 100 ungeklärten lesbaren Namen und die ersten 100
+   ganz ohne Regionalhinweis in der bereinigten Gesamtzeit geprüft. Nur
+   Silverbrook steht auf beiden Listen. Jeweils 100 weitere, bisher ungeprüfte
+   Formen kamen aus den häufigsten neuen Modellvorschlägen und aus den weiter
+   hinweislosen Formen hinzu. Die separate Gegenprobe wurde dabei ausgelassen.
+   Diese Ränge beziehen sich auf den Stand bei der Auswahl. Die endgültige
+   Rangliste kann sich durch die Prüfung verschieben. Die Einzelfallliste
+   enthält alle 399 Schreibweisen einschließlich der ungeklärten Fälle.
+
+   Eine Wörterbucherklärung stützt eine mögliche sprachliche Lesart. Eine
+   Quellenangabe kann auch nur einen Bestandteil, eine verwandte Schreibung
+   oder eine konkurrierende Lesart belegen. Viele Familiennamen haben mehrere
+   Geschichten. Als grobe Lesart ausgewiesene Fälle verlangen weniger Belege.
+   Eine Einzelprüfung kann einen früheren Vorschlag auch zurücknehmen.
+   Die Prüfung erfolgte KI-gestützt. Sie ist keine unabhängige fachwissenschaftliche
+   Begutachtung. Quellen können sich ändern, eine Anmeldung verlangen oder eine
+   verwandte Schreibvariante anzeigen. Die Anmerkungen sind eigene Kurzfassungen.
+
+3. Danach folgen die bisherigen Schreibmuster. Eine zusätzliche Regel vergleicht
+   unter anderem Umlaute und Akzente bei längeren Formen sowie Schreibungen
+   mit Generationenzusätzen. Bei Doppelnamen müssen beide Teile unabhängig
+   auf denselben Großraum verweisen. Varianten bleiben eigene Schreibweisen.
+   Ohne Namenszusatz oder mit anderer Akzentsetzung wird keine weitere Nennung
+   erzeugt. Eine mögliche japanische Langvokalvariante braucht eine passende
+   Zeichenfolge und einen Namen mit Kanji im JMnedict. Rein phonetische
+   Umschriften ausländischer Formen reichen nicht aus.
+
+4. Nur für verbleibende Vorschläge werden Buchstabenfolgen statistisch verglichen.
+   Das Zeichenmodell wurde auf 94.994 normalisierten Formen gelernt. Die
+   Häufigkeit in den Patenten beeinflusst das Lerngewicht einer Form nicht.
+   Es nutzt bis zu drei vorausgehende Zeichen in beiden Leserichtungen.
+   Sechs europäische und vier asiatische Teilgruppen liefern die möglichen
+   Zielräume. Zwei weitere Klassen für überregionale und sonstige Formen können
+   eine Zuordnung verhindern. Kleine Sprachräume sind im Lernbestand schwach
+   vertreten. Das Modell ergänzt deshalb ausschließlich Europa und Asien und
+   liefert besonders viele europäische Vorschläge. Aus den resultierenden
+   Anteilen lässt sich die tatsächliche geografische Verteilung nicht schätzen.
+   Von 5.490.771 Nennungen aus dem Zeichenmodell entfallen 5.180.174 auf
+   europäische und 310.597 auf asiatische Lesarten. Beides sind Szenariowerte.
+
+   Die Auswahl beschränkt sich auf Formen von 5 bis 25 Zeichen ohne Trennzeichen.
+   Wir schließen markierte Problemfälle, offensichtliche Rollenbezeichnungen
+   und widersprechende starke Zeichenfolgen aus. Wir fordern eine gestützte
+   Lesung, einen passenden Register- oder Wörterbuchstatus oder mindestens
+   fünf Nennungen. Die besten Werte für zwei verschiedene Großräume müssen
+   im gemittelten logarithmischen Modellwert mindestens 3 auseinanderliegen.
+   Beide Leserichtungen müssen mit einem Abstand von mindestens 1 zustimmen.
+   Für Europa muss zusätzlich eine markante Folge von mindestens drei Zeichen
+   am Rand oder vier im Inneren in wenigstens sechs Lernformen vorkommen.
+   Mindestens 96 Prozent der Vorkommen dieser Folge weisen auf dieselbe Region.
+   Bei historischen französischen oder niederländischen Registertreffern wird
+   kein asiatischer Modellvorschlag ergänzt. Für einen europäischen Vorschlag
+   genügen dann Abstände von 1,5 und 0 mit derselben zusätzlichen Zeichenregel.
+   Die Register belegen damaligen Namensgebrauch. Sie sagen nichts über den
+   Wohnort eines Erfinders. Die Modellabstände sind keine Wahrscheinlichkeiten.
+
+   Ein historischer Treffer bedeutet mindestens zehn Vorkommen im nationalen
+   INSEE-Intervall 1891–1920 oder mindestens 100 in der niederländischen
+   Vergleichsliste von 1947. Die niederländische Liste wurde nach Häufigkeit
+   2007 ausgewählt. Ein Teil der älteren Varianten ist geschätzt.
+
+Wie wir die Aussagekraft geprüft haben
+
+Ähnlich normalisierte Namensformen wurden über einen festen Hash in zehn
+Teilbestände getrennt. Sieben dienten dem Lernen, zwei der Auswahl der Regel.
+Im zurückgehaltenen Zehntel gab es 11.854 bereits eingeordnete Vergleichsformen
+mit gültigem Referenzeintrag. Der reine Modellfilter machte für 8.236 davon
+einen Vorschlag. Bei 8.187 stimmte der Großraum mit der gespeicherten Einteilung
+überein. Diese Formen sind bereits gut dokumentiert. Das Ergebnis ist keine
+Fehlerrate für die ungeklärten Namen und bestätigt keine persönliche Herkunft.
+
+Die zusätzliche Gegenprobe umfasst 120 zuvor nicht zugeordnete Formen mit
+höchstens 950 Nennungen. Aus den Vorschlägen für Europa und Asien wurden je
+60 Schreibweisen ohne Zurücklegen und nach Nennungszahl gewichtet ausgewählt.
+Die zweite KI-gestützte Prüfung erhielt die Namen ohne Modellvorschläge.
+Bei 90 stimmte die breitere Lesart überein. Darunter waren 45 mit Quellenhinweis,
+42 plausible Lesarten und 3 mit mehreren Lesarten im selben Großraum. Bei
+29 reichten die Hinweise nicht für eine einzelne Region, in einem Fall
+wich die Lesart ab. Die Prüfung deckt nur eine Auswahl der Modellvorschläge
+ab. Sie kann dieselben Wörterbücher wie die Lernbasis enthalten.
+
+Die Stichprobe blieb nach einer technischen Korrektur des japanischen
+Verzeichnisses unverändert. Zwei ursprünglich übereinstimmende Vorschläge
+erreichten danach die Schwelle nicht mehr. Von den verbleibenden 118 stimmten
+88 überein. Die übrigen 30 Vorschläge wurden für diese Formen verworfen.
+Die zusätzlich geprüften häufigen Vorschläge gehören zur Einzelprüfung
+und sind keine unabhängige Zufallsstichprobe.
+
+Weitere Nachnamen im selben Dokument
+
+Für die beiden Top-1.000-Listen liegen 1.431 verschiedene Schreibweisen vor.
+Jede Kombination aus Dokument und Bezugsjahr wird je geprüfter Form einmal
+gezählt. Es zählen nur andere Nachnamen mit bereits eindeutigem regionalem
+Hinweis nach den erweiterten Belegen. Mehrere Regionen im selben Dokument
+bilden eine eigene Kategorie. Fehlen solche Hinweise, kann der Name allein
+vorkommen oder es können weitere ungeklärte Namen vorliegen. Diese Zählung
+ändert keine Zuordnung. Dokumentzahlen verschiedener Zeilen lassen sich
+wegen gemeinsamer Nennungen nicht zu einer Patentzahl addieren.
+
+Iberische Schreibweisen in Argentinien
+
+Für diesen Ausschnitt wird zusätzlich eine identische Schreibweise im
+argentinischen Register vom Dezember 2021 verlangt. Sie muss im Atlas zur
+iberischen Gruppe zählen und einen spanischen oder portugiesischen Sprachhinweis
+tragen. Das Ergebnis zeigt heutigen Namensgebrauch in einem Teil Lateinamerikas.
+Es ist keine historische Herkunftsstatistik und keine zusätzliche Region.
+Die Nennungen bleiben in der regionalen Gesamtzahl einmal enthalten.
+
+Dateien und Quellen
+
+jahresvergleich.csv enthält alle drei Datenstände, jeweils Gesamtzeit und
+228 Jahre, für alle Schreibweisen. Die letzten beiden Spalten lassen das
+Zeichenmodell weg. Die vorhandenen Schreibmuster, Varianten und Ergebnisse
+der Einzelprüfung bleiben in diesem Zwischenwert enthalten.
+einzelpruefung.csv enthält die 399 Prüfungen der bereinigten Gesamtzeit.
+top1000.csv verbindet die beiden ursprünglichen Tausenderlisten ohne Dubletten.
+gegenprobe.csv dokumentiert die 120 Vorschläge und die erneute Kontrolle.
+
+Grunddaten und Verzeichnisse im Atlas
+https://biest.com/erfinder/namensatlas#daten
+Französische Namensdatei des INSEE, Licence Ouverte / Open Licence Etalab
+https://www.insee.fr/fr/statistiques/3536630
+Gerrit Bloothooft, Familienamen Top 10.000 (2007), Netwerk Naamkunde,
+Ausgabe 1 vom 24. August 2009, Vergleich über die Spalte n1947, CC BY-SA 3.0 NL
+https://www.naamkunde.net/?page_id=294
+https://creativecommons.org/licenses/by-sa/3.0/nl/
+RENAPER / Datos Argentina, Apellidos por provincia de residentes en Argentina,
+Dezember 2021, CC BY 4.0, abgeglichen auf übereinstimmende Schreibweisen
+https://datos.gob.ar/dataset/distribucion-de-apellidos-en-argentina
+https://creativecommons.org/licenses/by/4.0/
+JMnedict, Electronic Dictionary Research and Development Group
+https://www.edrdg.org/enamdict/enamdict_doc.html
+Wiktionary über Kaikki und sprachliche Kategorien aus Wikipedia
+https://kaikki.org/dictionary/rawdata.html
+Wörterbücher, weitere Belege und Varianten sind in einzelpruefung.csv verlinkt.
+FamilySearch und Ancestry geben zum Teil Einträge desselben Dictionary of
+American Family Names wieder. Zwei Links sind deshalb keine zwei unabhängigen
+Belege. Die Einordnung ist eine Auswertung des Projekts BIEST.COM.

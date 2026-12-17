@@ -217,10 +217,10 @@ function select(i){
       }
       return sum
     }
-    const gaps=['old','extended','dest'].map(gap)
+    const gaps=Array.from($('rg').options,o=>gap(o.value))
     if(Math.min(...gaps)<0&&Math.max(...gaps)>0)$('coverage').textContent+=' In diesem Zeitraum hängt die Reihenfolge von Europa und Asien von der gewählten Zuordnung ab.'
-    $('eng-link').textContent=$('rg').selectedOptions[0].textContent+(rule==='dest'?' · Schreibmuster begünstigen europäische Formen':'')+' · Namenslisten und Vergleich für '+y+' ↗'
-    $('eng-link').href='/erfinder/namensatlas?jahr='+y+'&region=1&stufe='+rule+'&stand='+stand+'#gruppen'
+    $('eng-link').textContent=$('rg').selectedOptions[0].textContent+(rule==='dest'?' · Schreibmuster begünstigen europäische Formen':rule==='breit'?' · enthält Modellwerte für Europa und Asien':'')+' · Namenslisten und Vergleich für '+y+' ↗'
+    $('eng-link').href='/erfinder/namensatlas?jahr='+y+'&region=1&stufe='+rule+'&stand='+stand+(rule==='breit'?'#namenspruefung':'#gruppen')
   }
   chart.select(at)
   if(!timer)slug()
@@ -292,6 +292,7 @@ function init(){
   if(location.hash&&$(location.hash.slice(1)))$(location.hash.slice(1)).scrollIntoView({behavior:'instant'})
 }
 const folder='/erfinder/namensatlas/'
+const broad=fetch(folder+'lesarten/'+stand+'-zeit.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null)
 Promise.all(['/erfinder/zeitreise/daten.json?v=1',folder+'bereinigt/schritte.json?v=2',
   ...(adjusted?[folder+root+'zeit.json?v=2']:[folder+'englisch.json?v=1',folder+'regionen.json?v=1'])
 ].map(async url=>{
@@ -305,6 +306,9 @@ Promise.all(['/erfinder/zeitreise/daten.json?v=1',folder+'bereinigt/schritte.jso
     d.names=review.names;d.n=review.n;d.spaces=review.spaces
     english={years:review.eng};regional={years:review.rg}
   }else{english=review;regional=regions}
+  const estimates=await broad
+  if(estimates)for(const [year,counts] of Object.entries(estimates))regional.years[year].alle.breit=counts
+  else $('rg').querySelector('[value="breit"]').remove()
   showRepair=install(steps)
   try {
     compare=await makeComparison({stand,params,change:switchMode,stop:pause})
