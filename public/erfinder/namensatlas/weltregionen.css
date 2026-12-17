@@ -1,4 +1,6 @@
 /* Gesamtzeit und Einzeljahr verwenden dieselbe Auswahl wie der übrige Namensatlas. */
+/* Initial fragment navigation must finish before the data changes the page height. */
+html:has(#regionen:target,#world-over-time:target){scroll-behavior:auto}
 #regionen{scroll-margin-block-start:12px}
 #world-loading{padding:42px 0;color:var(--muted)}
 #world-title{font-size:clamp(2rem,4vw,3rem)}
