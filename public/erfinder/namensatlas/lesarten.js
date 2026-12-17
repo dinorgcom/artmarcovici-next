@@ -1,3 +1,4 @@
+import {setupRound} from './einzelcheck.js?v=1'
 const get=id=>document.getElementById(id)
 const stateLabels={clean:'Bereinigt',test:'Strenger Rollentest',roh:'Ursprünglich'}
 const area={eu:'Europa',asia:'Asien',africa:'Afrika',americas:'Indigene Namen Amerikas',oceania:'Ozeanien',multi:'Mehrere Regionen',transregional:'Gebietsübergreifend',open:'Ohne Hinweis'}
@@ -93,9 +94,18 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   const step=10
   let modeKey,state,groupTotal,page=0,raw=[],filtered=[],selection=[],meta,token=0
   let active=params.get('form')||''
-  const start=params.get('pruefung')
+  const start=params.get('pruefung')||(['#tausend','#round-compare'].includes(location.hash)?'tausend':'')
   if(Array.from(select.options).some(o=>o.value===start))select.value=start
   panel.hidden=!(start||active||location.hash==='#namenspruefung')
+  const round=setupRound({get,el,number,share,unknown,area,params,select,panel,active:title,read:memo,
+    choose:()=>reveal(true,true),
+    reset:clear=>{
+      active='';page=0
+      if(clear)search.value=''
+      if(meta&&raw.length)filterList()
+      else if(state)load()
+      remember()
+    }})
   function refreshToggle(){
     toggle.setAttribute('aria-expanded',String(!panel.hidden))
     toggle.textContent=panel.hidden?'Häufigste Namen prüfen':'Rangliste schließen'
@@ -105,10 +115,11 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
     if(!panel.hidden)params.set('pruefung',select.value)
     else{
       params.delete('pruefung')
-      if(location.hash==='#namenspruefung')history.replaceState(null,'','#regionen')
+      if(['#namenspruefung','#tausend','#round-compare'].includes(location.hash))history.replaceState(null,'','#regionen')
     }
     if(!panel.hidden&&active)params.set('form',active)
     else params.delete('form')
+    round.remember()
     onHistory()
   }
   function update({whole,year,limit,stage}){
@@ -121,8 +132,9 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
     const scope=(whole?'1617–2025':year)+' · '+stateLabels[stand]+' · '+get('limit').selectedOptions[0].textContent
     state={y,limit,pre,post,scope,delta,rest,model,data,all,outside,missing}
     text('audit-scope',scope)
+    round.update(state)
     get('audit-examples').hidden=!data.h
-    text('audit-examples',whole&&stand==='clean'&&limit==='alle'?'399 Einzelprüfungen':'Einzelfälle mit Begründung')
+    text('audit-examples',whole&&stand==='clean'&&limit==='alle'?'1.233 Einzelprüfungen':'Einzelfälle mit Begründung')
     text('audit-before',share(before,all))
     text('audit-after',share(after,all))
     text('audit-before-n',number(before)+' Nennungen')
@@ -164,6 +176,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   function lists(){
     const {pre,post,data,delta,rest,model}=state
     return {
+      tausend:[r=>Boolean(meta.manual[r[0]]?.roundRank),data.round[2],'Der Rang gilt für die gewählte Zeit und Namensliste vor dem Filtern. Der ursprüngliche Prüfrang steht in den Details.'],
       vor:[r=>unknown(r[4]),rest+delta,'Alle lesbaren Namen, die mit erweiterten Belegen noch keiner einzelnen Region zugeordnet sind.'],
       ohne:[r=>r[4]==='open',pre.open||0,'Hier fehlen in der Ausgangsansicht regionale Hinweise. Mehrdeutige und gebietsübergreifende Formen sind ausgeblendet.'],
       einzeln:[r=>Object.hasOwn(meta.manual,r[0]),data.h,'Einzelprüfungen der häufigsten ungeklärten Formen, weiterer offener Namen und besonders häufiger Modellvorschläge. Die Auswahl entstand für die bereinigte Gesamtzeit.'],
@@ -198,17 +211,20 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   function filterList(){
     const [test,total,description]=lists()[select.value]
     groupTotal=total
-    const allManual=select.value==='einzeln'
+    const allManual=select.value==='einzeln'||round.check()
     const max=allManual?Object.keys(meta.manual).length:state.y?100:1000
-    selection=raw.filter(test).slice(0,max)
-    const n=selection.reduce((s,r)=>s+r[1],0)
-    if(n>total||(!selection.length&&total))throw Error('Abweichende Basis der Rangliste')
+    const eligible=raw.filter(test).slice(0,max)
+    const n=eligible.reduce((s,r)=>s+r[1],0)
+    if(n>total||(!eligible.length&&total)||(round.check()&&n!==total))throw Error('Abweichende Basis der Rangliste')
+    const chosenKeys=new Set(round.apply(eligible,meta).map(r=>r[0]))
+    if(round.check())groupTotal=round.scope()[0]
+    selection=eligible.map((r,i)=>[r,i+1]).filter(([r])=>chosenKeys.has(r[0]))
     const caption=get('audit-description')
     caption.textContent=description+' '
     if(select.value==='ar')caption.append(source('https://datos.gob.ar/dataset/distribucion-de-apellidos-en-argentina','RENAPER ↗'))
     if(!allManual&&selection.length===max)caption.append('Gezeigt werden die häufigsten '+number(max)+' Schreibweisen.')
     if(active){
-      const ix=selection.findIndex(r=>r[0]===active)
+      const ix=selection.findIndex(([r])=>r[0]===active)
       if(ix>=0)page=Math.floor(ix/step)
       else {active='';params.delete('form')}
     }
@@ -216,17 +232,24 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   }
   function filterRows(){
     const word=trim(search.value)
-    filtered=selection.map((r,i)=>[r,i+1]).filter(([r])=>!word||trim(r[0]).includes(word))
+    filtered=selection.filter(([r])=>!word||trim(r[0]).includes(word))
     page=Math.min(page,Math.max(0,Math.ceil(filtered.length/step)-1))
     const n=filtered.reduce((s,[r])=>s+r[1],0)
+    const denominator=round.check()?round.scope()[1]:'dieser Gruppe'
     text('audit-coverage',filtered.length?
-      `${number(filtered.length)} ${filtered.length===1?'Form':'Formen'} · ${number(n)} von ${number(groupTotal)} Nennungen dieser Gruppe (${share(n,groupTotal)}) · Namen für Details aufklappen`:
-      (selection.length?'Kein Treffer in dieser Auswahl. Ändere den Suchbegriff oder die Rangliste.':'In dieser Auswahl gibt es keine Nennungen.'))
+      `${number(filtered.length)} ${filtered.length===1?'Form':'Formen'} · ${number(n)} von ${number(groupTotal)} Nennungen ${denominator} (${share(n,groupTotal)}) · Namen für Details aufklappen`:
+      (groupTotal?'Kein Treffer in dieser Auswahl. Ändere die Filter oder den Suchbegriff.':'In dieser Auswahl gibt es keine Nennungen.'))
+    if(round.check()&&['min','perlmann'].includes(word)){
+      const a=el('button',title(word)+' · ergänzenden Beleg außerhalb der 1.000 öffnen','audit-outside')
+      a.type='button'
+      a.onclick=()=>onName(word)
+      get('audit-coverage').append(' ',a)
+    }
     get('audit-export').disabled=!filtered.length
     draw()
   }
   function expand(row){
-    const [k,n,, ,prev,next,method,lat,available]=row
+    const [k,n,, ,prev,next,method,lat,available,,supported]=row
     const wrap=el('div',null,'audit-detail')
     const areaBox=el('div',null,'audit-reason')
     const review=Object.hasOwn(meta.manual,k)?meta.manual[k]:null
@@ -234,6 +257,11 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
     const heading=note?(note.why==='word'?'Einzelprüfung mit Sprachbeleg':note.why==='pattern'?'Einzelprüfung · grobe Lesart':note.why==='ambiguous'?'Einzelprüfung · mehrere Lesarten':'Einzelprüfung · offen'):via[method]
     areaBox.append(el('strong',heading),el('p',note?.note||describe(row)))
     areaBox.append(el('div',number(n)+' Nennungen · '+share(n,groupTotal)+' dieser Gruppe · '+share(n,state.all)+' aller Nennungen','muted'))
+    if(Number.isInteger(supported)){
+      const info=el('details',null,'team-note audit-support')
+      info.append(el('summary','Lesung als Nachname gestützt · '+number(supported)+' von '+number(n)+' ('+share(supported,n)+')'),el('p','Ein eigenes Nachnamensfeld, ein kuratierter Eintrag, eine Aufteilung am Komma oder ein zusätzlicher Abgleich stützen die Erfassung. Auch dann können die sprachliche Herleitung und die Rolle im Patent offenbleiben.'))
+      areaBox.append(info)
+    }
     if(lat)areaBox.append(el('p','Die gleiche Schreibweise steht im argentinischen Namensregister von 2021.'))
     const actions=el('div',null,'audit-links')
     if(available){
@@ -250,6 +278,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
         actions.append(link)
       }
     }else if(note)actions.append(el('span','Kein gesicherter Einzelbeleg','muted'))
+    round.explain(k,areaBox)
     areaBox.append(actions)
     wrap.append(areaBox)
     const doc=Object.hasOwn(meta.context,k)?meta.context[k]:null
@@ -263,6 +292,8 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
         el('p','Gezählt werden die regionalen Hinweise anderer Nachnamen je Dokument über alle Schreibweisen. Ein Dokument zählt hier einmal. Dieser Kontext beeinflusst die Zuordnung nicht.','muted'))
       wrap.append(col)
     }
+    const chart=stand==='clean'?round.contextChart(k,state.y):null
+    if(chart)wrap.append(chart)
     return wrap
   }
   function draw(){
@@ -275,11 +306,14 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
       const name=title(k)
       const mark=el('b',null,'audit-mark')
       const label=el('span',name,'audit-name')
-      const before=el('span',area[prev],'audit-was'),after=el('span',area[next],'audit-now')
+      const origin=round.check()?meta.manual[k].oldWide:prev
+      if(round.check())round.renderTags(k,label)
+      const before=el('span',area[origin],'audit-was'),after=el('span',area[next],'audit-now')
+      if(round.check()&&meta.manual[k].why==='pattern')after.append(el('small','Näherung'))
       if(unknown(prev)&&!unknown(next))after.classList.add('gain')
       const id='audit-case-'+rank
       button.append(el('span',number(rank),'audit-rank'),label,el('span',number(n),'audit-n'),before,after,mark)
-      button.setAttribute('aria-label',`Rang ${rank}, ${name}, ${number(n)} Nennungen. Erweiterte Belege ${area[prev]}. Breite Schätzung ${area[next]}.`)
+      button.setAttribute('aria-label',`Rang ${rank}, ${name}, ${number(n)} Nennungen. ${get("audit-left").textContent} ${area[origin]}. ${get("audit-right").textContent} ${area[next]}. ${round.check()?round.labels(meta.manual[k]):""}`)
       mark.setAttribute('aria-hidden','true')
       item.append(button)
       function show(open){
@@ -323,6 +357,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
 
   function reveal(open,reset=false){
     panel.hidden=!open
+    round.mark()
     refreshToggle()
     if(reset){active='';page=0;search.value=''}
     if(open&&state)load()
@@ -350,7 +385,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   }
   search.oninput=()=>{
     active='';page=0
-    if(selection.length)filterRows()
+    if(meta&&raw.length)filterRows()
     remember()
   }
   for(const [id,diff] of [['audit-prev',-1],['audit-next',1]]){
@@ -365,12 +400,13 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   }
   get('audit-export').onclick=()=>{
     const quote=s=>'"'+String(s).replace(/^([+=@\-\t\r])/,"'$1").replaceAll('"','""')+'"'
-    const lines=[['Zeitraum','Datenstand','Namensliste','Rangliste','Rang','Schreibweise','Nennungen','Gruppe gesamt','Nennungen gesamt','Erweiterte Belege','Breite Schätzung','Verfahren','Einzelprüfung','Begründung','Quellen']]
+    const lines=[['Zeitraum','Datenstand','Namensliste','Rangliste','Rang','Schreibweise','Nennungen','Gruppe gesamt','Nennungen gesamt','Erweiterte Belege','Breite Schätzung','Verfahren','Einzelprüfung','Begründung','Quellen','Prüfrang 1.000','Vor dem Einzelcheck','Sprachhinweise','Prüfhinweis','Filter Ausgangsgruppe','Filter mindestens ein Hinweis','Filter Ergebnis','Lesung als Nachname gestützt']]
+    const filters=round.check()?round.filters():['','','']
     for(const [r,rank] of filtered){
       const [k,n,,,a,b,c]=r
       const review=Object.hasOwn(meta.manual,k)?meta.manual[k]:null
       const note=review?.after===b?review:null
-      lines.push([state.y||'1617–2025',stateLabels[stand],get('limit').selectedOptions[0].textContent,select.selectedOptions[0].textContent,rank,k,n,groupTotal,state.all,area[a],area[b],via[c],note?'Ja':'Nein',note?.note||describe(r),note?.urls.join(' | ')||''])
+      lines.push([state.y||'1617–2025',stateLabels[stand],get('limit').selectedOptions[0].textContent,select.selectedOptions[0].textContent,rank,k,n,groupTotal,state.all,area[a],area[b],via[c],note?'Ja':'Nein',note?.note||describe(r),note?.urls.join(' | ')||'',review?.roundRank||'',area[review?.oldWide]||'',round.labels(review),({ocr:'Lesefehler möglich',fragment:'Fragment möglich',role:'Rolle prüfen'})[review?.flag]||'',...filters,r[10]])
     }
     const a=el('a')
     a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(line=>line.map(quote).join(';')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}))
@@ -381,6 +417,38 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   text('audit-validation','Für die Gegenprobe blieb der Modellvorschlag verborgen. Bei 90 von 120 häufigkeitsgewichtet ausgewählten Formen stimmte die zweite Lesart überein, 29 blieben offen oder mehrdeutig und eine wich ab. Je 60 Vorschläge entfielen auf Europa und Asien. Diese Stichprobe liefert keine Trefferquote für alle Fälle. Die 30 unbestätigten Vorschläge wurden nicht übernommen.')
   window.addEventListener('hashchange',()=>{
     if(location.hash==='#namenspruefung'&&panel.hidden)reveal(true)
+    if(location.hash==='#tausend')round.pick()
   })
-  return {update,group}
+  async function profileHint(k,target){
+    try{
+      const data=await memo('hinweise')
+      if(!target.isConnected)return
+      const one=Object.hasOwn(data.manual,k)?data.manual[k]:null
+      const extra=Object.hasOwn(data.special,k)?data.special[k]:null
+      const note=one||extra
+      if(!note){target.remove();return}
+      target.hidden=false
+      const headline=one?.roundRank?'Einzelcheck · Prüfrang '+number(one.roundRank):extra?'Ergänzung außerhalb der 1.000':'Frühere Einzelprüfung'
+      target.append(el('strong',headline))
+      if(note.tags?.length)target.append(el('p',note.tags.map(t=>data.labels[t]).join(' · '),'profile-labels'))
+      target.append(el('p',note.note))
+      if(one){
+        const hint=one.why==='pattern'?' · Näherung':''
+        target.append(el('p','Breite Schätzung · '+area[one.after]+hint+'. Die frühere Sprachzuordnung im Profil bleibt zum Vergleich erhalten.','muted'))
+      }
+      const links=el('div',null,'audit-links')
+      for(const [i,url]of note.urls.entries()){
+        const a=source(url)
+        if(note.urls.length>1)a.textContent=(i+1)+' · '+a.textContent
+        links.append(a)
+      }
+      if(!note.urls.length)links.append(el('span','Kein gesicherter Einzelbeleg','muted'))
+      target.append(links)
+      if(stand==='clean'){
+        const chart=round.contextChart(k,state?.y||0,data)
+        if(chart)target.append(chart)
+      }
+    }catch(e){target.remove();console.warn('Zusätzliche Sprachbelege nicht verfügbar',e)}
+  }
+  return {update,group,openRound:round.pick,profileHint}
 }

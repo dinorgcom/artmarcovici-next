@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="/erfinder/namensatlas.css?v=3">
   <link rel="stylesheet" href="/erfinder/namensatlas/weltregionen.css?v=2">
   <link rel="stylesheet" href="/erfinder/bereinigung.css?v=1">
-  <link rel="stylesheet" href="/erfinder/namensatlas/lesarten.css?v=2">
-  <script type="module" src="/erfinder/namensatlas.js?v=11"></script>
+  <link rel="stylesheet" href="/erfinder/namensatlas/lesarten.css?v=3">
+  <script type="module" src="/erfinder/namensatlas.js?v=12"></script>
 </head>
 <body>
   <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/herkunft?basis=names#verlauf">Herkunft</a><a href="/erfinder/berufsvergleich">Berufe</a><a href="#daten">Daten ↓</a></nav></div></header>
@@ -100,6 +100,31 @@
             <p id="audit-change"></p>
             <div id="audit-bar" aria-hidden="true"></div>
             <div id="audit-key"></div>
+            <section id="tausend" aria-labelledby="round-head" hidden>
+              <div class="round-top">
+                <div>
+                  <h4 id="round-head">1.000 bisher ungeklärte Namen im Einzelcheck</h4>
+                  <p id="round-summary"></p>
+                </div>
+                <div class="round-result">
+                  <span>Ungeklärt in der breiten Schätzung</span>
+                  <div><span id="round-prev"></span><span aria-hidden="true"> → </span><strong id="round-after"></strong></div>
+                </div>
+              </div>
+              <details id="round-impact" hidden>
+                <summary>Wie stark wirken sich die Näherungen aus?</summary>
+                <p id="round-cases"></p>
+              </details>
+              <div class="round-pick" role="group" aria-label="Gruppe vor der Einzelprüfung">
+                <button type="button" data-basis="alle"><span>Alle geprüften Formen</span></button>
+                <button type="button" data-basis="open"><span>Ohne Regionalhinweis</span></button>
+                <button type="button" data-basis="transregional"><span>Gebietsübergreifend</span></button>
+                <button type="button" data-basis="multi"><span>Mehrere Regionen</span></button>
+              </div>
+              <p class="round-foot"><span>Auswahl nach Nennungen im bereinigten Gesamtzeitraum. Die Gruppen zeigen den Stand vor der Prüfung.</span>
+                <a href="/erfinder/namensatlas/lesarten/tausend.csv" download>Alle 1.000 mit Quellen ↓ CSV</a>
+              </p>
+            </section>
             <div class="audit-actions">
               <button id="audit-toggle" type="button" aria-expanded="false" aria-controls="audit-view">Häufigste Namen prüfen</button>
               <button type="button" id="audit-examples">Einzelfälle mit Begründung</button>
@@ -110,6 +135,7 @@
             <div id="audit-view" hidden>
               <div class="audit-filters">
                 <label>Rangliste<select id="audit-list">
+                  <option value="tausend">Einzelcheck · 1.000 Namen</option>
                   <option value="vor">Zunächst ungeklärt</option>
                   <option value="ohne">Zunächst ohne Regionalhinweis</option>
                   <option value="einzeln">Einzeln geprüft</option>
@@ -119,12 +145,35 @@
                   <option value="offen">Weiter ohne Regionalhinweis</option>
                   <option value="ar">Iberisch · auch in Argentinien</option>
                 </select></label>
-                <label>Nachname in dieser Liste<input type="search" id="audit-search" placeholder="z. B. Lee oder Silverbrook" autocomplete="off" maxlength="80"></label>
+                <label>Nachname in dieser Liste<input type="search" id="audit-search" placeholder="z. B. Lee oder Cohen" autocomplete="off" maxlength="80"></label>
                 <button type="button" id="audit-export">Rangliste als CSV ↓</button>
+              </div>
+              <div id="round-filters" hidden>
+                <div class="round-options">
+                  <label>Sprachraum oder Namenstradition<select id="round-language"><option value="alle">Alle Hinweise</option></select></label>
+                  <label>Ergebnis der Prüfung<select id="round-status">
+                    <option value="alle">Alle Ergebnisse</option>
+                    <option value="gewinn">Region ergänzt</option>
+                    <option value="direkt">Region mit Einzelbeleg</option>
+                    <option value="schaetzung">Region als Näherung</option>
+                    <option value="sprachlich">Sprachhinweis, Region offen</option>
+                    <option value="ungeklaert">Kein sicherer Sprachhinweis</option>
+                    <option value="lesefehler">Lesefehler, Rolle oder Fragment möglich</option>
+                  </select></label>
+                  <button type="button" id="round-reset">Filter zurücksetzen</button>
+                </div>
+                <div class="round-shortcuts" role="group" aria-label="Häufig gesuchte Lesarten"></div>
+                <details id="round-compare">
+                  <summary>Schreibweisen und Nennungen vergleichen · Hinweise kombinieren</summary>
+                  <p id="compare-base"></p>
+                  <div id="compare-rows" role="group" aria-label="Mindestens einer der ausgewählten Sprachhinweise"></div>
+                </details>
+                <p id="compare-result" role="status" hidden></p>
+                <p id="round-info" class="muted">Die Hinweise gelten für Schreibweisen. Ein Name kann in mehreren Sprachfiltern vorkommen. In der regionalen Summe zählt jede Nennung einmal. Herkunft oder Religion einer Person lassen sich daraus nicht bestimmen.</p>
               </div>
               <p id="audit-description"></p>
               <p id="audit-coverage" class="muted" role="status"></p>
-              <div class="audit-grid audit-columns" aria-hidden="true"><span>Rang</span><span>Nachname</span><span>Nennungen</span><span>Erweiterte Belege</span><span>Breite Schätzung</span><span></span></div>
+              <div class="audit-grid audit-columns" aria-hidden="true"><span>Rang</span><span>Nachname</span><span>Nennungen</span><span id="audit-left">Erweiterte Belege</span><span id="audit-right">Breite Schätzung</span><span></span></div>
               <div id="audit-rows"></div>
               <div class="audit-pagination">
                 <button id="audit-prev" type="button" aria-label="Vorige Seite">←</button>
@@ -139,9 +188,13 @@
               <p><b>Einzelprüfung.</b> Wir prüfen Familiennamenwörterbücher und sprachliche Varianten. Wenn mehrere Sprachen für denselben Großraum sprechen, kann die Form dort erscheinen. Eine plausible, schwächer belegte Lesart ist gesondert markiert. Widersprüchliche Formen können offen bleiben oder wieder offen werden.</p>
               <p><b>Varianten und Muster.</b> Wir vergleichen auch Akzente, Umlaute, Zusätze wie „Jr.“ und die beiden Teile von Doppelnamen. Hinzu kommen bisherige Schreibmuster. Eine ähnliche Form kann auch durch eine fehlerhafte Lesung entstanden sein.</p>
               <p><b>Zeichenmodell.</b> Das Modell vergleicht Buchstabenfolgen vorwärts und rückwärts mit 94.994 Lernformen. Es ergänzt nur europäische oder asiatische Lesarten. Die übrigen Regionen sind in den Quellen zu schwach vertreten. Vor allem Europa gewinnt durch diese Regel. Kleine Anteile anderer Regionen sind deshalb nur eingeschränkt vergleichbar.</p>
+              <p><b>Einzelcheck der 1.000.</b> Wir haben die häufigsten noch lesbaren Formen aus der bisherigen breiten Schätzung ausgewählt. Die 1.000 Namen standen für 2.665.331 von 10.156.187 ungeklärten Nennungen einschließlich der Fälle ohne lesbaren Nachnamen. 166 Formen haben wir erneut geprüft. Bei 834 kam erstmals eine Einzelnotiz zu dieser regionalen Prüfung hinzu. Wir haben die Namensbelege mit KI-Unterstützung ausgewertet.</p>
+              <p>Arabisch, Hebräisch und Jiddisch sind sprachliche Hinweise. „Aschkenasisch“ bezeichnet eine in der Quelle ausdrücklich so beschriebene Namenstradition. Keiner dieser Einträge steht für die Religion, Abstammung oder Nationalität eines Menschen. Die Hinweise überschneiden sich und sind nicht addierbar.</p>
+              <p><a href="https://www.ancestry.com/last-name-meaning/min" target="_blank" rel="noopener noreferrer">Das Wörterbuch zu Min ↗</a> nennt chinesische, koreanische, burmesische, niederländische und flämische Formen. Der Atlas zählt <a href="?jahr=alle&amp;name=min">Min</a> mit 9.277 Nennungen in Asien und <a href="?jahr=alle&amp;name=perlmann">Perlmann</a> (zwei n, 25 Nennungen) in Europa. Beide Profile enthalten daher eigene Ergänzungen. Im Einzelcheck steht die häufigere Variante Perlman mit einem n.</p>
+              <p><a href="/erfinder/namensatlas/lesarten/kontext-zeit.csv" download>Dokumentkontext in vier Zeitabschnitten ↓ CSV</a> · <a href="/erfinder/namensatlas/lesarten/lesarten.csv" download>Sprachhinweise der Stichprobe ↓ CSV</a></p>
               <p id="audit-validation"></p>
-              <p class="audit-links"><a href="/erfinder/namensatlas/lesarten/einzelpruefung.csv" download>399 Einzelfälle und Quellen ↓</a>
-                <a href="/erfinder/namensatlas/lesarten/top1000.csv" download>Beide Top-1.000-Listen ↓</a>
+              <p class="audit-links"><a href="/erfinder/namensatlas/lesarten/einzelpruefung.csv" download>1.233 Einzelfälle und Quellen ↓</a>
+                <a href="/erfinder/namensatlas/lesarten/top1000.csv" download>Beide ursprünglichen Top-1.000-Listen ↓</a>
                 <a href="/erfinder/namensatlas/lesarten/gegenprobe.csv" download>Gegenprobe ↓</a>
                 <a href="/erfinder/namensatlas/lesarten/methode.txt">Methode und Grenzen ↗</a>
               </p>
@@ -244,7 +297,7 @@
     <section id="daten">
       <p class="eyebrow">Bestand und Methode</p><h2>Daten zum Nachprüfen</h2>
       <p><a href="/erfinder/namensatlas/weltregionen.csv" download>Weltregionen · Gesamtzeit und 228 Jahrgänge ↓ CSV</a> · Bereinigte Nennungen mit erweiterten Belegen für alle Schreibweisen. Der Download oben bei den <a href="#regionen">Weltregionen</a> berücksichtigt die gewählten Filter.</p>
-      <p><a href="#namenspruefung">Ungeklärte Nachnamen prüfen ↑</a> · <a href="/erfinder/namensatlas/lesarten/jahresvergleich.csv" download>Erweiterte Belege und breite Schätzung ↓ CSV</a> · <a href="/erfinder/namensatlas/lesarten/einzelpruefung.csv" download>Einzelprüfung mit Quellen ↓ CSV</a></p>
+      <p><a href="#tausend">1.000 Namen im Einzelcheck ↑</a> · <a href="#namenspruefung">Ungeklärte Nachnamen prüfen ↑</a> · <a href="/erfinder/namensatlas/lesarten/jahresvergleich.csv" download>Erweiterte Belege und breite Schätzung ↓ CSV</a> · <a href="/erfinder/namensatlas/lesarten/einzelpruefung.csv" download>Einzelprüfung mit Quellen ↓ CSV</a></p>
       <p><a href="/erfinder/namensatlas/bereinigt/jahresvergleich.csv" download>Jahresvergleich mit allen drei Datenständen und Regionen ↓ CSV</a> · <a href="/erfinder/namensatlas/bereinigt/rollenprobe.csv" download>Einzelprüfungen der Rollen ↓ CSV</a></p>
       <p class="muted">Die folgenden Downloads enthalten die ursprünglichen Vergleichslisten.</p>
       <div class="downloads"><a href="/erfinder/namensatlas/jahre.csv" download>Jahresquoten · CSV ↓</a><a href="/erfinder/namensatlas/top-50000.zip" download>Top 50.000 · ZIP ↓</a><a href="/erfinder/namensatlas/top-500000.zip" download>Top 500.000 · ZIP ↓</a><a href="/erfinder/namensatlas/top-1000.csv" download>1.000 Profile · CSV ↓</a></div>

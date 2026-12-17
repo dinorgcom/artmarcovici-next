@@ -24,6 +24,138 @@ Eine rein regionale Rangliste enthält jeweils die lesbaren Schreibweisen.
 Die genaue Sprachgruppe, das Profil eines Namens und sein regionales Szenario
 sind verschiedene Ebenen. Eine Schätzung ändert die einzelnen Sprachbelege nicht.
 
+Einzelcheck der 1.000 noch offenen Schreibweisen
+
+Die Rangliste ist vor der Prüfung eingefroren. Sie umfasst genau die ersten
+1.000 unterschiedlichen lesbaren Schreibweisen, die in der bisherigen breiten
+Schätzung der bereinigten Gesamtzeit keiner einzelnen Weltregion zugewiesen
+waren. Maßgeblich sind die Nennungen über alle Jahrgänge. Bei Gleichstand
+entscheidet der stabile Rang im Ausgangsbestand. Die letzte Form hat 439
+Nennungen. Die gleiche Liste wird in allen Zeitfiltern und Datenständen
+verwendet. Eine Jahresauswahl kann weniger als 1.000 Namen enthalten.
+
+Vor dem Einzelcheck waren 10.156.187 von 50.235.333 Nennungen ohne einzelne
+Region. Darunter sind 1.830.568 Nennungen ohne lesbaren Nachnamen. Die
+geprüften 1.000 Formen vereinen 2.665.331 Nennungen, also 26,24 % des ganzen
+Restes oder 32,01 % der 8.325.619 ungeklärten Nennungen mit lesbarem Namen.
+Sie umfassen 404 Formen ohne Regionalhinweis, 171 gebietsübergreifende und
+425 mit mehreren möglichen Regionen. Die Einteilung bezieht sich auf den
+Stand vor der neuen Prüfung. 166 Formen gehörten bereits zur früheren
+Einzelfallliste, 834 kamen neu hinzu. Die vereinigte Liste enthält 1.233
+verschiedene Formen. Seltene Formen sind in dieser gezielten Auswahl
+unterrepräsentiert. Ergebnisse dürfen nicht auf den Rest hochgerechnet werden.
+
+Der neue Abgleich ändert ausschließlich die breite Schätzung der ausgewählten
+Formen. Das Zeichenmodell wurde dafür weder neu trainiert noch auf andere
+Namen ausgedehnt. Die alten Regeln und alle Nennungszahlen bleiben erhalten.
+Die angezeigte Änderung vergleicht dieselben Jahrgänge und dieselbe
+Namensliste. Der Anteil aller ungeklärten Nennungen schließt weiterhin Fälle
+ohne lesbaren Nachnamen und gegebenenfalls außerhalb der gewählten Liste ein.
+
+Die KI-gestützte Recherche erfasst verschiedene Herleitungen, Schreibvarianten,
+historische Wortformen und belegte Namenstraditionen. Die einzelnen Notizen
+sind redaktionelle Zusammenfassungen. Ein Link kann die Schreibung selbst,
+einen Bestandteil, die Ausgangsform oder nur eine alternative Lesart belegen.
+Eine Quelle für eine konkurrierende Schreibung ist kein Nachweis ihrer
+Identität. Stichproben an digitalisierten Patenttexten können auf Lesefehler,
+Rollenverwechslungen oder abgetrennte Namensbestandteile hinweisen. Das
+begründet keine pauschale Korrektur oder Löschung aller gleichlautenden Fälle.
+Als „gestützte Nachnamenslesung“ gilt die Stützung der Erfassung im Atlas,
+unabhängig von der Sicherheit einer sprachlichen Auslegung.
+
+Eine Region mit Einzelbeleg setzt eine passende Namensquelle voraus. Wenn
+ein Eindeutigkeitsnachweis fehlt, die dokumentierten Herleitungen aber in
+dieselbe Richtung weisen, kann die breite Schätzung eine Näherung ausweisen.
+Beispielsweise folgt Kim in diesem Szenario den koreanischen, chinesischen
+und vietnamesischen Herleitungen. Der schweizerdeutsche Eintrag nennt keine
+Etymologie. Er bleibt sichtbar. Eine abweichende Lesart ist also möglich.
+Bei mehreren konkurrierenden Wortgeschichten über Großräume hinweg, etwa Lee,
+Park, Jung und Tang, bleibt die regionale Aufteilung offen. Bei einer
+gebietsübergreifenden Namensbildung, etwa einer arabischen oder hebräischen
+Rufnamenform, bleibt die Sprachinformation auch ohne einzelne Region erhalten.
+
+Die Sprachfilter zeigen, wie häufig Schreibweisen mit einem Hinweis vorkommen.
+Eine Schreibweise kann mehrere Hinweise haben. Die Gruppen sind damit weder
+addierbar noch Anteile eindeutig zugeordneter Personen. Ostasien zählt eine
+Form einmal, wenn ein Hinweis auf Chinesisch, Japanisch, Koreanisch oder eine
+weitere ostasiatische Lesart vorliegt. Analog wird Südostasien gebündelt.
+Als südasiatisch gelten unter anderem Formen indischer Sprachen. Afrika
+umfasst konkret dokumentierte afrikanische Namenstraditionen und sprachlichen
+Gebrauch, einschließlich mehrfach entstandener und übernommener Namen.
+Ein afrikanischer oder südasiatischer Wohnort reicht dafür nicht aus.
+Ein sprachlicher Hinweis umfasst neben der Etymologie auch nachgewiesene
+Schreibtraditionen. So zeigen zweisprachige Verzeichnisse Entsprechungen zu
+Khlat oder Fakoorian. Historische Register belegen Namen wie Reial. Hinweise
+aus solchen Schreibweisen und ihrer örtlichen Überlieferung sind nur als
+Näherung berücksichtigt, sofern überhaupt eine einzelne Region folgt.
+Wer mehrere Filter kombiniert, erhält die Vereinigung der Treffer. Die
+Balken vergleichen Anteile an den Schreibweisen und Nennungen derselben
+Ausgangsgruppe. Suche und Ergebnisfilter grenzen erst die Rangliste ein.
+Die Fälle mit Prüfhinweisen betreffen eine mögliche Fehlablesung, eine
+abweichende Rolle oder abgetrennte Namensteile. Die gestützte Erfassung
+beruht etwa auf einem eigenen Datenfeld, einer Kommatrennung, manueller
+Prüfung oder Registerabgleich. Auch bei einer gestützten Schreibung kann
+eine unklare Rolle im Patent verbleiben.
+
+„Aschkenasische Namenstradition“ bezeichnet einen ausdrücklich so benannten
+Wort- oder Variantenbeleg. Das kann neben einer deutschen, jiddischen,
+hebräischen oder anderen Herleitung stehen. Es beschreibt weder die Religion
+noch die Zugehörigkeit eines Menschen. Hebräisch und Jiddisch sind eigene
+Sprachhinweise. Ein arabischer Hinweis kann auch bei international
+verbreiteten Namen vorkommen. Eine fehlende Markierung schließt eine
+Tradition nicht aus. Die Zahl der Belege schwankt mit der Abdeckung der
+verwendeten Wörterbücher. Auch häufige Familiennamen können unabhängig
+voneinander entstanden sein.
+
+Min und Perlmann mit zwei n sind bereits in der Ausgangsrechnung regional
+zugeordnet und gehören nicht zur Tausenderliste. Die zwei separaten Kommentare
+in ihren Namensprofilen verdeutlichen alternative Lesarten. Die häufigere
+Schreibweise Perlman mit einem n ist Teil der Prüfung.
+
+Vergleich mit weiteren Nachnamen im Patentdokument
+
+In vier Zeitabschnitten wird je geprüfter Form gezählt, wie viele Dokumente
+auch eine andere lesbare Schreibweise enthalten. Nur diese Dokumente stehen
+im Nenner des Anteils mit einem weiteren Regionalhinweis. Mehrere Träger
+derselben Schreibweise im selben Dokument ergeben für diese Analyse einen
+Bezugsfall. Die Schreibweise selbst kann niemals ihren eigenen Hinweis liefern.
+Die zeitliche Einteilung folgt dem Bezugsjahr des Atlas. Die Jahresansicht
+kann zusätzlich den konkreten Jahrgang zeigen. Die Dokumentstatistik bezieht
+sich auf alle lesbaren Formen im bereinigten Bestand.
+
+Als Hinweise zählen die schon mit erweiterten Belegen regional zugeordneten
+anderen Namen. Ostasien verlangt die Sprachgruppe Chinesisch, Japanisch,
+Koreanisch oder Ostasien, Südasien die Gruppe Südasien. Afrika und Europa
+nutzen die entsprechende regionale Zuordnung. Enthält ein Dokument mehrere
+dieser Hinweise, kann es in mehreren getrennten Auswertungen erscheinen.
+Dies sind Hinweise auf Namen im Dokument. Die Zahl der unterschiedlichen
+Schreibweisen entspricht nicht zwingend der Zahl der beteiligten Personen.
+
+Zum Vergleich wird jedes Dokument mit d verschiedenen lesbaren Formen in d
+Bezugsfälle zerlegt. Gibt es genau eine Form mit einem bestimmten Hinweis,
+sehen d minus 1 Bezugsfälle diesen jeweils anderen Namen. Gibt es mindestens
+zwei solche Formen, sehen alle d ihn, sonst keiner. Der so berechnete Anteil
+je Bezugsjahr und je d wird mit der Häufigkeit dieser Kombination bei der
+untersuchten Schreibweise gewichtet. Damit werden Veränderungen der erfassten
+Jahrgänge und der Zahl der Namen je Dokument berücksichtigt. Patentamt, Fach,
+Doppelveröffentlichungen, zusammengehörige Patente oder wiederkehrende Teams
+können die Werte weiterhin beeinflussen. Sie sind keine Wahrscheinlichkeiten
+für die Herkunft einer Person oder die richtige Lesart eines einzelnen Namens.
+Die Vergleichswerte fließen nicht in die regionale Zuordnung ein.
+
+Zusatzdateien
+
+tausend.csv enthält die feste Prüfliste mit Ausgangsgruppe, aktueller Lesart,
+Sprachhinweisen, Notiz, Quellen, gestützter Erfassung und Dokumentzahl.
+lesarten.csv enthält die nicht addierbaren Filterzahlen für die drei
+Ausgangsgruppen sowie für die vereinigte Prüfliste.
+kontext-zeit.csv enthält alle 4.000 Kombinationen aus Form und Zeitabschnitt.
+Ein leerer Prozentwert bedeutet, dass es keinen passenden Nenner gibt.
+Im Arbeitsarchiv enthalten kontext-jahre.csv und vergleichsbasis.csv die
+jährlichen Werte und die Basis der Gewichtung. Diese beiden Dateien beziehen
+sich ebenfalls auf den bereinigten Bestand. Die zwei Zusatzfälle sind in
+sonderfaelle.json vermerkt.
+
 Die breitere Regel in der Reihenfolge der Prüfung
 
 1. Vorhandene eindeutige regionale Belege bleiben erhalten. Im ursprünglichen
@@ -37,8 +169,8 @@ Die breitere Regel in der Reihenfolge der Prüfung
    Formen kamen aus den häufigsten neuen Modellvorschlägen und aus den weiter
    hinweislosen Formen hinzu. Die separate Gegenprobe wurde dabei ausgelassen.
    Diese Ränge beziehen sich auf den Stand bei der Auswahl. Die endgültige
-   Rangliste kann sich durch die Prüfung verschieben. Die Einzelfallliste
-   enthält alle 399 Schreibweisen einschließlich der ungeklärten Fälle.
+   Rangliste kann sich durch die Prüfung verschieben. Die damalige Einzelfallliste
+   enthielt 399 Schreibweisen einschließlich der ungeklärten Fälle.
 
    Eine Wörterbucherklärung stützt eine mögliche sprachliche Lesart. Eine
    Quellenangabe kann auch nur einen Bestandteil, eine verwandte Schreibung
@@ -142,10 +274,16 @@ Die Nennungen bleiben in der regionalen Gesamtzahl einmal enthalten.
 Dateien und Quellen
 
 jahresvergleich.csv enthält alle drei Datenstände, jeweils Gesamtzeit und
-228 Jahre, für alle Schreibweisen. Die letzten beiden Spalten lassen das
-Zeichenmodell weg. Die vorhandenen Schreibmuster, Varianten und Ergebnisse
-der Einzelprüfung bleiben in diesem Zwischenwert enthalten.
-einzelpruefung.csv enthält die 399 Prüfungen der bereinigten Gesamtzeit.
+228 Jahre, für alle Schreibweisen. Die Spalten „Ungeklärt ohne Zeichenmodell“
+lassen das Zeichenmodell weg. Die vorhandenen Schreibmuster, Varianten und
+Ergebnisse der Einzelprüfung bleiben in diesem Zwischenwert enthalten.
+Die zusätzlichen Spalten ab „Ungeklärt vor dem Einzelcheck“ vergleichen die
+frühere und die aktuelle breite Schätzung. Die Jahressummen der Nennungen
+ergeben die Gesamtwerte. Die Zahl der verschiedenen Schreibweisen kann
+nicht über die Jahre aufaddiert werden. Die drei Vergleichswerte variieren
+jeweils nur den jüngsten Einzelcheck. Sie lassen Kim offen, übernehmen nur
+regionale Einzelbelege oder nur die Fälle mit gestützter Erfassung.
+einzelpruefung.csv enthält die 1.233 verschiedenen Einzelfälle der bereinigten Gesamtzeit.
 top1000.csv verbindet die beiden ursprünglichen Tausenderlisten ohne Dubletten.
 gegenprobe.csv dokumentiert die 120 Vorschläge und die erneute Kontrolle.
 

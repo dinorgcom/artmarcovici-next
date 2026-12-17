@@ -292,7 +292,7 @@ function init(){
   if(location.hash&&$(location.hash.slice(1)))$(location.hash.slice(1)).scrollIntoView({behavior:'instant'})
 }
 const folder='/erfinder/namensatlas/'
-const broad=fetch(folder+'lesarten/'+stand+'-zeit.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null)
+const broad=fetch(folder+'lesarten/'+stand+'-zeit.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null)
 Promise.all(['/erfinder/zeitreise/daten.json?v=1',folder+'bereinigt/schritte.json?v=2',
   ...(adjusted?[folder+root+'zeit.json?v=2']:[folder+'englisch.json?v=1',folder+'regionen.json?v=1'])
 ].map(async url=>{

@@ -1,6 +1,6 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2";
 import {installWorlds} from "./namensatlas/weltregionen.js?v=4";
-import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=2";
+import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=3";
 let showRepair,profileCache,rare,original,revisions,worlds,inspection;
 const get=id=>document.getElementById(id);
 const query=new URL(location.href);
@@ -23,7 +23,7 @@ function link(title,url){
   return a;
 }
 const file=async name=>{
-  const r=await fetch("/erfinder/namensatlas/"+name+"?v="+(name.startsWith(root)||name.startsWith("lesarten/")||name==="bereinigt/schritte.json"?"2":"1"));
+  const r=await fetch("/erfinder/namensatlas/"+name+"?v="+(name.startsWith("lesarten/")?"3":name.startsWith(root)||name==="bereinigt/schritte.json"?"2":"1"));
   if(!r.ok)throw Error(name);
   if(name.endsWith(".bin")){
     const b=await r.blob();
@@ -378,6 +378,12 @@ async function openGroup(tag,k){
     body.replaceChildren(el("p",title()+" · "+listName(limit())+" · "+num(total)+" Nennungen","eyebrow"),
       el("p",audit?`${matches.length} Schreibweisen in der Auswahl. Ein Klick öffnet die Begründung und die Belege.${rule()==="eng"?" In der engen Ansicht bleiben diese Namen mehrdeutig.":""}`:`Die ${matches.length} häufigsten Schreibweisen decken ${pct(count,total)} der Gruppe ab. Rechts steht der Anteil innerhalb der Gruppe.`));
     if(broad)body.append(el("p","Breite Schätzung · Die Regionalwerte enthalten sprachliche Näherungen und statistische Vorschläge. Einzelprofile zeigen die bisherigen Belege zur Schreibweise.","muted"));
+    if(tag==="worlds"&&inspection&&["open","multi","transregional"].includes(k)){
+      const jump=el("button","Einzelcheck der früheren Gruppe mit Quellen und Sprachfiltern →","inspect-group");
+      jump.type="button";
+      jump.onclick=()=>{dialog.close();inspection.openRound(k)};
+      body.append(jump);
+    }
     if(tag==="worlds"&&k==="open"){
       if(y===1905)body.append(link("Ursprüngliche Prüfliste 1905 · Die 100 häufigsten offenen Formen aus „Inkl. Schreibmuster“ ↗","/erfinder/pruefung-1905.html"));
       const supported=regional.openSupported[y][limit()][rg()]||0;
@@ -496,6 +502,12 @@ function profile(k,row){
   const [best,amount]=[...values].sort((a,b)=>b[1]-a[1])[0];
   body.replaceChildren(el("p",(rank?(adjusted?"Ausgangsrang ":"Gesamtrang ")+num(rank):"Neue Jahresliste")+" · "+num(n)+" Nennungen · "+num(values.size)+" Jahre","eyebrow"));
   body.append(el("h3",nameLabel(chosen(k,g))),el("p",grade(stage)+(region?" · Weltregion der engen Ansicht · "+data.labels.worlds[region]:"")+". Die Zuordnung gilt für die Schreibweise."));
+  if(inspection){
+    const result=el("section",undefined,"profile-inspection");
+    result.hidden=true;
+    body.append(result);
+    inspection.profileHint(k,result);
+  }
   const note=review.names[k];
   if(note&&g==="multi"&&!row[15]?.[5]?.some(v=>v[0]==="recheck")){
     const why=note.include?"Eng gefasst bleibt der Name mehrdeutig. Die weite Ansicht zählt ihn zum englischen Sprachraum.":k==="thomas"?"Nur die Testansicht zählt Thomas zum englischen Sprachraum.":"Diese Schreibweise bleibt auch in der weiten Ansicht mehrdeutig.";
@@ -654,7 +666,7 @@ try{
   }
   new ResizeObserver(draw).observe(get("trend"));
   if(choice)openName(choice);
-  else if(["#zeit","#regionen","#gruppen","#rang","#daten","#repair","#world-over-time","#namenspruefung"].includes(location.hash))get(location.hash.slice(1)).scrollIntoView({behavior:"instant"});
+  else if(["#zeit","#regionen","#gruppen","#rang","#daten","#repair","#world-over-time","#namenspruefung","#tausend","#round-compare"].includes(location.hash))get(location.hash.slice(1)).scrollIntoView({behavior:"instant"});
 }catch(e){
   const message="Die Auswertung konnte nicht geladen werden. Bitte erneut versuchen.";
   get("figures").textContent=message;
