@@ -1,5 +1,6 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2";
-let showRepair,profileCache,rare,original,revisions;
+import {installWorlds} from "./namensatlas/weltregionen.js?v=1";
+let showRepair,profileCache,rare,original,revisions,worlds;
 const get=id=>document.getElementById(id);
 const query=new URL(location.href);
 const fmt=new Intl.NumberFormat("de-DE");
@@ -90,7 +91,7 @@ function showGains(rec){
   const box=get("gains"),values=rec?.slice(7);
   box.hidden=!adjusted||!values||!values[0]?.[0];
   if(box.hidden)return;
-  const idx=get("level").value==="worlds"?({old:0,extended:1,dest:2}[rg()]??1):1;
+  const idx={old:0,extended:1,dest:2}[rg()]??1;
   const label=["Bisherige Einteilung","Erweiterte Belege","Inkl. Schreibmuster"][idx];
   const [all,good,forms,clues,one,change,prior,...by]=values[idx];
   const rows=[
@@ -114,10 +115,10 @@ function displayChanges(){
   const p=get("data-changes");
   const button=get("detail-chart");
   button.href=comparing(["english","scottish","irish","welsh"]);
-  if(!adjusted||!revisions){p.hidden=true;return}
+  if(!adjusted||!revisions||rg()==="old"){p.hidden=true;return}
   p.hidden=false;
   const [before,after,before2,after2,plus,plus2,ling]=revisions[whole?0:year];
-  const pattern=get("level").value==="worlds"&&rg()==="dest";
+  const pattern=rg()==="dest";
   const open=pattern?after2:after,prev=pattern?before2:before,added=pattern?plus2:plus;
   const txt=pattern?"inklusive Schreibmustern":"mit erweiterten Belegen";
   p.replaceChildren(el("b",title()+" · Quellenabgleich im gesamten Namensbestand. "),
@@ -301,6 +302,7 @@ function draw(){
 }
 function figures(){
   showRepair(whole?0:year);
+  worlds.update({whole,year,limit:limit(),stage:rg()});
   displayChanges();
   const v=slot(),[f,c,s,l,m,u,flag,lex,known]=v.sums[limit()];
   const rows=[
@@ -582,7 +584,10 @@ try{
   let updates,steps;
   [data,people,review,regional,updates,steps,revisions]=await Promise.all([
     file("uebersicht.json"),file(adjusted?root+"liste.json":"profile.json"),file("englisch.json"),
-    adjusted?null:file("regionen.json"),adjusted?file(root+"daten.bin"):null,file("bereinigt/schritte.json"),adjusted?file(root+"neuaufteilung.json"):null
+    adjusted?null:Promise.all([file("regionen.json"),file("regionen/fruehe-jahre.json")]).then(([raw,early])=>{
+      Object.assign(raw.years,early);
+      return raw;
+    }),adjusted?file(root+"daten.bin"):null,file("bereinigt/schritte.json"),adjusted?file(root+"neuaufteilung.json"):null
   ]);
   if(adjusted){
     original=data.years;
@@ -603,7 +608,12 @@ try{
   if(["1000","50000","500000","alle"].includes(k))get("limit").value=k;
   if(query.searchParams.get("region")==="1")get("level").value="worlds";
   const choice=query.searchParams.get("name");
-  await setPeriod(from==="alle",Number(from)||2000);
+  worlds=installWorlds({
+    annual:data.years,regions:regional.years,years,stand,groups,
+    onPeriod:setPeriod,onGroup:k=>openGroup("worlds",k),query,onHistory:sync,
+    onRule:value=>{get("rg").value=value;figures()}
+  });
+  await setPeriod(!from||from==="alle",Number(from)||2000);
   get("total").onclick=()=>setPeriod(true,year);
   get("annual").onclick=()=>setPeriod(false,year);
   get("slider").oninput=e=>setPeriod(false,Number(e.target.value));
@@ -623,5 +633,10 @@ try{
   }
   new ResizeObserver(draw).observe(get("trend"));
   if(choice)openName(choice);
-  else if(["#zeit","#gruppen","#rang","#daten"].includes(location.hash))get(location.hash.slice(1)).scrollIntoView({behavior:"instant"});
-}catch(e){get("figures").textContent="Die Auswertung konnte nicht geladen werden. Bitte erneut versuchen.";console.error(e)}
+  else if(["#zeit","#regionen","#gruppen","#rang","#daten","#repair","#world-over-time"].includes(location.hash))get(location.hash.slice(1)).scrollIntoView({behavior:"instant"});
+}catch(e){
+  const message="Die Auswertung konnte nicht geladen werden. Bitte erneut versuchen.";
+  get("figures").textContent=message;
+  get("world-loading").textContent=message;
+  console.error(e);
+}
