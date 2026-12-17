@@ -1,6 +1,6 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2";
 import {installWorlds} from "./namensatlas/weltregionen.js?v=4";
-import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=3";
+import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=4";
 let showRepair,profileCache,rare,original,revisions,worlds,inspection;
 const get=id=>document.getElementById(id);
 const query=new URL(location.href);
@@ -23,7 +23,7 @@ function link(title,url){
   return a;
 }
 const file=async name=>{
-  const r=await fetch("/erfinder/namensatlas/"+name+"?v="+(name.startsWith("lesarten/")?"3":name.startsWith(root)||name==="bereinigt/schritte.json"?"2":"1"));
+  const r=await fetch("/erfinder/namensatlas/"+name+"?v="+(name==="lesarten/hinweise.bin"?"4":name.startsWith("lesarten/")?"3":name.startsWith(root)||name==="bereinigt/schritte.json"?"2":"1"));
   if(!r.ok)throw Error(name);
   if(name.endsWith(".bin")){
     const b=await r.blob();

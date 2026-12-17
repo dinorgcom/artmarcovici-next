@@ -41,12 +41,41 @@ function bar(parent,key,parts,total){
     key.append(cell)
   }
 }
+function sourceTitle(host){
+  const domain=host.hostname.replace(/^(www|en|de)\./,'')
+  const explain=s=>{
+    try{return decodeURIComponent(s).replaceAll('_',' ').trim().slice(0,70)}
+    catch{return ''}
+  }
+  const last=explain(host.pathname.split('/').filter(Boolean).at(-1)||'')
+  const term=host.searchParams.get('surname')
+  if(domain==='familysearch.org'&&term)return 'FamilySearch · '+term
+  if(domain.startsWith('ancestry.')&&host.pathname.includes('/last-name-meaning/')&&last)return 'Ancestry · '+title(last)
+  if(domain==='patents.google.com'&&/^\/patent\/[A-Z]{2}\w+\//.test(host.pathname))return 'Google Patents · '+host.pathname.split('/')[2]
+  if(domain==='korean.go.kr'&&host.searchParams.get('c_file_name')?.startsWith('f1b5c36a'))return 'Koreanisches Sprachinstitut · S. 10'
+  if(domain==='centers.ibs.re.kr'&&host.pathname.endsWith('/LivinginKorea2019edition.pdf'))return 'Institute for Basic Science · S. 33'
+  if(domain==='service.shanghai.gov.cn'&&host.searchParams.get('Id')?.startsWith('dfa8e858'))return 'Stadt Shanghai · Tang'
+  if(domain==='xml.arkivverket.no'&&host.pathname.endsWith('/f01425_hefte.pdf'))return 'Norwegisches Nationalarchiv · Hafslo, S. 32'
+  if(domain==='api.pageplace.de'&&host.pathname.endsWith('9780199771691_A35477433.pdf'))return 'Oxford · Wörterbuchauszug, S. 16'
+  if(domain==='perpus.ahmaddahlan.ac.id'&&host.pathname.includes('Pedoman-Penulisan'))return 'Indonesisches Namensverzeichnis · S. 23'
+  if(domain==='jewishgen.org'&&host.pathname.endsWith('surnames.htm'))return 'JewishGen · Namensvarianten'
+  if(domain==='jewishencyclopedia.com'&&last==='4454-cohen')return 'Jewish Encyclopedia · Cohen'
+  if(domain==='sandbox.feefhs.org'&&last==='jewish research outline.pdf')return 'FEEFHS · Handbuch, S. 43'
+  if(domain==='dbs.anumuseum.org.il'&&host.pathname.includes('Family_Name/'))return 'ANU Museum · '+last
+  if(domain==='wiktionary.org'&&host.pathname.includes('/wiki/')&&last&&!last.includes(':'))return 'Wiktionary · '+last
+  if((domain==='behindthename.com'||domain==='surnames.behindthename.com')&&/\/name\/[a-z-]+(?:-\d)?$/.test(host.pathname)){
+    const term=title(last.replace(/-(\d)$/,' ($1)'))
+    return (domain==='behindthename.com'?'Rufname':'Familienname')+' · '+term+' (Behind the Name)'
+  }
+  return domain
+}
 function source(url,label){
   const link=el('a')
   const host=new URL(url)
   if(host.protocol!=='https:')return el('span','Quelle nicht verfügbar')
   link.href=url
-  link.textContent=label||host.hostname.replace(/^(www|en|de)\./,'')+' ↗'
+  link.textContent=label||sourceTitle(host)+' ↗'
+  link.title=host.hostname
   link.target='_blank'
   link.rel='noopener noreferrer'
   return link

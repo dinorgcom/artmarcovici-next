@@ -304,6 +304,15 @@ https://www.edrdg.org/enamdict/enamdict_doc.html
 Wiktionary über Kaikki und sprachliche Kategorien aus Wikipedia
 https://kaikki.org/dictionary/rawdata.html
 Wörterbücher, weitere Belege und Varianten sind in einzelpruefung.csv verlinkt.
+Patrick Hanks, Simon Lenarčič und Peter McClure, Dictionary of American
+Family Names, 2. Auflage, Oxford University Press, 2022.
+https://ndlsearch.ndl.go.jp/en/books/R100000002-I031975602
+Die Verweise zu FamilySearch und Ancestry erschließen auch andere Auflagen.
+Je nach Plattform kann der Abruf eine Browserprüfung voraussetzen. Die
+Stichwörter stehen an den Quellenlinks. Verweise auf Vornamen, einzelne
+Wörter und regionale Namensverzeichnisse stützen jeweils nur den betreffenden
+Teil einer Notiz. Ein Patent kann die genaue Schreibung oder den Verdacht
+auf eine Fehlablesung stützen.
 FamilySearch und Ancestry geben zum Teil Einträge desselben Dictionary of
 American Family Names wieder. Zwei Links sind deshalb keine zwei unabhängigen
 Belege. Die Einordnung ist eine Auswertung des Projekts BIEST.COM.
