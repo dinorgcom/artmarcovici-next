@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vornamen im Vergleich · Namensatlas der Erfinder · BIEST.COM</title>
+  <meta name="description" content="Vergleiche bei Lee, Park und weiteren Nachnamen, wie sich die Vornamen in Patentnennungen über die Jahrzehnte verändern. Mit Jahreswerten und unabhängigen Vergleichslisten.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23181613'/%3E%3Cpath d='M5 8h22M5 16h16M5 24h9' stroke='%2374d4c3' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://biest.com/erfinder/vornamen">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/namensatlas/vornamen.css?v=1">
+  <script type="module" src="/erfinder/namensatlas/vornamen.js?v=1"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="/">BIEST.COM</a>
+      <nav aria-label="Navigation">
+        <a href="/erfinder/namensatlas?jahr=alle&amp;stufe=breit#regionen">Namensatlas</a>
+        <a href="#pruefung">Gegenprobe</a>
+        <a href="#daten">Daten ↓</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro-v">
+      <div>
+        <p class="eyebrow">Namensatlas der Erfinder · 1617–2025</p>
+        <h1>Vornamen im Vergleich</h1>
+      </div>
+      <p>Wie verändern sich die Vornamen bei Lee, Park und 2.292 weiteren Nachnamen? Die Farben zeigen, in welcher Vergleichsliste die Vornamen besonders häufig sind. <strong>Die Herkunft einer Person bleibt offen.</strong></p>
+    </div>
+    <p id="load-status" role="status">Die Vergleichsdaten werden geladen …</p>
+    <noscript>Für die Grafik ist JavaScript erforderlich. Die <a href="#daten">Tabellen</a> sind direkt verfügbar.</noscript>
+    <div id="view" hidden>
+      <section id="diagramm" aria-label="Vornamen im Zeitverlauf">
+        <div class="controls">
+          <div class="switches">
+            <label for="rule">Vergleich</label>
+            <select id="rule">
+              <option value="basis">Standard · doppelt so häufig</option>
+              <option value="eng">Strenger · viermal so häufig</option>
+              <option value="breit">Breiter · ab zwei Nachnamen</option>
+              <option value="formen">Jede Schreibweise einmal</option>
+              <option value="patentsview">Nur US-Quelle PatentsView</option>
+            </select>
+          </div>
+          <div class="unit" role="group" aria-label="Werte neben den Balken">
+            <button type="button" aria-pressed="true" id="pct">Prozent</button>
+            <button type="button" aria-pressed="false" id="abs">Anzahl</button>
+          </div>
+        </div>
+        <div class="key" id="legend">
+          <span class="uk">Britisch-irisch · links</span>
+          <span class="other">Andere Namensräume</span>
+          <span class="open">Ohne klaren Hinweis</span>
+          <span class="ea">Ostasiatisch · rechts</span>
+        </div>
+        <p id="criterion"></p>
+        <div class="matrix">
+          <div class="head-row twin">
+            <span class="time-title">Zeitraum</span>
+            <div class="namecell">
+              <button type="button" id="pick-a" aria-haspopup="dialog" aria-controls="picker"></button>
+              <span id="sum-a"></span>
+            </div>
+            <div class="namecell">
+              <button type="button" id="pick-b" aria-haspopup="dialog" aria-controls="picker"></button>
+              <span id="sum-b"></span>
+            </div>
+          </div>
+          <div id="periods" role="group" aria-label="Zeitraum für den Zahlenvergleich auswählen"></div>
+          <div id="single" hidden></div>
+        </div>
+        <div class="scrub">
+          <label for="year">Einzeljahr</label>
+          <input type="range" id="slider" aria-label="Einzeljahr auswählen" min="1837" max="2025" step="1" value="1984">
+          <div class="steppers">
+            <button type="button" id="prev" aria-label="Vorheriges Jahr">←</button>
+            <input id="year" type="number" min="1837" max="2025" step="1" value="1984">
+            <button type="button" id="next" aria-label="Nächstes Jahr">→</button>
+          </div>
+          <button type="button" class="under" id="year-toggle">Jahr anzeigen</button>
+        </div>
+        <div class="notes">
+          <p>Ein Klick auf den Namen ändert die Auswahl. Wähle eine Zeile für die Aufschlüsselung. Die Balken zeigen immer Anteile.</p>
+          <p>* Ab 2023 sind die Bestände lückenhaft. Unterschiedlich lange Zeiträume und wechselnde Quellen beeinflussen die Nennungszahlen.</p>
+        </div>
+        <div class="quick" aria-label="Direktvergleiche">
+          <button type="button" id="examples">Lee und Park</button>
+          <button type="button" id="selection">Alle unter „Mehrere Regionen“</button>
+          <button type="button" id="set-picker">Nachnamen durchsuchen ↗</button>
+        </div>
+        <p id="finding" hidden></p>
+      </section>
+
+      <section id="zahlen" aria-labelledby="breakdown">
+        <div class="subhead">
+          <div><p class="eyebrow">Gewählter Zeitraum</p><h2 id="breakdown" aria-live="polite"></h2></div>
+          <button type="button" class="under" id="csv">Auswahl mit Jahrgängen · CSV ↓</button>
+        </div>
+        <p class="caption" id="period-note"></p>
+        <table class="numbers" id="value-table" aria-labelledby="breakdown"></table>
+        <p id="basis-facts"></p>
+        <p class="attention" id="caution" hidden></p>
+        <div class="more" id="profiles"></div>
+        <p class="caption" id="no-small"></p>
+        <details id="robust">
+          <summary>Wie stark ändern sich die Werte mit der Methode?</summary>
+          <p>Alle Jahre zusammen. Die Spalten zeigen die Anteile für die britisch-irische und die ostasiatische Vergleichsliste. Bei stark abweichenden Werten kommt es besonders darauf an, wie oft eine Form gezählt wird.</p>
+          <table class="numbers" id="sensitivity" aria-label="Vergleich der Methoden über den Gesamtzeitraum"></table>
+          <p id="spread"></p>
+          <p>Bei „Jede Form einmal“ zählt je Nachname jede auswertbare Vornamensform im gewählten Zeitraum genau einmal. Mehrere Menschen können gleich heißen. In den Referenzlisten kann man wiederholte Paarungen ebenfalls nur einmal zählen. Dafür steht die Zeile „Referenzpaare einmal“.</p>
+          <p>„Erstes Wort“ verwendet nur das erste ausgeschriebene Wort einschließlich seiner Bindestrichteile. Dadurch gehen Zweitnamen und bei getrennter Schreibung auch Silben verloren. „Gestützter Nachname“ benötigt in beiden Beständen ein gesondertes Feld, eine Aufteilung am Komma, einen kuratierten Eintrag oder eine zusätzliche Prüfung. „Zeitgetrennt“ bildet eigene Referenzen für die Jahre vor und ab 2000. Bei PatentsView ändert sich nur die Auswahl der untersuchten Nennungen.</p>
+        </details>
+      </section>
+      <section id="pruefung" aria-labelledby="check-title">
+        <p class="eyebrow">Gegenprobe · fünf Durchgänge</p>
+        <h2 id="check-title">Wie gut trennt das Muster?</h2>
+        <p class="prose">Wir haben 26.163 andere Nachnamen in fünf Teile aufgeteilt. Abwechselnd blieben die Namen eines Teils beim Aufbau der Vergleichslisten außen vor. So lässt sich prüfen, ob bei ihnen das erwartete Vornamenmuster wieder auftritt. Varianten desselben Namensstamms blieben zusammen.</p>
+        <div id="test-grid"></div>
+        <p class="caption">Jede Zeile fasst die Nennungen der zurückgehaltenen Nachnamen zusammen. Die Zeile „Ostasiatisch“ umfasst die drei nachfolgenden Teilgruppen. Die Werte messen Übereinstimmungen zwischen Namenslisten. Die persönliche Herkunft der Erfinder ist in dieser Prüfung unbekannt.</p>
+        <p class="prose" id="check-note"></p>
+        <details>
+          <summary>Welche Vornamen geben den Ausschlag?</summary>
+          <p>Die Beispiele stammen aus den festen Vergleichslisten der Standardregel. Die Zahlen geben an, wie oft jede Form je 100.000 auswertbare Nennungen vorkommt. So lassen sich unterschiedlich große Listen vergleichen.</p>
+          <table class="examples" id="words" aria-label="Beispiele je 100.000 auswertbare Nennungen"></table>
+          <p>„Michael“ kommt bei britisch-irischen Nachnamen viel häufiger vor als bei ostasiatischen. Gegenüber der dritten Liste erreicht der Abstand aber nicht das Doppelte. Deshalb bleibt die Form offen.</p>
+        </details>
+        <details id="verfahren">
+          <summary>Welche Regeln und Quellen liegen zugrunde?</summary>
+          <h3>Auswahl und Bereinigung</h3>
+          <p id="coverage"></p>
+          <p>Die Nachnamen folgen dem bereinigten Namensatlas. Das Jahr bezeichnet je nach Quelle Priorität, Anmeldung, Veröffentlichung oder Erteilung. Eine normalisierte Vollnamensform zählt einmal pro Dokument und Jahr. Eine Person kann in mehreren Patentdokumenten genannt sein. Ein gemeinsamer Nachname belegt keine Verwandtschaft. Wohnort, Patentland, Staatsangehörigkeit und Teammitglieder gehen nicht in die Berechnung ein.</p>
+          <p>Aus dem vereinheitlichten Namensfeld lösen wir den bekannten Nachnamen am Ende heraus und entfernen Generationszusätze, Punkte und freistehende Einzelbuchstaben. Wir vergleichen die ausgeschriebenen Vornamen zusammen, ohne Leerzeichen und Bindestriche. „Min Ho“, „Min-ho“ und „Minho“ zählen damit als eine Form. Unsichere Trennungen, bloße Initialen, auffällige Rollenangaben, Firmen- und Adressreste bleiben ohne Wertung im Nenner. Fehler der historischen Texterkennung können fortbestehen. Wenn mindestens ein Viertel der Nennungen auf eine einzelne Vornamensform entfällt, erscheint beim Nachnamen eine Warnung. Auch diese Häufung kann mehrere Menschen betreffen.</p>
+          <h3>Vergleichslisten</h3>
+          <p id="references"></p>
+          <p>Die Nachnamen der Referenzlisten haben mindestens 100 Nennungen, eine einzelne Sprachgruppe im Atlas und übereinstimmende Regionen in den erweiterten Belegen und der breiten Schätzung. Namen der Untersuchung und ihre normalisierten Varianten sind entfernt. Ähnliche Schreibweisen mit abweichender Sprachgruppe bleiben ebenfalls draußen.</p>
+          <p>Für jede Vornamensform teilen wir die Zahl ihrer Nennungen in einer Liste durch alle dort auswertbaren Nennungen. Die höchste Rate muss mindestens doppelt so hoch sein wie jede der beiden anderen. Die Form muss zudem in dieser Liste mit mindestens drei unterschiedlichen Nachnamensstämmen vorkommen. Sonst bleibt sie offen. Seltene Formen erreichen die Mindestzahl in keiner Liste.</p>
+          <p>Die strengere Regel erhöht den Abstand auf das Vierfache. Die breitere Regel behält den doppelten Abstand und verlangt nur zwei Nachnamensstämme. Das sind Prüfschwellen. Aus ihnen ergibt sich keine Wahrscheinlichkeit für die Herkunft einer Person.</p>
+          <h3>Warum die Namen mehrdeutig bleiben</h3>
+          <p>Das <cite>Dictionary of American Family Names</cite> dokumentiert für <a href="https://www.familysearch.org/en/surname?surname=Lee">Lee</a> unter anderem englische, irische, chinesische und koreanische Lesarten, für <a href="https://www.familysearch.org/en/surname?surname=Park">Park</a> englische, schottische und koreanische. Das <a href="https://www.w3.org/International/questions/qa-personal-names">W3C</a> beschreibt zusätzliche westliche Vornamen und unterschiedliche Reihenfolgen. Der <a href="https://ies.ed.gov/sites/default/files/migrated/rel/regions/northwest/pdf/REL_2016158.pdf#page=15">Leitfaden des Institute of Education Sciences</a> erläutert die Schreibweisen koreanischer Vornamen.</p>
+          <p>Die Verteilung im <a href="/erfinder/namensatlas?jahr=alle&amp;stufe=breit#regionen">Namensatlas</a> bleibt unverändert. Die Referenzen stammen aus denselben Patentbeständen. Welche Vornamen darin häufig sind, hängt auch von Zeit, Patentamt und Fachgebiet ab.</p>
+        </details>
+      </section>
+    </div>
+    <section id="daten">
+      <p class="eyebrow">Tabellen · CSV</p>
+      <h2>Daten zum Vergleich</h2>
+      <div class="downloads">
+        <a href="/erfinder/namensatlas/vornamen/vergleich.csv" download>Namen und Zeiträume ↓</a>
+        <a href="/erfinder/namensatlas/vornamen/varianten.csv" download>Alle Methoden ↓</a>
+        <a href="/erfinder/namensatlas/vornamen/gegenprobe.csv" download>Gegenprobe ↓</a>
+        <a href="/erfinder/namensatlas/vornamen/referenz.csv" download>Referenzlisten ↓</a>
+      </div>
+      <p class="caption">Die Tabellen enthalten zusammengefasste Häufigkeiten. Fehlende Werte bei zu kleiner Basis bleiben leer. Die Auswertung nutzt die im Atlas aufgeführten Quellen, darunter <a href="https://doi.org/10.5281/zenodo.15783125">PatentsView v2</a>. Für die bearbeiteten Daten aus Wiktionary, JMnedict und CC-CEDICT gilt <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="/erfinder/namensatlas#daten">Datenstand und Patentquellen ↗</a></p>
+    </section>
+  </main>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <div class="pick-top"><h2 id="picker-title">Nachnamen wählen</h2><button type="button" id="pick-close" aria-label="Auswahl schließen">×</button></div>
+    <div class="pick-search">
+      <label>Nachname suchen<input type="search" id="pick-search" maxlength="80" autocomplete="off" placeholder="z. B. Jung oder Tang" autofocus></label>
+      <label>Liste<select id="pick-list">
+        <option value="0">Alle 2.294 Schreibweisen</option>
+        <option value="-1">Mehrere Regionen · breit</option>
+        <option value="-2">Mehrere Regionen · erweitert</option>
+        <option value="-3">Einzelcheck der 1.000</option>
+      </select></label>
+    </div>
+    <div class="pick-summary"><p id="pick-status" aria-live="polite"></p><button id="pick-total" type="button" class="under">Gesamte Gruppe wählen</button></div>
+    <div id="pick-results" aria-label="Treffer nach Nennungszahl"></div>
+    <div class="pick-foot"><button id="pick-back" type="button">← Zurück</button><span id="pick-page"></span><button type="button" id="pick-more">Weiter →</button></div>
+  </dialog>
+</body>
+</html>

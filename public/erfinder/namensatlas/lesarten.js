@@ -101,6 +101,16 @@ function describe(row){
     default:return next==='multi'?'Es gibt mögliche Lesarten in verschiedenen Weltregionen.':next==='transregional'?'Die sprachlichen Hinweise lassen sich geografisch nicht eingrenzen.':'Für diese Schreibweise reicht der Sprachhinweis noch nicht aus. Auch ein Lesefehler ist möglich.'
   }
 }
+export function givenUrl(k,y,other=k==='park'?'lee':'park'){
+  const params=new URLSearchParams({name:k,vergleich:other})
+  if(y>=1837&&y<=2025)params.set('jahr',y)
+  return '/erfinder/vornamen?'+params.toString()
+}
+function givenLink(k,y){
+  const a=el('a','Vornamen bei '+title(k)+' vergleichen ↗','given-link')
+  a.href=givenUrl(k,y)
+  return a
+}
 export function attachEstimates(regional,totals){
   for(const [y,lists] of Object.entries(regional.years)){
     for(const [limit,stages] of Object.entries(lists)){
@@ -307,6 +317,8 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
         actions.append(link)
       }
     }else if(note)actions.append(el('span','Kein gesicherter Einzelbeleg','muted'))
+    if(stand==='clean'&&(review||prev==='multi'||next==='multi'||Object.hasOwn(meta.special||{},k)))
+      areaBox.append(givenLink(k,state.y))
     round.explain(k,areaBox)
     areaBox.append(actions)
     wrap.append(areaBox)
@@ -448,6 +460,22 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
     if(location.hash==='#namenspruefung'&&panel.hidden)reveal(true)
     if(location.hash==='#tausend')round.pick()
   })
+  let compared
+  async function addGiven(k,target){
+    if(stand!=='clean')return
+    try{
+      compared??=file('vornamen/index.bin').then(data=>new Map(data.keys.filter(o=>o.id>0).map(o=>[o.key,data.summary[o.id].basis])))
+      const row=(await compared).get(k)
+      if(!target.isConnected||!row)return
+      const area=el('div',null,'given-profile')
+      area.append(givenLink(k,state?.y||0))
+      if(row.length===7){
+        area.append(el('p','Alle Jahre · '+number(row[0])+' Nennungen. Vornamen mit britisch-irischem Muster '+share(row[1],row[0])+', mit ostasiatischem Muster '+share(row[2],row[0])+'. Die übrigen Formen sind anderswo häufiger oder bleiben offen.','muted'))
+      }else area.append(el('p','Für einen eigenen Vergleich gibt es zu wenige Nennungen oder verschiedene Vornamensformen.','muted'))
+      target.hidden=false
+      target.append(area)
+    }catch{compared=undefined}
+  }
   async function profileHint(k,target){
     try{
       const data=await memo('hinweise')
@@ -455,7 +483,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
       const one=Object.hasOwn(data.manual,k)?data.manual[k]:null
       const extra=Object.hasOwn(data.special,k)?data.special[k]:null
       const note=one||extra
-      if(!note){target.remove();return}
+      if(!note){await addGiven(k,target);if(target.hidden)target.remove();return}
       target.hidden=false
       const headline=one?.roundRank?'Einzelcheck · Prüfrang '+number(one.roundRank):extra?'Ergänzung außerhalb der 1.000':'Frühere Einzelprüfung'
       target.append(el('strong',headline))
@@ -473,6 +501,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
       }
       if(!note.urls.length)links.append(el('span','Kein gesicherter Einzelbeleg','muted'))
       target.append(links)
+      addGiven(k,target)
       if(stand==='clean'){
         const chart=round.contextChart(k,state?.y||0,data)
         if(chart)target.append(chart)

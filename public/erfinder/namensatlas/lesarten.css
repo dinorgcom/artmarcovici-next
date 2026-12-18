@@ -142,6 +142,10 @@ html:has(#namenspruefung:target){scroll-behavior:auto}
 #detail .profile-inspection{padding:18px 0;margin:20px 0;border-block:1px solid #736247;font-size:.88rem;line-height:1.55}
 #detail .profile-inspection>strong{color:var(--gold);font:500 1.35rem/1.35 var(--serif)}
 #detail .profile-labels{color:#9fe0d1}
+.audit-detail .given-link{display:inline-block;margin-top:8px;font-size:.86rem;color:var(--gold);line-height:1.55;overflow-wrap:anywhere}
+#detail .given-profile{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+#detail .given-profile .given-link{font-weight:600;line-height:1.55}
+#detail .given-profile p{margin:6px 0 0}
 #detail .team-context{margin-top:16px}
 #detail .team-context p{margin:8px 0 12px}
 #detail .team-context .muted{font-size:.82rem}

@@ -53,6 +53,10 @@ const nextConfig: NextConfig = {
           destination: "/erfinder/namensatlas.html",
         },
         {
+          source: "/erfinder/vornamen",
+          destination: "/erfinder/vornamen.html",
+        },
+        {
           // Vercel Web Analytics of the gapminder project (cookie-free visit
           // and story counts): its script and endpoint live at the origin's
           // root /_vercel/insights, so this rule must come before the generic

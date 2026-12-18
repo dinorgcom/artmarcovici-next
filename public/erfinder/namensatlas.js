@@ -1,6 +1,6 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2";
 import {installWorlds} from "./namensatlas/weltregionen.js?v=4";
-import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=4";
+import {installAudit,attachEstimates,givenUrl} from "./namensatlas/lesarten.js?v=5";
 let showRepair,profileCache,rare,original,revisions,worlds,inspection;
 const get=id=>document.getElementById(id);
 const query=new URL(location.href);
@@ -268,6 +268,7 @@ async function updatedRows(y) {
 }
 function sync(){
   query.searchParams.set("jahr",whole?"alle":year);
+  get("world-given").href=givenUrl("lee",whole?0:year,"park");
   query.searchParams.set("liste",limit());
   if(get("level").value==="worlds")query.searchParams.set("region","1");
   else query.searchParams.delete("region");
@@ -383,6 +384,15 @@ async function openGroup(tag,k){
       jump.type="button";
       jump.onclick=()=>{dialog.close();inspection.openRound(k)};
       body.append(jump);
+    }
+    if(tag==="worlds"&&k==="multi"){
+      const opt=broad?"mehrere":"erweitert";
+      const go=link("Vornamen vergleichen · Alle mehrdeutigen Nachnamen und Lee ↗",givenUrl(opt,y,"lee"));
+      go.className="inspect-group";
+      go.id="compare-given";
+      body.append(go);
+      if(stand!=="clean"||limit()!=="alle"||!["breit","extended"].includes(rg()))
+        body.append(el("p","Der Vergleich bezieht sich auf den bereinigten Gesamtbestand mit "+(broad?"breiter Schätzung.":"erweiterten Belegen."),"muted"));
     }
     if(tag==="worlds"&&k==="open"){
       if(y===1905)body.append(link("Ursprüngliche Prüfliste 1905 · Die 100 häufigsten offenen Formen aus „Inkl. Schreibmuster“ ↗","/erfinder/pruefung-1905.html"));
