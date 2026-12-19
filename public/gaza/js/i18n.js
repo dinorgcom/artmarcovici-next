@@ -74,10 +74,10 @@
     // KPIs
     "kpi.total":   { de: "Getötete gesamt (MoH)", en: "Total killed (MoH)", ar: "إجمالي القتلى (وزارة الصحة)", he: "סה\"כ הרוגים (משרד הבריאות)" },
     "kpi.named":   { de: "davon namentlich erfasst", en: "of them named", ar: "منهم مسجّلون بالاسم", he: "מתוכם מזוהים בשם" },
-    "kpi.children":{ de: "Kinder", en: "children", ar: "أطفال", he: "ילדים" },
-    "kpi.women":   { de: "Frauen", en: "women", ar: "نساء", he: "נשים" },
+    "kpi.children":{ de: "Minderjährige (unter 18) in der Liste", en: "minors (under 18) in the list", ar: "قاصرون (دون 18) في القائمة", he: "קטינים (מתחת ל-18) ברשימה" },
+    "kpi.women":   { de: "Frauen (ab 18) in der Liste", en: "women (18+) in the list", ar: "نساء (18 فأكثر) في القائمة", he: "נשים (18+) ברשימה" },
     "kpi.injured": { de: "Verletzte", en: "injured", ar: "جرحى", he: "פצועים" },
-    "kpi.famine":  { de: "registrierte Hungertote", en: "registered starvation deaths", ar: "وفيات جوع مسجّلة", he: "מתי רעב רשומים" },
+    "kpi.famine":  { de: "registrierte Hungertote (Stand {0})", en: "registered starvation deaths (as of {0})", ar: "وفيات جوع مسجّلة (حتى {0})", he: "מתי רעב רשומים (נכון ל{0})" },
     // Abzeichen
     "b.fighter":  { de: "dokumentierte Kämpfer/Kommandeure", en: "documented fighters/commanders", ar: "مقاتلون/قادة موثّقون", he: "לוחמים/מפקדים מתועדים" },
     "b.press":    { de: "getötete Journalisten", en: "journalists killed", ar: "صحفيون قُتلوا", he: "עיתונאים שנהרגו" },
@@ -105,8 +105,11 @@
     "sc.hamas.s":   { de: "Feb 2024, sicher veraltet", en: "Feb 2024, certainly outdated", ar: "شباط 2024، قديم بالتأكيد", he: "פבר׳ 2024, ודאי מיושן" },
     "sc.intel":     { de: "8.900 — geleakte IDF-Intel-DB", en: "8,900 — leaked IDF intel database", ar: "8,900 — قاعدة استخبارات الجيش المسرّبة", he: "8,900 — מאגר המודיעין שהודלף" },
     "sc.intel.s":   { de: "namentlich, Stand Mai 2025 (Guardian/+972)", en: "named, as of May 2025 (Guardian/+972)", ar: "بالأسماء، حتى أيار 2025", he: "שמי, נכון למאי 2025" },
-    "sc.idf":       { de: "22.000+ — IDF öffentlich", en: "22,000+ — IDF public claim", ar: "+22,000 — إعلان الجيش الإسرائيلي", he: "22,000+ — הצהרת צה\"ל הפומבית" },
-    "sc.idf.s":     { de: "Angabe vor Kriegsende, Okt 2025", en: "stated before war's end, Oct 2025", ar: "قبل نهاية الحرب، تشرين الأول 2025", he: "לפני סוף המלחמה, אוק׳ 2025" },
+    "sc.idf":       { de: "{0}+ — IDF öffentlich", en: "{0}+ — IDF public claim", ar: "+{0} — إعلان الجيش الإسرائيلي", he: "{0}+ — הצהרת צה\"ל הפומבית" },
+    "sc.idf.s":     { de: "Angabe zum 3. Jahrestag, Okt 2026", en: "stated at the three-year mark, Oct 2026", ar: "في الذكرى الثالثة للحرب، تشرين الأول 2026", he: "בציון שלוש שנים למלחמה, אוק׳ 2026" },
+    // Blaettern zwischen den Ereignissen der Zeitleiste
+    "ev.prev":      { de: "← früher", en: "← earlier", ar: "← أقدم", he: "← מוקדם יותר" },
+    "ev.next":      { de: "später →", en: "later →", ar: "أحدث →", he: "מאוחר יותר →" },
     // Kombattanten-Statistik
     "cs.deducted":  { de: "als Kombattanten abgezogen", en: "deducted as combatants", ar: "خُصموا كمقاتلين", he: "נוכו כלוחמים" },
     "cs.remaining": { de: "verbleibende Tote (implizite Zivilisten)", en: "remaining dead (implied civilians)", ar: "القتلى المتبقون (مدنيون ضمناً)", he: "הרוגים נותרים (אזרחים במשתמע)" },
@@ -151,7 +154,10 @@
 
   window.LANG = LANG;
   window.LOCALE = { de: "de-DE", en: "en-GB", ar: "ar", he: "he-IL" }[LANG];
-  window.NUMLOC = { de: "de-DE", en: "en-GB", ar: "ar-MA", he: "he-IL" }[LANG]; // ar-MA: westliche Ziffern
+  // Arabisch wie im Fliesstext der Seite: westliche Ziffern mit Komma als Tausendertrenner (74,933) und,
+  // fuer ausgeschriebene Daten, levantinische Monatsnamen (تشرين الثاني statt نوفمبر).
+  window.NUMLOC = { de: "de-DE", en: "en-GB", ar: "ar-PS-u-nu-latn", he: "he-IL" }[LANG];
+  window.DATELOC = LANG === "ar" ? "ar-PS-u-nu-latn" : window.LOCALE;
   window.t = function (k) {
     const e = D[k] || (window.I18N_EXTRA || {})[k];
     let s = e ? (e[LANG] != null ? e[LANG] : e.de) : k;
@@ -174,9 +180,11 @@
     // Sektions-Ueberschriften + Navigation + Hero per ID-Zuordnung (kein data-i18n im HTML noetig)
     if (LANG !== "de") {
       const SEC = { pyramide: "h.pyr", kombattanten: "h.komb", zeit: "h.zeit", check1: "h.c1", check2: "h.c2",
-                    check3: "h.c3", eigen: "h.eigen", rechner: "h.rechner", familien: "h.fam", methodik: "h.meth" };
+                    check3: "h.c3", eigen: "h.eigen", rechner: "h.rechner", familien: "h.fam", methodik: "h.meth",
+                    revision: "h.rev" };   // h.rev / nav.rev kommen aus revision.js
       const NAV = { "h.pyr": "nav.pyr", "h.komb": "nav.komb", "h.zeit": "nav.zeit", "h.c1": "nav.c1", "h.c2": "nav.c2",
-                    "h.c3": "nav.c3", "h.eigen": "nav.eigen", "h.rechner": "nav.rechner", "h.fam": "nav.fam", "h.meth": "nav.meth" };
+                    "h.c3": "nav.c3", "h.eigen": "nav.eigen", "h.rechner": "nav.rechner", "h.fam": "nav.fam", "h.meth": "nav.meth",
+                    "h.rev": "nav.rev" };
       for (const [id, k] of Object.entries(SEC)) {
         const h = document.querySelector(`#${id} > h2`);
         if (h) h.textContent = window.t(k);

@@ -3,6 +3,9 @@
   const get = async name => (await fetch("data/" + name)).json();
   const nf = new Intl.NumberFormat(window.NUMLOC || "de-DE");
   const FAMS = await get("families.json");
+  // Abgleich mit der Vorfassung der Liste (build_revision.py) — fehlt die Datei, entfallen Spalte und Kasten.
+  const REV = await fetch("data/revision.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  const HAS_DELTA = !!REV && FAMS.some(f => f.a || f.r);
   const IDF = window.IDF_PRESS;
   if (IDF) await IDF.load();
   const dossierPeople = key => IDF?.state.byFamily.get(key) || [];
@@ -20,7 +23,8 @@
     FAMS.push({ k: key, n: 0, m: 0, f: 0, kids: 0, sib: 0, big: 0, js: 1 });
     FAM_INDEX.set(key, FAMS.length - 1);
   });
-  const AVG_FAMILY_LOSSES = FAMS.reduce((sum, family) => sum + family.n, 0) / FAMS.length;
+  const LISTED = FAMS.filter(family => !family.js).length;
+  const AVG_FAMILY_LOSSES = FAMS.reduce((sum, family) => sum + family.n, 0) / LISTED;
   const avgNf = new Intl.NumberFormat(window.NUMLOC || "de-DE", { maximumFractionDigits: 1 });
   const signedAvgNf = new Intl.NumberFormat(window.NUMLOC || "de-DE", {
     signDisplay: "always", maximumFractionDigits: 1,
@@ -140,6 +144,7 @@
     { k: "bdg",   t: t("col.badges"), v: o => badgeWeight(o.f) },
     { k: "idf",   t: t("col.idf"), title: t("idf.column.tip"), v: o => dossierPeople(o.f.k).length },
     { k: "n",     t: t("col.dead"), v: o => o.f.n },
+    ...(HAS_DELTA ? [{ k: "delta", t: t("col.delta"), title: t("col.delta.tip"), v: o => (o.f.a || 0) - (o.f.r || 0) }] : []),
     { k: "avg",   t: t("col.avgdiff"), title: t("col.avgdiff.tip", avgNf.format(AVG_FAMILY_LOSSES)),
       v: o => o.f.n - AVG_FAMILY_LOSSES },
     { k: "m",     t: t("col.men"), v: o => o.f.m },
@@ -150,6 +155,41 @@
   ];
   let sortK = "n", sortDir = -1;
 
+  // Veraenderung gegenueber der Vorfassung: „+38 / −9"; Vorzeichen bleiben auch in RTL vorn
+  const deltaText = f => f.a || f.r
+    ? `<bdi>${[f.a ? "+" + f.a : "", f.r ? "−" + f.r : ""].filter(Boolean).join(" / ")}</bdi>` : "—";
+
+  function renderNew() {
+    const box = document.getElementById("famNew");
+    if (!box || !REV) return;
+    const DL = window.DATELOC || window.LOCALE || "de-DE";
+    const day = iso => new Date(iso).toLocaleDateString(DL, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const row = (k, meta) => FAM_INDEX.has(k)
+      ? `<div class="famrow" data-i="${FAM_INDEX.get(k)}"><b>${esc(cap(k))}</b><span class="meta">${meta}</span></div>` : "";
+    const top = (REV.fam_top || []).slice(0, 10).map(d =>
+      row(d.k, `${deltaText({ a: d.add, r: d.rem })} · ${t("famnew.now", nf.format(d.n))}`)).join("");
+    const bloc = (REV.fam_bloc || []).map(d =>
+      row(d.k, t("famnew.bloc.meta", d.add, d.yr_n, d.yr, d.cl))).join("");
+    const names = (REV.fam_new || []).filter(d => FAM_INDEX.has(d.k)).map(d =>
+      `<button type="button" class="namechip" data-i="${FAM_INDEX.get(d.k)}">${esc(cap(d.k))}${d.n > 1 ? ` <span>${d.n}</span>` : ""}</button>`).join("");
+    box.innerHTML =
+      `<div class="famnew-title" role="heading" aria-level="3">${t("famnew.h", day(REV.cur.asof))}</div>` +
+      `<p class="note">${t("famnew.intro", nf.format(REV.added), nf.format(REV.removed), nf.format(REV.fam_touched))} ` +
+      `<a href="index.html#revision">${t("famnew.more")}</a></p>` +
+      (top ? `<h4>${t("famnew.top")}</h4><div class="famnew-rows">${top}</div>` : "") +
+      (bloc ? `<h4>${t("famnew.bloc")}</h4><p class="fine">${t("famnew.bloc.note")}</p><div class="famnew-rows">${bloc}</div>` : "") +
+      (names ? `<h4>${t("famnew.names", nf.format(REV.fam_new_count))}</h4>` +
+        `<p class="fine">${t("famnew.names.note", nf.format(REV.fam_new_people))}</p><div class="namechips">${names}</div>` : "");
+    box.hidden = false;
+    box.addEventListener("click", event => {
+      const hit = event.target.closest("[data-i]");
+      if (hit) { openFam(+hit.dataset.i); detail.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+    // Der Kasten entsteht erst nach dem Laden — einen Sprung auf #famNew deshalb hier nachholen.
+    if (location.hash === "#famNew") box.scrollIntoView({ block: "start" });
+  }
+  renderNew();
+
   function renderTop() {
     const col = COLS.find(c => c.k === sortK);
     const rows = TOPSET.slice().sort((a, b) => {
@@ -158,13 +198,14 @@
       return d !== 0 ? d * sortDir : b.f.n - a.f.n;
     });
     document.getElementById("famTop").innerHTML =
-      `<div class="avg-note">${t("fam.avg.note", nf.format(FAMS.length), avgNf.format(AVG_FAMILY_LOSSES))} ${t("fam.ratio.note")}</div>` +
+      `<div class="avg-note">${t("fam.avg.note", nf.format(LISTED), avgNf.format(AVG_FAMILY_LOSSES))} ${t("fam.ratio.note")}</div>` +
       `<table><thead><tr>` + COLS.map(c =>
         `<th data-k="${c.k}"${c.title ? ` title="${esc(c.title)}"` : ""}${sortK === c.k ? ' class="sorted"' : ""}>${c.t}` +
         `${sortK === c.k ? (sortDir < 0 ? " ▾" : " ▴") : ""}</th>`).join("") +
       `</tr></thead><tbody>` + rows.map(({ f, i }) =>
         `<tr data-i="${i}"><td>${cap(f.k)}${i >= TOPN ? ` <span class="fine">${t("fam.rank", i + 1)}</span>` : ""}</td>` +
         `<td class="bdgcell">${badgeHtml(f)}</td><td class="idf-count">${dossierPeople(f.k).length || "—"}</td><td>${nf.format(f.n)}</td>` +
+        (HAS_DELTA ? `<td class="delta" title="${esc(t("col.delta.cell", f.a || 0, f.r || 0))}">${deltaText(f)}</td>` : "") +
         `<td class="avgdiff" title="${esc(t("col.avgdiff.cell", nf.format(f.n), avgNf.format(AVG_FAMILY_LOSSES), signedAvgNf.format(f.n - AVG_FAMILY_LOSSES), avgNf.format(f.n / AVG_FAMILY_LOSSES)))}">${signedAvgNf.format(f.n - AVG_FAMILY_LOSSES)}</td>` +
         `<td>${nf.format(f.m)}</td><td>${nf.format(f.f)}</td>` +
         `<td class="sexratio" title="${esc(t("col.sexratio.cell", nf.format(f.m), nf.format(f.f)))}">${ratioText(f)}</td>` +

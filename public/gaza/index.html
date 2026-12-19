@@ -8,23 +8,23 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="biest.com">
 <meta property="og:title" content="Gaza — Make Up Your Mind">
-<meta property="og:description" content="72,835 named dead by age and sex — with the combatant deduction from competing sources, week-by-week press narratives, and a calculator for your own estimate. EN · AR · HE · DE">
+<meta property="og:description" content="74,794 named dead by age and sex — with the combatant deduction from competing sources, week-by-week press narratives, and a calculator for your own estimate. EN · AR · HE · DE">
 <meta property="og:url" content="https://biest.com/gaza">
-<meta property="og:image" content="https://biest.com/gaza/og-pyramid.jpg">
+<meta property="og:image" content="https://biest.com/gaza/og-pyramid.jpg?v=20261219">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Age pyramid of the 72,835 named dead in Gaza, men and women by year of age, with the IDF combatant figure marked">
+<meta property="og:image:alt" content="Age pyramid of the 74,794 named dead in Gaza, men and women by year of age, with the IDF combatant figure marked">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gaza — Make Up Your Mind">
-<meta name="twitter:description" content="72,835 names, examined — age pyramid, combatant deduction, your own calculation. EN · AR · HE · DE">
-<meta name="twitter:image" content="https://biest.com/gaza/og-pyramid.jpg">
-<meta name="twitter:image:alt" content="Age pyramid of the 72,835 named dead in Gaza, with the IDF combatant figure marked">
+<meta name="twitter:description" content="74,794 names, examined — age pyramid, combatant deduction, your own calculation. EN · AR · HE · DE">
+<meta name="twitter:image" content="https://biest.com/gaza/og-pyramid.jpg?v=20261219">
+<meta name="twitter:image:alt" content="Age pyramid of the 74,794 named dead in Gaza, with the IDF combatant figure marked">
 <script>/* Unter biest.com liegt die Seite auf /gaza (ohne Slash-Redirect) — base fixiert alle relativen Pfade. Lokal neutral. */
 if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">');</script>
 <link rel="stylesheet" href="/shared/biest-brand.css">
-<link rel="stylesheet" href="css/style.css?v=20261005">
-<script src="js/i18n.js?v=20261008"></script>
+<link rel="stylesheet" href="css/style.css?v=20261219">
+<script src="js/i18n.js?v=20261219"></script>
 </head>
 <body>
 
@@ -42,6 +42,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
   <a href="#pyramide">Pyramide</a>
   <a href="#kombattanten">Kombattanten-Abzug</a>
   <a href="#zeit">Zeitverlauf&nbsp;&amp;&nbsp;Presse</a>
+  <a href="#revision">Listen-Update</a>
   <a href="#check1">Säuglinge</a>
   <a href="#check2">Jungen&nbsp;ab&nbsp;12</a>
   <a href="#check3">Natürliche&nbsp;Tote</a>
@@ -56,6 +57,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
   <p class="sub">Die Opferliste des Gesundheitsministeriums in Gaza, konsolidiert von Iraq Body Count —
      namentlich, mit ID, Geburtsdatum, Alter und Geschlecht. Hier wird sie nicht nur gezeigt,
      sondern geprüft: auf Plausibilität, Lücken und die Streitfragen der Statistik.</p>
+  <p class="newsline" id="newsline" hidden></p>
   <div class="kpis" id="kpis"></div>
   <p class="asof" id="asof"></p>
 </header>
@@ -64,7 +66,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
 
 <section id="pyramide" class="mod">
   <h2>Wer starb: die Alterspyramide</h2>
-  <p class="lede">Alle 72.835 namentlich Erfassten — <strong>ein Balken pro Lebensjahr</strong> (0 bis 90+).
+  <p class="lede">Alle <span data-n="named">74.794</span> namentlich Erfassten — <strong>ein Balken pro Lebensjahr</strong> (0 bis 90+).
      Männer nach rechts, Frauen nach links; der dunkle Anteil zeigt den im nächsten Kapitel
      gewählten Kombattanten-Abzug.</p>
   <div class="legend"><span class="sw sw-m"></span>Männer <span class="sw sw-f"></span>Frauen
@@ -77,7 +79,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
   <h2>Der Kombattanten-Abzug</h2>
   <p class="lede">Die Liste kennt keine Kombattanten — es gibt nur konkurrierende Angaben von außen.
      Wähle eine Quelle: Die Pyramide oben blendet den Abzug als dunklen Anteil in die Männer-Balken ein
-     (Annahme: männlich, 16–59, proportional verteilt), und hier erscheint die Rechnung. Fairerweise ist die offizielle IDF-Angabe (22.000+) voreingestellt — die Basis stammt ja von der Gegenseite; ändern kannst du jederzeit.</p>
+     (Annahme: männlich, 16–59, proportional verteilt), und hier erscheint die Rechnung. Fairerweise ist die offizielle IDF-Angabe (<span data-n="idf">24.000</span>+) voreingestellt — die Basis stammt ja von der Gegenseite; ändern kannst du jederzeit.</p>
   <div class="scenbtns" id="combatBtns"></div>
   <div class="sliderrow">
     <label for="combatCustom">Oder eigene Zahl:</label>
@@ -95,6 +97,25 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
   <div id="weekly" class="viz"></div>
   <div id="eventPanel" class="event-panel" hidden></div>
   <details class="tbl"><summary>Tabellenansicht</summary><div id="weeklyTable"></div></details>
+</section>
+
+<section id="revision" class="mod">
+  <h2>Das Listen-Update: was die neue Fassung ändert</h2>
+  <p class="lede" id="revLede"></p>
+  <div class="statrow" id="revStats"></div>
+
+  <h3 id="revWhoH">Wer dazukam, wer gestrichen wurde</h3>
+  <p class="note" id="revWhoNote"></p>
+  <div id="revWho" class="viz rev-viz" role="img" aria-labelledby="revWhoH"></div>
+  <details class="tbl tbl-wide"><summary>Tabellenansicht</summary><div id="revWhoTable"></div></details>
+
+  <h3 id="revGrowthH">Woher der Zuwachs seit der Waffenruhe kommt</h3>
+  <p class="note" id="revGrowthNote"></p>
+  <div id="revGrowth" class="viz rev-viz" role="img" aria-labelledby="revGrowthH"></div>
+  <details class="tbl tbl-wide"><summary>Tabellenansicht</summary><div id="revGrowthTable"></div></details>
+
+  <div class="prose" id="revText"></div>
+  <p class="fine" id="revSrc"></p>
 </section>
 
 <section id="check1" class="mod check">
@@ -116,18 +137,18 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
   <div class="deduct">
     <div class="deduct-h">Abzug für den Rechner · Säuglinge als natürliche Tote</div>
     <p class="note">Die Gegenrechnung zum Befund unten: Weil <strong>mehr</strong> natürliche Säuglingstode zu erwarten
-       gewesen wären (1.690), als die Liste überhaupt Unter-1-Jährige enthält (1.072), lässt sich argumentieren,
+       gewesen wären (<span data-n="inf_expected">1.870</span>), als die Liste überhaupt Unter-1-Jährige enthält (<span data-n="inf_listed">1.128</span>), lässt sich argumentieren,
        ein Teil oder alle der gelisteten Säuglinge seien natürliche Todesfälle. Stell die Annahme selbst ein.</p>
     <div class="sliderrow">
       <label for="infSlider">Gelistete Unter-1-Jährige als natürliche Tote abziehen:</label>
-      <input type="range" id="infSlider" min="0" max="1072" step="1" value="0">
+      <input type="range" id="infSlider" min="0" max="1128" step="1" value="0">
       <output id="infOut">0</output>
     </div>
     <div class="quickset" id="infQuick">
       <button data-v="0">keine</button>
-      <button data-v="411">nur die im Krieg geborenen (411)</button>
-      <button data-v="661">nur die vor dem Krieg geborenen (661)</button>
-      <button data-v="1072">alle 1.072</button>
+      <button data-v="451">nur die im Krieg geborenen (<span data-n="inf_war">451</span>)</button>
+      <button data-v="677">nur die vor dem Krieg geborenen (<span data-n="inf_pre">677</span>)</button>
+      <button data-v="1128">alle <span data-n="inf_listed">1.128</span></button>
     </div>
     <p class="fine" id="infDeductNote"></p>
   </div>
@@ -181,7 +202,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
     <output id="natOut">0</output>
   </div>
   <p class="warn" id="natWarn" hidden>⚠ <strong>Über dem Altersstruktur-Deckel:</strong> Die Liste enthält insgesamt nur
-     5.174 Menschen über 60 — mehr als ~5.000 natürliche Tote lassen sich demografisch nicht in ihr verstecken,
+     <span data-n="over60">5.438</span> Menschen über 60 — mehr als ~<span data-n="nat_cap">5.400</span> natürliche Tote lassen sich demografisch nicht in ihr verstecken,
      da natürliche Sterblichkeit zu ~62% Menschen über 60 trifft.</p>
   <div class="quickset" id="natQuick">
     <button data-v="0">keine (Lesart des Ministeriums)</button>
@@ -190,7 +211,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
   </div>
 
   <div class="mohreport" id="mohReport">
-    <p class="kicker" id="mohKicker">Neu · Oktober 2026</p>
+    <p class="kicker" id="mohKicker">Oktober 2026 · Nachtrag Dezember 2026</p>
     <h3 id="mohH">Der erste Sterblichkeits-Jahresbericht des Ministeriums (2025)</h3>
     <p class="note" id="mohIntro">Ende September 2026 hat das Gesundheitsministerium in Gaza erstmals seit Kriegsbeginn einen
        Jahresbericht mit <strong>allen</strong> registrierten Todesfällen veröffentlicht – auch den natürlichen. Damit lässt sich
@@ -213,9 +234,9 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
       <div class="reading" id="mohA">
         <h4>Lesart A: Die Zählung enthält auch Nicht-Kriegstote</h4>
         <p><b>Dafür:</b> Der Anstieg 2025 passt zu allen Todesfällen, nicht zu den Kriegstoten. Überträgt man den Kriegsanteil
-           von 70,1&nbsp;% auf die heutige Gesamtzahl, blieben rund 52.000 – diese Rechnung kursiert derzeit.</p>
+           von 70,1&nbsp;% auf die heutige Gesamtzahl, blieben rund <span data-n="moh_share_total">52.500</span> – diese Rechnung kursiert derzeit.</p>
         <p><b>Dagegen:</b> 2025 waren laut Bericht 17,7&nbsp;% aller Verstorbenen über 60 (4.368 Menschen) – in der Namensliste
-           sind es über den ganzen Krieg nur 7,1&nbsp;% (5.174). Enthielte sie alle Todesfälle, stammten fast alle ihre
+           sind es über den ganzen Krieg nur <span data-n="over60_pct">7,3</span>&nbsp;% (<span data-n="over60">5.438</span>). Enthielte sie alle Todesfälle, stammten fast alle ihre
            Älteren aus einem einzigen Jahr. Und der Anteil von 2025 lässt sich nicht einfach auf Ende 2023 und 2024 übertragen,
            als deutlich intensiver gekämpft wurde.</p>
       </div>
@@ -225,9 +246,28 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
            Fälle; die Erfassung laufe weiter, für 2023 und 2024 sei sie unterbrochen oder lückenhaft gewesen. Die laufende
            Zählung nimmt dagegen auch Nachträge aus früheren Monaten auf – etwa 279 Tote am 24.&nbsp;Juli und 298 am
            23.&nbsp;August 2025 nach Prüfung durch einen Ausschuss (OCHA) – sowie aus Trümmern Geborgene.</p>
-        <p><b>Dagegen:</b> Nachträge in der Größenordnung von über 8.000 in einem Jahr sind nirgends einzeln belegt; das
-           Ministerium gleicht beide Zahlen nicht miteinander ab.</p>
+        <p><b>Dagegen:</b> Das Ministerium gleicht beide Zahlen nicht selbst miteinander ab, und für die nachträglich
+           anerkannten Fälle nennt es kein Todesdatum.</p>
       </div>
+    </div>
+    <div class="reading mohupdate" id="mohUpdate" data-if="rev">
+      <h4>Nachtrag Dezember 2026: Die Tageszeitreihe schlüsselt den Anstieg auf</h4>
+      <p>Seit Januar 2025 weist die tägliche Meldung des Ministeriums aus, woraus ein Zuwachs besteht. Von den 25.728 des
+         Jahres 2025 entfallen danach <strong><span data-n="y25_committee">8.627</span></strong> auf Fälle, die ein Justizkomitee nachträglich
+         anerkannt hat — gemeldet an <span data-n="y25_days">28</span> einzelnen Tagen. Der Rest: <span data-n="y25_new">14.153</span> neu Getötete,
+         <span data-n="y25_recovered">1.821</span> aus Trümmern Geborgene, <span data-n="y25_succumbed">38</span> an Verletzungen Gestorbene und
+         <span data-n="y25_other">1.089</span> Meldungen ohne Aufschlüsselung.</p>
+      <div class="cmpbars" role="img" aria-label="Vergleich: Kriegstote 2025 laut Jahresbericht und Anstieg der laufenden Zählung ohne nachträglich anerkannte Fälle">
+        <div class="cmp"><span class="cmp-l">Jahresbericht: Tote durch Kriegshandlungen 2025</span><span class="cmp-bar war" style="--w:67.2%"></span><b>17.286</b></div>
+        <div class="cmp"><span class="cmp-l">Laufende Zählung 2025 ohne nachträglich Anerkannte (25.728 − <span data-n="y25_committee">8.627</span>)</span><span class="cmp-bar" data-w="y25_rest" style="--w:66.5%"></span><b data-n="y25_rest">17.101</b></div>
+      </div>
+      <p>Ohne die Nachträge wuchs die Zählung 2025 um <strong><span data-n="y25_rest">17.101</span></strong> — gegenüber 17.286 Kriegstoten
+         im Jahresbericht, ein Unterschied von <span data-n="y25_gap">185</span>. Die Lücke von 8.442 entspricht damit fast genau den
+         dokumentierten Nachträgen (<span data-n="y25_committee">8.627</span>); das stützt Lesart B. Dass der Anstieg zugleich der Zahl
+         aller registrierten Todesfälle ähnelt, wäre dann Zufall. Dieselben Menschen müssen die beiden Zahlen trotzdem nicht
+         erfassen: Unter den Geborgenen dürften Tote früherer Jahre sein, unter den nachträglich Anerkannten auch Tote aus
+         2025 — ein Todesdatum nennt das Ministerium für beide Gruppen nicht.
+         <a href="#revision">Mehr im Kapitel „Listen-Update“</a>.</p>
     </div>
     <p class="note" id="mohNat"><b>Was der Bericht über natürliche Tote sagt:</b> 2022, im letzten Jahr vor dem Krieg,
        starben in Gaza laut Ministerium 6.061 Menschen. 2025 waren es ohne Kriegstote 7.364 (inklusive Unfälle), also rund
@@ -237,7 +277,8 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
     <p class="fine" id="mohSrc">Quellen: <a href="https://www.moh.gov.ps/portal/wp-content/uploads/2026/09/Annual_Mortality_Report_Gaza_2025_EN.pdf">Gesundheitsministerium, Health Information Unit: Annual Mortality Report Gaza Strip 2025</a>
        (Bevölkerung 2.127.034 laut PCBS) · <a href="https://www.moh.gov.ps/portal/wp-content/uploads/2023/07/annual-english-202218-7-2023.pdf">Gesundheitsministerium: Annual Health Report Palestine 2022, Kap. 6 Gazastreifen</a> ·
        Anstieg der Zählung: Monatsendstände Dez. 2024 und Dez. 2025 (Tech for Palestine) ·
-       <a href="https://www.un.org/unispal/document/ocha-sitrep-gaza-28aug25/">OCHA, 28.8.2025</a></p>
+       <a href="https://www.un.org/unispal/document/ocha-sitrep-gaza-28aug25/">OCHA, 28.8.2025</a> ·
+       Aufschlüsselung des Anstiegs 2025: <a href="https://data.techforpalestine.org/docs/casualties-daily/">Tageszeitreihe (Tech for Palestine), Felddefinitionen</a></p>
   </div>
 </section>
 
@@ -257,7 +298,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
     Der <a href="https://acleddata.com/update/middle-east-overview-november-2025">November 2025</a> war mit 60 Toten der
     tödlichste Monat dieser Gewalt: Hamas-Einheiten (Sahm, Radea) gingen gegen mindestens drei große Clans vor,
     darunter die <a href="https://en.wikipedia.org/wiki/2025_Hamas%E2%80%93Doghmush_conflict">Doghmush</a> —
-    deren Familienname in unserer Totenliste 306-mal steht. Dazu kommen
+    deren Familienname in unserer Totenliste <span data-n="daghmash">318</span>-mal steht. Dazu kommen
     <a href="https://en.wikipedia.org/wiki/2025_Hamas_executions">33+ öffentliche Hinrichtungen (Sep–Okt 2025)</a>,
     laut <a href="https://www.timesofisrael.com/hamas-members-executed-and-maimed-dozens-of-palestinians-in-gaza-un-report-says/">UN-Bericht</a>
     hunderte Fälle außergerichtlicher Bestrafung, die größte Einzelkontroverse
@@ -294,9 +335,10 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
   <div class="calcgrid">
     <fieldset class="calcbox">
       <legend>1 · Ausgangsbasis</legend>
-      <label><input type="radio" name="calcBase" value="moh" checked> MoH-Zählung: <b>74.237</b></label>
-      <label><input type="radio" name="calcBase" value="rubble"> + ~10.000 Vermisste unter Trümmern: <b>84.237</b></label>
+      <label><input type="radio" name="calcBase" value="moh" checked> MoH-Zählung: <b data-n="total">74.933</b></label>
+      <label><input type="radio" name="calcBase" value="rubble"> + ~<span data-n="rubble">8.000</span> Tote unter Trümmern (Schätzung des Zivilschutzes): <b data-n="base_rubble">82.933</b></label>
       <label><input type="radio" name="calcBase" value="lancet"> Lancet-Survey-Niveau fortgeschrieben: <b id="lancetBase">…</b></label>
+      <p class="fine" id="lancetNote"></p>
     </fieldset>
     <fieldset class="calcbox">
       <legend>2 · Abzüge — eingestellt in den Kapiteln</legend>
@@ -346,21 +388,23 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
 <section id="methodik" class="mod">
   <h2>Methodik &amp; Quellen</h2>
   <div class="prose">
-    <p><strong>Datengrundlage:</strong> Namensliste des Gesundheitsministeriums in Gaza (Stand 7.&nbsp;Mai 2026),
+    <p><strong>Datengrundlage:</strong> Namensliste des Gesundheitsministeriums in Gaza (Stand <span data-d="list_asof">25. November 2026</span>),
     konsolidiert durch Iraq Body Count, maschinenlesbar via
     <a href="https://data.techforpalestine.org/docs/killed-in-gaza/">Tech for Palestine</a>;
-    Tageszeitreihe ebendort. 72.835 Einträge, alle mit 9-stelliger ID, Geburtsdatum, Alter, Geschlecht.</p>
+    Tageszeitreihe ebendort. <span data-n="named">74.794</span> Einträge, alle mit 9-stelliger ID, Geburtsdatum, Alter, Geschlecht.</p>
     <p><strong>Was die Liste nicht kann:</strong> Sie unterscheidet nicht zwischen Kombattanten und Zivilisten,
-    enthält weder Todesdatum noch Todesort pro Person und wird laufend revidiert (zwischen zwei Fassungen wurden
-    ~3.400 Namen entfernt). Unabhängige Schätzungen liegen teils deutlich <em>über</em> ihr
+    enthält weder Todesdatum noch Todesort pro Person und wird laufend revidiert (zwischen zwei früheren Fassungen wurden
+    ~3.400 Namen entfernt<span data-if="rev">, zuletzt <span data-n="rev_removed">1.196</span> — siehe <a href="#revision">Listen-Update</a></span>). Unabhängige Schätzungen liegen teils deutlich <em>über</em> ihr
     (Lancet-Haushaltssurvey: 75.200 Gewalttote bis 5.1.2025), die geleakte IDF-Intelligence-Datenbank zählte
-    bis Mai 2025 8.900 tote Kämpfer, die offizielle IDF-Angabe lag bei 22.000+.</p>
+    bis Mai 2025 8.900 tote Kämpfer, die offizielle IDF-Angabe liegt seit Oktober 2026 bei <span data-n="idf">24.000</span>+.</p>
     <p><strong>Alle Prüfungen auf dieser Seite sind reproduzierbar:</strong> Rohdaten + Skripte im Repo.
     Wichtigste Quellen:
     <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(23)02713-7/fulltext">Lancet: No evidence of inflated mortality reporting</a> ·
     <a href="https://aoav.org.uk/2026/lancet-study-estimates-75000-violent-deaths-in-gazas-first-16-months-aoav-board-member-mike-spagat-lead-author/">Gaza Mortality Survey (Spagat et al.)</a> ·
     <a href="https://www.haaretz.com/israel-news/2026-01-29/ty-article/.premium/idf-accepts-gaza-health-ministry-estimate-of-over-70-000-palestinians-killed-in-the-war/0000019c-0918-dec4-adfd-fd5dde830000">Haaretz: IDF akzeptiert MoH-Zahl</a> ·
     <a href="https://www.aljazeera.com/news/2025/8/21/israeli-data-shows-83-percent-of-gaza-war-dead-are-civilians-report">+972/Guardian-Recherche zur IDF-Datenbank</a> ·
+    <a href="https://www.timesofisrael.com/3-years-of-war-data-shows-idf-hit-100000-targets-as-31500-projectiles-fired-at-israel/">Times of Israel: IDF-Bilanz nach drei Jahren</a> ·
+    <a href="https://iraqbodycount.substack.com/p/no-end-in-sight-to-the-killing">Iraq Body Count zur Fassung vom November 2026</a> ·
     <a href="https://henryjacksonsociety.org/publications/questionable-counting/">Henry Jackson Society: Questionable Counting (Gegenposition)</a> ·
     <a href="https://www.pcbs.gov.ps/">PCBS</a> (Demografie) ·
     <a href="https://airwars.org/moh-list/">Airwars</a>.</p>
@@ -374,9 +418,10 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
 </main>
 
 <div id="tooltip" class="tooltip" hidden></div>
-<script src="js/events.js"></script>
-<script src="js/content.js?v=20261005"></script>
-<script src="js/app.js?v=20261005"></script>
+<script src="js/events.js?v=20261219"></script>
+<script src="js/content.js?v=20261219"></script>
+<script src="js/revision.js?v=20261219"></script>
+<script src="js/app.js?v=20261219"></script>
 <script src="js/pyramid.js"></script>
 </body>
 </html>

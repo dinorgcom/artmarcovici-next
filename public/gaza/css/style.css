@@ -13,6 +13,8 @@
   --f: #d95926;      /* Serie 2: Frauen */
   --est: #199e70;    /* Serie 3: unabhängige Schätzung */
   --warning: #fab219;
+  --kids: #9887ef;   /* Serie 4: Minderjaehrige (Listen-Update) */
+  --old: #d28e05;    /* Serie 5: 60 und aelter (Listen-Update) */
   --maxw: 980px;
 }
 * { box-sizing: border-box; }
@@ -29,7 +31,7 @@ a:hover { color: var(--ink); }
 .kicker { color: var(--muted); letter-spacing: .12em; text-transform: uppercase; font-size: 12px; margin: 0 0 10px; }
 .hero h1 { font-size: clamp(34px, 6vw, 58px); margin: 0 0 14px; }
 .hero .sub { max-width: 62ch; color: var(--ink-2); margin: 0 0 30px; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }   /* 6 Kacheln: 3 × 2 */
 .kpi { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 16px; }
 .kpi b { display: block; color: var(--ink); font-size: clamp(22px, 3vw, 30px); font-weight: 700; }
 .kpi span { font-size: 13px; color: var(--muted); }
@@ -37,8 +39,9 @@ a:hover { color: var(--ink); }
 
 .toc { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 88%, transparent);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--grid);
-  display: flex; gap: 4px; overflow-x: auto; padding: 8px 16px; margin: 0; }
-.toc a { color: var(--muted); text-decoration: none; font-size: 13.5px; padding: 6px 10px; border-radius: 7px; white-space: nowrap; }
+  display: flex; gap: 2px; overflow-x: auto; padding: 8px 16px; margin: 0; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }   /* wischbar, aber ohne Leiste unter der Navigation */
+.toc a { color: var(--muted); text-decoration: none; font-size: 13.5px; padding: 6px 8px; border-radius: 7px; white-space: nowrap; }
 .toc a:hover { color: var(--ink); background: var(--surface); }
 
 main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 90px; }
@@ -216,10 +219,12 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 90px; }
 
 /* Top-100-Familientabelle: sortierbar */
 .famtop table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 10px; }
-.famtop th, .famtop td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+.famtop th, .famtop td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
 .famtop th:first-child, .famtop td:first-child, .famtop th:nth-child(2), .famtop td:nth-child(2) { text-align: left; }
-.famtop th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap; position: sticky; top: 50px;
+.famtop th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; vertical-align: bottom; white-space: nowrap; position: sticky; top: 50px;
   background: var(--page); border-bottom-color: var(--axis); }
+/* nur die beiden langen Spaltentitel duerfen umbrechen, damit die Tabelle in die Spalte passt */
+.famtop th[data-k="sib"], .famtop th[data-k="idf"] { white-space: normal; }
 .famtop th:hover { color: var(--ink); }
 .famtop th.sorted { color: var(--ink); }
 .famtop td { color: var(--ink-2); }
@@ -233,9 +238,9 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 90px; }
 .famtop .avg-note { color: var(--muted); font-size: 12.5px; margin: 9px 0 2px; }
 /* Schmale Schirme: die Tabelle scrollt in SICH, nie die Seite. Der klebende
    Kopf muss dafuer weichen — Sticky funktioniert nicht in einem Scroll-Container. */
-@media (max-width: 780px) {
+@media (max-width: 1040px) {
   .famtop { overflow-x: auto; }
-  .famtop table { min-width: 740px; }
+  .famtop table { min-width: 820px; }
   .famtop th { position: static; }
 }
 
@@ -325,6 +330,71 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 90px; }
   .famrow .meta { font-size: 12.5px; }
 }
 
+/* ---------- Hinweiszeile im Kopf ---------- */
+.newsline { max-width: 68ch; margin: 0 0 20px; padding: 9px 14px; border: 1px solid var(--ring); border-radius: 10px;
+  background: var(--surface); color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+.newsline b { color: var(--ink); }
+.newsline a { color: var(--ink); white-space: nowrap; }
+
+/* ---------- Listen-Update (revision.js) ---------- */
+.rev-viz { padding: 16px 18px 18px; }
+.rev-legend { flex-wrap: wrap; gap: 6px 18px; margin-bottom: 6px; }
+.rev-legend .sw { margin-right: 0; margin-inline-end: 6px; }
+.rev-row { margin-top: 14px; }
+.rev-rowlabel { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.rev-rowlabel b { color: var(--ink); font-weight: 600; margin-inline-end: 6px; }
+/* Segmentbalken: ein Ganzes in Teilen — jeder Teil ein eigener Block mit 2px Abstand */
+.rev-bar { display: flex; gap: 2px; height: 26px; }
+.rev-seg { position: relative; min-width: 0; border-radius: 4px; cursor: default; }
+.rev-seg i { position: absolute; inset-inline-start: 8px; top: 50%; transform: translateY(-50%);
+  font-style: normal; font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap;
+  font-variant-numeric: tabular-nums; pointer-events: none; }
+.rev-seg:hover, .rev-brow:hover .rev-bfill { filter: brightness(1.12); }
+/* Balken mit Wert an der Spitze */
+.rev-bars { display: grid; gap: 14px; }
+.rev-blabel { font-size: 14px; color: var(--ink-2); margin-bottom: 5px; }
+.rev-btrack { display: flex; align-items: center; gap: 8px; }
+.rev-bfill { flex: none; height: 18px; min-width: 2px; background: var(--m);
+  border-start-end-radius: 4px; border-end-end-radius: 4px; }
+.rev-bval { font-size: 14px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tbl-wide table { max-width: none; }
+.rev-tblh { font-size: 14px; font-weight: 600; color: var(--ink-2); margin: 20px 0 0; }
+#revText { margin-top: 26px; }
+#revSrc { max-width: 74ch; margin-top: 14px; line-height: 1.55; }
+#revSrc a { color: var(--ink-2); }
+#lancetNote { margin: 8px 0 2px; line-height: 1.5; }
+#lancetNote:empty { display: none; }
+
+/* ---------- Zeitleiste: zwischen den Ereignissen blaettern ---------- */
+.evnav { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; direction: ltr; }
+.evnav button { background: transparent; color: var(--ink-2); border: 1px solid var(--ring); border-radius: 999px;
+  padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.evnav button:hover:not(:disabled) { color: var(--ink); border-color: var(--muted); }
+.evnav button:disabled { opacity: .35; cursor: default; }
+.evpos { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .newsline { font-size: 13.5px; padding: 8px 12px; }
+  .rev-viz { padding: 14px 12px 16px; }
+  .rev-blabel, .rev-rowlabel { font-size: 13px; }
+}
+
+/* ---------- Familien-Seite: Veraenderungen der neuen Fassung ---------- */
+.famnew { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 18px 20px 20px; margin: 22px 0 6px; scroll-margin-top: 70px; }
+.famnew-title { color: var(--ink); font-size: 17px; font-weight: 650; line-height: 1.2; margin-bottom: 6px; }
+.famnew .note { margin-bottom: 4px; }
+.famnew .note a { color: var(--ink); white-space: nowrap; }
+.famnew h4 { margin: 18px 0 6px; color: var(--ink-2); font-size: 13.5px; font-weight: 600; }
+.famnew .fine { margin: 0 0 8px; max-width: 74ch; }
+.famnew-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.famnew .famrow { background: var(--page); margin: 0; }
+.namechips { display: flex; flex-wrap: wrap; gap: 6px; }
+.namechip { background: transparent; color: var(--ink-2); border: 1px solid var(--ring); border-radius: 999px;
+  padding: 3px 11px; font: inherit; font-size: 13px; cursor: pointer; text-transform: capitalize; }
+.namechip:hover { color: var(--ink); border-color: var(--muted); }
+.namechip span { color: var(--muted); font-variant-numeric: tabular-nums; margin-inline-start: 4px; }
+.famtop .delta { white-space: nowrap; }
+@media (max-width: 700px) { .famnew { padding: 14px 14px 16px; } .famnew-rows { grid-template-columns: 1fr; } }
+
 /* MoH-Jahresbericht 2025 (Check 3) */
 .mohreport { margin-top: 30px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--ring); border-left: 3px solid var(--f); border-radius: 10px; }
 .mohreport h3 { margin-top: 0; }
@@ -344,3 +414,8 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 90px; }
 .reading p:last-child { margin-bottom: 0; }
 .reading b { color: var(--ink); }
 #natQuick { margin-top: 10px; }
+
+/* Nachtrag im MoH-Block: gleiche Karte wie die Lesarten, volle Breite */
+.mohupdate { margin: 0 0 16px; }
+.mohupdate .cmpbars { margin: 12px 0 14px; }
+.mohupdate a { color: var(--ink); }

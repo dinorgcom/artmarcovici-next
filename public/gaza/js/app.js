@@ -1,8 +1,11 @@
 /* Gaza-Statistik — 2D-Module (SVG), Tooltip, Tabellen. */
 (async function () {
   const get = async n => (await fetch("data/" + n)).json();
-  const [META, PYR, SEX, INF, NAT, TL] = await Promise.all(
-    ["meta.json", "pyramid.json", "sexratio.json", "infants.json", "natural.json", "timeline.json"].map(get));
+  // revision.json entsteht nur, wenn beim Build eine Vorfassung der Liste vorlag — ohne sie entfaellt das Update-Kapitel.
+  const getOpt = async n => { try { const r = await fetch("data/" + n); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const [META, PYR, SEX, INF, NAT, TL, REV] = await Promise.all(
+    ["meta.json", "pyramid.json", "sexratio.json", "infants.json", "natural.json", "timeline.json"].map(get)
+      .concat(getOpt("revision.json")));
   window.PYR = PYR; // fuer pyramid3d.js
   window.SEXBYAGE = SEX.byAge; // Einzeljahres-Daten fuer die Pyramide
   window.TOTAL_KILLED = META.killed_total;
@@ -17,6 +20,51 @@
   // Verhaeltnis (105:100). Wird in Check 2 geregelt und im Rechner verbraucht.
   const BOYS_SURPLUS = Math.round(SEX.byAge.filter(d => d.age >= 12 && d.age <= 17)
     .reduce((s, d) => s + Math.max(0, d.m - 1.045 * d.f), 0));
+
+  // ---------- Zahlen im Fliesstext ----------
+  // Was sich mit einer neuen Fassung der Liste aendert, steht im HTML und in den Uebersetzungen nur
+  // als Platzhalter (<span data-n="…"> fuer Zahlen, <span data-d="…"> fuer Daten) und wird hier gefuellt.
+  const IDF_CLAIM = META.idf_claim;                             // oeffentliche IDF-Angabe getoeteter Kaempfer
+  const NAT_CAP = Math.floor(NAT.list_60plus / 100) * 100;      // Altersstruktur-Deckel fuer natuerliche Tote
+  // Lancet-Fortschreibung: Survey-Niveau (Gewalttote bis 5.1.2025) + seither gemeldete Tote. Die nachtraeglich
+  // vom Justizkomitee anerkannten Faelle bleiben draussen — fruehere Todesfaelle, die das Survey-Niveau schon abdeckt.
+  const SINCE_LANCET = META.killed_total - (NAT.lancet.moh_at_date || 45805);
+  const LATE_REG = REV ? REV.since_lancet.committee : 0;
+  const LANCET_BASE = Math.round(NAT.lancet.violent_est + SINCE_LANCET - LATE_REG);
+  const NUM = {
+    named: META.named, total: META.killed_total, idf: IDF_CLAIM,
+    inf_expected: INF.expected_natural_infant_deaths_war_period, inf_listed: INF.listed_under1,
+    inf_war: INF.warborn_under1, inf_pre: INF.prewar_born,
+    over60: NAT.list_60plus, nat_cap: NAT_CAP,
+    rubble: NAT.under_rubble, base_rubble: META.killed_total + NAT.under_rubble,
+    daghmash: META.fam_daghmash, rev_removed: REV ? REV.removed : null,
+    over60_pct: Math.round(NAT.list_60plus / META.named * 1000) / 10,
+    // MoH-Jahresbericht 2025 (Check 3): Kriegsanteil 70,1 % auf die heutige Gesamtzahl uebertragen
+    moh_share_total: Math.round(META.killed_total * 0.701 / 500) * 500,
+  };
+  // Kalenderjahr 2025 der laufenden Zaehlung, zerlegt (build_revision.py) — Vergleich mit dem Jahresbericht
+  const Y25 = REV && REV.year2025, MOH_WAR_2025 = 17286;
+  if (Y25) Object.assign(NUM, {
+    y25_increase: Y25.increase, y25_committee: Y25.committee, y25_days: Y25.committee_days, y25_new: Y25.new,
+    y25_recovered: Y25.recovered, y25_succumbed: Y25.succumbed, y25_other: Y25.other,
+    y25_rest: Y25.without_committee, y25_gap: Math.abs(MOH_WAR_2025 - Y25.without_committee),
+  });
+  const DATES = { list_asof: META.list_asof, data_updated: META.data_updated };
+  const DATELOC = window.DATELOC || LOCALE;   // ausgeschriebene Daten im Text
+  const longDate = iso => new Date(iso).toLocaleDateString(DATELOC, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  function fillNumbers() {
+    document.querySelectorAll("[data-n]").forEach(e => { const v = NUM[e.dataset.n]; if (v != null) e.textContent = nf.format(v); });
+    document.querySelectorAll("[data-d]").forEach(e => { const v = DATES[e.dataset.d]; if (v) e.textContent = longDate(v); });
+    const lb = document.getElementById("lancetBase"); if (lb) lb.textContent = "~" + nf.format(LANCET_BASE);
+    document.querySelectorAll('[data-if="rev"]').forEach(e => { e.hidden = !REV; });   // Verweise aufs Update-Kapitel
+    // Balkenbreite relativ zum Jahresanstieg 2025 (gleiche Skala wie der Vergleich im MoH-Block)
+    document.querySelectorAll("[data-w]").forEach(e => {
+      const v = NUM[e.dataset.w];
+      if (v != null && NUM.y25_increase) e.style.setProperty("--w", (v / NUM.y25_increase * 100).toFixed(1) + "%");
+    });
+  }
+  fillNumbers();
+  document.addEventListener("i18n-done", fillNumbers);   // die Uebersetzung ersetzt Absaetze samt Platzhaltern
 
   // Quickset-Knoepfe unter einem Regler: setzen ihn und markieren sich selbst.
   function wireQuick(quickId, slider, onSet) {
@@ -44,13 +92,18 @@
   document.getElementById("kpis").innerHTML = [
     [META.killed_total, t("kpi.total")],
     [META.named, t("kpi.named")],
-    [META.children, t("kpi.children")],
-    [META.women, t("kpi.women")],
+    // Minderjaehrige und Frauen direkt aus der Namensliste gezaehlt — nachpruefbar, anders als die
+    // Sammelangaben des MoH (die Frauen-Zahl dort wird seit Langem nicht mehr fortgeschrieben).
+    [META.kids_list, t("kpi.children")],
+    [META.women_list, t("kpi.women")],
     [META.injured, t("kpi.injured")],
-    [META.famine, t("kpi.famine")],
+    [META.famine, t("kpi.famine", new Date(META.famine_asof).toLocaleDateString(DATELOC, { month: "short", year: "numeric", timeZone: "UTC" }))],
   ].map(([v, l]) => `<div class="kpi"><b>${nf.format(v)}</b><span>${l}</span></div>`).join("");
   document.getElementById("asof").textContent =
-    t("asof", META.data_updated);
+    t("asof", longDate(META.data_updated), longDate(META.list_asof), META.list_release);
+
+  // ---------- Listen-Update (revision.js) ----------
+  if (window.renderRevision) window.renderRevision(REV, { nf, showTip, hideTip, rubble: NAT.under_rubble });
 
   // ---------- SVG-Helfer ----------
   const S = "http://www.w3.org/2000/svg";
@@ -72,10 +125,25 @@
 
   // ---------- Wochen-Chart + Ereignisse ----------
   (function weekly() {
-    const wk = TL.weeks, W = 960, H = 330, L = 56, R = 16, T = 30, B = 46;
-    const pw = W - L - R, ph = H - T - B;
-    const max = Math.ceil(Math.max(...wk.map(d => d.killed)) / 1000) * 1000;
+    const wk = TL.weeks, W = 960, L = 56, R = 16, B = 46, ph = 254;
+    const pw = W - L - R;
     const x = i => L + i / wk.length * pw, bw = pw / wk.length;
+    // Ereignisse sitzen ueber der Woche, in die sie fallen. Liegen zwei zu dicht beieinander,
+    // weicht das spaetere in eine zweite Reihe aus — sonst verdeckt ein Punkt den anderen.
+    const EV = (window.EVENTS || []).slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+    const DOT_GAP = 14, DOT_ROW = 15, rowEnd = [], DAY = 864e5, ts = d => Date.parse(d);
+    const POS = EV.map(e => {
+      let i = 0; while (i + 1 < wk.length && wk[i + 1].w <= e.d) i++;
+      // Faellt das Ereignis in eine Woche ohne Meldungen (z. B. Mitte Nov 2023), gilt die naeher liegende vorhandene.
+      if (i + 1 < wk.length && ts(e.d) - ts(wk[i].w) >= 7 * DAY &&
+          ts(wk[i + 1].w) - ts(e.d) < ts(e.d) - (ts(wk[i].w) + 6 * DAY)) i++;
+      const cx = x(i) + bw / 2;
+      let row = 0; while (rowEnd[row] != null && cx - rowEnd[row] < DOT_GAP) row++;
+      rowEnd[row] = cx;
+      return { cx, row };
+    });
+    const T = 18 + DOT_ROW * Math.max(1, rowEnd.length), H = T + ph + B;
+    const max = Math.ceil(Math.max(...wk.map(d => d.killed)) / 1000) * 1000;
     const y = v => T + ph - v / max * ph;
     const svg = frame("#weekly", W, H);
     for (let g = 0; g <= max; g += 1000) yGrid(svg, L, W - R, y(g), g, nf.format(g));
@@ -117,33 +185,50 @@
     hover.addEventListener("mouseleave", hideTip);
     // Ereignis-Punkte
     const panel = document.getElementById("eventPanel");
-    function openEvent(e) {
+    // Laufende Zahlen in Ereignistexten ({truce_total} …) kommen aus den aktuellen Daten.
+    const TOK = REV ? { truce_total: REV.truce.total, truce_committee: REV.truce.committee, truce_new: REV.truce.new,
+      truce_recovered: REV.truce.recovered, truce_succumbed: REV.truce.succumbed } : {};
+    const fillTok = s => s.replace(/\{([a-z_]+)\}/g, (m, k) => TOK[k] != null ? nf.format(TOK[k]) : "–");
+    const dots = [];
+    let cur = 0;
+    function openEvent(idx) {
+      cur = idx;
+      const e = EV[idx];
+      dots.forEach((d, k) => d.setAttribute("fill", k === idx ? C.ink2 : "#242423"));
       const side = s => e.press.filter(p => p.side === s).map(p =>
         `<li><a href="${p.url}" target="_blank" rel="noopener">„${p.title}“</a><span class="outlet">${p.outlet}</span></li>`).join("");
       const A = side("A"), B = side("B"), N = side("N");
       const tr = ((window.EVENTS_I18N || {})[e.d] || {})[LANG] || {};
       panel.hidden = false;
-      panel.innerHTML = `<h3>${tr.t || e.t}</h3><div class="date">${new Date(e.d).toLocaleDateString(LOCALE, { dateStyle: "long" })}</div>
-        <p class="desc">${tr.d || e.desc}</p>
+      panel.innerHTML = `<div class="evnav"><button type="button" data-step="-1"${idx === 0 ? " disabled" : ""}>${t("ev.prev")}</button>
+        <span class="evpos">${idx + 1} / ${EV.length}</span>
+        <button type="button" data-step="1"${idx === EV.length - 1 ? " disabled" : ""}>${t("ev.next")}</button></div>
+        <h3>${tr.t || e.t}</h3><div class="date">${longDate(e.d)}</div>
+        <p class="desc">${fillTok(tr.d || e.desc)}</p>
         <div class="press">
           <div><h4>GUARDIAN · HAARETZ · AL JAZEERA · +972</h4><ul>${A || `<li class="empty">${t("press.empty")}</li>`}</ul></div>
           <div><h4>JPOST · TIMES OF ISRAEL · FOX · CAMERA</h4><ul>${B || `<li class="empty">${t("press.empty")}</li>`}</ul></div>
           ${N ? `<div class="press-wide"><h4>${t("press.inst")}</h4><ul>${N}</ul></div>` : ""}
         </div>`;
     }
-    (window.EVENTS || []).forEach(e => {
-      const i = wk.findIndex(d => d.w >= e.d);
-      const cx = x(i < 0 ? wk.length - 1 : i) + bw / 2;
-      const dot = el("circle", { cx, cy: T - 12, r: 5.5, fill: "#242423", stroke: C.ink2, "stroke-width": 1.4, cursor: "pointer" });
-      const hit = el("circle", { cx, cy: T - 12, r: 13, fill: "transparent", cursor: "pointer" });
+    EV.forEach((e, idx) => {
+      const cx = POS[idx].cx, cy = T - 12 - DOT_ROW * POS[idx].row;
+      const dot = el("circle", { cx, cy, r: 5.5, fill: "#242423", stroke: C.ink2, "stroke-width": 1.4, cursor: "pointer" });
+      const hit = el("circle", { cx, cy, r: 8, fill: "transparent", cursor: "pointer" });
+      dots.push(dot);
       [dot, hit].forEach(c => {
-        c.addEventListener("click", () => { openEvent(e); panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
-        c.addEventListener("mousemove", ev => showTip(`<div class="tt-h">${new Date(e.d).toLocaleDateString(LOCALE)}</div>${(((window.EVENTS_I18N || {})[e.d] || {})[LANG] || {}).t || e.t}`, ev.clientX, ev.clientY));
+        c.addEventListener("click", () => { openEvent(idx); panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+        c.addEventListener("mousemove", ev => showTip(`<div class="tt-h">${new Date(e.d).toLocaleDateString(LOCALE, { timeZone: "UTC" })}</div>${(((window.EVENTS_I18N || {})[e.d] || {})[LANG] || {}).t || e.t}`, ev.clientX, ev.clientY));
         c.addEventListener("mouseleave", hideTip);
       });
       svg.appendChild(dot); svg.appendChild(hit);
     });
-    openEvent(window.EVENTS.find(e => e.d === "2023-10-17") || window.EVENTS[0]);
+    // Blaettern im Panel: erreicht jedes Ereignis auch dort, wo die Punkte zum Antippen zu klein sind.
+    panel.addEventListener("click", ev => {
+      const b = ev.target.closest("button[data-step]");
+      if (b && !b.disabled) openEvent(Math.max(0, Math.min(EV.length - 1, cur + +b.dataset.step)));
+    });
+    openEvent(Math.max(0, EV.findIndex(e => e.d === "2023-10-17")));
     table("#weeklyTable", [t("wk.col.week"), t("wk.col.new"), t("wk.col.cum")],
       wk.map(d => [new Date(d.w).toLocaleDateString(LOCALE), nf.format(d.killed), d.cum ? nf.format(d.cum) : "–"]));
   })();
@@ -165,6 +250,10 @@
     const infS = document.getElementById("infSlider"), infO = document.getElementById("infOut"),
           infNote = document.getElementById("infDeductNote");
     infS.max = I.listed_under1;
+    // Schnellwahl: Werte aus den Daten (die Zahlen in der Beschriftung fuellt fillNumbers)
+    [0, I.warborn_under1, I.prewar_born, I.listed_under1].forEach((v, i) => {
+      const b = document.querySelectorAll("#infQuick button")[i]; if (b) b.dataset.v = v;
+    });
     const markInf = wireQuick("infQuick", infS, () => infUpdate());
     function infUpdate() {
       const v = Math.min(+infS.value, I.listed_under1);
@@ -327,11 +416,11 @@
       const adj = cum.map((v, i) => v - rate * years(i));
       adjPath.setAttribute("d", adj.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(Math.max(0, v)).toFixed(1)).join(" "));
       const totalRemoved = Math.round(rate * years(months.length - 1));
-      warn.hidden = totalRemoved <= 5000;
+      warn.hidden = totalRemoved <= NAT_CAP;
       adjLabel.setAttribute("y", y(Math.max(0, adj[adj.length - 1])) + 18);
       adjLabel.textContent = rate ? t("scen.adj", nf.format(Math.round(adj[adj.length - 1]))) : "";
       verdict.innerHTML = t("scen.verdict", nf.format(rate), nf.format(totalRemoved), nf.format(cum[cum.length - 1]),
-        nf.format(cum[cum.length - 1] - totalRemoved), nf.format(NAT.list_60plus), nf.format(NAT.under_rubble));
+        nf.format(cum[cum.length - 1] - totalRemoved), nf.format(NAT.list_60plus), nf.format(NAT.under_rubble), nf.format(NAT_CAP));
     }
     const markNat = wireQuick("natQuick", slider, () => slider.dispatchEvent(new Event("input")));
     slider.addEventListener("input", () => { update(); markNat(); }); update(); markNat();
@@ -345,8 +434,10 @@
       { key: "none",  n: 0,     label: t("sc.none"),  sub: t("sc.none.s") },
       { key: "hamas", n: 6000,  label: t("sc.hamas"), sub: t("sc.hamas.s") },
       { key: "intel", n: 8900,  label: t("sc.intel"), sub: t("sc.intel.s") },
-      { key: "idf",   n: 22000, label: t("sc.idf"),   sub: t("sc.idf.s") },
+      { key: "idf",   n: IDF_CLAIM, label: t("sc.idf", nf.format(IDF_CLAIM)), sub: t("sc.idf.s") },
     ];
+    const shareOf = n => Math.round(n / TOTAL * 100);
+    const SPAN = shareOf(Math.min(...SC.filter(s => s.n).map(s => s.n))) + "–" + shareOf(Math.max(...SC.map(s => s.n)));
     const btns = document.getElementById("combatBtns");
     btns.innerHTML = SC.map(s =>
       `<button data-key="${s.key}" data-n="${s.n}">${s.label}<small>${s.sub}</small></button>`).join("");
@@ -368,7 +459,7 @@
         [n ? (rest / n).toFixed(1) + " : 1" : "—", t("cs.per")],
       ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
       verdict.innerHTML = t("comb.verdict",
-        n ? t("comb.verdict.some", share.toFixed(1), nf.format(TOTAL), (rest / n).toFixed(1)) : t("comb.verdict.none"));
+        n ? t("comb.verdict.some", share.toFixed(1), nf.format(TOTAL), (rest / n).toFixed(1)) : t("comb.verdict.none"), SPAN);
     }
     btns.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
@@ -384,7 +475,7 @@
     window.__setCombat = apply;   // Wiederherstellung aus Share-Links
     // Fairness-Default: Basis ist die MoH-Zaehlung (palaestinensische Seite), also startet
     // der Kombattanten-Abzug mit der offiziellen IDF-Angabe (israelische Seite) — aenderbar.
-    apply(22000);
+    apply(IDF_CLAIM);
   })();
 
   // ---------- Getoetet durch die eigene Seite ----------
@@ -417,14 +508,16 @@
   // ---------- Der Rechner + Kriegs-Vergleich ----------
   (function calculator() {
     const TOTAL = META.killed_total;
-    const mohAtLancet = NAT.lancet.moh_at_date || 45805;
-    const lancetBase = Math.round(NAT.lancet.violent_est + (TOTAL - mohAtLancet)); // Survey-Niveau + spaetere Zaehlung
+    const lancetBase = LANCET_BASE;            // Herleitung oben bei den Zahlen-Platzhaltern
     document.getElementById("lancetBase").textContent = "~" + nf.format(lancetBase);
+    const lancetNote = document.getElementById("lancetNote");
+    if (lancetNote && LATE_REG) lancetNote.innerHTML = t("calc.lancetNote", nf.format(SINCE_LANCET - LATE_REG),
+      nf.format(LATE_REG), nf.format(lancetBase + LATE_REG), nf.format(NAT.lancet.violent_est));
     const bases = { moh: TOTAL, rubble: TOTAL + NAT.under_rubble, lancet: lancetBase };
     const months = Object.keys(NAT.monthly_cum);
     const [eY, eM] = months[months.length - 1].split("-").map(Number);
     const yearsTotal = (eY - 2023) + (eM - 10) / 12;
-    let combatN = window.__combatN || 0;   // Kombattanten-Modul lief schon (Default 22.000)
+    let combatN = window.__combatN || 0;   // Kombattanten-Modul lief schon (Default: IDF-Angabe)
     const el = id => document.getElementById(id);
     const dz = v => v.toFixed(1).replace(".", ",");
     // Alle Abzuege werden in ihren Kapiteln geregelt; hier wird nur noch der
@@ -466,7 +559,8 @@
     // Vergleichs-Chart: getoetete Zivilisten je getoetetem Kombattanten (1 : X)
     const ROWS = [
       { label: t("ratio.user"), user: true },
-      { label: t("ratio.span"), lo: 2.3, hi: 7.2 },
+      // Spanne der Quellen fuer diesen Krieg: IDF-Angabe (untere) bis geleakte Intel-DB (obere Grenze)
+      { label: t("ratio.span", IDF_CLAIM / 1000), lo: (TOTAL - IDF_CLAIM) / IDF_CLAIM, hi: (TOTAL - 8900) / 8900 },
       { label: t("ratio.g14"), lo: 1.0, hi: 3.0 },
       { label: t("ratio.g08"), lo: 0.6, hi: 1.9 },
       { label: t("ratio.mosul"), lo: 1.1, hi: 3.7 },
@@ -535,7 +629,7 @@
       if (r) { r.checked = true; r.dispatchEvent(new Event("change")); }
       const set = (id, val) => { const s = document.getElementById(id); s.value = val; s.dispatchEvent(new Event("input")); };
       set("natSlider", n); set("infSlider", inf); set("boysSlider", boys); set("ownSlider", own);
-      if (+c && ![6000, 8900, 22000].includes(+c)) document.getElementById("combatCustom").value = c;
+      if (+c && ![6000, 8900, IDF_CLAIM].includes(+c)) document.getElementById("combatCustom").value = c;
       if (window.__setCombat) window.__setCombat(+c);
       setTimeout(() => document.getElementById("rechner").scrollIntoView({ behavior: "smooth" }), 300);
     }

@@ -11,21 +11,21 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
 <meta property="og:site_name" content="biest.com">
 <meta property="og:locale" content="de_AT">
 <meta property="og:title" content="Gaza: Familien &amp; Namenssuche">
-<meta property="og:description" content="3.127 Familiennamen: Verluste, Geschlechterverhältnis, Suche, Biografien und sortierbare Tabelle. DE · EN · AR · HE">
+<meta property="og:description" content="3.148 Familiennamen: Verluste, Geschlechterverhältnis, Suche, Biografien und sortierbare Tabelle. DE · EN · AR · HE">
 <meta property="og:url" content="https://biest.com/gaza/familien.html">
-<meta property="og:image" content="https://biest.com/og/og-gaza-familien.jpg?v=20261004">
+<meta property="og:image" content="https://biest.com/og/og-gaza-familien.jpg?v=20261219">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Familiennamen mit den meisten Toten in der Gaza-Opferliste, nach Männern und Frauen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gaza: Familien &amp; Namenssuche">
-<meta name="twitter:description" content="3.127 Familiennamen: Verluste, Geschlechterverhältnis, Suche, Biografien und sortierbare Tabelle. DE · EN · AR · HE">
-<meta name="twitter:image" content="https://biest.com/og/og-gaza-familien.jpg?v=20261004">
+<meta name="twitter:description" content="3.148 Familiennamen: Verluste, Geschlechterverhältnis, Suche, Biografien und sortierbare Tabelle. DE · EN · AR · HE">
+<meta name="twitter:image" content="https://biest.com/og/og-gaza-familien.jpg?v=20261219">
 <meta name="twitter:image:alt" content="Familiennamen mit den meisten Toten in der Gaza-Opferliste, nach Männern und Frauen">
 <link rel="stylesheet" href="/shared/biest-brand.css">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/i18n.js?v=20261008"></script>
+<link rel="stylesheet" href="css/style.css?v=20261219">
+<script src="js/i18n.js?v=20261219"></script>
 </head>
 <body data-page="families">
 
@@ -56,6 +56,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
   <div id="searchInfo" class="note"></div>
   <div id="famResults"></div>
   <div id="famDetail" class="event-panel" hidden></div>
+  <div id="famNew" class="famnew" hidden></div>
   <h3>Namensgruppen: Top 100 und dokumentierte Einzelpersonen</h3>
   <p class="note">Ein Klick auf eine Spaltenüberschrift sortiert um — auch nach Abzeichen, dann stehen die
      Namensgruppen mit dokumentierten Einzelpersonen oben. Die Spalte „IDF-Dossier“ zählt separat
@@ -101,7 +102,11 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
      Intel-Datenbank (8.900 Namen) ist geheim, Hamas publiziert nur selektiv. Gezeigt wird ausschließlich namentlich
      Belegtes aus Sekundärquellen (Wilson Center, ynet, IDF-Meldungen). Zum ✎-Abzeichen gehört die Gegenposition:
      Das israelische <a href="https://www.timesofisrael.com/finally-naming-their-war-dead-gazan-terror-groups-admit-slain-journalists-were-fighters/">ITIC bestreitet den Zivilstatus</a>
-     eines erheblichen Teils der als Journalisten Gezählten — die Presse-Liste ist eine palästinensische Quelle.</p>
+     eines erheblichen Teils der als Journalisten Gezählten — die Presse-Liste ist eine palästinensische Quelle.
+     Auch das Committee to Protect Journalists hat seine Zählung überprüft: Seit 2023 hat es
+     <a href="https://cpj.org/2023/10/journalist-casualties-in-the-israel-gaza-war/">38 Namen gestrichen, 29 davon wegen Beteiligung an Kämpfen</a> — die meisten bei einer
+     Prüfung im Juni 2026 —, und zählt weiterhin 187 in Gaza getötete palästinensische Journalisten.
+     Die hier verwendete Presse-Liste führt über 260 Namen.</p>
 </section>
 <section id="idfPressFiles" class="mod">
   <h2 data-i18n="idf.title">The Press Files: 170 Einzelprofile</h2>
@@ -114,8 +119,8 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
 <script src="js/famnotes.js"></script>
 <script src="js/famnotes-i18n.js"></script>
 <script src="js/public-figures.js"></script>
-<script src="js/content.js"></script>
+<script src="js/content.js?v=20261219"></script>
 <script src="js/idf-press-files.js"></script>
-<script src="js/families.js"></script>
+<script src="js/families.js?v=20261219"></script>
 </body>
 </html>
