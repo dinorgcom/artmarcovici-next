@@ -37,7 +37,7 @@ const dossiers: Dossier[] = [
   },
   {
     href: "/gaza/",
-    updated: "2026-10-05",
+    updated: "2026-12-19",
     kicker: "Data installation · 2023–2026",
     title: (
       <>
@@ -46,9 +46,10 @@ const dossiers: Dossier[] = [
     ),
     body: (
       <>
-        The health ministry&apos;s casualty list — 72,835 names — not just shown but
-        stress-tested: a 3D age pyramid, the combatant deduction from competing sources,
-        week-by-week press narratives, and a calculator for{" "}
+        The health ministry&apos;s casualty list — 74,794 names — not just shown but
+        stress-tested: what each new release adds and removes, an age pyramid, the
+        combatant deduction from competing sources, week-by-week press narratives, and a
+        calculator for{" "}
         <span className="text-white">your own</span> estimate of the civilian toll.
         English · العربية · עברית · Deutsch.
       </>
