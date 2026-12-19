@@ -209,4 +209,19 @@ html:has(#regionen:target,#world-over-time:target){scroll-behavior:auto}
   #world-legend span{font-size:.72rem}
   #world-legend small{min-width:auto;font-size:.7rem}
 }
+#world-table [hidden]{display:none}
+#world-table.assigned-only th:first-child{width:45%}
+#world-table.assigned-only th:nth-child(2){width:27%}
+#world-table.assigned-only td:last-child{color:var(--head);font-weight:600}
+#world-center.show-count span{font-size:min(11.8cqi,2.25rem)}
+#world-base,.basis-note{margin:12px 0 0;color:#c5bcae;font:400 .83rem/1.5 var(--sans);font-variant-numeric:tabular-nums;text-wrap:pretty}
+.basis-note::first-letter,#world-base::first-letter{color:var(--gold);font-weight:700}
+button.basis-switch{cursor:pointer;min-height:36px;color:var(--gold);font-weight:550;font-size:.84rem;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#937950;background:none;border:0;padding:6px 0;text-align:left}
+button.basis-switch:hover{color:var(--head)}
+#namenspruefung>summary{cursor:pointer;color:var(--gold);font-size:.96rem;line-height:1.55}
+#namenspruefung[open]>summary{margin-bottom:20px}
+@media(max-width:465px){
+  #world-table.assigned-only tr{grid-template-columns:1fr 1fr}
+  #world-table.assigned-only tr th:first-child,#world-table.assigned-only tr th:nth-child(2){width:auto}
+}
 @media(prefers-reduced-motion:reduce){#regionen *{transition:none!important}}

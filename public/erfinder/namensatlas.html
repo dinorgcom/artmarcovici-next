@@ -8,10 +8,10 @@
   <link rel="canonical" href="https://biest.com/erfinder/namensatlas">
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/namensatlas.css?v=3">
-  <link rel="stylesheet" href="/erfinder/namensatlas/weltregionen.css?v=2">
+  <link rel="stylesheet" href="/erfinder/namensatlas/weltregionen.css?v=3">
   <link rel="stylesheet" href="/erfinder/bereinigung.css?v=1">
   <link rel="stylesheet" href="/erfinder/namensatlas/lesarten.css?v=4">
-  <script type="module" src="/erfinder/namensatlas.js?v=14"></script>
+  <script type="module" src="/erfinder/namensatlas.js?v=15"></script>
 </head>
 <body>
   <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/herkunft?basis=names#verlauf">Herkunft</a><a href="/erfinder/berufsvergleich">Berufe</a><a href="#daten">Daten ↓</a></nav></div></header>
@@ -49,13 +49,14 @@
             </div>
             <div class="world-list">
               <table id="world-table" aria-label="Regionale Verteilung der Erfindernennungen" aria-describedby="world-base">
-                <thead><tr><th scope="col">Namensraum</th><th scope="col">Nennungen</th><th scope="col">Anteil an allen<br>Nennungen</th><th scope="col">Anteil an den<br>zugeordneten</th></tr></thead>
+                <thead><tr><th scope="col">Namensraum</th><th scope="col">Nennungen</th><th scope="col" id="world-all-col" hidden>Anteil an allen<br>Nennungen</th><th scope="col">Anteil an den<br>zugeordneten*</th></tr></thead>
                 <tbody id="world-areas"></tbody>
                 <tbody id="world-totals"></tbody>
                 <tbody id="world-rest" hidden></tbody>
                 <tfoot id="world-foot"></tfoot>
               </table>
-              <p id="world-base" class="muted"></p>
+              <p id="world-base" class="basis-note"></p>
+              <button type="button" class="basis-switch" id="world-show" aria-controls="world-table world-ring world-plot groupbars" aria-pressed="false">Offene Fälle einblenden</button>
             </div>
           </div>
           <div class="world-note">
@@ -82,10 +83,12 @@
               <button type="button" class="flat" id="world-all">Alle Jahre zusammen</button>
             </div>
             <p class="muted" id="world-empty" hidden>Für diese Auswahl gibt es in den dargestellten Jahrgängen keine Nennungen. Wähle eine andere Gruppe oder eine größere Namensliste.</p>
+            <p class="basis-note" id="world-year-base"></p>
             <p id="audit-graph-note" hidden>Die blaue Linie zeigt die Nennungen ohne auswertbaren Nachnamen. Diese Fälle sind in beiden Kurven enthalten. 1969 fehlen besonders viele Nachnamen.</p>
             <p class="muted" id="world-context">Ein Klick in die Grafik oder der Regler wählt ein Jahr für den gesamten Atlas. Die Kurven zeigen 189 Jahrgänge mit mindestens 100 Dokumenten. Die übrigen 39 sind im Gesamtwert und im CSV enthalten. Die gestrichelten Abschnitte ab 2023 sind lückenhaft.</p>
           </div>
-          <div id="namenspruefung" role="region" aria-labelledby="audit-title" hidden>
+          <details id="namenspruefung" hidden>
+            <summary>Offene Fälle und Einzelprüfung der 1.000 häufigsten Namen</summary>
             <div class="audit-intro">
               <div>
                 <p class="eyebrow" id="audit-scope"></p>
@@ -201,7 +204,7 @@
                 <a href="/erfinder/namensatlas/lesarten/methode.txt">Methode und Grenzen ↗</a>
               </p>
             </details>
-          </div>
+          </details>
         </div>
       </section>
       <h3 class="world-coverage">Abdeckung und Datenqualität</h3>
@@ -267,7 +270,7 @@
           <p><b>Bisherige Einteilung</b> bündelt bereits verschiedene Sprachen derselben Region. <b>Erweiterte Belege</b> ergänzt Wörterbuchtreffer, Herleitungen und Umschriften. Auch eine konkrete regionale Lesart neben einer geografisch offenen Alternative zählt hier. Bei gleichwertigen Lesarten aus verschiedenen Regionen bleibt der Fall mehrdeutig. Steht eine gut belegte Hauptform im Vordergrund, gilt ihre Region als Arbeitshypothese. Auch andere Lesarten können zutreffen. Die englische Sprachregel ist hiervon unabhängig.</p>
           <p><b>Inkl. Schreibmuster</b> ergänzt versuchsweise Sprachgebrauch, Zeichenvarianten, Namensbestandteile, Umschriften und typische Anfänge und Endungen. Ein Muster musste in der Trainingsauswahl mindestens zwölfmal vorkommen und dort zu mindestens 97 % derselben Region angehören. Das ist keine Trefferwahrscheinlichkeit für unbekannte Namen. Europäische Formen profitieren besonders von den verfügbaren Quellen. Bei slawischen Endungen und einem Treffer in der russischen Liste wird Europa als Möglichkeit gezählt. Der Wohnort bleibt unberücksichtigt.</p>
           <p><b>Breite Schätzung</b> ergänzt die erweiterten Belege um Einzelprüfungen, Varianten und ein statistisches Modell für Buchstabenfolgen. Die <a href="#namenspruefung">Prüfliste</a> zeigt die wichtigsten Änderungen und die Grenzen des Vergleichs.</p>
-          <p>„Mehrere Regionen“ bezeichnet konkurrierende Lesarten. Bei „Gebietsübergreifend“ fehlt eine geografische Eingrenzung des Sprachhinweises. „Ohne regionalen Hinweis“ enthält auch mögliche Lesefehler. Nennungen ohne auswertbaren Nachnamen zählen in der Gesamtzahl mit. Oben bei den <a href="#regionen">Weltregionen</a> sind sie unter „Ohne eindeutige Region“ aufgeschlüsselt.</p>
+          <p>„Mehrere Regionen“ bezeichnet konkurrierende Lesarten. Bei „Gebietsübergreifend“ fehlt eine geografische Eingrenzung des Sprachhinweises. „Ohne regionalen Hinweis“ enthält auch mögliche Lesefehler. Nennungen ohne auswertbaren Nachnamen zählen in der Gesamtzahl mit. Oben bei den <a href="#regionen">Weltregionen</a> kannst du die offenen Fälle einblenden und aufschlüsseln.</p>
           <p>Zusätzliche Quellen sind <a href="https://en.geneanet.org/surnames/">Geneanet</a>, <a href="https://www.familysearch.org/en/surname?surname=saxena">FamilySearch</a>, <a href="https://kaikki.org/dictionary/rawdata.html">Wiktionary über Kaikki und Wiktextract</a> (Wiktionary-Mitwirkende, Tatu Ylönen, LREC 2022), <a href="https://huggingface.co/datasets/rustemgareev/russian-surnames">rustemgareev</a> (jeweils <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://www.naamkunde.net/?page_id=294">Gerrit Bloothooft, Naamkunde</a> (CC BY-SA 3.0 NL), <a href="https://www.insee.fr/fr/statistiques/3536630">INSEE</a> (Licence Ouverte), <a href="https://archive.org/details/adictionaryengl00goog">Bardsley</a> und <a href="https://www.cjk.org/data/japanese/proper/database-japanese-personal-name-variants/">CJKI</a>. Die Zuordnungen sind eigene Auswertungen. In der CSV stehen old, extended und dest für bisherige Einteilung, erweiterte Belege und die Variante mit Schreibmustern.</p>
         </details>
         <p class="muted"><a id="rg-time" href="/erfinder/zeitreise?blick=worlds#zeit">Regionen im Zeitverlauf ↗</a> · <a href="/erfinder/namensatlas/regionen.csv" download>Ursprüngliche Regionalwerte ↓ CSV</a></p>
@@ -275,6 +278,8 @@
       <p id="link-1905" class="muted" hidden><a href="/erfinder/pruefung-1905.html">Einzelprüfung 1905 · Die 100 häufigsten offenen Formen mit 891 Fundstellen ↗</a> · Ursprüngliche Auswahl aus „Inkl. Schreibmuster“, alle Schreibweisen</p>
       <p id="scope" class="muted"></p><div id="groupbars"></div>
       <button id="allgroups" class="flat">Alle Gruppen anzeigen ↓</button>
+      <p class="basis-note" id="group-base"></p>
+      <button type="button" class="basis-switch" id="group-show" aria-controls="groupbars world-ring world-table world-plot" aria-pressed="false">Offene Fälle einblenden</button>
       <p class="muted">Die Regionalprüfung gilt für die Weltregionen. Die Rangliste unten zeigt weiterhin die einzelnen Namensräume. Die Quellen sind sprachlich ungleich verteilt. Eine Namensform belegt weder das Herkunftsland einer Person noch eine Verwandtschaft. <a href="#daten">Was zählt als Hinweis?</a></p>
     </section>
     <section id="rang">
@@ -306,7 +311,7 @@
       <div class="notes">
         <article><h3>Wer zählt wie oft?</h3><p>Ein normalisierter Vollname zählt einmal pro Dokument und Jahr. Derselbe Mensch kann häufig vorkommen. Unterschiedliche Menschen können gleich heißen. Das Jahr bezeichnet je nach Quelle Priorität, Anmeldung, Veröffentlichung oder Erteilung.</p><p>228 Jahre fließen in die Gesamtliste ein. Für die Jahresansicht sind es 189 mit mindestens 100 Dokumenten. Ab 2023 ist der Bestand lückenhaft. 2025 enthält nur 114 Dokumente. Die Quellen decken die Welt unterschiedlich gut ab.</p><a href="/erfinder/bestand">Patentbestände ↗</a></article>
         <article><h3>Was gilt als Nachname?</h3><p>Großschreibung, Unicode und Leerzeichen werden vereinheitlicht. Akzente bleiben bestehen. „Gestützt“ bedeutet eigenes Datenfeld, kuratierter Eintrag oder Aufteilung am Komma. In der bereinigten Fassung zählen auch Abgleiche mit Patentregistern und Einzelfallprüfungen. Die übrigen Kandidaten können Lesefehler enthalten. Bei gleicher Häufigkeit entscheidet die Reihenfolge der Schreibweisen nach Unicode. Auf Rang 500.000 stehen vier Nennungen, ebenso bei vielen weiteren Namen.</p><p>Die festen Listen verwenden den ursprünglichen Gesamtrang. Die angezeigte Reihenfolge der 1.000 Profile wird nach der Bereinigung neu berechnet. Die vertiefte Liste überspringt „AG“ auf Rang 870, weil dort fast nur unsichere Formen stehen, und schließt Rang 1.001 ein.</p></article>
-        <article><h3>Was ist ein Sprachhinweis?</h3><p>Die enge Wörterbuchzuordnung und Einzelbelege haben Vorrang. Zusätzlich zählen explizite Herleitungen aus dem englischen Wiktionary, Sprachangaben aus Wikidata, Namenwörterbücher und Umschriften. Mehrere mögliche Namensräume zählen einmal. Im Regionalvergleich können sie unter eine gemeinsame Region fallen. Für die Namensräume und die Rangliste gilt die oben gewählte Sprachregel. Bei „Weltregionen“ lassen sich drei Zuordnungen vergleichen. Der US-Konzentrationsvergleich und die ursprünglichen Datenexporte behalten die enge Einteilung. Die ältere Herkunftsseite arbeitet mit dem kleineren Wörterbuch und 145 Ergänzungen.</p><p>Für die neu lesbaren Nachnamen wurden die 1.000 häufigsten Schreibweisen ohne bisherigen Regionalhinweis einzeln überprüft. Die Auswahl folgt der Zahl der neu lesbaren Nennungen. Eine gezielte Nachkontrolle umfasst 360 weitere Prüfungen, zwei davon zu Namen aus der ersten Auswahl. Zusätzlich wurden historische Namenbücher, sprachliche Namenskategorien und weitere Wörterbucheinträge abgeglichen. Sprachgebrauch, Umschrift und Herleitung können voneinander abweichen. Die Variante mit Schreibmustern berücksichtigt auch ähnliche Schreibweisen. Reine Registertreffer bleiben ohne Zuordnung. Kein Patentstandort wird zur Herleitung verwendet.</p><p>Quellen sind unter anderem die Mitwirkenden von Wikipedia und Wiktionary über <a href="https://kaikki.org/dictionary/rawdata.html">Kaikki und Wiktextract</a>, Wikidata sowie gemeinfreie historische Namenbücher im Internet Archive. <a href="/erfinder/namensatlas/detail/belege.zip" download>Ergänzungen, Prüfnotizen, Quellennachweise und Lizenzen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></article>
+        <article><h3>Was ist ein Sprachhinweis?</h3><p>Die enge Wörterbuchzuordnung und Einzelbelege haben Vorrang. Zusätzlich zählen explizite Herleitungen aus dem englischen Wiktionary, Sprachangaben aus Wikidata, Namenwörterbücher und Umschriften. Mehrere mögliche Namensräume zählen einmal. Im Regionalvergleich können sie unter eine gemeinsame Region fallen. Für die Namensräume und die Rangliste gilt die oben gewählte Sprachregel. Bei „Weltregionen“ lassen sich vier Zuordnungen vergleichen. Der US-Konzentrationsvergleich und die ursprünglichen Datenexporte behalten die enge Einteilung. Die ältere Herkunftsseite arbeitet mit dem kleineren Wörterbuch und 145 Ergänzungen.</p><p>Für die neu lesbaren Nachnamen wurden die 1.000 häufigsten Schreibweisen ohne bisherigen Regionalhinweis einzeln überprüft. Die Auswahl folgt der Zahl der neu lesbaren Nennungen. Eine gezielte Nachkontrolle umfasst 360 weitere Prüfungen, zwei davon zu Namen aus der ersten Auswahl. Zusätzlich wurden historische Namenbücher, sprachliche Namenskategorien und weitere Wörterbucheinträge abgeglichen. Sprachgebrauch, Umschrift und Herleitung können voneinander abweichen. Die Variante mit Schreibmustern berücksichtigt auch ähnliche Schreibweisen. Reine Registertreffer bleiben ohne Zuordnung. Kein Patentstandort wird zur Herleitung verwendet.</p><p>Quellen sind unter anderem die Mitwirkenden von Wikipedia und Wiktionary über <a href="https://kaikki.org/dictionary/rawdata.html">Kaikki und Wiktextract</a>, Wikidata sowie gemeinfreie historische Namenbücher im Internet Archive. <a href="/erfinder/namensatlas/detail/belege.zip" download>Ergänzungen, Prüfnotizen, Quellennachweise und Lizenzen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></article>
         <article><h3>Wie lesen sich die Profile?</h3><p>Für US-Erteilungen 1976–2024 zählt jede PatentsView-Kennung einmal unter ihrer häufigsten Schreibweise. Der Anteil der stärksten Kennung zeigt, wie sehr eine einzige Kennung das Ergebnis prägt. Die Verknüpfung kann Personen zusammenlegen oder aufteilen.</p><p>Für Berufsvergleiche werden die Namen zusätzlich auf A–Z vereinheitlicht. Der Faktor teilt den Anteil in einer Stichprobe durch den Anteil an der US-Wohnbevölkerung 2020. Die internationalen Stichproben sind keine repräsentativen Bevölkerungsgruppen. Ein hoher Faktor belegt keine Familientradition.</p><a href="/erfinder/berufsvergleich#methodik">Berufe und Datenquellen ↗</a></article>
       </div>
       <details class="checks"><summary>Quellen, Bearbeitung und Lizenzen</summary>

@@ -35,6 +35,12 @@ button:not(:disabled):hover{color:white;background:#ffffff0b}
 #solo{margin-right:15px;text-decoration:underline;text-underline-offset:.2em}
 #focus-key{min-height:32px;max-width:148px;padding:4px 5px;background:var(--cool);border-color:#49565a;color:var(--text);font-size:.77rem}
 #axis{line-height:1.35}
+#group-basis:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;border-top:1px solid var(--edge);grid-column:1/-1;padding:10px 18px;font-size:.81rem;line-height:1.5;color:var(--gray);font-variant-numeric:tabular-nums}
+#group-foot{flex:1 1 540px;margin:0;text-wrap:pretty}
+#group-foot::first-letter{color:var(--gold);font-weight:600}
+#group-total{color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#937950;min-height:32px;text-align:left}
+#group-total:hover{color:var(--text)}
+@media(max-width:540px){#group-basis:not([hidden]){padding:10px;font-size:.79rem}}
 .caption{flex-wrap:wrap}
 #ranking{border-left:1px solid var(--edge);padding:20px;align-self:stretch;background:#121c22}
 #ranking h3{font-size:1.93rem;color:var(--text);font-variant-numeric:lining-nums;margin:0 0 6px}

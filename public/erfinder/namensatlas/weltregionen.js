@@ -48,7 +48,20 @@ export function regionalCounts(v,buckets,groups,limit){
   return result
 }
 
-export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGroup,onRule,query,onHistory}){
+// A missing family name has no spelling. Names outside a top list are a filter, not an ambiguous reading.
+export function basisNote({all,assigned,missing,outside,forms},full){
+  const rest=all-assigned,open=rest-missing-outside
+  const head='* '+count(rest)+' von '+count(all)+' Nennungen ('+share(rest,all)+') '+(full?'liegen außerhalb der Zuordnung.':'sind ausgenommen.')
+  const reason=[]
+  if(open)reason.push(count(open)+' auf '+(forms==null?'ungeklärte Nachnamen':forms===1?'einen ungeklärten Nachnamen':count(forms)+' verschiedene ungeklärte Nachnamen'))
+  if(missing)reason.push(count(missing)+' auf Einträge ohne auswertbaren Nachnamen')
+  if(outside)reason.push(count(outside)+' auf Namen außerhalb der gewählten Liste')
+  if(!rest)return '* Alle '+count(all)+' Nennungen sind zugeordnet.'
+  const pieces=reason.length>1?reason.slice(0,-1).join(', ')+' und '+reason.at(-1):reason[0]
+  return head+' Davon entfallen '+pieces+'.'
+}
+
+export function installWorlds({annual,regions,years,stand,groups,omitted,onPeriod,onGroup,onRule,query,onHistory}){
   const allYears=Object.keys(annual).map(Number).filter(Boolean).sort((a,b)=>a-b)
   const span=allYears[0]+'–'+allYears.at(-1)
   const recent=allYears.filter(y=>y>=2000).reduce((sum,y)=>sum+annual[y].n,0)
@@ -57,7 +70,8 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
   const controls=get('world-rule')
   controls.replaceChildren(...Array.from(get('rg').options,o=>o.cloneNode(true)))
   controls.onchange=()=>onRule(controls.value)
-  const segments=[...groups,'rest']
+  const segments=()=>state.full?[...groups,'rest']:groups
+  const total=()=>state.full?selected.all:selected.assigned
   let rows,cacheKey,state,selected,focusKey,showRest=false
   const graph=installHistory({years,groups,onPeriod,query,onHistory,stand})
   function paint(k){
@@ -66,10 +80,12 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
     focusKey=k
     const n=selected[k]
     const [main,label,value]=center.children
-    main.textContent=share(n,selected.all)
+    const overview=!state.full&&k==='assigned'
+    main.textContent=overview?count(n):share(n,total())
+    center.classList.toggle('show-count',overview)
     center.classList.toggle('long-share',main.textContent.length>7)
-    label.textContent=labels[k]
-    value.textContent=count(n)+(n===1?' Nennung':' Nennungen')
+    label.textContent=overview?(n?'Nennungen mit Region*':'Keine Zuordnung'):k==='rest'&&selected.outside?'Übrige Nennungen':labels[k]
+    value.textContent=overview?(state.whole?span:state.year):count(n)+(n===1?' Nennung':' Nennungen')
     main.style.color=colors[k]&&k!=='rest'?colors[k]:''
     for(const circle of ring.children){
       const active=k==='assigned'?circle.dataset.area!=='rest':circle.dataset.area===k
@@ -78,15 +94,15 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
   }
   function focusedArea(){
     const area=document.activeElement?.closest('#world-table tr')?.dataset.area
-    return segments.includes(area)?area:null
+    return segments().includes(area)?area:null
   }
   function drawRing(){
     const circles=[]
     let offset=0
-    for(const k of segments){
+    for(const k of segments()){
       const n=selected[k]
       if(!n)continue
-      const length=100*n/selected.all
+      const length=100*n/total()
       const circle=svg('circle',{cx:120,cy:120,r:106,fill:'none',stroke:colors[k],'stroke-width':20,
         pathLength:100,'stroke-dasharray':length+' '+(100-length),'stroke-dashoffset':-offset,
         transform:'rotate(-90 120 120)','data-area':k})
@@ -98,8 +114,8 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
     paint()
   }
   function restState(){
-    get('world-rest').hidden=!showRest
-    get('world-rest-toggle').setAttribute('aria-expanded',String(showRest))
+    get('world-rest').hidden=!state.full||!showRest
+    get('world-rest-toggle')?.setAttribute('aria-expanded',String(showRest))
   }
   function makeRow(k){
     const tr=node('tr')
@@ -107,7 +123,7 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
     const rowHead=node('th'),toggle=k==='rest'
     rowHead.scope='row'
     tr.dataset.area=k
-    const action=node(toggle||canOpen?'button':'span',labels[k],'world-name')
+    const action=node(toggle||canOpen?'button':'span',toggle&&selected.outside?'Übrige Nennungen':labels[k],'world-name')
     if(toggle||canOpen){
       action.type='button'
       tr.onclick=e=>{if(!action.contains(e.target)&&!window.getSelection()?.toString()){action.focus({preventScroll:true});action.click()}}
@@ -132,7 +148,9 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
     }
     rowHead.append(action)
     const inside=group||k==='assigned'?share(n,selected.assigned):'–'
-    tr.append(rowHead,node('td',count(n)),node('td',share(n,selected.all)),node('td',inside))
+    tr.append(rowHead,node('td',count(n)))
+    if(state.full)tr.append(node('td',share(n,selected.all)))
+    tr.append(node('td',inside))
     return tr
   }
   function update(next){
@@ -143,6 +161,7 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
       for(const y of [0,...allYears]){
         const choices=regions[y][limit]
         rows[y]=regionalCounts(annual[y],choices[stage],groups,limit)
+        rows[y].forms=omitted?.[y]?.[limit]?.[stage]
         if(choices.breit){
           rows[y].proofRest=regionalCounts(annual[y],choices.extended,groups,limit).rest
           rows[y].broadRest=regionalCounts(annual[y],choices.breit,groups,limit).rest
@@ -160,24 +179,25 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
     source.href='#repair'
     scope.replaceChildren(node('strong',count(selected.all)+' Erfindernennungen'),source,' · '+controls.selectedOptions[0].textContent)
     get('world-areas').replaceChildren(...groups.map(makeRow))
-    get('world-totals').replaceChildren(makeRow('assigned'),makeRow('rest'))
+    get('world-all-col').hidden=!state.full
+    get('world-table').classList.toggle('assigned-only',!state.full)
+    get('world-totals').replaceChildren(...(state.full?['assigned','rest']:['assigned']).map(makeRow))
     get('world-rest').replaceChildren(...unresolved.filter(k=>k!=='outside'||limit!=='alle').map(makeRow))
-    get('world-foot').replaceChildren(makeRow('all'))
+    get('world-foot').replaceChildren(...(state.full?[makeRow('all')]:[]))
     restState()
-    const base=selected.assigned?'Die letzte Spalte bezieht sich auf die '+count(selected.assigned)+' Nennungen mit einer Region.':'In dieser Auswahl lässt sich keine Nennung einer einzelnen Region zuordnen.'
-    get('world-base').textContent=base+' Ein Klick auf eine Region öffnet die häufigsten Nachnamen.'
+    get('world-base').textContent=basisNote(selected,state.full)+(state.full?' Der Ring bezieht sich auf alle Nennungen.':'')
     const time=(whole?'Jede Nennung zählt gleich. '+weight+' ':'')+(whole||year>=2023?'Ab 2023 sind die Jahrgänge lückenhaft. ':'')
-    const list=limit==='alle'?'':'Die ausgewählte Liste erfasst '+count(selected.all-selected.missing-selected.outside)+' Nennungen. Die übrigen zählen in der Gesamtzahl mit. '
+    const list=limit==='alle'?'':'Die ausgewählte Liste erfasst '+count(selected.all-selected.missing-selected.outside)+' Nennungen. Die übrigen sind in der Fußnote ausgewiesen. '
     get('world-caveat').textContent=time+list+(stage==='breit'?'Das Zeichenmodell ergänzt nur Europa und Asien und begünstigt vor allem europäische Formen. Andere Regionen sind in den Quellen schwach vertreten.':'Einige Sprachen sind in den Quellen schwach vertreten. Das kann kleine Anteile erklären.')
     const timeline=get('world-3d')
-    timeline.href='/erfinder/zeitreise?blick=worlds&stufe='+stage+'&jahr='+(whole?2022:Math.min(year,2022))+'&fenster=1&stand='+stand+'#zeit'
+    timeline.href='/erfinder/zeitreise?blick=worlds&stufe='+stage+'&jahr='+(whole?2022:Math.min(year,2022))+'&fenster=1&stand='+stand+(state.full?'&offen=1':'')+'#zeit'
     timeline.textContent=limit==='alle'?'3D-Zeitreise bis 2022 ↗':'3D-Zeitreise · alle Namen bis 2022 ↗'
     get('world-loading').hidden=true
     get('world-view').hidden=false
-    graph.update(rows,whole,year)
+    graph.update(rows,whole,year,state.full)
   }
   get('world-download').onclick=()=>{
-    const fields=['Zeitraum','Erfasste Jahre','Datenstand','Belegstufe','Namensliste','Dokumente im Ausgangsbestand','Alle Nennungen','Einer Region zugeordnet','Gruppe','Nennungen','Anteil an allen in Prozent','Anteil an zugeordneten in Prozent']
+    const fields=['Zeitraum','Erfasste Jahre','Datenstand','Belegstufe','Namensliste','Dokumente im Ausgangsbestand','Alle Nennungen','Einer Region zugeordnet','Gruppe','Nennungen','Anteil an allen in Prozent','Anteil an zugeordneten in Prozent','Verschiedene ungeklärte Nachnamen der Auswahl']
     const lines=[fields.join(';')]
     const decimal=(n,d)=>d?(n*100/d).toFixed(8).replace('.',','):''
     for(const y of [0,...allYears]){
@@ -185,7 +205,7 @@ export function installWorlds({annual,regions,years,stand,groups,onPeriod,onGrou
       const head=[y||span,y?1:allYears.length,datasets[stand],controls.selectedOptions[0].textContent,get('limit').selectedOptions[0].textContent,annual[y].d,r.all,r.assigned]
       for(const k of [...groups,...unresolved]){
         if(k==='outside'&&state.limit==='alle')continue
-        lines.push([...head,labels[k],r[k],decimal(r[k],r.all),groups.includes(k)?decimal(r[k],r.assigned):''].join(';'))
+        lines.push([...head,labels[k],r[k],decimal(r[k],r.all),groups.includes(k)?decimal(r[k],r.assigned):'',r.forms??''].join(';'))
       }
     }
     const a=node('a')
@@ -201,14 +221,16 @@ function installHistory({years,groups,onPeriod,query,onHistory,stand}){
   const panel=get('world-over-time'),toggle=get('world-graph')
   const plot=get('world-plot'),slider=get('world-slider'),series=get('world-series')
   const first=years[0],last=years.at(-1),lastFull=Math.min(last,2022)
-  let rows,whole,year,absolute=false,chart,priorRows
-  const tracks=()=>series.value==='compare'?['eu','asia','rest']:series.value==='pruefung'?['proofRest','broadRest','missing']:[series.value]
+  let rows,whole,year,absolute=false,chart,priorRows,full=false
+  const allBase=()=>full||['pruefung','rest'].includes(series.value)
+  const base=y=>allBase()?rows[y].all:rows[y].assigned
+  const tracks=()=>series.value==='compare'?(full?['eu','asia','rest']:['eu','asia']):series.value==='pruefung'?['proofRest','broadRest','missing']:[series.value]
   const clr=k=>k==='rest'?'#bcb2a4':colors[k]
   series.add(new Option('Europa, Asien und offene Fälle','compare'))
   for(const key of [...groups,'rest'])series.add(new Option(labels[key],key))
   const hasEstimates=!!get('world-rule').querySelector('[value="breit"]')
   if(hasEstimates)series.add(new Option('Ungeklärt · beide Regeln','pruefung'))
-  const value=(k,y)=>absolute?rows[y][k]:100*rows[y][k]/rows[y].all
+  const value=(k,y)=>absolute?rows[y][k]:base(y)?100*rows[y][k]/base(y):null
   function reveal(open){
     panel.hidden=!open
     toggle.setAttribute('aria-expanded',String(open))
@@ -235,7 +257,7 @@ function installHistory({years,groups,onPeriod,query,onHistory,stand}){
   scale(query.searchParams.get('mass')==='anzahl')
   function redraw(){
     if(panel.hidden||!rows)return
-    get('world-method').textContent=[datasets[stand],series.value==='pruefung'?'Erweiterte Belege und breite Schätzung':get('world-rule').selectedOptions[0].textContent,get('limit').selectedOptions[0].textContent].join(' · ')
+    get('world-method').textContent=[datasets[stand],series.value==='pruefung'?'Erweiterte Belege und breite Schätzung':get('world-rule').selectedOptions[0].textContent,get('limit').selectedOptions[0].textContent,absolute?'Nennungen*':allBase()?'Anteil an allen Nennungen':'Anteil an zugeordneten Nennungen*'].join(' · ')
     get('audit-graph-note').hidden=series.value!=='pruefung'
     const width=Math.max(216,plot.clientWidth),height=width<500?205:237
     const keys=tracks(),peak=Math.max(...keys.flatMap(k=>years.map(y=>value(k,y))))
@@ -252,7 +274,7 @@ function installHistory({years,groups,onPeriod,query,onHistory,stand}){
     const top=12,bottom=height-26
     const x=y=>left+(y-first)*(right-left)/(last-first)
     const py=n=>bottom-n/max*(bottom-top)
-    const root=svg('svg',{width:'100%',height,viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':(absolute?'Anzahl':'Anteil an allen Nennungen')+' von '+first+' bis '+last+' für '+keys.map(k=>labels[k]).join(', ')})
+    const root=svg('svg',{width:'100%',height,viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':(absolute?'Anzahl':allBase()?'Anteil an allen Nennungen':'Anteil an den zugeordneten Nennungen')+' von '+first+' bis '+last+' für '+keys.map(k=>labels[k]).join(', ')})
     root.append(svg('rect',{x:x(lastFull+.5),y:top,width:right-x(lastFull+.5),height:bottom-top,fill:'#dc9358',opacity:.22}))
     const ticks=absolute&&max<4?Array.from({length:Math.floor(max)+1},(_,i)=>i):[0,.25,.5,.75,1].map(f=>max*f)
     for(const n of ticks){
@@ -262,8 +284,18 @@ function installHistory({years,groups,onPeriod,query,onHistory,stand}){
     const dates=width<350?[first,1900,1960,last]:width<600?[first,1880,1930,1980,last]:[first,1870,1900,1930,1960,1990,last]
     for(const y of dates)root.append(svg('text',{x:x(y),y:height-4,'text-anchor':'middle'},y))
     for(const k of keys)for(const after of [false,true]){
-      const points=years.filter(y=>after?y>=lastFull:y<=lastFull).map(y=>x(y)+','+py(value(k,y))).join(' ')
-      root.append(svg('polyline',{points,stroke:clr(k),fill:'none','stroke-width':k==='missing'?1.7:2,'stroke-linejoin':'round','stroke-dasharray':after?'3 3':k==='missing'?'6 3':'none'}))
+      // Break the curve where no valid percentage exists.
+      let points=[]
+      const flush=()=>{
+        if(points.length)root.append(svg('polyline',{points:points.join(' '),stroke:clr(k),fill:'none','stroke-width':k==='missing'?1.7:2,'stroke-linejoin':'round','stroke-dasharray':after?'3 3':k==='missing'?'6 3':'none'}))
+        points=[]
+      }
+      for(const y of years.filter(y=>after?y>=lastFull:y<=lastFull)){
+        const n=value(k,y)
+        if(n===null)flush()
+        else points.push(x(y)+','+py(n))
+      }
+      flush()
     }
     const cursor=svg('line',{y1:top,y2:bottom,stroke:'#fbefda','stroke-width':1,opacity:.8})
     root.append(cursor)
@@ -282,17 +314,19 @@ function installHistory({years,groups,onPeriod,query,onHistory,stand}){
     cursor.setAttribute('x2',x(y))
     const info=keys.map((k,i)=>{
       marks[i].setAttribute('cx',x(y))
-      marks[i].setAttribute('cy',py(value(k,y)))
+      marks[i].setAttribute('visibility',value(k,y)===null?'hidden':'visible')
+      marks[i].setAttribute('cy',py(value(k,y)??0))
       const tag=node('span',labels[k]+' ')
       tag.style.setProperty('--swatch',clr(k))
       const n=rows[y][k]
-      const pct=share(n,rows[y].all)
+      const pct=share(n,base(y))
       tag.append(node('b',absolute?count(n):pct),node('small',' · '+(absolute?pct:count(n))))
       return tag
     })
     const hint=(whole||year!==y?'Vorschau ':'')+y
     const stamp=node('b',hint+(y>lastFull?' · lückenhaft':''))
     get('world-legend').replaceChildren(stamp,...info)
+    get('world-year-base').textContent=allBase()?'Für '+y+' beziehen sich die Anteile auf alle '+count(rows[y].all)+' Nennungen.':basisNote(rows[y],false).replace('* ','* '+y+' · ')
     if(whole||year===y){
       slider.value=y
       get('world-date').textContent=String(y)
@@ -306,8 +340,14 @@ function installHistory({years,groups,onPeriod,query,onHistory,stand}){
     const rel=((e.clientX-rect.left)*chart.width/rect.width-chart.left)/(chart.right-chart.left)
     return Math.max(first,Math.min(last,Math.round(first+(last-first)*rel)))
   }
-  function update(data,isWhole,currentYear){
+  function update(data,isWhole,currentYear,showAll){
+    if(full!==showAll)priorRows=undefined
+    full=showAll
+    series.options[0].textContent=full?'Europa, Asien und offene Fälle':'Europa und Asien'
     rows=data;whole=isWhole;year=currentYear
+    const hasFilter=!!rows[0].outside
+    labels.rest=hasFilter?'Übrige Nennungen':'Ohne eindeutige Region'
+    series.querySelector('[value="rest"]').textContent=labels.rest
     if(panel.hidden)return
     if(rows!==priorRows||!chart)redraw()
     else preview(whole?lastFull:year)

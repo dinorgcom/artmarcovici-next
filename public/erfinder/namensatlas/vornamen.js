@@ -39,11 +39,15 @@ const rules = {
 }
 const url = new URL(location.href)
 const query = url.searchParams
-const state = {a:2,b:8,rule:'basis',point:0,year:1984,abs:false}
-let index,series,tests,byId,byKey,items
+const state = {a:2,b:8,rule:'basis',point:0,year:1984,abs:false,full:query.get("offen")==="1"}
+let index,series,tests,byId,byKey,items,supplement
 const value = (z,u=state.point,rule=state.rule) =>
   (u===0 ? index.summary[z][rule] : series[z][rule][u]) ?? [0]
 const enough = row => row?.length===7
+const assigned = v => v[1]+v[2]+v[3]
+const denominator = v => state.full ? v[0] : assigned(v)
+const excluded = v => v[0]-assigned(v)
+const openText = v => count(excluded(v))+' von '+count(v[0])+' ('+percent(excluded(v),v[0])+')'
 const fullName = z => z<0 ? byId.get(z).key : pretty(byId.get(z).key)
 const shortName = z => z<0 ? groups.get(z)+' · '+groupTitle.get(z) : fullName(z)
 const unit = () => state.rule==='formen' ? 'Formen' : 'Nennungen'
@@ -51,12 +55,12 @@ const pair = () => [state.a,state.b]
 const nameKey = z => alias.get(z) || byId.get(z).key
 const pointText = u => u>=1837 ? String(u) : u===0 ? 'Alle Jahre' : u===1 ? 'Bis 1949' : index.times[u].join('–')
 const detailText = u => u>=1837 ? String(u) : index.times[u].join('–')
-const shown = u => pointText(u) + ((u>=2023 || u===8) ? ' *' : '')
+const shown = u => pointText(u) + ((u>=2023 || u===8) ? ' †' : '')
 const inRange = n => n>=1837 && n<=2025 && Number.isInteger(n)
 function remember() {
   const args = {name:nameKey(state.a),vergleich:nameKey(state.b),regel:state.rule==='basis'?'':state.rule,
     jahr:state.point>=1837 ? state.point : '',zeit:state.point>0 && state.point<9 ? index.times[state.point][0] : '',
-    werte:state.abs?'anzahl':''}
+    werte:state.abs?'anzahl':'',offen:state.full?'1':''}
   for (const [k,v] of Object.entries(args)) if (v) query.set(k,v); else query.delete(k)
   url.hash = location.hash
   history.replaceState(null,'',url)
@@ -85,16 +89,22 @@ function restore() {
 function rail(v) {
   const row=elem('span',null,'rail')
   row.setAttribute('aria-hidden','true')
-  for(const [color,n] of [['uk',v[1]],['other',v[3]],['open',v[4]+v[5]+v[6]],['ea',v[2]]]) {
+  const total=denominator(v)
+  if(!total)return elem('span','Kein klares Muster','small-cell')
+  const parts=[['uk',v[1]],['other',v[3]],['ea',v[2]]]
+  if(state.full)parts.splice(2,0,['open',excluded(v)])
+  for(const [color,n] of parts) {
+    if(!n)continue
     const part=elem('i',null,color)
-    part.style.width=n*100/v[0]+'%'
+    part.style.width=n*100/total+'%'
     row.append(part)
   }
   return row
 }
 function measure(v) {
   if(!enough(v))return elem('span',v.length===0?'Kleine Basis':v[0]?count(v[0])+' · zu wenig':'Keine Daten','small-cell')
-  const fmt=i=>state.abs?count(v[i]):percent(v[i],v[0])
+  if(!denominator(v))return elem('span','Kein klares Muster','small-cell')
+  const fmt=i=>state.abs?count(v[i]):percent(v[i],denominator(v))
   const part=elem('span',null,'measure')
   part.append(elem('span',fmt(1),'txt-uk'),rail(v),elem('span',fmt(2),'txt-ea'))
   return part
@@ -108,7 +118,9 @@ function paintRow(u) {
   for(const z of pair()) {
     const v=value(z,u)
     const cell=measure(v)
-    const line=enough(v)?[count(v[0])+' '+unit(),...labels.slice(1).map((text,j)=>text+' '+percent(v[j+1],v[0])+' ('+count(v[j+1])+')')].join(' · '):cell.textContent
+    const line=enough(v)?[count(denominator(v))+' '+unit()+(state.full?' insgesamt':' mit klarem Muster'),
+      ...labels.slice(1,state.full?7:4).map((text,j)=>text+' '+percent(v[j+1],denominator(v))+' ('+count(v[j+1])+')'),
+      'Ohne klares Muster '+openText(v)].join(' · '):cell.textContent
     context.push(shortName(z)+' · '+line)
     cell.title=shortName(z)+' · '+line
     row.append(cell)
@@ -117,19 +129,24 @@ function paintRow(u) {
   return row
 }
 function chart() {
-  const {rule}=state
+  const {rule,full}=state
+  get('open-key').hidden=!full
+  get('show-open').setAttribute('aria-pressed',String(full))
+  txt('show-open',full?'Nur zugeordnete anzeigen':'Offene Fälle einblenden')
+  for(const a of document.querySelectorAll('.to-atlas'))a.href='/erfinder/namensatlas?jahr=alle&stufe=breit'+(full?'&offen=1':'')+'#regionen'
   const factor=rule==='eng'?'viermal':'doppelt'
   const min=rule==='breit'?'zwei':'drei'
   const extra=rule==='formen'?' Jede auswertbare Form zählt pro Zeitraum und Nachname einmal.':rule==='patentsview'?' Hier zählen nur Nennungen aus PatentsView.':''
-  txt('criterion',`Eine Vornamensform zählt für eine Liste, wenn sie dort anteilig mindestens ${factor} so häufig ist wie in jeder der beiden anderen und bei mindestens ${min} Nachnamensstämmen vorkommt.${extra}`)
+  txt('criterion',(full?'Basis je Balken · alle '+unit()+'. ':'Basis je Balken · nur '+unit()+' mit klarem Muster*. ')+`Eine Vornamensform zählt für eine Liste, wenn sie dort anteilig mindestens ${factor} so häufig ist wie in jeder der beiden anderen und bei mindestens ${min} Nachnamensstämmen vorkommt.${extra}`)
   for(const side of ['a','b']) {
     const z=state[side], b=get('pick-'+side)
     b.replaceChildren(elem('span',groups.get(z)||fullName(z)),elem('i','⌄'))
     b.lastChild.setAttribute('aria-hidden','true')
     b.setAttribute('aria-label',shortName(z)+' ändern')
     const row=value(z,0)
-    const n=row.length===0?'Kleine Basis':count(row[0])+' '+unit()
+    const n=enough(row)?count(denominator(row))+' '+unit()+(full?' gesamt':'*'):message(row)
     txt('sum-'+side,(z<0?groupTitle.get(z)+' · ':'')+n)
+    get('sum-'+side).title='Alle Jahre · '+n+(full||!enough(row)?'':' mit klarem Muster')
   }
   get('pct').setAttribute('aria-pressed',String(!state.abs))
   get('abs').setAttribute('aria-pressed',String(state.abs))
@@ -184,13 +201,14 @@ function atlasLink(z) {
   if(z>500000) {
     if(!byId.get(z).j)return elem('span',fullName(z)+' liegt außerhalb der Profilrangliste.','caption')
     const entry=elem('a','Einzelprüfung '+fullName(z)+' ↗')
-    entry.href='/erfinder/namensatlas?jahr=alle&stufe=breit&pruefung=tausend&form='+encodeURIComponent(byId.get(z).key)+'#namenspruefung'
+    entry.href='/erfinder/namensatlas?jahr=alle&stufe=breit'+(state.full?'&offen=1':'')+'&pruefung=tausend&form='+encodeURIComponent(byId.get(z).key)+'#namenspruefung'
     return entry
   }
   const a=elem('a',z>0?'Namensprofil '+fullName(z)+' ↗':shortName(z)+' im Atlas ↗')
   const x=new URL('/erfinder/namensatlas',location.origin)
   x.searchParams.set('jahr',state.point>=1837?state.point:'alle')
   x.searchParams.set('stufe',z===-2?'extended':'breit')
+  if(state.full)x.searchParams.set('offen','1')
   if(z>0)x.searchParams.set('name',byId.get(z).key)
   else if(z===-3){x.searchParams.set('pruefung','tausend');x.hash='tausend'}
   else x.hash='regionen'
@@ -200,32 +218,37 @@ function atlasLink(z) {
 function details() {
   const p=state.point, both=pair().map(z=>value(z,p))
   txt('breakdown',detailText(p))
-  const basis=state.rule==='formen'?
-    'Die Basis sind unterschiedliche auswertbare Vornamensformen je Nachname. Dieselbe Form kann in mehreren Zeiträumen vorkommen.':
-    'Basis sind alle bereinigten Patentnennungen der Auswahl, auch bei fehlendem oder uneindeutigem Vornamen.'
+  const basis=state.full?'Die Anteile beziehen sich auf alle '+unit()+' der Auswahl.':
+    'Die Anteile beziehen sich auf '+unit()+' mit klarem Muster*.'
   const gaps=p===8||p>=2023?' Für diese Zeit fehlen Teile der Patentbestände.':p===0?' Die Gesamtsumme umfasst auch die lückenhaften Jahrgänge ab 2023.':''
   txt('period-note',basis+gaps)
   const table=get('value-table')
   table.replaceChildren()
   const body=tableHeader(table,[unit(),...pair().map(shortName)])
-  for(const i of [1,2,3,4,5,6,0]) {
+  for(const i of state.full?[1,2,3,4,5,6,0]:[1,2,3,0]) {
     const row=body.insertRow()
-    heading(row,labels[i],i?'dot '+style[i]:'')
+    heading(row,!i&&!state.full?'Mit Muster*':labels[i],i?'dot '+style[i]:'')
     for(const v of both) {
       const cell=row.insertCell()
-      if(!enough(v)&&i!==0) { cell.textContent='–'; continue }
-      if(!v.length) { cell.textContent='Kleine Basis'; continue }
-      cell.append(elem('span',count(v[i])))
-      if(i)cell.append(elem('small',percent(v[i],v[0]),i<4?'txt-'+style[i]:''))
+      if(!enough(v)) {
+        cell.textContent=i?'–':state.full&&v[0]?count(v[0]):message(v)
+        continue
+      }
+      const total=denominator(v)
+      cell.append(elem('span',count(i?v[i]:total)))
+      cell.append(elem('small',percent(i?v[i]:total,total),i&&i<4?'txt-'+style[i]:''))
     }
   }
   const observations=[],alerts=[]
   const flags={role:'mögliche andere Rolle im Patent',ocr:'möglicher Lesefehler',fragment:'möglicher Teil eines Namens oder einer Adresse'}
   for(const [i,z] of pair().entries()) {
     const v=both[i]
+    const name=shortName(z)
     if(enough(v)) {
-      const match=v[1]+v[2]+v[3]
-      observations.push(shortName(z)+' '+count(match)+' von '+count(v[0])+' ('+percent(match,v[0])+')')
+      const prefix=state.rule==='formen'?'Formen':'Nennungen'
+      const forms=state.rule==='basis'?excluded(value(z,p,'formen')):supplement?.forms?.[state.rule]?.[z]?.[p]
+      const spellings=!forms?'':', darunter '+(forms===1?'eine lesbare Vornamensform':count(forms)+' verschiedene lesbare Vornamensformen')+(z<0?' je Nachname gezählt':'')
+      observations.push(name+' · '+count(excluded(v))+' '+prefix+' ohne klares Muster ('+percent(excluded(v),v[0])+')'+spellings+'.')
     }
     const label=flags[tests.flags[z]]
     if(label)alerts.push(fullName(z)+' · '+label+' laut Einzelprüfung.')
@@ -233,11 +256,13 @@ function details() {
     if(state.rule!=='formen'&&tests.limits[list][z]?.includes(p))
       alerts.push('Bei '+fullName(z)+' entfällt mindestens ein Viertel der Nennungen auf eine Vornamensform. Prüfe zum Vergleich „Jede Schreibweise einmal“.')
   }
+  const noteLines=pair().map((z,i)=>shortName(z)+' '+(enough(both[i])?openText(both[i]):'· '+message(both[i])))
+  get('excluded').replaceChildren(elem('strong','* '+pointText(p)+' · '+unit()+' ohne klares Muster'+(state.full?' (enthalten)':' (ausgenommen)')),elem('span',noteLines.join(' · ')))
   get('basis-facts').hidden=!observations.length
-  get('basis-facts').replaceChildren(elem('strong','Klares Muster in einer der drei Listen'), ' · '+observations.join(' · '))
+  get('basis-facts').replaceChildren(elem('strong','* '+(state.full?'In der Summe enthalten':'Von der Verteilung ausgenommen')), ...observations.map(s=>elem('span',s)))
   get('caution').hidden=!alerts.length
   txt('caution',alerts.join(' '))
-  const msg=both.map((v,i)=>enough(v)?'':shortName(pair()[i])+' · '+message(v)).filter(Boolean)
+  const msg=both.map((v,i)=>enough(v)?'':shortName(pair()[i])+' · '+message(v)+(v[0]?' ('+count(v[0])+' '+unit()+' insgesamt)':'')).filter(Boolean)
   const note=get('no-small')
   note.hidden=!msg.length
   note.textContent=msg.join('. ')+'. Anteile erscheinen ab 30 Nennungen und zehn verschiedenen Vornamensformen. Die Schwellen gelten auch für die US-Auswahl.'
@@ -262,6 +287,7 @@ function testsFor(z,mode) {
   return Object.hasOwn(index.summary[z],mode) ? index.summary[z][mode] : tests.control[z]?.[mode]
 }
 function robustness() {
+  txt('robust-base',state.full?'Alle Jahre · Die Anteile beziehen sich je Messung auf alle Fälle.':'Alle Jahre · Die Anteile beziehen sich je Messung auf Fälle mit klarem Muster. Unter jedem Wertepaar steht, wie viele Fälle offen blieben.*')
   const table=get('sensitivity')
   table.replaceChildren()
   const body=tableHeader(table,['Messung',...pair().map(shortName)])
@@ -271,8 +297,9 @@ function robustness() {
     for(const z of pair()) {
       const cell=row.insertCell(), v=testsFor(z,rule)
       if(!enough(v)) { cell.textContent='–'; continue }
-      cell.append(elem('span',percent(v[1],v[0]),'txt-uk'),elem('span',percent(v[2],v[0]),'txt-ea'))
-      cell.setAttribute('aria-label','Britisch-irisch '+percent(v[1],v[0])+', ostasiatisch '+percent(v[2],v[0]))
+      cell.append(elem('span',percent(v[1],denominator(v)),'txt-uk'),elem('span',percent(v[2],denominator(v)),'txt-ea'))
+      if(!state.full)cell.append(elem('small','* '+count(excluded(v))+' offen','open-size'))
+      cell.setAttribute('aria-label','Britisch-irisch '+percent(v[1],denominator(v))+', ostasiatisch '+percent(v[2],denominator(v))+', ohne klares Muster '+openText(v))
     }
   }
   const spread=get('spread')
@@ -280,18 +307,24 @@ function robustness() {
   for(const z of pair()) {
     const measures=tests.spreads[z]
     if(!measures)continue
-    const values=measures.map(x=>x[1])
-    const n=byId.get(z).n
-    spread.append(elem('span',`Bei ${shortName(z)} reicht der ostasiatische Anteil über fünf Zusammenstellungen der Referenzlisten von ${percent(Math.min(...values),n)} bis ${percent(Math.max(...values),n)}. `))
+    const sizes=supplement?.spreads[z]
+    if(!state.full&&!sizes)continue
+    const values=measures.map((x,i)=>x[1]/(state.full?byId.get(z).n:sizes[i])).filter(Number.isFinite)
+    if(values.length===5)spread.append(elem('span',`Bei ${shortName(z)} reicht der ostasiatische Anteil über fünf Zusammenstellungen der Referenzlisten von ${percent(Math.min(...values),1)} bis ${percent(Math.max(...values),1)}. `))
   }
 }
 function render() {
   chart()
   chooseTime(state.point)
   robustness()
+  quality()
 }
-function validate() {
+function quality() {
+  txt('test-base',state.full?'Verteilung je Testgruppe unter allen Nennungen.':'Verteilung je Testgruppe unter den Nennungen mit klarem Muster*.')
+  const detail=get('test-detail')
+  detail.replaceChildren()
   const data=tests.qa.rotation
+  txt('test-total','* '+openText(data.all.all)+' Nennungen ohne klares Muster'+(state.full?' sind enthalten.':' sind ausgenommen.'))
   const table=elem('table',null,'quality')
   table.setAttribute('aria-label','Ergebnisse der Gegenprobe an zurückgehaltenen Nachnamen')
   const body=tableHeader(table,['Testgruppe','Nachnamen','Verteilung der Vornamen','Britisch-irisch','Ostasiatisch'])
@@ -303,15 +336,18 @@ function validate() {
     heading(r,tests.names[k])
     r.insertCell().textContent=count(l)
     r.insertCell().append(rail(all))
+    detail.append(elem('p',tests.names[k]+' · '+openText(all)))
     for(const i of [1,2]) {
       const c=r.insertCell()
       c.className='txt-'+style[i]
-      c.textContent=percent(all[i],all[0])
+      c.textContent=percent(all[i],denominator(all))
     }
   }
   get('test-grid').replaceChildren(table)
   const kr=data.korean.all,rest=data.rest.all
-  txt('check-note',`Bei koreanischen Vergleichsnamen trägt nur ein Teil der Nennungen ein deutliches ostasiatisches Muster. Bei ${percent(kr[5],kr[0])} ist die Vornamensform im Vergleich zu selten. Das britisch-irische Muster tritt auch bei ${percent(rest[1],rest[0])} der Nennungen anderer Testgruppen außerhalb dieser beiden Listen auf.`)
+  txt('check-note',`Bei ${percent(kr[5],kr[0])} aller Nennungen mit koreanischen Vergleichsnamen ist die Vornamensform für die Regel zu selten. Das britisch-irische Muster tritt auch bei ${percent(rest[1],rest[0])} aller Nennungen der weiteren Vergleichsliste auf.`)
+}
+function validate() {
   const demo=tableHeader(get('words'),['Vorname','Britisch-irisch','Ostasiatisch','Weitere Liste','Befund'])
   for(const [k,v]of Object.entries(tests.examples)) {
     const r=demo.insertRow()
@@ -379,7 +415,8 @@ function picker(side) {
   get('pick-search').focus()
 }
 function download() {
-  const head=['Nachname oder Gruppe','Zeitraum','Messung','Einheit',...labels,'Hinweis']
+  const head=['Nachname oder Gruppe','Zeitraum','Messung','Einheit',...labels,'Hinweis','Mit klarem Muster','Offen zusammen','Offen in Prozent von Gesamt',...labels.slice(1,4).map(n=>n+' in Prozent von Gesamt'),...labels.slice(1,4).map(n=>n+' in Prozent mit klarem Muster')]
+  const ratio=(n,d)=>d?(n*100/d).toFixed(8).replace('.',','):''
   const rows=[head]
   for(const z of pair()) {
     for(const period of [0,...Object.keys(series[z][state.rule]).map(Number).sort((a,b)=>a-b)]) {
@@ -391,7 +428,9 @@ function download() {
       if(period>0&&period<9)msg.push('Zeitabschnitt')
       if(period>=1837)msg.push('Einzeljahr')
       rows.push([fullName(z),detailText(period),ruleName(state.rule),unit(),
-        ...(enough(row)?row:[row[0]??'','','','','','','']),msg.join(' · ')])
+        ...(enough(row)?row:[row[0]??'','','','','','','']),msg.join(' · '),
+        ...(enough(row)?[assigned(row),excluded(row),ratio(excluded(row),row[0]),
+          ...[row[0],assigned(row)].flatMap(n=>row.slice(1,4).map(m=>ratio(m,n)))]:Array(9).fill(''))])
     }
   }
   const esc=field=>{
@@ -408,6 +447,7 @@ function download() {
   setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function events() {
+  get('show-open').onclick=()=>{state.full=!state.full;render()}
   get('rule').onchange=e=>{state.rule=e.currentTarget.value;render()}
   for(const id of ['abs','pct']) get(id).onclick=()=>{state.abs=id==='abs';render()}
   get('slider').oninput=e=>chooseTime(Number(e.currentTarget.value))
@@ -439,10 +479,11 @@ function events() {
   get('csv').onclick=download
 }
 async function start() {
-  const resources=await Promise.all(['index','zeit','test'].map(load))
+  const resources=await Promise.all([...['index','zeit','test'].map(load),load('basis').catch(()=>null)])
   index=resources[0]
   series=resources[1]
   tests=resources[2]
+  supplement=resources[3]
   if(index.keys.length!==tests.n+3||index.summary[2].basis[0]!==387157||index.summary[8].basis[0]!==160361)
     throw Error('Datenstände passen nicht zusammen')
   byId=new Map(index.keys.map(o=>[o.id,o]))

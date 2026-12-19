@@ -104,6 +104,7 @@ function describe(row){
 export function givenUrl(k,y,other=k==='park'?'lee':'park'){
   const params=new URLSearchParams({name:k,vergleich:other})
   if(y>=1837&&y<=2025)params.set('jahr',y)
+  if(get('world-show')?.getAttribute('aria-pressed')==='true')params.set('offen','1')
   return '/erfinder/vornamen?'+params.toString()
 }
 function givenLink(k,y){
@@ -136,6 +137,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   const start=params.get('pruefung')||(['#tausend','#round-compare'].includes(location.hash)?'tausend':'')
   if(Array.from(select.options).some(o=>o.value===start))select.value=start
   panel.hidden=!(start||active||location.hash==='#namenspruefung')
+  root.open=!panel.hidden||location.hash==='#audit-method'
   const round=setupRound({get,el,number,share,unknown,area,params,select,panel,active:title,read:memo,
     choose:()=>reveal(true,true),
     reset:clear=>{
@@ -398,6 +400,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
 
   function reveal(open,reset=false){
     panel.hidden=!open
+    if(open)root.open=true
     round.mark()
     refreshToggle()
     if(reset){active='';page=0;search.value=''}
@@ -457,6 +460,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   }
   text('audit-validation','Für die Gegenprobe blieb der Modellvorschlag verborgen. Bei 90 von 120 häufigkeitsgewichtet ausgewählten Formen stimmte die zweite Lesart überein, 29 blieben offen oder mehrdeutig und eine wich ab. Je 60 Vorschläge entfielen auf Europa und Asien. Diese Stichprobe liefert keine Trefferquote für alle Fälle. Die 30 unbestätigten Vorschläge wurden nicht übernommen.')
   window.addEventListener('hashchange',()=>{
+    if(['#namenspruefung','#tausend','#round-compare','#audit-method'].includes(location.hash))root.open=true
     if(location.hash==='#namenspruefung'&&panel.hidden)reveal(true)
     if(location.hash==='#tausend')round.pick()
   })
@@ -470,7 +474,10 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
       const area=el('div',null,'given-profile')
       area.append(givenLink(k,state?.y||0))
       if(row.length===7){
-        area.append(el('p','Alle Jahre · '+number(row[0])+' Nennungen. Vornamen mit britisch-irischem Muster '+share(row[1],row[0])+', mit ostasiatischem Muster '+share(row[2],row[0])+'. Die übrigen Formen sind anderswo häufiger oder bleiben offen.','muted'))
+        const clear=row[1]+row[2]+row[3],full=params.get('offen')==='1'
+        const base=full?row[0]:clear
+        const caption=base?'Alle Jahre · '+number(base)+(full?' Nennungen':' Nennungen mit klarem Muster')+'*. Britisch-irisches Muster '+share(row[1],base)+', ostasiatisches Muster '+share(row[2],base)+', andere Vergleichslisten '+share(row[3],base)+'.':'Alle Jahre · Kein klares Vornamenmuster.'
+        area.append(el('p',caption,'muted'),el('p','* '+number(row[0]-clear)+' von '+number(row[0])+' Nennungen ohne klares Muster ('+share(row[0]-clear,row[0])+').','basis-note'))
       }else area.append(el('p','Für einen eigenen Vergleich gibt es zu wenige Nennungen oder verschiedene Vornamensformen.','muted'))
       target.hidden=false
       target.append(area)
@@ -508,5 +515,5 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
       }
     }catch(e){target.remove();console.warn('Zusätzliche Sprachbelege nicht verfügbar',e)}
   }
-  return {update,group,openRound:round.pick,profileHint}
+  return {update,group,openRound:(...args)=>{root.open=true;round.pick(...args)},profileHint}
 }

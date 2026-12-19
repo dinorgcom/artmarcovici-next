@@ -1,6 +1,6 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2";
-import {installWorlds} from "./namensatlas/weltregionen.js?v=4";
-import {installAudit,attachEstimates,givenUrl} from "./namensatlas/lesarten.js?v=5";
+import {installWorlds,basisNote} from "./namensatlas/weltregionen.js?v=5";
+import {installAudit,attachEstimates,givenUrl} from "./namensatlas/lesarten.js?v=6";
 let showRepair,profileCache,rare,original,revisions,worlds,inspection;
 const get=id=>document.getElementById(id);
 const query=new URL(location.href);
@@ -51,7 +51,8 @@ function additions(){
   const [more,thomas]=review.years[whole?0:year][limit()];
   return {more,thomas,delta:rule()==="eng"?0:more+(rule()==="test"?thomas:0)};
 }
-let regional;
+let regional,omitted;
+let full=query.searchParams.get("offen")==="1";
 const rg=()=>get("rg").value;
 const regionalData=()=>regional.years[whole?0:year][limit()];
 const groups=["eu","asia","africa","americas","oceania"];
@@ -79,7 +80,7 @@ function showRegions(tag){
     const gain=total(by.breit)-total(by.extended);
     get("rg-shift").textContent="Die breite Schätzung ordnet gegenüber den erweiterten Belegen "+num(gain)+" weitere Nennungen einer Region zu. Die Einzelprüfungen und Modellannahmen stehen bei den Weltregionen.";
   }
-  get("rg-time").href="/erfinder/zeitreise?blick=worlds&stufe="+rg()+"&jahr="+(whole?2022:Math.min(year,2022))+"&fenster=1&stand="+stand+"#zeit";
+  get("rg-time").href="/erfinder/zeitreise?blick=worlds&stufe="+rg()+"&jahr="+(whole?2022:Math.min(year,2022))+"&fenster=1&stand="+stand+(full?"&offen=1":"")+"#zeit";
   get("rg-time").textContent="Zeitverlauf · alle Namen bis 2022 ↗";
 }
 
@@ -248,9 +249,10 @@ function counts(tag){
 function explainRule(tag){
   showRegions(tag);
   const {more,thomas,delta}=additions(),base=slot().spaces[limit()].british||0;
-  const unit=n=>num(n)+" ("+pct(n,slot().n)+")";
+  const [, , ,hint,multi]=slot().sums[limit()];
+  const unit=n=>num(n)+" ("+pct(n,full?slot().n:hint-multi+n-base)+")";
   const test=rule()==="test"?` · Mit Thomas ${unit(base+more+thomas)}`:"";
-  get("eng-result").textContent=`Englischer Sprachraum · Eng ${unit(base)} · Weit ${unit(base+more)}${test}. ${num(delta)} Nennungen wechseln aus „Mehrere Namensräume“.${thomas?" Auf Thomas entfallen "+num(thomas)+" Nennungen.":""}`;
+  get("eng-result").textContent=`Englischer Sprachraum · Anteile ${full?"an allen Nennungen":"jeweils bei zugeordneten Namen"} · Eng ${unit(base)} · Weit ${unit(base+more)}${test}. ${num(delta)} Nennungen wechseln aus „Mehrere Namensräume“.${thomas?" Auf Thomas entfallen "+num(thomas)+" Nennungen.":""}`;
   get("review-names").disabled=!(more+(rule()==="test"?thomas:0));
   get("eng-notes").hidden=tag==="worlds";
 }
@@ -308,7 +310,14 @@ function draw(){
 }
 function figures(){
   showRepair(whole?0:year);
-  const selection={whole,year,limit:limit(),stage:rg()};
+  const selection={whole,year,limit:limit(),stage:rg(),full};
+  if(full)query.searchParams.set("offen","1");
+  else query.searchParams.delete("offen");
+  for(const id of ["world-show","group-show"]){
+    const button=get(id);
+    button.setAttribute("aria-pressed",String(full));
+    button.textContent=full?"Nur zugeordnete anzeigen":"Offene Fälle einblenden";
+  }
   worlds.update(selection);
   inspection?.update(selection);
   displayChanges();
@@ -337,13 +346,17 @@ function figures(){
   const tag=get("level").value;
   explainRule(tag);
   get("link-1905").hidden=whole||year!==1905;
-  const entries=Object.entries(counts(tag)).sort((a,b)=>b[1]-a[1]);
-  get("scope").textContent=`${title()} · ${listName(limit())} · Anteil an allen ${num(v.n)} Nennungen. ${num(entries.find(([g])=>g==="multi")?.[1]||0)} sind mehrdeutig. ${num(c-l)} in der Liste haben keinen Sprachhinweis.`;
-  if(tag==="worlds")get("scope").textContent=title()+" · "+listName(limit())+" · Anteile an allen "+num(v.n)+" Nennungen. Davon haben "+num(v.n-v.s)+" keinen auswertbaren Nachnamen."+(v.s>c?" Weitere "+num(v.s-c)+" liegen außerhalb der ausgewählten Liste.":"")+" Ein Klick öffnet die häufigsten Schreibweisen.";
-  if(tag==="worlds"&&counts(tag).open){
+  const pairs=Object.entries(counts(tag)).filter(([,n])=>n>0);
+  const knownPairs=pairs.filter(([k])=>!["multi","open","transregional"].includes(k));
+  const assigned=knownPairs.reduce((sum,[,n])=>sum+n,0);
+  const denominator=full?v.n:assigned;
+  const entries=(full?pairs:knownPairs).sort((a,b)=>b[1]-a[1]);
+  const forms=omitted?.[whole?0:year]?.[limit()]?.[tag==="worlds"?rg():rule()];
+  get("scope").textContent=`${title()} · ${listName(limit())} · ${full?"Anteil an allen":"Anteil an den zugeordneten"} ${num(denominator)} Nennungen*.`+" Ein Klick öffnet die häufigsten Schreibweisen.";
+  get("group-base").textContent=basisNote({all:v.n,assigned,missing:v.n-v.s,outside:v.s-c,forms},full);
+  if(full&&tag==="worlds"&&counts(tag).open){
     const uncertain=counts(tag).open-(regional.openSupported[whole?0:year][limit()][rg()]||0);
-    get("scope").textContent+=" Ohne regionalen Hinweis bleiben "+num(counts(tag).open)+" von "+num(c)+" auswertbaren Nennungen der Liste ("+pct(counts(tag).open,c)+").";
-    if(uncertain>0)get("scope").textContent+=" Bei "+num(uncertain)+" der "+num(counts(tag).open)+" Nennungen ohne regionalen Hinweis ist schon die Erfassung des Nachnamens unsicher.";
+    if(uncertain>0)get("group-base").textContent+=" Bei "+num(uncertain)+" Nennungen ohne regionalen Hinweis ist die Erfassung des Nachnamens unsicher.";
   }
   get("groupbars").replaceChildren(...entries.slice(0,expanded?entries.length:7).map(([k,n])=>{
     const row=el("button",undefined,"group");
@@ -353,9 +366,10 @@ function figures(){
     fill.style.width=(100*n/entries[0][1])+"%";
     if(["multi","open","transregional"].includes(k))fill.style.backgroundColor="#9b9589";
     rail.append(fill);
-    row.append(el("span",(tag==="spaces"?nameLabel(k):data.labels[tag][k]||k)+" ↗"),rail,el("span",num(n)),el("strong",pct(n,v.n)));
+    row.append(el("span",(tag==="spaces"?nameLabel(k):data.labels[tag][k]||k)+" ↗"),rail,el("span",num(n)),el("strong",pct(n,denominator)));
     return row;
   }));
+  if(!entries.length)get("groupbars").append(el("p","Für diese Auswahl gibt es keine zugeordneten Nennungen.","muted"));
   get("allgroups").hidden=entries.length<=7;
   get("allgroups").textContent=expanded?"Weniger anzeigen ↑":"Alle "+entries.length+" Gruppen anzeigen ↓";
   draw();
@@ -613,13 +627,14 @@ async function openName(input){
 }
 try{
   let updates,steps,estimates;
-  [data,people,review,regional,updates,steps,revisions,estimates]=await Promise.all([
+  [data,people,review,regional,updates,steps,revisions,estimates,omitted]=await Promise.all([
     file("uebersicht.json"),file(adjusted?root+"liste.json":"profile.json"),file("englisch.json"),
     adjusted?null:Promise.all([file("regionen.json"),file("regionen/fruehe-jahre.json")]).then(([raw,early])=>{
       Object.assign(raw.years,early);
       return raw;
     }),adjusted?file(root+"daten.bin"):null,file("bereinigt/schritte.json"),adjusted?file(root+"neuaufteilung.json"):null,
-    file("lesarten/"+stand+".bin").catch(e=>{console.warn("Breite Schätzung ist nicht verfügbar.",e);return null})
+    file("lesarten/"+stand+".bin").catch(e=>{console.warn("Breite Schätzung ist nicht verfügbar.",e);return null}),
+    file("auslassungen.bin").then(d=>d[stand]).catch(e=>{console.warn("Zahl verschiedener Schreibweisen fehlt.",e);return null})
   ]);
   if(adjusted){
     original=data.years;
@@ -648,7 +663,7 @@ try{
   if(query.searchParams.get("region")==="1")get("level").value="worlds";
   const choice=query.searchParams.get("name");
   worlds=installWorlds({
-    annual:data.years,regions:regional.years,years,stand,groups,
+    annual:data.years,regions:regional.years,years,stand,groups,omitted,
     onPeriod:setPeriod,onGroup:k=>openGroup("worlds",k),query,onHistory:sync,
     onRule:value=>{get("rg").value=value;figures()}
   });
@@ -661,6 +676,7 @@ try{
   get("annual").onclick=()=>setPeriod(false,year);
   get("slider").oninput=e=>setPeriod(false,Number(e.target.value));
   get("year").onchange=e=>setPeriod(false,Number(e.target.value)||year);
+  get("world-show").onclick=get("group-show").onclick=()=>{full=!full;figures()};
   get("limit").onchange=figures;
   get("rg").onchange=get("level").onchange=figures;
   get("eng").onchange=()=>{figures();filter()};

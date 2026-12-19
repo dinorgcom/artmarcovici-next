@@ -21,6 +21,7 @@ const regions = new Intl.DisplayNames(["de"], {type: "region"});
 const regionNames = {"002": "Afrika", "019": "Amerika", "142": "Asien", "150": "Europa", "009": "Ozeanien", other: "Region offen"};
 const defaults = {family: {year: 1998, span: "all"}, birth: {year: 1998, span: "all"}, names: {year: 2019, span: "5"}};
 const url = new URL(location.href);
+let showAllNames = url.searchParams.get("offen") === "1";
 let state;
 let timer;
 let frame;
@@ -188,7 +189,7 @@ auditYear.addEventListener("input",()=>{
 new ResizeObserver(drawQuality).observe(get("quality-history"));
 
 function showQuality(data, known, year, start) {
-  get("larger-list").href = "/erfinder/namensatlas?jahr=" + (year>=1837 ? year : "alle") + "#zeit";
+  get("larger-list").href = "/erfinder/namensatlas?jahr=" + (year>=1837 ? year : "alle") + (showAllNames ? "&offen=1" : "") + "#regionen";
   const {audit: a, documents, mentions, counts} = data;
   const share = (n, base = mentions) => base ? percent.format(n/base) : "–";
   const captions = get("geography-stats").querySelectorAll("dt");
@@ -534,6 +535,25 @@ async function openRank(entry, selection) {
   }
 }
 
+function distribution(data, year) {
+  const resolved = new Map([...data.counts].filter(([key, n]) => n > 0 && !["multi", "transregional"].includes(key)));
+  const assigned = [...resolved.values()].reduce((s, n) => s + n, 0);
+  const rest = data.mentions - assigned;
+  const missing = data.mentions - data.audit.usable;
+  const key = (area.value === "region" ? "region" : "space") + Number(tier.value === "primary") + Number(data.coarse || data.wide);
+  const forms = state.openForms?.[source.value]?.[span.value]?.[key]?.[year - state.first];
+  const note = get("name-exclusions");
+  const part = rest > 0 && data.mentions ? percent.format(rest / data.mentions) : "0 %";
+  const supplement = forms == null || !rest ? "" : ` Davon entfallen ${fmt(rest - missing)} auf ${fmt(forms)} verschiedene Schreibweisen und ${fmt(missing)} auf Einträge ohne auswertbaren Nachnamen.`;
+  note.textContent = data.mentions ? `* ${fmt(rest)} von ${fmt(data.mentions)} Nennungen (${part}) haben nach den gewählten Regeln keine eindeutige Zuordnung.${supplement}` : "* Keine Nennungen in der Auswahl.";
+  if (tier.value === "primary") note.textContent += ` Darin enthalten sind ${fmt(data.audit.matched - [...data.counts.values()].reduce((s, n) => s + n, 0))} Nennungen ohne den gewählten Fachbeleg, für die es einen Wörterbuchhinweis gibt.`;
+  if (showAllNames) note.textContent += " Die Anteile beziehen sich auf alle Nennungen. Nur Wörterbuchtreffer erscheinen in der Rangliste.";
+  const button = get("names-full");
+  button.textContent = showAllNames ? "Nur zugeordnete anzeigen" : "Offene Fälle einblenden";
+  button.setAttribute("aria-pressed", String(showAllNames));
+  return {assigned, counts: showAllNames ? data.counts : resolved, base: showAllNames ? data.mentions : assigned};
+}
+
 function render(year) {
   state.year = year;
   slider.value = String(year);
@@ -546,10 +566,12 @@ function render(year) {
   const nameView = mode === "names";
   const data = nameView ? namePeriod(start, year) : personPeriod(start, year);
   const known = data.documented ?? [...data.counts.values()].reduce((sum, count) => sum + count, 0);
+  get("names-basis").hidden = !nameView;
+  const distributionView = nameView ? distribution(data, year) : null;
   const date = start === year ? yearLabel(year) : `${yearLabel(start)}–${yearLabel(year)}`;
   const scope = nameView ? (source.value === "all" ? "Alle erfassten Patentbestände" : "US-Patentakten") : "Biografisch recherchierte Auswahl";
   get("year-description").textContent = `${date} · ${scope}`;
-  get("ranking-scale").children[1].textContent = data.parentView ? "Anteil aller gewählten Elternteile" : nameView ? "Anteil der Erfindernennungen" : "Anteil der belegten Fälle";
+  get("ranking-scale").children[1].textContent = data.parentView ? "Anteil aller gewählten Elternteile" : nameView ? (showAllNames ? "Anteil an allen*" : "Anteil an zugeordneten*") : "Anteil der belegten Fälle";
   get("ranking-scale").lastElementChild.textContent = data.parentView ? "Anzahl" : {family: "Gewicht", birth: "Personen", names: "Nennungen"}[mode];
   stats(data.parentView ? [["Elternteile", data.mentions], ["Geburtsort belegt", known], ["Geburtsort offen", data.mentions-known]]
     : nameView ? [["Erfindernennungen", data.mentions], ["Nachname auswertbar", data.audit.usable], [tier.value === "all" ? "Mit Wörterbuchtreffer" : "Mit Fachbeleg", known]]
@@ -562,7 +584,10 @@ function render(year) {
   get("region-group").hidden = !nameView || showRule;
   get("english-group").hidden = !showRule;
   if (showRule) {
-    const share = count => data.mentions ? percent.format(count / data.mentions) : "–";
+    const share = count => {
+      const base = showAllNames ? data.mentions : distributionView.assigned - (data.wide ? data.extra : 0) + count - data.narrowCount;
+      return base ? percent.format(count / base) : "–";
+    };
     const difference = data.extra === 1 ? "eine zusätzliche Nennung" : number.format(data.extra) + " zusätzliche Nennungen";
     get("english-summary").textContent = `Eng gefasst ${share(data.narrowCount)} · weit gefasst ${share(data.narrowCount + data.extra)} · ${difference} aus der Gruppe „Mehrere Namensräume“.`;
   }
@@ -581,13 +606,13 @@ function render(year) {
   note.hidden = !notes.length;
   note.textContent = notes.join(" ");
   const empty = get("geo-empty");
-  empty.hidden = known > 0;
+  empty.hidden = nameView ? distributionView.counts.size > 0 : known > 0;
   empty.textContent = data.mentions ? "Für diesen Zeitraum liegt in dieser Ansicht kein zugeordneter Herkunftshinweis vor." : "Für diesen Zeitraum liegen in der Auswahl keine Einträge vor.";
-  renderRanks(data.counts, nameView || data.parentView ? data.mentions : known, {mode, start, end: year, scope: source.value, primaryOnly: tier.value === "primary",
+  renderRanks(nameView ? distributionView.counts : data.counts, nameView ? distributionView.base : data.parentView ? data.mentions : known, {mode, start, end: year, scope: source.value, primaryOnly: tier.value === "primary",
     regionView: area.value === "region", wide: data.wide, coarse: data.coarse, description: `${date} · ${scope}`, people: data.people});
   const tradition = get("tradition-footnote");
   tradition.hidden = !nameView || !data.traditions;
-  tradition.textContent = data.traditions ? `${number.format(data.traditions)} Nennungen mit aschkenasischer Namenstradition als möglicher Herleitung. Diese Fälle sind bereits in der Rangliste enthalten. Geografisch mehrdeutige Schreibweisen behalten ihre Kategorie.` : "";
+  tradition.textContent = data.traditions ? `${number.format(data.traditions)} Nennungen mit aschkenasischer Namenstradition als möglicher Herleitung. Die Zahl bezieht sich auf alle ausgewählten Wörterbuchtreffer, auch auf mehrdeutige.` : "";
   renderEvidence(data.people);
   drawContext(year);
   saved.set(mode, {year, span: span.value});
@@ -599,6 +624,8 @@ function syncUrl() {
   const nameView = basis.value === "names";
   url.searchParams.set("jahr", String(state.year));
   url.searchParams.set("basis", basis.value);
+  if (nameView && showAllNames) url.searchParams.set("offen", "1");
+  else url.searchParams.delete("offen");
   if (basis.value === "family" && line.value !== "all") url.searchParams.set("linie", line.value);
   else url.searchParams.delete("linie");
   url.searchParams.set("fenster", span.value);
@@ -771,7 +798,7 @@ try {
   const [data, grouping, comparison] = await Promise.all([load("herkunftsverlauf-daten.json?v=26-12c"), load("laenderverlauf-regionen.json"), load("familienvergleich.json")]);
   state = {...data, regions: {...grouping, "GB-ENG": "150", "GB-SCT": "150", "east-europe": "150"}};
   state.family = comparison.profiles;
-  state.audit = await load("datenqualitaet.json?v=1");
+  [state.audit, state.openForms] = await Promise.all([load("datenqualitaet.json?v=1"), load("herkunftslisten/auslassungen.json?v=1").catch(() => null)]);
   selectOption(regionRule, url.searchParams.get("modell"));
   const knownBirths = new Set(state.birth.map(person => person.name));
   for (const p of state.family) if (p.birth && !knownBirths.has(p.name)) state.birth.push(p.birth);
@@ -837,6 +864,11 @@ try {
   });
   for (const control of [span, area, order, tier, line, englishRule, regionRule]) control.addEventListener("change", () => {
     stopPlayback();
+    render(state.year);
+  });
+  get("names-full").addEventListener("click", () => {
+    stopPlayback();
+    showAllNames = !showAllNames;
     render(state.year);
   });
   toggle.addEventListener("click", () => {

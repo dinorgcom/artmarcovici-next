@@ -12,7 +12,7 @@ const cap=s=>s[0].toUpperCase()+s.slice(1).toLowerCase()
 const modes=['spaces','worlds','names','us','vergleich']
 const params=new URLSearchParams(location.search)
 let mode=modes.includes(params.get('blick'))?params.get('blick'):'spaces'
-let english,regional
+let english,regional,omitted,includeOpen=params.get('offen')==='1'
 function regionalSeries(){
   const rule=$('rg').value
   return Object.fromEntries(['eu','asia','africa','americas','oceania'].map(k=>[k,d.n.map((_,i)=>regional.years[1837+i].alle[rule][k]||0)]).filter(([,v])=>v.some(Boolean)))
@@ -53,9 +53,12 @@ function series(){
   const roll=arr=>arr.map((n,i)=>total(arr.slice(Math.max(0,i-length+1),i+1)))
   const all=roll(us?d.us.map(r=>r.active):d.n)
   const share={},series={},rank=[],leaders=[],runs=[],lead={},longest={},latest={},counts={}
+  for(const k of keys)counts[k]=roll(wide&&k==='british'?raw[k].map((n,i)=>n+extra[i]):raw[k])
+  // Only the two disjoint classifications share a denominator. Custom tracks may overlap.
+  const assigned=group?all.map((_,i)=>total(keys.map(k=>counts[k][i]))):all
+  const base=group&&!includeOpen?assigned:all
   for(const k of keys){
-    counts[k]=roll(wide&&k==='british'?raw[k].map((n,i)=>n+extra[i]):raw[k])
-    share[k]=counts[k].map((n,i)=>n*100/all[i])
+    share[k]=counts[k].map((n,i)=>base[i]?n*100/base[i]:0)
     series[k]=(absolute?counts[k]:share[k]).slice(start-first)
     lead[k]=0
     longest[k]=0
@@ -101,11 +104,11 @@ function series(){
   const step=custom?Math.max(absolute?1:1e-8,magnitude):max<.1?.01:max<1?.1:group?2:.1
   const limit=+(Math.max(1,Math.ceil(max/step))*step).toFixed(8)
   const formatTick=custom?(absolute?n=>n>=1e6?num(n/1e6)+' M':n>=1000?num(n/1000)+' T':num(n):n=>n.toLocaleString('de-DE',{maximumSignificantDigits:3})+'%'):null
-  return {custom,absolute,formatTick,us,group,first,start,end,length,dates,label,color,decimalPlaces,pct,all,series,rank,leaders,runs,lead,longest,winning,lanes,limit,share,counts,latest,added:roll(extra)}
+  return {custom,absolute,formatTick,us,group,first,start,end,length,dates,label,color,decimalPlaces,pct,all,assigned,series,rank,leaders,runs,lead,longest,winning,lanes,limit,share,counts,latest,added:roll(extra)}
 }
 function slug(){
   const url=new URL(location.href)
-  for(const [k,v] of Object.entries({...compare?.state(mode==='vergleich'),blick:mode,stufe:mode==='worlds'?$('rg').value:null,einteilung:$('eng').value==='weit'?null:$('eng').value,zeit:$('range').value,fenster:$('smooth').value,jahr:view.dates[at],spur:pin,solo:solo&&pin?1:null})){
+  for(const [k,v] of Object.entries({...compare?.state(mode==='vergleich'),blick:mode,offen:includeOpen&&view.group?1:null,stufe:mode==='worlds'?$('rg').value:null,einteilung:$('eng').value==='weit'?null:$('eng').value,zeit:$('range').value,fenster:$('smooth').value,jahr:view.dates[at],spur:pin,solo:solo&&pin?1:null})){
     if(v==null)url.searchParams.delete(k)
     else url.searchParams.set(k,v)
   }
@@ -133,7 +136,10 @@ function render(year){
   $('runs').hidden=false
   compare?.draw(v,v.custom)
   $('span').textContent=(us?'US-Erteilungen':'Patentbestand')+' · '+start+'–'+end
-  $('axis').textContent='Höhe · 0–'+num(limit)+' % '+(us?'der aktiven Kennungen':'aller Nennungen')
+  $('axis').textContent='Höhe · 0–'+num(limit)+' % '+(us?'der aktiven Kennungen':group&&!includeOpen?'der zugeordneten Nennungen*':'aller Nennungen')
+  $('group-basis').hidden=!group
+  $('group-total').setAttribute('aria-pressed',String(includeOpen))
+  $('group-total').textContent=includeOpen?'Nur zugeordnete als Basis':'Anteil an allen Nennungen'
   $('slider').min=start;$('slider').max=end
   $('bands').innerHTML=runs.map(r=>`<i style="flex:${r.end-r.start+1};background:${color(r.keys[0])}"></i>`).join('')
   $('ticks').innerHTML=Array.from({length:6},(_,i)=>`<span>${Math.round(start+i*(end-start)/5)}</span>`).join('')
@@ -196,16 +202,24 @@ function select(i){
   let streak=1
   while(streak<=at&&v.leaders[at-streak].includes(leader))streak++
   const record=streak===1?'1 Jahr':streak+' Jahre'
-  const rankTitle=us?'Aktive Kennungen · 225 Namen':group?'Sprachliche Hinweise':'Schreibweisen im Bestand'
+  const rankTitle=us?'Aktive Kennungen · 225 Namen':group?(includeOpen?'Alle Nennungen':'Zugeordnete Nennungen*'):'Schreibweisen im Bestand'
   $('ranking').innerHTML=`<h3>${years}</h3><p>${rankTitle}<br><b style="color:${color(leader)}">${label(leader)}</b> · ${record} in Folge auf Platz 1</p><div class="r-row r-head"><span>Rang</span><span>Anteil</span><span>${then>=0?'Δ zu '+(y-20):'Δ 20 J.'}</span></div>${rows}<p>${then>=0?'Δ in Prozentpunkten.':'Noch keine 20 Vergleichsjahre.'} Zeile anklicken, um die Reihe im Diagramm zu fixieren.</p>`
   const n=all[j]
-  const extra=group?` ${pct(total(Object.values(v.counts).map(a=>a[j]))*100/n)} davon sind nach der gewählten Regel ${mode==='spaces'?'einem Namensraum':'einer Region'} zugeordnet. Offene Fälle bleiben im Nenner. Die Gruppen bezeichnen Namensformen, keine Herkunftsländer von Personen.`:' Die historischen Dokumente können dieselbe Person mehrmals enthalten.'
+  if(group){
+    const missing=omitted?.[length]?.missing[j]
+    const rule=$(mode==='spaces'?'eng':'rg').value
+    const forms=omitted?.[length]?.[rule]?.[j]
+    const open=n-v.assigned[j]
+    const info=forms==null?'':` Davon entfallen ${num(open-missing)} auf ${num(forms)} verschiedene ungeklärte Nachnamen und ${num(missing)} auf Einträge ohne auswertbaren Nachnamen.`
+    $('group-foot').textContent=`* ${years} · ${num(open)} von ${num(n)} Nennungen (${decimal(100*open/n,2)} %) ohne Zuordnung ${includeOpen?'sind enthalten':'sind ausgenommen'}.`+info
+  }
+  const extra=group?` ${num(v.assigned[j])} Nennungen sind nach der gewählten Regel ${mode==='spaces'?'einem Namensraum':'einer Region'} zugeordnet. Die Gruppen beschreiben die Schreibweisen der Nachnamen. Die Herkunft der Personen bleibt offen.`:' Die historischen Dokumente können dieselbe Person mehrmals enthalten.'
   $('coverage').textContent=us?`${years} · ${num(n)} ${y===from?'aktive Erfinderkennungen':'Kennungen über die Jahre summiert'}. Pro US-Erteilungsjahr zählt jede aktive Kennung einmal. Die Rangliste vergleicht 225 Namen, der Anteil bezieht sich auf alle aktiven Kennungen.`:
     `${years} · ${num(n)} Nennungen · ${num(total(d.docs.slice(from-first,j+1)))} Dokumente im Ausgangsbestand.`+extra+' Der Quellenmix ändert sich. Ab 2023 wird der Bestand deutlich dünner.'
   if(mode==='spaces'){
     const rule=$('eng').value
     $('eng-link').textContent=(rule==='eng'?'Enge Zuordnung':(rule==='test'?'Weit mit Thomas als Test':'Weite Zuordnung')+' · '+num(v.added[j])+' zusätzliche englische Nennungen')+' · Namensliste für '+y+' im Atlas ↗'
-    $('eng-link').href=`/erfinder/namensatlas?jahr=${y}&einteilung=${rule}&stand=${stand}#gruppen`
+    $('eng-link').href=`/erfinder/namensatlas?jahr=${y}&einteilung=${rule}&stand=${stand}${includeOpen?'&offen=1':''}#gruppen`
   }
   if(mode==='worlds'){
     const rule=$('rg').value
@@ -220,7 +234,7 @@ function select(i){
     const gaps=Array.from($('rg').options,o=>gap(o.value))
     if(Math.min(...gaps)<0&&Math.max(...gaps)>0)$('coverage').textContent+=' In diesem Zeitraum hängt die Reihenfolge von Europa und Asien von der gewählten Zuordnung ab.'
     $('eng-link').textContent=$('rg').selectedOptions[0].textContent+(rule==='dest'?' · Schreibmuster begünstigen europäische Formen':rule==='breit'?' · enthält Modellwerte für Europa und Asien':'')+' · Namenslisten und Vergleich für '+y+' ↗'
-    $('eng-link').href='/erfinder/namensatlas?jahr='+y+'&region=1&stufe='+rule+'&stand='+stand+(rule==='breit'?'#namenspruefung':'#gruppen')
+    $('eng-link').href='/erfinder/namensatlas?jahr='+y+'&region=1&stufe='+rule+'&stand='+stand+(includeOpen?'&offen=1':'')+'#regionen'
   }
   chart.select(at)
   if(!timer)slug()
@@ -245,6 +259,7 @@ function init(){
   render(Number(params.get('jahr')))
   for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>switchMode(button.dataset.mode)
   for(const id of ['smooth','range','eng','rg'])$(id).onchange=()=>render(view.dates[at])
+  $('group-total').onclick=()=>{includeOpen=!includeOpen;render(view.dates[at])}
   $('flat').onclick=()=>chart.toggle()
   $('reset').onclick=()=>chart.reset()
   $('full').onclick=()=>{
@@ -292,6 +307,7 @@ function init(){
   if(location.hash&&$(location.hash.slice(1)))$(location.hash.slice(1)).scrollIntoView({behavior:'instant'})
 }
 const folder='/erfinder/namensatlas/'
+const windows=fetch('/erfinder/zeitreise/auslassungen-'+stand+'.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null)
 const broad=fetch(folder+'lesarten/'+stand+'-zeit.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null)
 Promise.all(['/erfinder/zeitreise/daten.json?v=1',folder+'bereinigt/schritte.json?v=2',
   ...(adjusted?[folder+root+'zeit.json?v=2']:[folder+'englisch.json?v=1',folder+'regionen.json?v=1'])
@@ -306,6 +322,7 @@ Promise.all(['/erfinder/zeitreise/daten.json?v=1',folder+'bereinigt/schritte.jso
     d.names=review.names;d.n=review.n;d.spaces=review.spaces
     english={years:review.eng};regional={years:review.rg}
   }else{english=review;regional=regions}
+  omitted=await windows
   const estimates=await broad
   if(estimates)for(const [year,counts] of Object.entries(estimates))regional.years[year].alle.breit=counts
   else $('rg').querySelector('[value="breit"]').remove()

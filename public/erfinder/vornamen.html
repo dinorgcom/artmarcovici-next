@@ -8,15 +8,15 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23181613'/%3E%3Cpath d='M5 8h22M5 16h16M5 24h9' stroke='%2374d4c3' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="canonical" href="https://biest.com/erfinder/vornamen">
   <link rel="stylesheet" href="/erfinder/atlas.css">
-  <link rel="stylesheet" href="/erfinder/namensatlas/vornamen.css?v=1">
-  <script type="module" src="/erfinder/namensatlas/vornamen.js?v=1"></script>
+  <link rel="stylesheet" href="/erfinder/namensatlas/vornamen.css?v=2">
+  <script type="module" src="/erfinder/namensatlas/vornamen.js?v=2"></script>
 </head>
 <body>
   <header class="top">
     <div class="wrap nav">
       <a class="brand" href="/">BIEST.COM</a>
       <nav aria-label="Navigation">
-        <a href="/erfinder/namensatlas?jahr=alle&amp;stufe=breit#regionen">Namensatlas</a>
+        <a class="to-atlas" href="/erfinder/namensatlas?jahr=alle&amp;stufe=breit#regionen">Namensatlas</a>
         <a href="#pruefung">Gegenprobe</a>
         <a href="#daten">Daten ↓</a>
       </nav>
@@ -53,11 +53,11 @@
         <div class="key" id="legend">
           <span class="uk">Britisch-irisch · links</span>
           <span class="other">Andere Namensräume</span>
-          <span class="open">Ohne klaren Hinweis</span>
+          <span class="open" id="open-key" hidden>Ohne klaren Hinweis</span>
           <span class="ea">Ostasiatisch · rechts</span>
         </div>
         <p id="criterion"></p>
-        <div class="matrix">
+        <div class="matrix" aria-describedby="excluded">
           <div class="head-row twin">
             <span class="time-title">Zeitraum</span>
             <div class="namecell">
@@ -72,6 +72,12 @@
           <div id="periods" role="group" aria-label="Zeitraum für den Zahlenvergleich auswählen"></div>
           <div id="single" hidden></div>
         </div>
+        <div class="basis-line">
+          <div class="basis-copy">
+            <p id="excluded" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <button type="button" class="under" id="show-open" aria-pressed="false" aria-controls="periods single value-table sensitivity test-grid">Offene Fälle einblenden</button>
+        </div>
         <div class="scrub">
           <label for="year">Einzeljahr</label>
           <input type="range" id="slider" aria-label="Einzeljahr auswählen" min="1837" max="2025" step="1" value="1984">
@@ -84,7 +90,7 @@
         </div>
         <div class="notes">
           <p>Ein Klick auf den Namen ändert die Auswahl. Wähle eine Zeile für die Aufschlüsselung. Die Balken zeigen immer Anteile.</p>
-          <p>* Ab 2023 sind die Bestände lückenhaft. Unterschiedlich lange Zeiträume und wechselnde Quellen beeinflussen die Nennungszahlen.</p>
+          <p>† Ab 2023 sind die Bestände lückenhaft. Unterschiedlich lange Zeiträume und wechselnde Quellen beeinflussen die Nennungszahlen.</p>
         </div>
         <div class="quick" aria-label="Direktvergleiche">
           <button type="button" id="examples">Lee und Park</button>
@@ -107,7 +113,8 @@
         <p class="caption" id="no-small"></p>
         <details id="robust">
           <summary>Wie stark ändern sich die Werte mit der Methode?</summary>
-          <p>Alle Jahre zusammen. Die Spalten zeigen die Anteile für die britisch-irische und die ostasiatische Vergleichsliste. Bei stark abweichenden Werten kommt es besonders darauf an, wie oft eine Form gezählt wird.</p>
+          <p id="robust-base"></p>
+          <p>Die Spalten zeigen die Anteile für die britisch-irische und die ostasiatische Vergleichsliste. Bei stark abweichenden Werten kommt es besonders darauf an, wie oft eine Form gezählt wird.</p>
           <table class="numbers" id="sensitivity" aria-label="Vergleich der Methoden über den Gesamtzeitraum"></table>
           <p id="spread"></p>
           <p>Bei „Jede Form einmal“ zählt je Nachname jede auswertbare Vornamensform im gewählten Zeitraum genau einmal. Mehrere Menschen können gleich heißen. In den Referenzlisten kann man wiederholte Paarungen ebenfalls nur einmal zählen. Dafür steht die Zeile „Referenzpaare einmal“.</p>
@@ -118,7 +125,10 @@
         <p class="eyebrow">Gegenprobe · fünf Durchgänge</p>
         <h2 id="check-title">Wie gut trennt das Muster?</h2>
         <p class="prose">Wir haben 26.163 andere Nachnamen in fünf Teile aufgeteilt. Abwechselnd blieben die Namen eines Teils beim Aufbau der Vergleichslisten außen vor. So lässt sich prüfen, ob bei ihnen das erwartete Vornamenmuster wieder auftritt. Varianten desselben Namensstamms blieben zusammen.</p>
+        <p class="caption" id="test-base"></p>
         <div id="test-grid"></div>
+        <p class="caption" id="test-total"></p>
+        <details id="test-coverage"><summary>Offene Nennungen je Testgruppe</summary><div id="test-detail"></div></details>
         <p class="caption">Jede Zeile fasst die Nennungen der zurückgehaltenen Nachnamen zusammen. Die Zeile „Ostasiatisch“ umfasst die drei nachfolgenden Teilgruppen. Die Werte messen Übereinstimmungen zwischen Namenslisten. Die persönliche Herkunft der Erfinder ist in dieser Prüfung unbekannt.</p>
         <p class="prose" id="check-note"></p>
         <details>
@@ -132,7 +142,10 @@
           <h3>Auswahl und Bereinigung</h3>
           <p id="coverage"></p>
           <p>Die Nachnamen folgen dem bereinigten Namensatlas. Das Jahr bezeichnet je nach Quelle Priorität, Anmeldung, Veröffentlichung oder Erteilung. Eine normalisierte Vollnamensform zählt einmal pro Dokument und Jahr. Eine Person kann in mehreren Patentdokumenten genannt sein. Ein gemeinsamer Nachname belegt keine Verwandtschaft. Wohnort, Patentland, Staatsangehörigkeit und Teammitglieder gehen nicht in die Berechnung ein.</p>
-          <p>Aus dem vereinheitlichten Namensfeld lösen wir den bekannten Nachnamen am Ende heraus und entfernen Generationszusätze, Punkte und freistehende Einzelbuchstaben. Wir vergleichen die ausgeschriebenen Vornamen zusammen, ohne Leerzeichen und Bindestriche. „Min Ho“, „Min-ho“ und „Minho“ zählen damit als eine Form. Unsichere Trennungen, bloße Initialen, auffällige Rollenangaben, Firmen- und Adressreste bleiben ohne Wertung im Nenner. Fehler der historischen Texterkennung können fortbestehen. Wenn mindestens ein Viertel der Nennungen auf eine einzelne Vornamensform entfällt, erscheint beim Nachnamen eine Warnung. Auch diese Häufung kann mehrere Menschen betreffen.</p>
+          <p>Aus dem vereinheitlichten Namensfeld lösen wir den bekannten Nachnamen am Ende heraus und entfernen Generationszusätze, Punkte und freistehende Einzelbuchstaben. Wir vergleichen die ausgeschriebenen Vornamen zusammen, ohne Leerzeichen und Bindestriche. „Min Ho“, „Min-ho“ und „Minho“ zählen damit als eine Form. Unsichere Trennungen, bloße Initialen, auffällige Rollenangaben, Firmen- und Adressreste zählen als nicht auswertbar. Fehler der historischen Texterkennung können fortbestehen. Wenn mindestens ein Viertel der Nennungen auf eine einzelne Vornamensform entfällt, erscheint beim Nachnamen eine Warnung. Auch diese Häufung kann mehrere Menschen betreffen.</p>
+          <h3>Wie werden die Anteile berechnet?</h3>
+          <p>Jeder Balken zeigt die Verteilung innerhalb eines Zeitraums und eines Nachnamens. Standardmäßig teilen wir jede der drei Gruppen durch die Summe der Nennungen mit klarem Muster. Die Fußnote nennt die übrigen Nennungen und ihren Anteil an allen. Mit „Offene Fälle einblenden“ zählen sie im Balken und im Nenner mit. Die Verteilung kann sich verschieben, wenn sich die Abdeckung ändert.</p>
+          <p>Bei „Jede Schreibweise einmal“ ist die Einheit eine lesbare Vornamensform je Nachname. Die Gruppen und die Listen können einander überschneiden. Der CSV-Export enthält beide Bezugsgrößen.</p>
           <h3>Vergleichslisten</h3>
           <p id="references"></p>
           <p>Die Nachnamen der Referenzlisten haben mindestens 100 Nennungen, eine einzelne Sprachgruppe im Atlas und übereinstimmende Regionen in den erweiterten Belegen und der breiten Schätzung. Namen der Untersuchung und ihre normalisierten Varianten sind entfernt. Ähnliche Schreibweisen mit abweichender Sprachgruppe bleiben ebenfalls draußen.</p>
@@ -140,7 +153,7 @@
           <p>Die strengere Regel erhöht den Abstand auf das Vierfache. Die breitere Regel behält den doppelten Abstand und verlangt nur zwei Nachnamensstämme. Das sind Prüfschwellen. Aus ihnen ergibt sich keine Wahrscheinlichkeit für die Herkunft einer Person.</p>
           <h3>Warum die Namen mehrdeutig bleiben</h3>
           <p>Das <cite>Dictionary of American Family Names</cite> dokumentiert für <a href="https://www.familysearch.org/en/surname?surname=Lee">Lee</a> unter anderem englische, irische, chinesische und koreanische Lesarten, für <a href="https://www.familysearch.org/en/surname?surname=Park">Park</a> englische, schottische und koreanische. Das <a href="https://www.w3.org/International/questions/qa-personal-names">W3C</a> beschreibt zusätzliche westliche Vornamen und unterschiedliche Reihenfolgen. Der <a href="https://ies.ed.gov/sites/default/files/migrated/rel/regions/northwest/pdf/REL_2016158.pdf#page=15">Leitfaden des Institute of Education Sciences</a> erläutert die Schreibweisen koreanischer Vornamen.</p>
-          <p>Die Verteilung im <a href="/erfinder/namensatlas?jahr=alle&amp;stufe=breit#regionen">Namensatlas</a> bleibt unverändert. Die Referenzen stammen aus denselben Patentbeständen. Welche Vornamen darin häufig sind, hängt auch von Zeit, Patentamt und Fachgebiet ab.</p>
+          <p>Die Verteilung im <a class="to-atlas" href="/erfinder/namensatlas?jahr=alle&amp;stufe=breit#regionen">Namensatlas</a> wird unabhängig von den Vornamen berechnet. Die Referenzen stammen aus denselben Patentbeständen. Welche Vornamen darin häufig sind, hängt auch von Zeit, Patentamt und Fachgebiet ab.</p>
         </details>
       </section>
     </div>

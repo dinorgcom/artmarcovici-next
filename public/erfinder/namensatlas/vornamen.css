@@ -49,7 +49,7 @@ h1{font-size:clamp(2.6rem,4.15vw,3.95rem);letter-spacing:-.055em;line-height:1.0
 .period[aria-pressed=true] .time,.period:hover .time{color:var(--head)}
 .measure{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:.91rem;line-height:1.25}
 .measure span:last-child{text-align:right}
-.rail{display:flex;height:15px;overflow:hidden;background:var(--open)}
+.rail{display:flex;height:15px;overflow:hidden;background:transparent}
 .rail i{background:var(--color)}
 .period[data-p="0"] .rail{height:20px}
 .period[data-p="8"] .rail{opacity:.8}
@@ -76,8 +76,22 @@ h1{font-size:clamp(2.6rem,4.15vw,3.95rem);letter-spacing:-.055em;line-height:1.0
 .subhead button{flex:none;padding:6px 0}
 .prose{max-width:85ch;font-size:1rem;margin:20px 0}
 .more,.downloads{margin-top:18px}
-#basis-facts{font-size:.92rem;margin:14px 0}
-#basis-facts strong{font-weight:550;color:var(--head)}
+#open-key[hidden]{display:none}
+.basis-line{display:flex;justify-content:space-between;align-items:center;gap:6px 20px;flex-wrap:wrap;margin:11px 0 15px}
+.basis-copy{min-width:0}
+#excluded,#basis-facts{font-size:.86rem;color:var(--fine);line-height:1.55;font-variant-numeric:tabular-nums;margin:0}
+#excluded strong,#basis-facts strong{display:block;font-weight:550;color:var(--head)}
+#excluded strong::first-letter,#basis-facts strong::first-letter{color:var(--gold)}
+#excluded span,#basis-facts span{display:block;text-wrap:pretty}
+#show-open{min-height:32px;text-align:left}
+#basis-facts{margin:14px 0}
+#sensitivity td>.open-size{display:block;width:100%;margin-top:5px;font-size:.78rem}
+#test-coverage{margin:8px 0 0;font-size:.86rem;color:var(--fine)}
+#test-detail p{margin:5px 0}
+@media(max-width:550px){
+  #excluded,#basis-facts{font-size:.8rem}
+  #sensitivity td>.open-size{font-size:.7rem;white-space:normal}
+}
 .attention{border-left:2px solid var(--rust);padding-left:12px;color:var(--fine);font-size:.88rem}
 .more a,.downloads a{padding:3px 0}
 details{margin-top:26px;border-block:1px solid var(--line);padding:0 0 2px}
