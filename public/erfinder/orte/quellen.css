@@ -49,3 +49,8 @@ body:not(.is-intl) .intl-only,body.is-intl .base-only{display:none!important}
 @media(max-width:365px){
   .archive-bar a{font-size:.76rem}
 }
+
+.archive-bar #register-link{color:var(--asia);font-size:.82rem}
+#register-year{white-space:nowrap}
+@media(max-width:1050px){body:not(.is-intl) .archive-bar #archive-jump{display:none}}
+@media(max-width:760px){.is-intl .archive-bar #archive-jump{display:flex}.archive-bar #register-link{font-size:.77rem}}

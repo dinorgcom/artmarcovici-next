@@ -1,4 +1,4 @@
-import {num,pct} from "./daten.js?v=7";
+import {num,pct} from "./daten.js?v=9";
 const get=id=>document.getElementById(id);
 function tag(t,text){
   const n=document.createElement(t);
@@ -29,7 +29,7 @@ export function configure(m){
   get("root-mode").setAttribute("aria-label","Zuordnung prüfen");
   get("csv-qa").textContent="Ortsquellen je Jahr ↓";
 }
-export function sourceLinks(intl,y,focus,topic){
+export function sourceLinks(intl,y,focus,topic,origin){
   const args=new URLSearchParams({jahr:String(intl||y>=1980&&y<=2014?y:2005)});
   if(focus!=="welt")args.set("land",focus);
   if(topic!=="alle"&&topic!=="design")args.set("fach",topic);
@@ -40,7 +40,20 @@ export function sourceLinks(intl,y,focus,topic){
   active.onclick=e=>{if(!e.metaKey&&!e.ctrlKey)e.preventDefault()};
   if(!intl){
     get("archive-jump").href="/erfinder/weltkarte?jahr="+(y<1900?"1616":"1835");
-    get("archive-jump").textContent=y<1900?"Zum Anfang · 1616":"Frühe Register ↗";
+    get("archive-jump").textContent=y<1900?"Zum Anfang · 1616":"Karte 1835";
+    const reg=new URLSearchParams();
+    if(y<=1849){
+      reg.set("jahr",y);
+      if(focus!=="welt")reg.set("land",focus);
+      if(topic!=="alle")reg.set("fach",topic);
+      if(origin!=="alle")reg.set("gebiet",origin);
+    }
+    const registerURL="/erfinder/fruehregister"+(reg.size?"?"+reg:"");
+    get("register-link").href=registerURL;
+    get("register-link").textContent=y<=1849?"Namen "+y+" ↗":"Frühregister ↗";
+    get("register-year").hidden=y>1849;
+    get("register-year").href=registerURL;
+    get("register-year").textContent="Alle Belege "+y+" ↗";
     const historic=y<1900;
     get("historical-roles").hidden=!historic;
     get("quick-title").textContent=historic?"Top 10 Namen":"Top 10 Erfinder";

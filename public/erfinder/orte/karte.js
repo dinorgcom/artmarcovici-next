@@ -1,8 +1,8 @@
-import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl} from "./daten.js?v=7";
-import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=2";
+import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl} from "./daten.js?v=9";
+import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=4";
 import {Earth,ramp} from "./erde.js?v=2";
 import {Curves} from "./verlauf.js?v=6";
-import {Leaders} from "./personen.js?v=5";
+import {Leaders} from "./personen.js?v=7";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
   const node=document.createElement(tag);
@@ -16,7 +16,7 @@ function button(label,fn){
 const nearest=(rows,y)=>rows.reduce((best,row,k)=>Math.abs(y-row[0])<Math.abs(y-rows[best][0])?k:best,0);
 const url=new URL(location.href),query=url.searchParams;
 const color=["#ffc371","#58decf","#b4a1f7","#89bfff","#ff9477"];
-const scopeNames={holland:"Staten van Holland",gbarchiv:"Großbritannien · Archiv",usindex:"USA · IP Mall",congress:"USA · Kongresslisten",tuwien:"TU Wien · Privilegien",brasil:"Brasilien · NUPEP",ort1:"Erstanmeldung",ort2:"Direktes Äquivalent",ort3:"Weitere Folgeanmeldung","historische-gb-patente":"Britische Einzelakten",patentcity:"PatentCity",epo:"Europäisches Patentamt",cipo:"Kanadisches Patentamt",patentsview:"US-Patente · PatentsView"};
+const scopeNames={usnara:"USA · Nationalarchiv",usscan:"USA · Historische Patentblätter",frinpi:"Frankreich · Archives INPI",usregular:"USA · nummerierte Patente",usdigest:"USA · Digest und Burke",gpfrueh:"Finnland und Frankreich · Google Patents",brpriv:"Brasilien · Urhebervermerke",holland:"Staten van Holland",gbarchiv:"Großbritannien · Archiv",usindex:"USA · IP Mall",congress:"USA · Kongresslisten",tuwien:"TU Wien · Privilegien",brasil:"Brasilien · NUPEP",ort1:"Erstanmeldung",ort2:"Direktes Äquivalent",ort3:"Weitere Folgeanmeldung","historische-gb-patente":"Britische Einzelakten",patentcity:"PatentCity",epo:"Europäisches Patentamt",cipo:"Kanadisches Patentamt",patentsview:"US-Patente · PatentsView"};
 const sourceNames={wipoIn:"WIPO · PATSTAT",ipc:"IPC",wipo:"PatentsView / WIPO",cpc:"CPC · angenähert",historisch:"Beschreibung · geschätzt",design:"US-Designpatent",offen:"Ohne Fachzuordnung"};
 function grouped(id,key){
   for(const b of get(id).querySelectorAll("[data-value]"))b.setAttribute("aria-pressed",String(key===b.dataset.value));
@@ -85,7 +85,7 @@ function init(m,geometry,firstData,firstTopic){
   }
   function sync(force=false){
     clearTimeout(lastSync);
-    sourceLinks(intl,year(),state.focus,state.topic);
+    sourceLinks(intl,year(),state.focus,state.topic,state.origin);
     const apply=()=>{
       const u=new URL(location.href);
       const params={jahr:year(),fach:state.topic!=="alle"&&state.topic,name:!intl&&state.origin!=="alle"&&state.origin,
@@ -358,7 +358,7 @@ function init(m,geometry,firstData,firstTopic){
     const message=intl?
       (state.focus==="US"?"Für die USA sind hier nur Länderwerte verfügbar. Die Ortsspalte enthält häufig das County. ":"")+
       "China ist stark untererfasst."+(v>=2012?" Ab 2012 fehlen viele japanische Adressen. Ein Rückgang kann an der Datenlage liegen.":" Die Anteile beziehen sich auf die ausgewertete Stichprobe."):
-      v<1900?"Historische Auswahl mit Patent- und Privilegieninhabern."+(v<1837?" Die Abstände sind unregelmäßig.":"")+(v>=1830&&v<=1833?" Die US-Listen dieser Jahre fehlen.":""):
+      v<1900?"Historische Auswahl mit Patent- und Privilegieninhabern."+(v<1837?" Die Abstände sind unregelmäßig.":"")+(v>=1830&&v<=1836?" Frühe US-Listen sind lückenhaft.":""):
       v>=2023?"Unvollständiger Jahrgang. Rückgänge am Ende der Reihe können durch fehlende Patentdaten entstehen.":"";
     warning.hidden=!message;warning.textContent=message;
     get("vintage").textContent=intl?(v>=2012?"Lücken · Japan & China":state.focus==="CN"?"Stark lückenhaft":"Stichprobe"):v<1900?"Register":v>=2023?"Unvollständig":"";
@@ -566,12 +566,13 @@ function init(m,geometry,firstData,firstTopic){
       const list=element("ul");
       for(const [idx,pub,places,tech]of m.evidence[year()]){
         const item=element("li"),link=element("a",pub);
-        link.href="https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents/viewer/default/train?row="+idx;
+        link.href=pub.startsWith("GBE")?"https://archive.org/download/english-patents-of-inventions-1617/English_Patents_of_Inventions_1617.pdf#page="+Number(idx):
+          "https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents/viewer/default/train?row="+idx;
         const named=places.map(([k,t])=>t||(!k?"Ortsangabe fehlt":ccName(k)));
         item.append(link," · "+named.join(" / ")+" · "+(tech||"Fach offen"));
         list.append(item);
       }
-      panel.append(element("p","Einzeln erschlossene britische Akten dieses Jahres aus dem früheren Bestand. Weitere historische Einträge sind in der Quellenübersicht enthalten. Die Fachgebiete wurden anhand der Beschreibungen geschätzt."),list);
+      panel.append(element("p","Ausgewählte britische Akten dieses Jahres mit Link zum Originaltext. Weitere historische Einträge sind in der Quellenübersicht enthalten. Die Fachgebiete wurden anhand der Beschreibungen geschätzt."),list);
     }
   }
   function information(){

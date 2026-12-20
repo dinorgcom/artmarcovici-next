@@ -1,11 +1,17 @@
-import {read,num,pct,csv} from "./daten.js?v=7";
+import {read,num,pct,csv} from "./daten.js?v=9";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];
 const explanations=["","Erfinderkennung von PatentsView","Namens- und Adresseintrag beim Europäischen Patentamt",
   "Übereinstimmender Name oder Schreibvariante mit gemeinsamen Miterfindern","Vollständiger Name mit demselben Ort","Keine weitergehende Zusammenführung","Personenkennung aus dem britischen Quellenregister"];
 function role(doc){
-  if(doc.startsWith("TUA"))return "Privilegieninhaber";
+  if(/^FR1B[AB]/.test(doc))return "Anmeldung · Archives INPI";
+  if(doc.startsWith("NARA"))return "US-Nationalarchiv";
+  if(doc.startsWith("GBE"))return "In der Akte genannt";
+  if(/^USX\d+I1$/.test(doc))return "Im Patent genannt";
+  if(doc.startsWith("TUA"))return "Im Privilegienregister";
+  if(doc==="NLH634"||doc.startsWith("BRP2N"))return "Urhebervermerk";
+  if(/^(IPA|USDG|USBU)/.test(doc))return "Patentinhaber";
   if(doc.startsWith("NLH"))return "Person im Octrooien-Register";
   if(doc.startsWith("BRH"))return "Begünstigte Person";
   if(doc.startsWith("USX")||doc.startsWith("USG"))return "Patentinhaber";
@@ -17,11 +23,19 @@ function make(tag,text,cls){
   if(cls)node.className=cls;
   return node;
 }
-function source(doc,gb){
+function source(doc,gb,google){
+  if(google)return "https://patents.google.com/patent/"+encodeURIComponent(google)+"/en";
+  if(/^FR1B[AB]/.test(doc))return "https://archives.inpi.fr/ark:55749/"+encodeURIComponent(gb);
+  if(doc.startsWith("GBE"))return "https://archive.org/download/english-patents-of-inventions-1617/English_Patents_of_Inventions_1617.pdf#page="+Number(gb);
+  if(doc.startsWith("NARA"))return "https://catalog.archives.gov/id/"+Number(gb);
+  if(/^USX\d+I1$/.test(doc))return "https://patents.google.com/patent/"+encodeURIComponent(doc)+"/en";
+  if(doc.startsWith("USDG"))return "https://archive.org/download/digestofpatentsi00unit/digestofpatentsi00unit.pdf#page="+Number(gb);
+  if(doc.startsWith("USBU"))return "https://archive.org/download/listpatentsfori00burkgoog/listpatentsfori00burkgoog.pdf#page="+Number(gb);
+  if(doc.startsWith("BRP2N"))return "https://nupep.com.br/base-de-dados/";
   if(doc.startsWith("TUA"))return "https://www.tuwien.at/fileadmin/Assets/dienstleister/universitaetsarchiv/Erfindungsprivilegien_online_mit_Text.pdf#page="+Number(gb);
   if(doc.startsWith("NLH"))return "https://www.nationaalarchief.nl/onderzoeken/index/nt00315/"+encodeURIComponent(gb);
   if(doc.startsWith("BRH"))return "https://nupep.com.br/base-de-dados/";
-  if(doc.startsWith("USX"))return "https://ipmall.info/content/patent-history-materials-index-list-all-us-patents-and-patentees-1790-1829";
+  if(doc.startsWith("USX")||doc.startsWith("IPA"))return "https://ipmall.info/content/patent-history-materials-index-list-all-us-patents-and-patentees-1790-1829";
   if(doc.startsWith("USG")){
     const volume={"1834":"SERIALSET-00272_00_00-036-0055-0000","1835":"SERIALSET-00288_00_00-007-0064-0000","1836":"SERIALSET-00304_00_00-032-0174-0000"}[doc.slice(3,7)];
     return "https://www.govinfo.gov/content/pkg/"+volume+"/pdf/"+volume+".pdf#page="+Number(gb);
@@ -61,10 +75,10 @@ export function unpack(bytes,year){
     const rows=[];
     let rank=0;
     for(let i=start[lo];i<start[lo+1];i++){
-      const [name,doc,cc,method,gb]=records[refs[i]];
+      const [name,doc,cc,method,gb,google]=records[refs[i]];
       const n=votes[i];
       if(!rows.length||n!==votes[i-1])rank=rows.length+1;
-      rows.push({name,doc,cc,method,n,rank,url:source(doc,gb)});
+      rows.push({name,doc,cc,method,n,rank,url:source(doc,gb,google)});
     }
     return {rows,eligible:counts[lo],profiles:sizes[lo]&0x7fffffff,tied:!!(sizes[lo]>>>31)};
   };

@@ -61,6 +61,10 @@ const nextConfig: NextConfig = {
           destination: "/erfinder/ki-register.html",
         },
         {
+          source: "/erfinder/fruehregister",
+          destination: "/erfinder/fruehregister.html",
+        },
+        {
           source: "/erfinder/namensatlas",
           destination: "/erfinder/namensatlas.html",
         },

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frühregister 1616–1849 · Namensatlas der Erfinder · BIEST.COM</title>
+  <meta name="description" content="Familiennamen in frühen Patenten und Privilegien ab 1616. Durchsuche die Jahrgänge, prüfe die Rollen der Genannten und öffne die historischen Quellen.">
+  <link rel="canonical" href="https://biest.com/erfinder/fruehregister">
+  <meta name="theme-color" content="#0e151b">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
+  <link rel="stylesheet" href="/erfinder/namensatlas/wege.css?v=2">
+  <link rel="stylesheet" href="/erfinder/fruehregister/register.css?v=2">
+  <link rel="preload" href="/erfinder/fruehregister/daten.bin?v=2" as="fetch" crossorigin>
+  <script type="module" src="/erfinder/fruehregister/register.js?v=2"></script>
+</head>
+<body class="atlas early">
+  <a href="#suche" class="skip-main">Zur Namenssuche</a>
+  <header class="top">
+    <div class="wrap nav main-research-nav">
+      <div class="brandline"><a href="/" class="brand">BIEST.COM</a><span aria-hidden="true">/</span><a href="/erfinder">Erfinder</a></div>
+      <nav aria-label="Weitere Auswertungen">
+        <a href="/erfinder/namensatlas">Namensatlas</a>
+        <a id="karte" href="/erfinder/weltkarte?jahr=1616">Weltkarte ↗</a>
+        <a href="#methode">Quellen &amp; Methode</a>
+        <a href="/erfinder/fruehregister/BIEST-Fruehregister.zip" download>Alle Daten ↓</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="masthead">
+      <h1>Frühregister <em>1616–1849</em></h1>
+      <div class="mast-stamp"><span>Patente und Privilegien</span><span>12 Bestände</span></div>
+    </div>
+    <p class="lead-early">Finde Familiennamen und prüfe in den Quellen, wer als Erfinder, Inhaber oder Begünstigter genannt ist.</p>
+    <div class="loading" id="status" role="status">Die historischen Register werden geladen …</div>
+    <noscript>Für die interaktive Auswahl ist JavaScript erforderlich. <a href="/erfinder/fruehregister/BIEST-Fruehregister.zip">Tabellen herunterladen</a></noscript>
+    <div id="register" hidden>
+      <section class="period" aria-label="Jahresauswahl">
+        <div class="period-pick">
+          <button type="button" class="all-years" id="alle" aria-pressed="true">Gesamter Zeitraum</button>
+          <div class="year-step">
+            <button type="button" id="zurueck" aria-label="Vorheriges Jahr">−</button>
+            <input id="jahr" aria-label="Jahr von 1616 bis 1849" type="number" min="1616" max="1849" inputmode="numeric" placeholder="Jahr">
+            <button type="button" id="vor" aria-label="Nächstes Jahr">+</button>
+          </div>
+          <a id="jahrkarte" href="/erfinder/weltkarte?jahr=1616">Karte ab 1616 ↗</a>
+        </div>
+        <div class="series">
+          <div class="series-head">
+            <span>Nennungen pro Jahr <span id="peak"></span></span>
+            <label><input type="checkbox" id="log" checked> Logarithmisch</label>
+          </div>
+          <div class="early-plot" id="plot">
+            <svg id="jahre" viewBox="0 0 936 112" preserveAspectRatio="none" role="img" aria-label="Zeitreihe der ausgewählten Nennungen"></svg>
+            <output id="tooltip" hidden></output>
+          </div>
+          <input id="schieber" type="range" min="1616" max="1849" step="1" value="1616" aria-label="Ein Jahr auswählen">
+          <div id="ticks"></div>
+        </div>
+      </section>
+      <section aria-label="Namen und Quellen filtern" class="criteria">
+        <div class="filter-grid">
+          <label class="search">Suche
+            <input id="suche" type="search" placeholder="Name, Ort oder Nr." maxlength="100" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Namensraum<select id="raum"><option value="">Alle Namen</option></select></label>
+          <label>Rolle oder Namensangabe<select id="rolle"><option value="">Alle Genannten</option><option value="urheber">Erfinder oder Urheber</option><option value="weitere">Andere Registerrollen</option><option value="nachname">Nur Familienname belegt</option><option value="mitvorname">Vorname oder Initialen belegt</option></select></label>
+          <label>Quelle<select id="quelle"><option value="">Alle Bestände</option><option value="google">Mit Google-Nummer</option></select></label>
+          <label>Ortsland<select id="land"><option value="">Alle Ortsangaben</option></select></label>
+          <label>Technik<select id="fach"><option value="">Alle Fachgebiete</option></select></label>
+        </div>
+        <div class="operations">
+          <label title="Namen mit reinen Form- und Registerhinweisen als offen führen"><input type="checkbox" id="streng"> Strengere Namenszuordnung</label>
+          <div class="op-links">
+            <button id="reset" type="button">Zurücksetzen</button>
+            <button id="teilen" type="button">Link kopieren</button>
+            <button id="csv" type="button">Treffer als CSV ↓</button>
+          </div>
+        </div>
+        <input id="copyfallback" aria-label="Link zur Auswahl" readonly hidden>
+      </section>
+      <div id="bilanz" aria-live="polite" aria-atomic="true"></div>
+      <p class="hint" id="hinweis"></p>
+      <section class="distribution" id="verteilung" aria-label="Verteilung der Namensräume">
+        <div class="dist-head"><h2>Namensräume</h2><button type="button" id="mehr" aria-expanded="false" aria-controls="gruppen">Alle anzeigen</button></div>
+        <div id="gruppen"></div>
+        <div class="basis"><span id="basis"></span> <button type="button" id="unklar">Offene Fälle ansehen</button></div>
+      </section>
+      <div id="leer" hidden>
+        <h2>Keine Nennungen</h2><p id="leertext"></p>
+        <button id="loesen" type="button">Alle Filter zurücksetzen</button>
+      </div>
+      <div id="treffer" class="workbench">
+        <section class="ranking" aria-labelledby="rangtitel">
+          <div class="section-early"><h2 id="rangtitel">Familiennamen</h2>
+            <select id="sort" aria-label="Reihenfolge der Familiennamen"><option value="anzahl">Häufigste zuerst</option><option value="abc">A bis Z</option><option value="alt">Früheste zuerst</option></select>
+          </div>
+          <div class="colhead"><span>Rang</span><span>Schreibweise</span><span>Nennungen</span></div>
+          <div id="namen"></div>
+          <div id="seiten" class="pager"></div>
+        </section>
+        <section id="akte" aria-label="Einzelnachweise zum Familiennamen" tabindex="-1">
+          <div id="detail"></div>
+          <div id="dokumente"></div>
+          <div id="blatt" class="pager"></div>
+          <a class="back-up" href="#rangtitel">Zurück zur Liste ↑</a>
+        </section>
+      </div>
+      <nav class="samples" aria-label="Beispiele aus den Registern">
+        <span>Einzelne Belege</span>
+        <a href="?jahr=1616&amp;name=de+Wildt#akte">1616 · de Wildt</a>
+        <a href="?jahr=1657&amp;name=Huygens#akte">1657 · Huygens</a>
+        <a href="?jahr=1782&amp;name=Watt#akte">1782 · Watt</a>
+        <a href="?jahr=1790&amp;name=Hopkins#akte">1790 · Hopkins</a>
+        <a href="?jahr=1791&amp;name=Ollivier#akte">1791 · Ollivier</a>
+        <a href="?jahr=1830&amp;quelle=usdigest">1830 · US-Verzeichnis</a>
+      </nav>
+    </div>
+    <section id="methode">
+      <h2>Was die Quellen zeigen</h2>
+      <p>Die Auswahl umfasst vor allem europäische und US-amerikanische Quellen. Die Balken zeigen, wie viel in dieser Auswahl überliefert und ausgewertet ist. Um 1836 ändert sich unter anderem die Erfassung der US-Patente. Lücken sind Jahre ohne Beleg im Register.</p>
+      <details>
+        <summary>Rollen, Orte und Doppelzählungen</summary>
+        <p>Wir zählen eine namentliche Nennung je Person und Dokument oder Registergruppe. Eine Person kann in mehreren Dokumenten vorkommen. Für den Filter „Erfinder oder Urheber“ braucht es ein Erfinderfeld oder einen ausdrücklichen Urhebervermerk. In anderen Registern sind auch Inhaber, Begünstigte und Vertreter genannt. Die Zuordnung kann bei frühen Akten unsicher bleiben.</p>
+        <p>Je nach Quelle zählt das Jahr der Einreichung, Eintragung, Erteilung oder Veröffentlichung. Gleich datierte Einträge mit gleichem Titel werden in frühen US-Listen teilweise gruppiert. Wir gleichen Nummern, Titel, Daten und Namen ab. Ähnliche Titel und fehlerhafte Lesungen können zu falschen Trennungen oder Zusammenführungen führen. Erkennbare Neuausstellungen und weitere Blätter derselben Akte zählen einmal. Eigene Anmeldungen in mehreren Ländern bleiben getrennt. Das Register zählt daher keine weltweit eindeutigen Erfindungen.</p>
+        <p>Orte werden auf heutige Länder bezogen. Sie beschreiben eine belegte Ortsangabe der Person. Wo die Idee entstand, bleibt meist unbekannt. Gemeinsame Angaben ohne individuelle Zuordnung bleiben offen. Technikfelder beruhen auf Patentklassen oder einer gesondert bezeichneten Textschätzung.</p>
+        <p>Die <a href="/erfinder/weltkarte?jahr=1782">Weltkarte</a> verwendet dieselben Nennungen für die Jahre bis 1849. Die Personenranglisten der Karte setzen ein bekanntes Ortsland und einen Vornamen oder Initialen voraus. Die 5.923 Einträge mit bloßem Familiennamen zählen zur Namenshäufigkeit. Die lange Vergleichsreihe im <a href="/erfinder/namensatlas#daten">Namensatlas</a> verwendet teils andere Quellen und überschneidet sich mit dieser Auswahl.</p>
+      </details>
+      <details>
+        <summary>Wie wir Familiennamen einordnen</summary>
+        <p>Eine Namensform ist ein sprachlicher Hinweis. Sie belegt weder die Herkunft einer Person noch eine Verwandtschaft. Die Suche findet auch Varianten ohne Akzente. In der Zählung bleiben unterschiedliche Schreibweisen getrennt. Vornamen und Ortsland fließen nicht in die sprachliche Einordnung ein.</p>
+        <p>Die Einträge verweisen unter anderem auf Wörterbücher, Namenregister und den <a href="/erfinder/namensatlas#daten">Namensatlas</a>. Ein Register kann den Gebrauch einer Schreibweise belegen, auch wenn ihre sprachliche Entstehung ungeklärt bleibt. Die regional eingeordneten Namen in dieser frühen Auswahl verweisen derzeit alle auf Europa. Das hängt mit den erschlossenen Archiven und den verfügbaren Namenbelegen zusammen. Die Anteile lassen sich deshalb nicht auf die Weltbevölkerung oder alle Erfindungen übertragen.</p>
+        <p>Der Schalter „Strengere Namenszuordnung“ führt Hinweise aus Formvergleichen, Schreibvarianten, Endungen und reinem Registergebrauch als offen. Von 48.279 regional eingeordneten Nennungen bleiben so 36.556. Die Suche enthält weiterhin alle Belege. Für die zusätzliche Prüfung der Endung vergleichen wir mindestens vier letzte Buchstaben mit mindestens 25 anderen Schreibweisen. Mindestens 98 % davon müssen denselben regionalen Hinweis haben. Diese Übereinstimmung misst die Vergleichsgruppe, keine individuelle Wahrscheinlichkeit.</p>
+      </details>
+      <details>
+        <summary>Zwölf Bestände und der Abgleich mit Google Patents</summary>
+        <p>Im <a href="https://patents.google.com/sitemap/1790.html">frühen Sammelindex von Google Patents</a> stehen 10.813 Publikationsnummern. Davon sind 8.988 mit 8.959 Vorgängen im Register verknüpft. Mehrere Nummern können zu demselben Patent gehören. Die Namensangabe kann aus einer anderen Quelle stammen. Zu den übrigen Nummern können bereits historische Einträge ohne gesicherte Verknüpfung existieren.</p>
+        <ul>
+          <li><a href="https://www.nationaalarchief.nl/onderzoeken/index/nt00315">Staten van Holland</a> und <a href="https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents">britisches Patentarchiv</a> von Enrico Berkes, Matthew Lee Chen und Matteo Tranchero. Bereinigter Auszug mit Ortsabgleich, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+          <li><a href="https://www.tuwien.at/fileadmin/Assets/dienstleister/universitaetsarchiv/Erfindungsprivilegien_online_mit_Text.pdf">TU Wien</a> und <a href="https://nupep.com.br/base-de-dados/">NUPEP Brasilien, Buch 2</a>.</li>
+          <li><a href="https://ipmall.info/content/patent-history-materials-index-list-all-us-patents-and-patentees-1790-1829">Früher US-Index</a>, <a href="https://archive.org/details/digestofpatentsi00unit">Digest</a> und <a href="https://archive.org/details/listpatentsfori00burkgoog">Burke</a>, <a href="/erfinder/weltkarte#daten">Kongresslisten</a> sowie nummerierte US-Patente ab 1836. Für den Vergleich der Namen und Orte nutzen wir <a href="https://doi.org/10.7910/DVN/FQWKGF">HistPat</a>, <a href="https://doi.org/10.5281/zenodo.24132285">Breschi, Hellinga, Morrison, Nagar und Tarasconi</a> (bearbeitet, CC BY 4.0) und <a href="https://doi.org/10.7910/DVN/PG6THV">PatentCity</a>.</li>
+          <li><a href="https://archive.org/details/english-patents-of-inventions-1617">Britische Patentsammlung ab 1617</a> mit 200 Nennungen in 141 Akten. Für GBE-Kennungen führt der Beleg zum jeweiligen Blatt im Band.</li>
+          <li>Frankreich, <a href="https://archives.inpi.fr/">Archives INPI</a>. Die <a href="https://www.data.gouv.fr/datasets/portail-francearchives-inventaires-des-archives-francaises">Inventare auf FranceArchives</a> liefern 21.700 Nennungen in 18.469 Akten von 1791 bis 1849. Die Anmeldung belegt, wer den Antrag stellte. Bei 5.880 Einträgen ist nur der Familienname überliefert.</li>
+          <li><a href="https://www.archives.gov/developer/national-archives-catalog-dataset">US-Nationalarchiv</a>, Sammlungen 305885 und 305888, und <a href="https://archive.org/details/us_patent_00000001_to_X0011280_001">historische Patentscans</a>. Die jüngere Nummernfolge beginnt 1836. Ältere US-Patente sind zum Teil als X-Patente erhalten.</li>
+          <li>Einzelne finnische und französische Dokumente mit Erfinderfeld bei <a href="https://patents.google.com/">Google Patents</a>. Für diese Rolle ist eine ausdrückliche Nennung als Erfinder erforderlich.</li>
+        </ul>
+      </details>
+      <a class="get-all" href="/erfinder/fruehregister/BIEST-Fruehregister.zip" download>Alle sechs Tabellen und Methodenhinweise herunterladen ↓ <span>ZIP · 6,9 MB</span></a>
+    </section>
+  </main>
+</body>
+</html>

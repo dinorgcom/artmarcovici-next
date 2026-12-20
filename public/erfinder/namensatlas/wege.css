@@ -46,3 +46,12 @@
 @media(max-width:362px){
   .atlas-links a,.atlas-links #atlas-tabs button{font-size:.713rem}
 }
+
+.early-register-link{display:flex;align-items:baseline;gap:8px 20px;margin-top:12px;padding:9px 14px;border:1px solid #394d53;border-left:3px solid var(--asia);background:#15232b;color:#b9c9d2;font-size:.81rem;line-height:1.45;text-decoration:none}
+.early-register-link strong,.early-register-link b{font-weight:550;white-space:nowrap}
+.early-register-link strong{color:var(--head);font-size:.9rem}
+.early-register-link strong span{color:var(--asia);margin-left:5px;font:500 .84rem var(--mono)}
+.early-register-link b{margin-left:auto;color:var(--gold)}
+.early-register-link:hover{background:#1b303a}
+@media(max-width:850px){.early-register-link>span{display:none}.early-register-link{gap:4px 10px;padding:8px 10px;justify-content:space-between;flex-wrap:wrap}}
+@media(max-width:480px){.early-register-link strong,.early-register-link strong span,.early-register-link b{font-size:.75rem}.early-register-link strong span{margin-left:2px}}
