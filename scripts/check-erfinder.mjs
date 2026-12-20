@@ -134,3 +134,27 @@ for (const [i,r] of entries.entries()) {
     assert.ok(u.date >= r.date && refs.has(u.source) && u.event);
 }
 console.log("KI-Register", entries.length, "Fälle,", total(entries.map(r=>r.sources.length)), "Quellen");
+
+// Retry a lost connection once. A missing file and cancellation stay final.
+const { fetchBytes } = await import(new URL("daten.js?check=0", atlas));
+const readLocal = globalThis.fetch;
+try {
+  let calls = 0;
+  globalThis.fetch = async () => {
+    if (++calls === 1) throw new TypeError("connection reset");
+    return new Response("ok");
+  };
+  assert.equal(new TextDecoder().decode(await fetchBytes("test")), "ok");
+  assert.equal(calls, 2);
+  calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response("", {status:404}); };
+  await assert.rejects(() => fetchBytes("test"), /404/);
+  assert.equal(calls, 1);
+  calls = 0;
+  const cancel = new AbortController();
+  globalThis.fetch = async () => { calls++; cancel.abort(); throw new TypeError("cancelled"); };
+  await assert.rejects(() => fetchBytes("test", cancel.signal), /cancelled/);
+  assert.equal(calls, 1);
+} finally {
+  globalThis.fetch = readLocal;
+}

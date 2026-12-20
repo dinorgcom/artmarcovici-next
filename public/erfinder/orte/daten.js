@@ -3,14 +3,33 @@
 const base=new URL("./",import.meta.url);
 export const international=new URLSearchParams(location.search).get("quelle")==="international";
 const inflight=new Map(), ready=new Map();
+// The atlas and the AI register only read static files. Retry one interrupted
+// transfer, including a reset while reading the body. Never retry a cancelled
+// selection or a permanent HTTP error.
+export async function fetchBytes(url,signal){
+  for(let attempt=0;;attempt++){
+    try{
+      const res=await fetch(url,{signal,cache:attempt?"reload":"default"});
+      if(!res.ok){
+        const error=new Error(res.url+" · HTTP "+res.status);
+        error.status=res.status;
+        throw error;
+      }
+      return await res.arrayBuffer();
+    }catch(error){
+      const temporary=error instanceof TypeError||[408,500,502,503,504].includes(error.status);
+      if(attempt||signal?.aborted||!temporary)throw error;
+      await new Promise(resolve=>setTimeout(resolve,300));
+      signal?.throwIfAborted();
+    }
+  }
+}
 export async function read(path,signal){
   const shared=path==="welt"||path==="staedte";
   const prefix=international&&!shared?"international/":"";
   const year=Number(path.split("/")[1]);
   const version=path==="welt"||path==="masken"?1:path.startsWith("top/")?year<1900?3:year>=1975?2:1:path.startsWith("jahre/")&&year>=1900?1:2;
-  const res=await fetch(new URL(prefix+path+".bin?v="+version,base),{signal});
-  if(!res.ok)throw new Error(`${path} · HTTP ${res.status}`);
-  let b=await res.arrayBuffer();
+  let b=await fetchBytes(new URL(prefix+path+".bin?v="+version,base),signal);
   if(new Uint8Array(b)[0]===31){
     if(!globalThis.DecompressionStream)throw new Error("Bitte einen aktuellen Browser mit Gzip-Unterstützung verwenden.");
     const stream=new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"));

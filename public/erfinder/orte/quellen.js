@@ -1,4 +1,4 @@
-import {num,pct} from "./daten.js?v=6";
+import {num,pct} from "./daten.js?v=7";
 const get=id=>document.getElementById(id);
 function tag(t,text){
   const n=document.createElement(t);

@@ -1,4 +1,4 @@
-import {csv,plain} from "./orte/daten.js?v=6";
+import {csv,plain,fetchBytes} from "./orte/daten.js?v=7";
 const get=id=>document.getElementById(id);
 function tag(t,text,cls){
   const n=document.createElement(t);
@@ -144,9 +144,8 @@ function start(data){
   go();
 }
 try{
-  const res=await fetch("/erfinder/ki-register.json?v=1");
-  if(!res.ok)throw Error(String(res.status));
-  start(await res.json());
+  const bytes=await fetchBytes("/erfinder/ki-register.json?v=1");
+  start(JSON.parse(new TextDecoder().decode(bytes)));
 }catch(e){
   console.warn(e);
   const a=tag("a","Erneut versuchen");a.href=location.href;
