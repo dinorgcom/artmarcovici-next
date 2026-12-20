@@ -10,10 +10,10 @@
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
   <link rel="stylesheet" href="/erfinder/namensatlas/wege.css?v=1">
-  <link rel="stylesheet" href="/erfinder/orte/karte.css?v=2">
+  <link rel="stylesheet" href="/erfinder/orte/karte.css?v=3">
   <link rel="preload" href="/erfinder/orte/index.bin?v=1" as="fetch" crossorigin>
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
-  <script type="module" src="/erfinder/orte/karte.js?v=4"></script>
+  <script type="module" src="/erfinder/orte/karte.js?v=5"></script>
 </head>
 <body class="atlas maps">
   <a href="#filter" class="skip-main">Zur Kartenauswahl</a>
@@ -112,12 +112,26 @@
               <button type="button" data-value="countries" aria-pressed="true">Länder</button>
               <button type="button" data-value="cities" aria-pressed="false">Städte</button>
             </div>
-            <a href="#top10" class="top-link" id="to-top10" aria-label="Zu den zehn meistgenannten Erfindern" title="Meistgenannte Erfinder dieser Auswahl">Top 10<span class="rank-subject"> Erfinder</span> <span aria-hidden="true">↓</span></a>
+            <button type="button" id="names-tab" aria-controls="inventors" aria-pressed="false">Erfinder</button>
             <button id="find" aria-label="In der Rangliste suchen" type="button" title="In der Rangliste suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
           </div>
           <input type="search" id="rank-search" hidden autocomplete="off" placeholder="Ort suchen …" aria-label="Rangliste durchsuchen">
           <div class="ranklist" id="ranks" tabindex="0"></div>
           <div class="rank-foot"><span id="rank-note"></span><button type="button" id="more" hidden>Mehr laden</button></div>
+        </aside>
+        <aside id="inventors" aria-labelledby="quick-title">
+          <div class="quick-head">
+            <h2 id="quick-title">Top 10 Erfinder</h2>
+            <span>Nennungen</span>
+          </div>
+          <div id="quick-body" aria-busy="false">
+            <p id="quick-status"></p>
+            <ol id="quick-list" hidden aria-label="Erfinder nach Nennungen"></ol>
+          </div>
+          <div class="quick-foot">
+            <span id="quick-place"></span>
+            <a href="#top10" id="to-top10" aria-label="Top 10 mit Patentbelegen und CSV-Download">Belege &amp; CSV <span aria-hidden="true">↓</span></a>
+          </div>
         </aside>
         <div id="timeline">
           <div class="buttons">

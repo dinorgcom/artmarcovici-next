@@ -1,7 +1,7 @@
 import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv} from "./daten.js?v=4";
 import {Earth,ramp} from "./erde.js?v=2";
 import {Curves} from "./verlauf.js?v=4";
-import {Leaders} from "./personen.js?v=2";
+import {Leaders} from "./personen.js?v=3";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
   const node=document.createElement(tag);
@@ -59,12 +59,21 @@ function init(m,geometry,firstData,firstTopic){
     }
   },state.view);
   const curves=new Curves(m,i=>toYear(i),cc=>pickCountry(cc));
-  const leaders=new Leaders(m,ccName,toYear,stop);
+  const leaders=new Leaders(m,ccName,toYear,stop,cc=>map.highlight(cc,null));
+  const compact=matchMedia("(max-width:639px)");
+  function showPeople(active){
+    get("stage").classList.toggle("show-people",active);
+    get("names-tab").setAttribute("aria-pressed",String(active));
+    grouped("ranking",active?null:state.list);
+  }
   let mentions;
+  function locatedMentions(period){
+    const row=mentions.years[period];
+    return cid()===-1?row.located:row.by[cid()];
+  }
   function showLeaders(){
-    const row=mentions.years[state.period];
     leaders.update({y:year(),period:state.period,country:area(),topic:field(),origin:family(),
-      count:cid()===-1?row.located:row.by[cid()],playing:auto,weighted:state.metric==="w"});
+      count:locatedMentions(state.period),playing:auto,weighted:state.metric==="w"});
   }
   function sync(force=false){
     clearTimeout(lastSync);
@@ -265,7 +274,7 @@ function init(m,geometry,firstData,firstTopic){
       .filter(r=>r.cc!=="ZZ"&&r.v>0).sort((a,b)=>b.v-a.v||a.name.localeCompare(b.name,"de"));
   }
   function ranking(preserve=false){
-    grouped("ranking",state.list);
+    grouped("ranking",get("stage").classList.contains("show-people")?null:state.list);
     const el=get("ranks"),foot=get("rank-note"),moreBtn=get("more");
     const isCity=state.list==="cities";
     const seen=isCity?cityTotal():frame.located;
@@ -432,11 +441,14 @@ function init(m,geometry,firstData,firstTopic){
       if(!auto||id!==runId)return;
       const next=state.period+1;
       if(next>=m.annual.length){stop();return}
-      // Decode the next year's optional dots in advance. A slow connection can
-      // postpone playback, but a failed city file never blocks the country layer.
-      const preload=state.dots&&series.years[next].city?loadCities(series.years[next].y).then(()=>true,()=>false):null;
+      // Prepare only the next frame. A missing optional layer must never block the map.
+      const frame=series.years[next];
+      const preload=Promise.allSettled([
+        state.dots&&frame.city?loadCities(frame.y):null,
+        locatedMentions(next)?leaders.preload(frame.y):null
+      ]);
       playTimer=setTimeout(async()=>{
-        if(preload)await Promise.race([preload,new Promise(resolve=>setTimeout(resolve,2400))]);
+        await Promise.race([preload,new Promise(resolve=>setTimeout(resolve,2400))]);
         if(!auto||id!==runId)return;
         toYear(next,true);step();
       },Number(get("speed").value));
@@ -612,8 +624,17 @@ function init(m,geometry,firstData,firstTopic){
       map.useView(state.view);
       showKey();sync();
     };
+    get("names-tab").onclick=()=>{
+      stop();
+      if(!get("rank-search").hidden)get("find").click();
+      showPeople(true);
+      if(get("inventors").getBoundingClientRect().top>innerHeight-400)
+        get("timeline").scrollIntoView({block:"start",behavior:map.motion.matches?"instant":"smooth"});
+    };
+    compact.addEventListener("change",()=>showPeople(false));
     bindGroup("ranking",key=>{
       state.list=key;more=65;
+      showPeople(false);
       if(key==="cities")state.dots=true;
       get("rank-search").value="";
       present();ranking();refreshMap();showPlaces();sync();

@@ -56,13 +56,15 @@ export function unpack(bytes,year){
 }
 
 export class Leaders{
-  constructor(meta,countryName,toYear,stop){
+  constructor(meta,countryName,toYear,stop,highlight){
     this.countryName=countryName;
+    this.highlight=highlight;
     this.countries=meta.countries;
     this.topics=meta.topics.map(t=>t[0]);
     this.origins=["alle","europa","asien","afrika","amerika","ozeanien","mehrere","uebergreifend","offen","fehlend",
       ...Object.keys(meta.names.meta).sort()];
     this.years=new Map();
+    this.requests=new Map();
     get("leaders-year").replaceChildren(...meta.annual.map(([year])=>new Option(year,year)));
     get("leaders-year").onchange=e=>toYear(e.target.selectedIndex);
     get("leaders-prev").onclick=()=>toYear(this.selection.period-1);
@@ -70,23 +72,56 @@ export class Leaders{
     get("to-top10").onclick=stop;
     this.stop=stop;
     get("csv-leaders").onclick=()=>this.download();
-    this.near=false;
-    this.observer=new IntersectionObserver(([entry])=>{
-      this.near=entry.isIntersecting;
-      if(this.near&&this.pending)this.schedule();
+    // Both views share one request and the same ranked rows.
+    this.near=new Set();
+    this.observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(entry.isIntersecting)this.near.add(entry.target);
+        else this.near.delete(entry.target);
+      }
+      if(this.near.size&&this.pending)this.schedule();
     },{rootMargin:"400px 0px"});
     this.observer.observe(get("top10"));
+    this.observer.observe(get("inventors"));
+  }
+  busy(active){
+    for(const id of ["leaders-body","quick-body"])get(id).setAttribute("aria-busy",String(active));
+  }
+  // During playback only the visible side column needs each successive year.
+  follow(){
+    return this.near.has(get("inventors"))&&!navigator.connection?.saveData;
+  }
+  request(y){
+    if(this.years.has(y))return Promise.resolve(this.years.get(y));
+    if(this.requests.has(y))return this.requests.get(y).promise;
+    const controller=new AbortController();
+    const promise=read("top/"+y,controller.signal).then(data=>{
+      if(controller.signal.aborted)return;
+      const lookup=unpack(data,y);
+      this.years.set(y,lookup);
+      if(this.years.size>2)this.years.delete(this.years.keys().next().value);
+      return lookup;
+    }).finally(()=>{
+      if(this.requests.get(y)?.controller===controller)this.requests.delete(y);
+    });
+    this.requests.set(y,{controller,promise});
+    return promise;
+  }
+  preload(y){
+    if(this.follow())return this.request(y).catch(()=>{});
   }
   message(text,action,label){
-    const status=get("leaders-status");
-    status.replaceChildren(text);
-    if(action){
-      const b=make("button",label);
-      b.type="button";b.onclick=action;status.append(" ",b);
+    for(const prefix of ["leaders","quick"]){
+      const status=get(prefix+"-status"),list=get(prefix+"-list");
+      status.replaceChildren(text);
+      if(action){
+        const b=make("button",label);
+        b.type="button";b.onclick=action;status.append(" ",b);
+      }
+      status.hidden=false;
+      list.hidden=true;
+      list.replaceChildren();
     }
-    status.hidden=false;
-    get("leaders-list").hidden=true;
-    get("leaders-list").replaceChildren();
     get("leaders-summary").textContent="";
     get("csv-leaders").disabled=true;
   }
@@ -99,57 +134,62 @@ export class Leaders{
     get("leaders-next").disabled=period===get("leaders-year").length-1;
     const filter=origin.id==="alle"?origin.label:"Namensfilter „"+origin.label+"“";
     get("leaders-context").textContent=[country.label,topic.label,filter].join(" · ");
+    const place=get("quick-place");
+    place.textContent=y+" · "+country.label;
+    place.title=place.textContent+" · "+topic.label+" · "+filter;
     get("leaders-origin").hidden=origin.id==="alle";
+    for(const id of ["leaders-summary","leaders-status"])get(id).setAttribute("aria-live",playing?"off":"polite");
     clearTimeout(this.timer);
     this.pending=false;
     this.result=null;
-    get("leaders-body").setAttribute("aria-busy","false");
-    if(this.loading&&(this.loading.y!==y||playing||!count)){
-      this.loading.controller.abort();this.loading=null;
+    this.busy(false);
+    for(const [key,req] of this.requests){
+      if(key!==y||!count){
+        req.controller.abort();
+        this.requests.delete(key);
+      }
     }
     if(!count){
       this.message("Für diese Auswahl gibt es "+y+" keine verorteten Nennungen.");
-    }else if(playing){
-      this.message("Die Zeitreihe läuft.",this.stop,"Anhalten und Top 10 ansehen");
     }else if(this.years.has(y)){
       this.render();
+    }else if(playing&&!this.follow()){
+      this.message("Die Zeitreihe läuft.",this.stop,"Anhalten und Top 10 ansehen");
     }else{
       this.pending=true;
       this.message("Die Erfinderrangliste für "+y+" wird geladen …");
-      get("leaders-body").setAttribute("aria-busy","true");
-      if(this.near)this.schedule();
+      this.busy(true);
+      if(this.near.size)this.schedule();
     }
   }
   schedule(){
     clearTimeout(this.timer);
-    this.timer=setTimeout(()=>this.fetchYear(),175);
+    this.timer=setTimeout(()=>this.fetchYear(),this.selection.playing?0:175);
   }
   async fetchYear(){
-    if(!this.pending||this.loading)return;
-    const {y}=this.selection,request={y,controller:new AbortController()};
-    this.loading=request;
+    if(!this.pending)return;
+    this.pending=false;
+    const current=this.selection;
     try{
-      const data=await read("top/"+y,request.controller.signal);
-      if(this.loading!==request)return;
-      this.years.set(y,unpack(data,y));
-      if(this.years.size>2)this.years.delete(this.years.keys().next().value);
-      this.render();
+      await this.request(current.y);
+      if(this.selection===current)this.render();
     }catch(error){
-      if(this.loading!==request)return;
+      if(this.selection!==current)return;
       this.message("Die Rangliste ist gerade nicht verfügbar.",()=>this.update(this.selection),"Erneut versuchen");
       console.warn(error);
     }finally{
-      if(this.loading===request){
-        this.loading=null;this.pending=false;
-        get("leaders-body").setAttribute("aria-busy","false");
-      }
+      if(this.selection===current)this.busy(false);
     }
   }
   render(){
     const {y,country,topic,origin,count,weighted}=this.selection;
     const code=country.id==="welt"?255:this.countries.indexOf(country.id);
     const key=this.topics.indexOf(topic.id)*65536+this.origins.indexOf(origin.id)*256+code;
-    const result=this.years.get(y)(key);
+    // Keep the displayed year in cache when stepping back and resuming playback.
+    const lookup=this.years.get(y);
+    this.years.delete(y);
+    this.years.set(y,lookup);
+    const result=lookup(key);
     if(!result){
       this.message(num(count)+(count===1?" verortete Nennung.":" verortete Nennungen.")+" Kein Personenname hat die Namensprüfung bestanden.");
       return;
@@ -157,6 +197,10 @@ export class Leaders{
     this.result=result;
     const {rows,eligible,tied,profiles}=result;
     const sum=rows.reduce((a,b)=>a+b.n,0);
+    const quick=get("quick-list");
+    quick.replaceChildren(...rows.map(row=>this.quickRow(row,country.id==="welt")));
+    quick.hidden=false;
+    get("quick-status").hidden=true;
     const list=get("leaders-list");
     list.replaceChildren(...rows.map(row=>this.row(row)));
     list.classList.toggle("single",rows.length<=5);
@@ -175,6 +219,23 @@ export class Leaders{
     if(count>eligible)details.push(count-eligible===1?"Eine weitere Nennung entfällt bei der Namensprüfung.":num(count-eligible)+" weitere Nennungen entfallen bei der Namensprüfung.");
     if(weighted)details.push("Die Karte zeigt Patentanteile. Hier zählen ganze Nennungen.");
     get("leaders-summary").textContent=details.join(" ");
+  }
+  quickRow({name,doc,cc,n,rank,url},world){
+    const item=make("li"),link=make("a");
+    item.value=rank;
+    link.href=url;link.target="_blank";link.rel="noopener noreferrer";
+    const label=name+" · "+this.countryName(cc)+" (Patentadresse) · "+num(n)+(n===1?" Nennung":" Nennungen");
+    link.title=label+" · Patent "+doc+" öffnen";
+    link.setAttribute("aria-label","Platz "+rank+" · "+link.title+" (neuer Tab)");
+    const title=make("strong",name);
+    title.dir="auto";
+    link.append(make("span",rank+"."),title);
+    if(world)link.append(make("small",cc),make("em",this.countryName(cc)));
+    link.append(make("b",num(n)));
+    link.onmouseenter=link.onfocus=()=>this.highlight(cc);
+    link.onmouseleave=link.onblur=()=>this.highlight(null);
+    item.append(link);
+    return item;
   }
   row({name,doc,cc,method,n,rank,url}){
     const item=make("li");
