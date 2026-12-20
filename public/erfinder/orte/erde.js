@@ -1,13 +1,38 @@
-// Equal Earth projection. Both the coastline and the city markers use this path.
+// Equal Earth remains available for area comparisons.
 const rad=Math.PI/180,M=Math.sqrt(3)/2,A=1.340264,B=-.081106,C=.000893,D=.003796;
 const S=1000*M*A/(2*Math.PI);
-export function xy(lon,lat){
+function equalEarth(lon,lat){
   const t=Math.asin(M*Math.sin(rad*lat)),a=t*t,b=a*a*a;
   return [S*rad*lon*Math.cos(t)/(M*(A+3*B*a+b*(7*C+9*D*a))),-S*t*(A+B*a+b*(C+D*a))];
 }
+// A continuous lens, centred on 12° E, 49° N. It widens the North Atlantic
+// neighbourhood gradually so there is no seam between Europe and its neighbours.
+// The same transform is used for edges, the graticule, labels, picking and dots.
+export function europe(lon,lat){
+  const u=(lon-12)*2.77,v=(lat-49)*2.88;
+  const lens=.68*Math.exp(-((u/138)**2+(v/104)**2));
+  return [lon*2.77*(1-.32*(lat/90)**2)+u*lens,32-2.35*lat-37*Math.tanh((lat-39)/24)-v*lens];
+}
+const projections={
+  europa:{xy:europe,mid:-7,height:435},
+  welt:{xy:equalEarth,mid:-22,height:447}
+};
 const bound=(a,l,h)=>Math.max(l,Math.min(h,a));
+// Invert just the camera centre when switching projection during a manual zoom.
+function geographic(xy,x,y){
+  let lon=0,lat=0;
+  for(let i=0;i<10;i++){
+    const [x0,y0]=xy(lon,lat),[x1,y1]=xy(lon+.001,lat),[x2,y2]=xy(lon,lat+.001);
+    if(Math.hypot(x0-x,y0-y)<1e-5)break;
+    const a=x1-x0,b=x2-x0,c=y1-y0,d=y2-y0,det=a*d-b*c;
+    if(Math.abs(det)<1e-10)break;
+    lon=bound(lon+.001*((x-x0)*d-(y-y0)*b)/det,-180,180);
+    lat=bound(lat+.001*((y-y0)*a-(x-x0)*c)/det,-66,85);
+  }
+  return [lon,lat];
+}
 const safe=s=>s==="New York City"?"New York":s;
-function shape(polys){
+function shape(polys,xy){
   const path=new Path2D(),box=[Infinity,Infinity,-Infinity,-Infinity];
   let main;
   for(const polygon of polys){
@@ -24,7 +49,7 @@ function shape(polys){
   }
   return {path,box,main};
 }
-function grid(){
+function grid(xy){
   const path=new Path2D();
   for(let lon=-180;lon<=180;lon+=15){
     for(let lat=-66;lat<=90;lat+=2){
@@ -33,7 +58,8 @@ function grid(){
     }
   }
   for(let lat=-60;lat<=90;lat+=15){
-    path.moveTo(...xy(-180,lat));path.lineTo(...xy(180,lat));
+    path.moveTo(...xy(-180,lat));
+    for(let lon=-178;lon<=180;lon+=2)path.lineTo(...xy(lon,lat));
   }
   return path;
 }
@@ -44,16 +70,29 @@ const boundaries={
   DK:[8,54,13,58],ES:[-10,35,5,44],PT:[-10,37,-6,42],CL:[-77,-56,-66,-17],
   IN:[67,6,98,36],IT:[6,36,19,47.5],MY:[99,.7,120,7.5],PH:[116,4,127,21],
 };
-const stops=[[22,54,65],[29,69,79],[37,97,106],[46,131,135],[59,176,166],[112,223,191]];
-function shade(val){
+// Fixed anchors across all years, countries and filters. The key uses these
+// exact same sRGB stops, with one power of ten per interval.
+const scales={
+  count:[[40,66,79],[39,81,94],[37,101,111],[33,124,130],[34,153,151],[67,198,181],[169,247,205]],
+  share:[[40,66,79],[37,93,105],[33,130,134],[54,179,164],[144,240,201]]
+};
+export function ramp(mode){
+  return "linear-gradient(to right,"+scales[mode].map(rgb=>"rgb("+rgb.join(",")+")").join(",")+")";
+}
+export function shade(val,total,mode){
   if(!(val>0))return "#23333d";
-  const z=bound(1+4*Math.log(val*1e4)/Math.log(5000),0,4.999);
-  const x=Math.floor(z),q=z-x;
+  const stops=scales[mode];
+  const z=bound(Math.log10(mode==="share"?1e4*val/total:val),0,stops.length-1);
+  const x=Math.min(Math.floor(z),stops.length-2),q=z-x;
   return "rgb("+stops[x].map((c,i)=>Math.round(c+(stops[x+1][i]-c)*q)).join(",")+")";
 }
-function viewportBox([l,d,r,u]){
+function viewportBox([l,d,r,u],xy){
   const pts=[];
-  for(const a of [l,r])for(const b of [d,u,bound(0,d,u)])pts.push(xy(a,b));
+  // The lens also bends parallels. Sample each edge when fitting a country.
+  for(let i=0;i<=24;i++){
+    const a=l+(r-l)*i/24,b=d+(u-d)*i/24;
+    pts.push(xy(a,d),xy(a,u),xy(l,b),xy(r,b));
+  }
   const x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);
   return [Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)];
 }
@@ -74,30 +113,57 @@ function markerImage(){
   return sprite;
 }
 export class Earth{
-  constructor(canvas,geometry,events){
+  constructor(canvas,geometry,events,view){
     this.canvas=canvas;this.c=canvas.getContext("2d");
     this.cache=document.createElement("canvas");
     this.g=this.cache.getContext("2d");this.sprite=markerImage();
     this.events=events;
-    this.land=new Map(Object.entries(geometry).map(([cc,rings])=>[cc,shape(rings)]));
-    this.grid=grid();
-    this.state={countries:new Map(),den:0,focus:"welt",dots:[],active:null};
-    this.target=this.eye={x:0,y:-16,z:1};
+    this.geometry=geometry;
+    this.views=new Map();
+    this.state={countries:new Map(),den:0,focus:"welt",dots:[],active:null,color:"count"};
+    this.useView(view);
     this.marks=[];this.hot=null;
     this.motion=window.matchMedia("(prefers-reduced-motion: reduce)");
     this.input();
     this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(canvas);
     this.resize();
   }
+  useView(view){
+    const manual=this.eye?.z>1.001&&!this.autoFit;
+    const centre=manual&&geographic(this.plane.xy,this.eye.x,this.eye.y);
+    cancelAnimationFrame(this.animation);
+    if(!this.views.has(view)){
+      const {xy,mid,height}=projections[view];
+      this.views.set(view,{
+        xy,mid,height,grid:grid(xy),coords:new WeakMap(),
+        land:new Map(Object.entries(this.geometry).map(([cc,rings])=>[cc,shape(rings,xy)]))
+      });
+    }
+    this.plane=this.views.get(view);
+    this.land=this.plane.land;
+    const [x,y]=manual?this.plane.xy(...centre):[0,this.plane.mid];
+    this.target=this.eye={x,y,z:manual?this.eye.z:1};
+    this.autoFit=!manual;
+    if(this.w)this.resize();
+  }
+  point(row){
+    const {coords,xy}=this.plane;
+    let p=coords.get(row);
+    if(!p){p=xy(row.lon,row.lat);coords.set(row,p)}
+    return p;
+  }
   resize(){
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
     if(!w||!h)return;
-    const d=Math.min(window.devicePixelRatio||1,2.5);
+    // Both the map and its hover buffer are rendered at this resolution.
+    // Keep a full-screen map within canvas limits on very large HiDPI screens.
+    const d=Math.min(window.devicePixelRatio||1,2.5,8192/Math.max(w,h),Math.sqrt(12e6/(w*h)));
     this.w=w;this.h=h;this.d=d;
     sizeCanvas(this.canvas,w,h,d);sizeCanvas(this.cache,w,h,d);
     this.pad=w<535&&h<390?16:0;
-    this.fit=Math.min((w-10)/1000,(h-18-2*this.pad)/442);
-    this.hide();this.draw();
+    this.fit=Math.min((w-10)/1000,(h-16-2*this.pad)/this.plane.height);
+    if(this.autoFit)this.goto(this.state.focus,true);
+    else{this.hide();this.draw()}
   }
   set(p){
     this.state=p;this.hot=null;
@@ -111,19 +177,20 @@ export class Earth{
     return [(x-this.w/2)/this.scale+this.eye.x,(y-this.h/2-this.pad)/this.scale+this.eye.y];
   }
   goto(cc,immediate=false){
-    if(cc==="welt"||!this.land.has(cc)){this.move({x:0,y:-16,z:1},immediate);return}
-    const s=this.land.get(cc),bounds=boundaries[cc]?viewportBox(boundaries[cc]):s.box;
+    if(cc==="welt"||!this.land.has(cc)){this.move({x:0,y:this.plane.mid,z:1},immediate,true);return}
+    const s=this.land.get(cc),bounds=boundaries[cc]?viewportBox(boundaries[cc],this.plane.xy):s.box;
     const [l,t,r,b]=(bounds[2]-bounds[0]>560&&!boundaries[cc])?s.main:bounds;
     const z=bound(Math.min(.81*this.w/(r-l),.73*this.h/(b-t))/this.fit,1.36,74);
-    this.move({x:(l+r)/2,y:(t+b)/2,z},immediate);
+    this.move({x:(l+r)/2,y:(t+b)/2,z},immediate,true);
   }
   limit(p){
     const z=bound(p.z,1,86);
-    if(z<=1.0001)return {x:0,y:-16,z:1};
-    return {x:bound(p.x,-505,505),y:bound(p.y,-246,210),z};
+    if(z<=1.0001)return {x:0,y:this.plane.mid,z:1};
+    return {x:bound(p.x,-505,505),y:bound(p.y,-255,245),z};
   }
-  move(p,instant=false){
+  move(p,instant=false,autoFit=false){
     cancelAnimationFrame(this.animation);
+    this.autoFit=autoFit;
     p=this.limit(p);this.target=p;
     this.hot=null;this.events.inspect(null);
     if(instant||this.motion.matches){this.eye=p;this.draw();return}
@@ -137,27 +204,36 @@ export class Earth{
     };
     this.animation=requestAnimationFrame(update);
   }
-  zoom(f,center=[this.w/2,this.h/2+this.pad],instant=false){
-    const z=this.target.z*f,[x,y]=this.inverse(...center),q=this.eye.z/z;
+  zoom(f,center,instant=false){
+    const z=bound(this.target.z*f,1,86);
+    if(!center){
+      // The first + in the European view centres on the enlarged region.
+      // Wheel and pinch gestures always use the point chosen by the visitor.
+      const start=this.target.z===1&&this.plane.xy===europe&&this.state.focus==="welt";
+      const [x,y]=start?europe(12,49):[this.target.x,this.target.y];
+      this.move({x,y,z},instant);
+      return;
+    }
+    const [x,y]=this.inverse(...center),q=this.eye.z/z;
     this.move({x:x+(this.eye.x-x)*q,y:y+(this.eye.y-y)*q,z},instant);
   }
-  panCity(row){
-    const [x,y]=xy(row.lon,row.lat);
-    this.move({x,y,z:Math.max(this.eye.z,16)});
+  panCity(row,instant=false){
+    const [x,y]=this.point(row);
+    this.move({x,y,z:Math.max(this.eye.z,16)},instant);
   }
   backdrop(){
     const {w,h,d,eye,g,fit,state}=this;
     const k=eye.z*fit;this.scale=k;
     g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
     g.save();g.translate(w/2,h/2+this.pad);g.scale(k,k);g.translate(-eye.x,-eye.y);
-    g.lineWidth=.6/k;g.strokeStyle="#3c596763";g.stroke(this.grid);
+    g.lineWidth=.6/k;g.strokeStyle="#3c596763";g.stroke(this.plane.grid);
     const [x0,y0]=this.inverse(0,0),[x1,y1]=this.inverse(w,h);
     const focused=this.land.has(state.focus),visible=[];
     for(const [cc,s] of this.land){
       const [l,t,r,b]=s.box;
       if(r<x0||l>x1||b<y0||t>y1)continue;
       visible.push([cc,s]);const v=state.countries.get(cc)||0;
-      g.fillStyle=shade(state.den?v/state.den:0);
+      g.fillStyle=shade(v,state.den,state.color);
       if(focused&&cc!==state.focus)g.globalAlpha=.46;
       g.fill(s.path,"evenodd");g.globalAlpha=1;
     }
@@ -178,39 +254,48 @@ export class Earth{
     const touch=this.w<550;
     for(const a of rows){
       if(state.focus!=="welt"&&a.cc!==state.focus)continue;
-      a.xy??=xy(a.lon,a.lat);
-      const [x,y]=this.project(...a.xy);
+      const [x,y]=this.project(...this.point(a));
       if(x<0||x>w||y<0||y>h)continue;
       const key=Math.floor(x/gridSize)+65536*Math.floor(y/gridSize);
       if(used.has(key)&&a.id!==state.active)continue;
       used.add(key);
-      const r=Math.max(rows.length<25?2.45:.65,(.63+Math.log10(1+a.v)*.98)*(touch?.73:1)*bound(.84+eye.z*.075,.94,2.1));
-      marks.push({x,y,r,a});
+      const strength=bound(Math.log10(Math.max(1,a.v)),0,5);
+      const r=(1.42+strength*.94)*(touch?.8:1)*bound(.88+eye.z*.09,.97,2);
+      marks.push({x,y,r,a,strength});
     }
     this.marks=marks;
     g.setTransform(d,0,0,d,0,0);
     for(let i=marks.length-1;i>=0;i--){
-      const {x,y,r}=marks[i];
-      if(r<1.6){
-        g.fillStyle=r>1?"#ffd799cf":"#ffe0ab9e";g.fillRect(x-.59,y-.59,1.18,1.18);
+      const {x,y,r,strength}=marks[i];
+      if(strength<1){
+        g.fillStyle="#ffcc89";g.globalAlpha=.7+.12*strength;
+        g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
       }else{
+        g.globalAlpha=Math.min(1,.41+.16*strength);
         const size=r*2.85;
         g.drawImage(this.sprite,x-size,y-size,size*2,size*2);
       }
     }
+    g.globalAlpha=1;
     if(!lite)this.placeLabels(g,marks);
     this.over();
   }
 
   placeLabels(g,marks){
-    const small=this.w<550,n=small?3:this.w<750?5:7;
-    const rects=[[0,0,small?170:160,small?41:96],[this.w-(small?140:60),0,this.w,small?46:178],[0,this.h-44,140,this.h]];
+    const small=this.w<550,n=small?3:this.w<750?5:this.w<1170?7:this.w<1750?10:14;
+    const rects=[[0,0,small?170:160,small?41:96],[this.w-(small?140:60),0,this.w,small?46:178],[0,this.h-52,188,this.h]];
     const selected=[];
     const intersects=([l,t,r,b])=>rects.some(([xl,yt,xr,yb])=>xl<=r&&xr>=l&&yt<=b&&yb>=t);
-    g.font=`550 ${small?10:12}px system-ui, sans-serif`;
+    g.font=`550 ${small?10:bound(Math.round(this.w/100),12,16)}px system-ui, sans-serif`;
     g.textBaseline="middle";
     const active=marks.find(z=>z.a.id===this.state.active);
     const candidates=marks.slice(0,70);
+    // Reserve one label for the strongest visible European cluster on this view.
+    // Dot size and the underlying order remain purely volume-based.
+    if(this.plane.xy===europe&&this.eye.z<1.6&&this.state.focus==="welt"){
+      const local=candidates.findIndex(m=>m.a.lon>=-11&&m.a.lon<33&&m.a.lat>36&&m.a.lat<=71);
+      if(local>0)candidates.unshift(...candidates.splice(local,1));
+    }
     if(active)candidates.unshift(active);
     for(const {a,r,x,y}of candidates){
       if(selected.length>=n)break;
@@ -244,7 +329,7 @@ export class Earth{
       c.fillStyle="#97f5dc24";c.fill(this.land.get(cc).path,"evenodd");c.strokeStyle="#c7fff5";c.lineWidth=1.35/k;c.stroke(this.land.get(cc).path);c.restore();
     }
     if(row){
-      const [x,y]=this.project(...xy(row.lon,row.lat));
+      const [x,y]=this.project(...this.point(row));
       c.beginPath();c.arc(x,y,10,0,Math.PI*2);c.strokeStyle="#fff1ce";c.lineWidth=1.7;c.stroke();
     }
   }
@@ -284,13 +369,14 @@ export class Earth{
     const pos=e=>{const box=c.getBoundingClientRect();return [e.clientX-box.left,e.clientY-box.top]};
     let anchor=null,hoverTimer=0,touch=new Map(),gesture=null;
     const touchDist=()=>{const [a,b]=[...touch.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+    const midpoint=()=>{const [a,b]=[...touch.values()];return [(a[0]+b[0])/2,(a[1]+b[1])/2]};
     c.addEventListener("pointerdown",e=>{
       if(e.button!==0)return;
-      cancelAnimationFrame(this.animation);cancelAnimationFrame(hoverTimer);
+      cancelAnimationFrame(this.animation);cancelAnimationFrame(hoverTimer);this.target=this.eye;
       const [x,y]=pos(e);
       touch.set(e.pointerId,[x,y]);
       if(touch.size===2){
-        gesture={distance:touchDist(),eye:this.eye};
+        gesture={distance:touchDist(),eye:this.eye,point:this.inverse(...midpoint())};
         anchor=null;
       }else anchor={x,y,eye:this.eye,move:false};
       c.setPointerCapture(e.pointerId);
@@ -299,8 +385,9 @@ export class Earth{
       const [x,y]=pos(e);
       if(touch.has(e.pointerId))touch.set(e.pointerId,[x,y]);
       if(gesture&&touch.size===2){
-        const z=gesture.eye.z*touchDist()/Math.max(1,gesture.distance);
-        this.move({...gesture.eye,z},true);return;
+        const z=bound(gesture.eye.z*touchDist()/Math.max(1,gesture.distance),1,86);
+        const [mx,my]=midpoint(),[px,py]=gesture.point;
+        this.move({x:px-(mx-this.w/2)/(z*this.fit),y:py-(my-this.h/2-this.pad)/(z*this.fit),z},true);return;
       }
       if(anchor){
         if(!anchor.move&&Math.hypot(x-anchor.x,y-anchor.y)<5)return;

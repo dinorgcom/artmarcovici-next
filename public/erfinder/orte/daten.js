@@ -1,9 +1,9 @@
-// The published layers contain aggregates only. Country series are independent of
-// the optional city layers, so scrubbing never has to scan all 205 city files.
+// The country series are independent of optional city and ranking layers.
+// Scrubbing never has to scan all of their yearly files.
 const base=new URL("./",import.meta.url);
 const inflight=new Map(), ready=new Map();
-async function read(path){
-  const res=await fetch(new URL(path+".bin?v=1",base));
+export async function read(path,signal){
+  const res=await fetch(new URL(path+".bin?v=1",base),{signal});
   if(!res.ok)throw new Error(`${path} · HTTP ${res.status}`);
   let b=await res.arrayBuffer();
   if(new Uint8Array(b)[0]===31){

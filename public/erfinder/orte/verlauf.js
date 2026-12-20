@@ -1,4 +1,4 @@
-import {num,short,pct} from "./daten.js?v=2";
+import {num,short,pct} from "./daten.js?v=3";
 const colors=["#ffc371","#58decf","#a5afff","#fc957b","#8bc9fb","#d7dd94"];
 const get=id=>document.getElementById(id);
 function context(el){
@@ -21,6 +21,7 @@ export class Curves{
   constructor(meta,go,focus){
     this.m=meta;this.go=go;this.focus=focus;
     this.years=meta.annual.map(y=>y[0]);
+    this.sparkMax=Math.log1p(Math.max(...meta.annual.map(y=>y[3])));
     this.plot=get("plot");this.scrub=get("spark");this.hover=-1;this.highlight=-1;
     this.ro=new ResizeObserver(()=>{this.updateTicks();this.draw()});
     this.ro.observe(this.scrub);this.ro.observe(this.plot);
@@ -77,8 +78,8 @@ export class Curves{
     this.i=i;if(!this.data||i===undefined)return;
     const target=context(this.scrub);
     if(!target)return;
-    const {w,h,c}=target,z=this.sparkValues,top=Math.log1p(Math.max(...z))||1,dx=w/(z.length-1);
-    // Relative log scale keeps early decades visible despite the increase in documents.
+    const {w,h,c}=target,z=this.sparkValues,top=this.sparkMax,dx=w/(z.length-1);
+    // Keep small cohorts small even if they are the maximum of a narrow filter.
     z.forEach((v,j)=>{
       const height=v?Math.max(1.3,Math.log1p(v)/top*(h-5)):0;
       c.fillStyle=j===i?"#ffeac4":j<i?"#bc905c":"#3f5b69";

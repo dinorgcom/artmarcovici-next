@@ -10,10 +10,10 @@
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
   <link rel="stylesheet" href="/erfinder/namensatlas/wege.css?v=1">
-  <link rel="stylesheet" href="/erfinder/orte/karte.css?v=1">
+  <link rel="stylesheet" href="/erfinder/orte/karte.css?v=2">
   <link rel="preload" href="/erfinder/orte/index.bin?v=1" as="fetch" crossorigin>
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
-  <script type="module" src="/erfinder/orte/karte.js?v=2"></script>
+  <script type="module" src="/erfinder/orte/karte.js?v=3"></script>
 </head>
 <body class="atlas maps">
   <a href="#filter" class="skip-main">Zur Kartenauswahl</a>
@@ -83,7 +83,22 @@
             <div id="town-load" hidden></div>
           </div>
           <div class="map-key">
-            <div id="color-key"><span>Anteil je Land</span><div class="ramp"><span>0,01 %</span><span>1 %</span><span>50 %</span></div><span class="without">Ohne Daten</span></div>
+            <div id="color-key">
+              <div id="color-mode" class="toggle" role="group" aria-label="Länderfarben">
+                <button type="button" data-value="count" aria-pressed="true" title="Absolute Zahl je Land auf einer festen Skala">Anzahl</button>
+                <button type="button" data-value="share" aria-pressed="false" title="Anteil an allen verorteten Werten der Auswahl">Anteil</button>
+              </div>
+              <div id="ramp" class="ramp" role="img"></div>
+              <span class="without">Ohne Daten</span>
+            </div>
+            <label class="viewpick" title="Kartendarstellung wechseln">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2ZM8 3v15m8-12v15"/></svg>
+              <select id="projection" aria-label="Kartendarstellung">
+                <option value="europa">Europa betont</option>
+                <option value="welt">Flächentreu</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
             <button type="button" class="dots-toggle" id="dots" aria-pressed="true" title="Stadtpunkte ein- oder ausblenden"><span class="circles" aria-hidden="true"><i></i><i></i><i></i></span><span id="dot-label">Stadtpunkte</span><i class="track"></i></button>
           </div>
         </div>
@@ -97,6 +112,7 @@
               <button type="button" data-value="countries" aria-pressed="true">Länder</button>
               <button type="button" data-value="cities" aria-pressed="false">Städte</button>
             </div>
+            <a href="#top10" class="top-link" id="to-top10" aria-label="Zu den zehn meistgenannten Erfindern" title="Meistgenannte Erfinder dieser Auswahl">Top 10<span class="rank-subject"> Erfinder</span> <span aria-hidden="true">↓</span></a>
             <button id="find" aria-label="In der Rangliste suchen" type="button" title="In der Rangliste suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
           </div>
           <input type="search" id="rank-search" hidden autocomplete="off" placeholder="Ort suchen …" aria-label="Rangliste durchsuchen">
@@ -123,6 +139,39 @@
           <div id="warning" hidden></div>
         </div>
       </div>
+      <section id="top10" class="leaders" aria-labelledby="top-title" tabindex="-1">
+        <div class="headline">
+          <h2 id="top-title">Top 10 <em>der Erfinder</em></h2>
+          <div class="years" role="group" aria-label="Jahr der Erfinderrangliste">
+            <button type="button" id="leaders-prev" aria-label="Voriger Jahrgang der Top 10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <label class="yearpick">
+              <output id="leaders-stamp" aria-hidden="true"></output>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <select id="leaders-year" aria-label="Jahr der Top 10"></select>
+            </label>
+            <button type="button" id="leaders-next" aria-label="Nächster Jahrgang der Top 10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="leaders-line">
+          <p id="leaders-context"></p>
+          <span>Nach Nennungen</span>
+        </div>
+        <div id="leaders-body" aria-busy="false">
+          <p id="leaders-status" role="status"></p>
+          <ol id="leaders-list" hidden aria-label="Meistgenannte Erfinder im gewählten Jahr"></ol>
+        </div>
+        <div class="leaders-foot">
+          <div>
+            <p id="leaders-summary" aria-live="polite" aria-atomic="true"></p>
+            <p id="leaders-note">Mehrere Dokumente können dieselbe Erfindung betreffen. Personen können mehrfach erfasst oder verwechselt werden. <span id="leaders-origin" hidden>Der Namensfilter gilt allein für die Schreibweise des Nachnamens. </span><a href="#zuordnung">Wie wir die Erfinder zuordnen</a></p>
+          </div>
+          <div class="leaders-actions">
+            <button type="button" id="csv-leaders" disabled>Top 10 als CSV ↓</button>
+            <button type="button" id="share-leaders" aria-label="Link zur Erfinderrangliste kopieren">Link kopieren</button>
+            <a href="#filter">Zur Karte ↑</a>
+          </div>
+        </div>
+      </section>
       <div class="research">
         <section id="change" aria-labelledby="change-title">
           <div class="headline"><h2 id="change-title">Länder im Zeitverlauf</h2>
@@ -178,7 +227,26 @@
         <p><b>Nennungen.</b> Jede bereinigte Personennennung je Patentdokument und Jahr zählt einmal. Wer auf mehreren Patenten steht, zählt entsprechend öfter.</p>
         <p><b>Patentanteile.</b> Jedes Dokument mit mindestens einer verbliebenen Nennung zählt pro Jahr einmal. Bei vier Nennungen erhält jede ein Viertel. Dieser Anteil bleibt nach dem Filtern gleich. Dokumente derselben Erfindung in mehreren Ämtern können mehrfach vorkommen. Der Bestand umfasst 22.638.698 solche Dokumente und Jahrgänge.</p>
         <p><b>Jahre.</b> Wir übernehmen das Jahr aus dem <a href="/erfinder/namensatlas#daten">bereinigten Namensatlas</a>. Je nach Quelle ist das der Zeitpunkt der Priorität, Anmeldung, Veröffentlichung oder Erteilung. Der genaue Tag der Erfindung ist meist unbekannt. Die 228 Jahrgänge haben gleich viel Platz auf dem Schieber. Die Balken zeigen die Zahl der verorteten Nennungen oder Patentanteile in der jeweiligen Auswahl auf einer logarithmischen Skala. Vor 1837 gibt es große Zeitlücken.</p>
-        <p><b>Karte.</b> Die Farbintensität zeigt den Anteil an allen Ländern und Gebieten mit bekannter Adresse in der Auswahl. Die Skala bleibt über die Jahre gleich. Der Kreisradius wächst logarithmisch mit der Zahl der Nennungen oder Patentanteile am Ort. Länderwerte enthalten auch die Nennungen ohne Stadt. Stadtanteile beziehen sich nur auf die Werte mit Stadtpunkt im gewählten Ausschnitt. Bei eng benachbarten Punkten bleibt in der Übersicht der größere sichtbar. Zoomen zeigt weitere Orte. Die Ortsliste enthält auch die verdeckten Werte.</p>
+        <p><b>Kartendarstellung.</b> „Europa betont“ vergrößert Mitteleuropa und seine Nachbarregionen in der Weltkarte. Zum Vergleich der Flächengrößen gibt es die flächentreue Projektion „Equal Earth“. Beide Ansichten verwenden dieselben Werte und Ortskoordinaten.</p>
+        <p><b>Länderfarben.</b> „Anzahl“ zeigt die Nennungen oder Patentanteile je Land. Die logarithmische Skala bleibt für alle Jahre und Filter gleich. Zwischen zwei Beschriftungen liegt jeweils der Faktor 100. Werte bis eins erhalten die dunkelste Datenfarbe. „Anteil“ zeigt den Prozentsatz an allen verorteten Werten der Auswahl, auch bei wenigen Nennungen. Die Skala beginnt bei 0,01 Prozent. Kleinere positive Anteile erhalten dieselbe Farbe. Grau bedeutet, dass es in dieser Auswahl keine Nennung gibt.</p>
+        <p><b>Stadtpunkte.</b> Größe und Helligkeit richten sich in beiden Ansichten nach der absoluten Menge am Ort. Länderwerte enthalten auch die Nennungen ohne Stadt. Stadtanteile beziehen sich nur auf die Werte mit Stadtpunkt im gewählten Ausschnitt. Bei eng benachbarten Punkten bleibt in der Übersicht der größere sichtbar. Zoomen zeigt weitere Orte. Die Ortsliste enthält auch die verdeckten Werte.</p>
+      </details>
+      <details id="zuordnung"><summary>Wie entstehen die Top 10 der Erfinder?</summary>
+        <p>Wir zählen die Nennungen einer Person im gewählten Jahr, Land, Fachgebiet und Namensfilter. Die Rangliste verwendet immer ganze Nennungen, auch wenn auf der Karte „Patentanteile“ ausgewählt ist. Der Link neben jedem Namen führt zu einem Beispiel aus der Auswahl. Bei historischen Dokumenten zeigt der Onlinekatalog teils nur die Registernummer. Die Namen stammen dann aus den unter <a href="#sources">Quellen</a> aufgeführten Abschriften.</p>
+        <p>In der <a href="?jahr=2019#top10">weltweiten Rangliste 2019</a> entfallen auf Tao Luo 913 Nennungen. Davon stammen 551 aus Dokumenten des Europäischen Patentamts, 359 aus US-Patenten und drei aus kanadischen Dokumenten. Dieselbe Erfindung kann bei mehreren Patentämtern erscheinen. Die Länderwahl auf der Karte richtet sich nach dem Ort, der für den Erfinder angegeben wurde.</p>
+        <p>Für 207 der 228 Jahrgänge liegen Länderangaben vor. Über alle Jahre fließen 46.306.778 der 47.107.405 verorteten Nennungen in die Ranglisten ein (98,3 %). Dieser Anteil beschreibt die Datenabdeckung. Er sagt nichts darüber aus, wie oft die Zuordnung zu einer Person stimmt.</p>
+        <p>Wir werten Einträge mit bekanntem Land und lesbaren mehrteiligen Namen aus. Bei europäischen Patenten trennen wir die Namenszeile von nachfolgenden Angaben zum Arbeitgeber. Ein Filter entfernt erkennbare Firmennamen, Behörden, Amtsbezeichnungen, Adressreste und beschädigte Texte. Bei einzelnen Lesefehlern wie dem Namen von <a href="https://patents.google.com/patent/GB181704136A/en">David Brewster im Jahr 1817</a> haben wir die Schreibweise anhand des Patents berichtigt. Die Kartensummen bleiben dabei erhalten. Bei der maschinellen Prüfung können auch gültige Namen entfallen oder fehlerhafte Lesarten übrig bleiben.</p>
+        <p>In historischen PatentCity-Abschriften prüfen wir zusätzlich, ob ein vermeintlicher Name einem mehrteiligen Ortsnamen im betreffenden Land entspricht. So steht „Murray Hill“ im <a href="https://patents.google.com/patent/US3591813A/en">Patent US3591813A</a> in der Anschrift der Bell Telephone Laboratories. Für mehrdeutige Schreibweisen wie „Robert Lee“ gibt es Ausnahmen.</p>
+        <p>In deutschen Patentabschriften ab 1968 bringen wir Einträge wie „Schnell, Hermann“ in die Reihenfolge „Hermann Schnell“. Für die Zusammenführung suchen wir zusätzlich nach einer passenden Kennung, einem gemeinsamen Ort oder übereinstimmenden Miterfindern. Erkennbare Kanzleibezeichnungen aus dem Feld für Vertreter schließen wir aus. Als Belege dienen unter anderem die <a href="https://www.epo.org/bulletin/downloads/2001/bulletin0141.pdf#page=99">Vertretereinträge im Europäischen Patentblatt</a> und <a href="https://www.kronenpat.de/tradition/">Angaben der Kanzleien</a>.</p>
+        <ul>
+          <li><b>Erfinder-ID.</b> Die <a href="https://zenodo.org/records/15783125">US-Daten von PatentsView</a> enthalten algorithmisch ermittelte Erfinderkennungen. Verschiedene Kennungen bleiben getrennt.</li>
+          <li><b>EPA-Eintrag.</b> Die <a href="https://link.epo.org/web/Ontology_Spec_v1.01.pdf#page=49">VCard des Europäischen Patentamts</a> fasst den Namen und die Adressangaben zusammen. Wer umzieht oder seinen Namen anders schreibt, kann mehrere Einträge haben.</li>
+          <li><b>Teamabgleich.</b> Wir verbinden Datensätze mit gleicher vollständiger Namensschreibweise, wenn auch mindestens ein vollständiger Name im Team samt Land übereinstimmt. Bei widersprüchlichen Erfinderkennungen bleibt die Gruppe getrennt. Das Verfahren ist eine Schätzung.</li>
+          <li><b>Name und Ort.</b> Bei fehlender Kennung verwenden wir den vollständigen Namen mit demselben Ort. Bei bloßen Initialen oder ohne weiteren Beleg zählt nur das einzelne Dokument als <b>Einzelbeleg</b>.</li>
+        </ul>
+        <p>Wenn dieselbe Kennung in einem Patent bei mehreren Einträgen steht, trennen wir diese im gesamten Jahrgang nach vollständiger Namensschreibweise. Identische Einträge derselben Kennung zählen pro Dokument einmal.</p>
+        <p>Die Zuordnung erfolgt innerhalb eines Jahres und eines Landes. Wer im selben Jahr in mehreren Ländern erscheint, kann in der weltweiten Liste mehrfach vorkommen. Gleichnamige Menschen können verwechselt werden. Der Namensfilter wertet die Schreibweise des Nachnamens in jedem Dokument einzeln aus. Fehlt diese Einordnung, übernehmen wir sie auch bei gleicher Person nicht aus einem anderen Dokument.</p>
+        <p>Gleiche Zahlen ergeben denselben Rang. Bei Gleichstand zeigen wir zuerst Einträge mit ausgeschriebenen Namen, dann sortieren wir nach Schreibweise, Land und Dokument. Bei mehr als zehn Treffern endet die Anzeige nach dem zehnten Eintrag. <a href="#top10">Zur Rangliste ↑</a></p>
       </details>
       <details><summary>Ortsangaben und heutige Grenzen</summary>
         <p>Grundlage sind die Angaben zu den Erfindern in den Patenten, in frühen Akten auch ein ausdrücklich genannter Betrieb. Ein Wohnort kann vom Forschungsort abweichen. Wir verwenden weder den Firmensitz noch das zuständige Patentamt als Ersatz für eine fehlende Erfinderadresse.</p>

@@ -1,6 +1,7 @@
-import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv} from "./daten.js?v=2";
-import {Earth} from "./erde.js?v=1";
-import {Curves} from "./verlauf.js?v=2";
+import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv} from "./daten.js?v=3";
+import {Earth,ramp} from "./erde.js?v=2";
+import {Curves} from "./verlauf.js?v=3";
+import {Leaders} from "./personen.js?v=1";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
   const node=document.createElement(tag);
@@ -29,7 +30,8 @@ function init(m,geometry,firstData,firstTopic){
     focus:valid("focus",query.get("land"),"welt"),metric:query.get("einheit")==="patente"?"w":"n",
     dots:query.get("punkte")!=="0",period:nearest(m.annual,Number(query.get("jahr"))||2019),
     list:query.get("liste")==="orte"?"cities":"countries",curve:query.get("kurve")==="zahl"?"count":"percent",
-    roots:"region"
+    roots:"region",view:query.get("karte")==="welt"?"welt":"europa",
+    color:query.get("farbe")==="anteil"?"share":"count"
   };
   if(state.list==="cities")state.dots=true;
   const curr=()=>m.annual[state.period];
@@ -55,14 +57,22 @@ function init(m,geometry,firstData,firstTopic){
       if(hit.row)selectPlace(hit.row);
       else if(byId.focus.has(hit.cc))pickCountry(hit.cc===state.focus?"welt":hit.cc);
     }
-  });
+  },state.view);
   const curves=new Curves(m,i=>toYear(i),cc=>pickCountry(cc));
+  const leaders=new Leaders(m,ccName,toYear,stop);
+  let mentions;
+  function showLeaders(){
+    const row=mentions.years[state.period];
+    leaders.update({y:year(),period:state.period,country:area(),topic:field(),origin:family(),
+      count:cid()===-1?row.located:row.by[cid()],playing:auto,weighted:state.metric==="w"});
+  }
   function sync(force=false){
     clearTimeout(lastSync);
     const apply=()=>{
       const u=new URL(location.href);
       const params={jahr:year(),fach:state.topic!=="alle"&&state.topic,name:state.origin!=="alle"&&state.origin,
         land:state.focus!=="welt"&&state.focus,einheit:state.metric==="w"&&"patente",
+        karte:state.view==="welt"&&"welt",farbe:state.color==="share"&&"anteil",
         punkte:!state.dots&&"0",liste:state.list==="cities"&&"orte",kurve:state.curve==="count"&&"zahl"};
       for(const [k,v]of Object.entries(params)){
         if(v)u.searchParams.set(k,v);
@@ -147,6 +157,7 @@ function init(m,geometry,firstData,firstTopic){
   function recalc(){
     tagTest=chooseTags(m,family());
     series=trend(m,data,tagTest,state.metric);
+    mentions=state.metric==="n"?series:trend(m,data,tagTest,"n");
     curves.main(series,cid(),state.curve==="percent");
     get("change-text").textContent=caption()+" · "+(state.curve==="count"?unit():"Anteil an allen verorteten "+unit());
     get("download-caption").textContent=caption()+" · "+unit();
@@ -180,7 +191,7 @@ function init(m,geometry,firstData,firstTopic){
     if(!keepList)state.list=key==="welt"?"countries":state.dots&&frame.towns[cid()]?"cities":"countries";
     get("rank-search").value="";setLabel("focus",key);
     curves.main(series,cid(),state.curve==="percent");curves.draw(state.period);
-    present();ranking();namePanel();refreshMap();map.goto(key);
+    present();ranking();namePanel();refreshMap();map.goto(key);showLeaders();
     sync();
   }
   function selectPlace(r){
@@ -217,10 +228,23 @@ function init(m,geometry,firstData,firstTopic){
     h.style.left=Math.min(map.w-h.offsetWidth-5,Math.max(6,left))+"px";
     h.style.top=Math.max(5,Math.min(map.h-h.offsetHeight-6,hit.y-h.offsetHeight-14))+"px";
   }
+  function showKey(){
+    grouped("color-mode",state.color);
+    const key=get("ramp"),absolute=state.color==="count",unitName=unit();
+    const labels=absolute?[state.metric==="w"?"≤ 1":"1","100","10.000","1 Mio."]:["≤ 0,01 %","1 %","100 %"];
+    key.style.setProperty("--ramp",ramp(state.color));
+    key.replaceChildren(...labels.map(s=>element("span",s)));
+    key.title=absolute?unitName+" je Land · feste logarithmische Skala von 1 bis 1.000.000":
+      "Anteil an den verorteten Werten · feste logarithmische Skala von 0,01 bis 100 Prozent";
+    key.setAttribute("aria-label",key.title);
+    get("color-mode").querySelector('[data-value="count"]').title=unitName+" je Land";
+    get("projection").value=state.view;
+    get("earth").setAttribute("aria-label","Erfinderorte. "+(state.view==="welt"?"Flächentreue Weltkarte. ":"Europa vergrößert. ")+key.title+". Plus und Minus zoomen, Pfeiltasten verschieben. Die Ranglisten enthalten die Werte.");
+  }
   function refreshMap(){
     const dots=state.dots&&points?points:[];
     const countries=new Map(m.countries.map((cc,i)=>[cc,frame.by[i]]));
-    map.set({countries,den:frame.located,focus:state.focus,dots,active:selectedPlace?.id});
+    map.set({countries,den:frame.located,focus:state.focus,dots,active:selectedPlace?.id,color:state.color});
     const empty=get("empty-map");
     let msg="";
     if(!frame.total)msg="Für diese Auswahl gibt es "+year()+" keine Nennungen.";
@@ -273,6 +297,8 @@ function init(m,geometry,firstData,firstTopic){
       }
       b.append(element("i",i+1),name,element("span",num(r.v)),element("em",pct(r.v,seen)));
       b.style.setProperty("--bar",Math.max(.45,100*r.v/max)+"%");
+      // Relative length shows rank within the selection. Soften tiny absolute counts.
+      if(state.color==="count"||isCity)b.style.setProperty("--strength",String(Math.min(.9,.35+.1*Math.log10(Math.max(1,r.v)))));
       b.onmouseenter=b.onfocus=()=>map.highlight(r.cc,isCity?r:null);
       b.onmouseleave=b.onblur=()=>map.highlight(null,null);
       fragment.append(b);
@@ -374,7 +400,7 @@ function init(m,geometry,firstData,firstTopic){
     get("prev").disabled=index===0;get("next").disabled=index===m.annual.length-1;
     grouped("counts",state.metric);
     for(const key of ["topic","origin","focus"])setLabel(key,state[key]);
-    present();refreshMap();ranking();namePanel();curves.draw(index);showPlaces();
+    present();refreshMap();ranking();namePanel();curves.draw(index);showPlaces();showLeaders();
     if(get("sources").open)showSources();
     if(get("completeness").open)showCoverage();
     sync();
@@ -386,7 +412,9 @@ function init(m,geometry,firstData,firstTopic){
     state.period=i;redraw();
   }
   function stop(){
+    const wasPlaying=auto;
     ++runId;auto=false;clearTimeout(playTimer);
+    if(wasPlaying)showLeaders();
     get("play").setAttribute("aria-pressed","false");
     get("play").setAttribute("aria-label","Zeitreihe abspielen");get("play").title="Zeitreihe abspielen";
     get("play").querySelector("path").setAttribute("d","M7 4v16l13-8Z");
@@ -399,6 +427,7 @@ function init(m,geometry,firstData,firstTopic){
     get("play").setAttribute("aria-label","Zeitreihe anhalten");get("play").title="Zeitreihe anhalten";
     get("play").querySelector("path").setAttribute("d","M8 5v14M16 5v14");
     if(state.period===m.annual.length-1)toYear(0,true);
+    else showLeaders();
     const step=()=>{
       if(!auto||id!==runId)return;
       const next=state.period+1;
@@ -546,15 +575,16 @@ function init(m,geometry,firstData,firstTopic){
       for(const [y,rec]of Object.entries(m.methods))for(const [src,reason,...z]of rec)rows.push([y,scopeNames[src],sourceNames[reason],...z]);
       csv("biest-abdeckung",["Jahr","Quelle","Fachzuordnung","Nennungen","Patentanteile","Mit Land","Mit Stadt","Patentanteile mit Land","Patentanteile mit Stadt"],rows);
     };
-    get("share").onclick=get("share-mobile").onclick=async e=>{
+    get("share").onclick=get("share-mobile").onclick=get("share-leaders").onclick=async e=>{
       const targetButton=e.currentTarget;
+      const top10=targetButton.id==="share-leaders";
       stop();sync(true);
-      const target=new URL(location.href);target.hash="";
+      const target=new URL(location.href);target.hash=top10?"top10":"";
       try{
         await navigator.clipboard.writeText(target.href);
         const b=targetButton.querySelector("span")||targetButton;
         b.textContent="Link kopiert";setTimeout(()=>{b.textContent="Link kopieren"},2200);
-      }catch{window.prompt("Link zur Kartenauswahl",target.href)}
+      }catch{window.prompt(top10?"Link zur Erfinderrangliste":"Link zur Kartenauswahl",target.href)}
     };
   }
   function bind(){
@@ -570,8 +600,18 @@ function init(m,geometry,firstData,firstTopic){
     const bindGroup=(key,fn)=>get(key).querySelectorAll("button").forEach(b=>b.onclick=()=>fn(b.dataset.value));
     bindGroup("counts",key=>{
       if(key===state.metric)return;
-      stop();state.metric=key;recalc();redraw();
+      stop();state.metric=key;showKey();recalc();redraw();
     });
+    bindGroup("color-mode",key=>{
+      if(state.color===key)return;
+      state.color=key;showKey();refreshMap();ranking(true);sync();
+      status(get("ramp").title);
+    });
+    get("projection").onchange=e=>{
+      state.view=e.target.value;
+      map.useView(state.view);
+      showKey();sync();
+    };
     bindGroup("ranking",key=>{
       state.list=key;more=65;
       if(key==="cities")state.dots=true;
@@ -603,7 +643,6 @@ function init(m,geometry,firstData,firstTopic){
       const t=expanded?"Zur normalen Ansicht":"Karte vergrößern";
       get("expand").setAttribute("aria-pressed",String(expanded));
       get("expand").setAttribute("aria-label",t);get("expand").title=t;
-      requestAnimationFrame(()=>{map.resize();if(state.focus!=="welt")map.goto(state.focus,true)});
     };
     document.addEventListener("keydown",e=>{
       if(e.key==="Escape"){
@@ -615,7 +654,7 @@ function init(m,geometry,firstData,firstTopic){
   }
   get("explorer").hidden=false;
   get("load-status").hidden=true;
-  bind();recalc();redraw();
+  bind();showKey();recalc();redraw();
   map.resize();map.goto(state.focus,true);
   curves.updateTicks();curves.draw(state.period);
   if(location.hash)requestAnimationFrame(()=>get(location.hash.slice(1))?.scrollIntoView({behavior:"instant"}));
