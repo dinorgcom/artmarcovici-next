@@ -20,11 +20,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = path.join(ROOT, "public/js/data/cases.json");
 
 const CATS = {
-  K1: "Anschlag gestoppt – Angriff des Getöteten von keiner Seite bestritten",
-  K2: "Angriff behauptet, bestritten – israelische Seite: Angriff; palästinensische Seite bestreitet",
+  K1: "Anschlag gestoppt – Angriff belegt, ohne rechtliche Bewertung",
+  K2: "Angriff behauptet – bestritten oder unabhängig nicht bestätigt",
   K3: "Konfrontation – Steinwürfe/Handgemenge berichtet, Schütze beruft sich auf Gefahr",
   K4: "Überfall – keine Quelle (auch keine israelische) berichtet Gewalt des Getöteten",
-  U: "Schütze unklar – ob Siedler oder Armee geschossen haben, ist ungeklärt",
+  U: "Zuordnung offen – Schütze oder Einsatzrolle unklar, auch bei dokumentierten Angriffen",
 };
 const SRC = {
   A: "Israelische Behörde (IDF, Polizei, Shin Bet, Justiz) äußert sich",
@@ -92,7 +92,7 @@ function stats() {
   const years = [...new Set(pal.map((c) => c.date.slice(0, 4)))].sort();
   const sum = (arr) => arr.reduce((t, c) => t + c.n, 0);
   console.log(`Stand ${d.updated} · Zeitraum ${d.period[0]} bis ${d.period[1]}\n`);
-  console.log(`PALÄSTINENSER (von israelischen Zivilisten getötet): ${pal.length} Vorfälle, ${sum(pal)} Tote`);
+  console.log(`PALÄSTINENSISCHE LISTE: ${pal.length} Einträge, ${sum(pal)} Tote, davon ${sum(pal.filter((c) => c.cat === "U"))} offen`);
   const rows = Object.keys(CATS).map((k) => {
     const r = { Kategorie: CATS[k].split(" – ")[0] };
     years.forEach((y) => (r[y] = sum(pal.filter((c) => c.cat === k && c.date.startsWith(y)))));
@@ -100,9 +100,9 @@ function stats() {
     return r;
   });
   console.table(rows);
-  console.table(Object.keys(SRC).map((k) => ({ Quellenlage: SRC[k], Vorfälle: pal.filter((c) => c.src === k).length, Tote: sum(pal.filter((c) => c.src === k)) })));
+  console.table(Object.keys(SRC).map((k) => ({ Quellenlage: SRC[k], Einträge: pal.filter((c) => c.src === k).length, Tote: sum(pal.filter((c) => c.src === k)) })));
   const isr = d.israelis;
-  console.log("ISRAELIS (von Palästinensern getötet)");
+  console.log("ISRAELISCHE LISTEN (einschließlich Sonderfällen)");
   console.table(Object.keys(LISTS).map((k) => {
     const v = isr.filter((c) => c.list === k).flatMap((c) => c.victims);
     return { Liste: `${k} ${LISTS[k]}`, Tote: v.length, Zivilisten: v.filter((x) => x.status === "Z").length, Sicherheitskräfte: v.filter((x) => x.status === "S").length };
@@ -124,6 +124,7 @@ async function check(withLinks) {
     if (!isDate(c.date)) errors.push(`${id}: Datum ungültig`);
     if (c.date > d.period[1]) warn.push(`${id}: liegt nach dem Zeitraumende ${d.period[1]} (npm run js -- date)`);
     if (!(c.cat in CATS)) errors.push(`${id}: Kategorie „${c.cat}“ unbekannt`);
+    if (c.bt != null && !["Z","U","S","W","X","T"].includes(c.bt)) errors.push(`${id}: B’Tselem-Gruppe ungültig`);
     if (!(c.src in SRC)) errors.push(`${id}: Quellenlage „${c.src}“ unbekannt`);
     if (!Number.isInteger(c.n) || c.n < 1) errors.push(`${id}: Zahl der Toten ungültig`);
     if (!c.links?.length) errors.push(`${id}: keine Links`);
@@ -144,6 +145,7 @@ async function check(withLinks) {
     if (!(c.list in LISTS)) errors.push(`${id}: Liste „${c.list}“ unbekannt`);
     if (!c.victims?.length) errors.push(`${id}: keine Opfer`);
     c.victims?.forEach((v) => { if (!["Z", "S"].includes(v.status)) errors.push(`${id}: Status von ${v.name} muss Z oder S sein`); });
+    c.victims?.forEach((v) => { if (v.btMatch != null && typeof v.btMatch !== "boolean") errors.push(`${id}: Ungültiger B’Tselem-Abgleich`); });
     if (!c.links?.length) warn.push(`${id}: keine Links`);
     const miss = missingEn(c, EN_ISR);
     c.victims?.forEach((v) => { if (/[a-zäöüß]/i.test(String(v.age ?? "")) && !v.age_en) miss.push(`age_en (${v.name})`); });

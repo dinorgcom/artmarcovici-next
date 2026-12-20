@@ -11,11 +11,19 @@
 
   // ---------------------------------------------------------------- constants
   const CATS = {
-    K1: { label: L("Anschlag gestoppt", "Attack stopped"), short: L("Anschlag", "attack"), color: "#2a6fb0", desc: L("Der Getötete verübte einen Anschlag (Schüsse, Messer, Rammen, Sprengsatz). Keine Seite bestreitet das. Notwehr ist eindeutig.", "The person killed was carrying out an attack (shooting, knife, ramming, explosive device). Neither side disputes this. Self-defence is clear-cut.") },
-    K2: { label: L("Angriff behauptet, bestritten", "Attack alleged, disputed"), short: L("behauptet", "alleged"), color: "#c98a12", desc: L("Israelische Seite: Angriff mit Messer, Molotowcocktail oder bei einem Raub. Palästinensische Seite bestreitet den Angriff.", "Israeli side: attack with a knife, a Molotov cocktail or during a robbery. Palestinian side denies the attack.") },
-    K3: { label: L("Konfrontation", "Confrontation"), short: L("Konfrontation", "confrontation"), color: "#7a4fa8", desc: L("Mindestens eine Seite berichtet Steinwürfe oder ein Handgemenge; der Schütze beruft sich auf Gefahr. Ob Lebensgefahr bestand, ist offen.", "At least one side reports stone-throwing or a scuffle; the shooter cites danger. Whether there was a danger to life remains open.") },
-    K4: { label: L("Überfall", "Assault"), short: L("Überfall", "assault"), color: "#d6493d", desc: L("Keine Quelle, auch keine israelische, berichtet Gewalt des Getöteten. Er wurde bei einem Angriff von Siedlern getötet.", "No source, not even an Israeli one, reports violence by the person killed. The person was killed during an attack by settlers.") },
-    U: { label: L("Schütze unklar", "Shooter unclear"), short: L("unklar", "unclear"), color: "#a9a49a", desc: L("Ungeklärt, ob Siedler oder Soldaten geschossen haben. Darstellungen und UN-Zuordnung widersprechen sich.", "Unresolved whether settlers or soldiers fired. The accounts and the UN attribution contradict each other.") },
+    K1: { label: L("Anschlag gestoppt", "Attack stopped"), short: L("Anschlag", "attack"), color: "#2a6fb0", desc: L("Die Quellen dokumentieren einen Angriff des Getöteten. Ob der tödliche Schuss rechtmäßig war, wird hier nicht beurteilt.", "Sources document an attack by the person killed. We do not assess whether the fatal shot was lawful.") },
+    K2: { label: L("Angriff behauptet", "Attack alleged"), short: L("behauptet", "alleged"), color: "#c98a12", desc: L("Ein Angriff wird berichtet. Andere Quellen widersprechen oder eine unabhängige Bestätigung fehlt.", "An attack is alleged. Other sources dispute it or independent confirmation is lacking.") },
+    K3: { label: L("Konfrontation", "Confrontation"), short: L("Konfrontation", "confrontation"), color: "#7a4fa8", desc: L("Mindestens eine Quelle berichtet von einer Auseinandersetzung, etwa mit Steinwürfen. Die Rolle des Getöteten kann dabei offenbleiben.", "At least one source describes a confrontation, such as stone-throwing. The role of the person killed may be unclear.") },
+    K4: { label: L("Überfall", "Assault"), short: L("Überfall", "assault"), color: "#d6493d", desc: L("Die ausgewerteten Berichte beschreiben einen Angriff von Siedlern. Sie nennen keine Gewalthandlung des Getöteten.", "The accounts reviewed describe an attack by settlers and report no violent act by the person killed.") },
+    U: { label: L("Zuordnung offen", "Attribution open"), short: L("offen", "open"), color: "#807b71", desc: L("Schütze oder Einsatzrolle bleiben offen. Diese Kategorie kann auch dokumentierte Angreifer enthalten.", "The shooter or their role remains uncertain. This group may include documented attackers.") },
+  };
+  const BT = {
+    Z: L("Zivilisten", "Civilians"),
+    U: L("Status offen", "Status unclear"),
+    S: L("Sicherheitskräfte", "Security forces"),
+    W: L("Andere Zuordnung", "Other category"),
+    X: L("Kein Listentreffer", "No list match"),
+    T: L("Nach Stichtag", "After cutoff"),
   };
   const SRC = {
     A: { label: L("Israelische Behörde äußert sich", "Israeli authority has commented"), short: L("IDF/Polizei", "IDF/police"), cls: "src-a" },
@@ -42,7 +50,7 @@
   // Vorfälle (siehe Quellenangaben unter den Diagrammen)
   const SETTLER_INC = [
     { label: "IDF/Shin Bet", color: "#2a6fb0", values: [1045, 682, 867, 660], notes: ["ganzes Jahr", "", "", "nur 1. Halbjahr"], notes_en: ["full year", "", "", "first half only"] },
-    { label: "OCHA", color: "#c98a12", values: [1291, 1449, 1828, 1600], notes: ["ganzes Jahr", "", "", "Jan.–Aug., „über 1.600“"], notes_en: ["full year", "", "", "Jan–Aug, ‘over 1,600’"] },
+    { label: "OCHA", color: "#c98a12", values: [1291, 1449, 1836, 1623], notes: ["ganzes Jahr", "", "", "Jan.–Aug."], notes_en: ["full year", "", "", "Jan–Aug"] },
   ];
   const PAL_ATTACKS = [
     { label: L("IDF „Terroranschläge“", "IDF ‘terror attacks’"), color: "#2a6fb0", values: [847, 258, 57, null], notes: ["", "", "", "keine Jahreszahl"], notes_en: ["", "", "", "no annual figure"] },
@@ -147,7 +155,7 @@
         <td data-label="${L("Getötete", "Killed")}"><div>${esc(tx(c, "victims"))}${c.n > 1 ? `<br /><span class="wb-n">${DEAD(c.n)}</span>` : ""}</div></td>
         <td data-label="${L("Kategorie", "Category")}"><div><span class="cat-badge" style="--cat:${CATS[c.cat].color}">${CATS[c.cat].label}</span></div></td>
         <td data-label="${L("Hergang", "What happened")}"><div>${esc(tx(c, "context"))}</div></td>
-        <td data-label="${L("Schütze / Verfahren", "Shooter / proceedings")}"><div><b>${esc(tx(c, "shooter"))}</b><br />${esc(tx(c, "legal"))}</div></td>
+        <td data-label="${L("Verantwortliche / Verfahren", "Attribution / proceedings")}"><div><b>${esc(tx(c, "shooter"))}</b>${c.bt ? `<small class="bt-info">B’Tselem · ${BT[c.bt]}</small>` : ""}${esc(tx(c, "legal"))}</div></td>
         <td data-label="${L("Belege", "Sources")}"><div><span class="src-badge ${SRC[c.src].cls}" title="${SRC[c.src].label}">${SRC[c.src].short}</span><br />${linkList(c.links)}</div></td>
       </tr>`).join("");
     const rows = [...tbody.rows];
@@ -156,21 +164,22 @@
       const cat = sel.value;
       const year = $("#pal-year").value;
       const src = $("#pal-src").value;
+      const bt = $("#pal-bt").value;
       let cases = 0, dead = 0;
       rows.forEach((row, i) => {
-        const show = (!q || row.textContent.toLocaleLowerCase(BIEST_LC).includes(q)) && (!cat || row.dataset.cat === cat) && (!year || row.dataset.year === year) && (!src || (src === "IL" ? "AMN".includes(row.dataset.src) : row.dataset.src === src));
+        const show = (!bt || pal[i].bt === bt) && (!q || row.textContent.toLocaleLowerCase(BIEST_LC).includes(q)) && (!cat || row.dataset.cat === cat) && (!year || row.dataset.year === year) && (!src || (src === "IL" ? "AMN".includes(row.dataset.src) : row.dataset.src === src));
         row.hidden = !show;
         if (show) { cases += 1; dead += pal[i].n; }
       });
-      $("#pal-count").textContent = L(`${cases} von ${rows.length} Vorfällen · ${dead} Tote`, `${cases} of ${rows.length} incidents · ${dead} dead`);
+      $("#pal-count").textContent = L(`${cases} von ${rows.length} Einträgen · ${dead} Tote`, `${cases} of ${rows.length} entries · ${dead} dead`);
     };
-    ["#pal-q", "#pal-cat", "#pal-year", "#pal-src"].forEach((s) => $(s).addEventListener(s === "#pal-q" ? "input" : "change", filter));
+    ["#pal-q", "#pal-cat", "#pal-year", "#pal-src", "#pal-bt"].forEach((s) => $(s).addEventListener(s === "#pal-q" ? "input" : "change", filter));
     filter();
 
     const tot = Object.fromEntries(SRC_ORDER.map((k) => [k, { f: 0, t: 0 }]));
     pal.forEach((c) => { tot[c.src].f += 1; tot[c.src].t += c.n; });
-    $("#src-summary").innerHTML = SRC_ORDER.map((k) =>
-      `<li><span class="src-badge ${SRC[k].cls}">${SRC[k].short}</span> ${SRC[k].label}: <b>${L(`${tot[k].f} Vorfälle, ${tot[k].t} Tote`, `${tot[k].f} ${tot[k].f === 1 ? "incident" : "incidents"}, ${tot[k].t} dead`)}</b></li>`).join("");
+    $("#src-summary").innerHTML = SRC_ORDER.filter((k) => tot[k].f).map((k) =>
+      `<li><span class="src-badge ${SRC[k].cls}">${SRC[k].short}</span> ${SRC[k].label} · <b>${L(`${tot[k].f} Einträge, ${tot[k].t} Tote`, `${tot[k].f} entries, ${tot[k].t} dead`)}</b></li>`).join("");
   }
 
   // ---------------------------------------------------------------- israeli cases
@@ -199,8 +208,11 @@
     bindTips($("#isr-year-chart"));
 
     const tbody = $("#isr-cases tbody");
-    tbody.innerHTML = isr.map((c) => {
-      const names = c.victims.map((v) => `${esc(tx(v, "name"))}${v.age ? ` (${esc(tx(v, "age"))})` : ""}`).join("<br />");
+    const renderRow = (c) => {
+      const names = c.victims.map((v) => {
+        const label = v.btMatch === false ? `<small class="bt-info">${L("Sonderfall", "Special case")}</small>` : "";
+        return `${esc(tx(v, "name"))}${v.age ? ` (${esc(tx(v, "age"))})` : ""}${label}`;
+      }).join("<br />");
       const statuses = [...new Set(c.victims.map((v) => v.status))];
       const statusTxt = statuses.map((s) => STATUS[s] || s).join(" / ");
       const flagTxt = c.flags.map((f, i) => (EN && Array.isArray(c.flags_en) && c.flags_en[i]) || f);
@@ -214,21 +226,37 @@
         <td data-label="${L("Täter / Ausgang", "Perpetrator / outcome")}"><div>${esc(tx(c, "perp"))}${c.affiliation ? `<br /><i>${esc(tx(c, "affiliation"))}</i>` : ""}<br />${esc(tx(c, "outcome"))}</div></td>
         <td data-label="${L("Belege", "Sources")}"><div>${linkList(c.links)}</div></td>
       </tr>`;
-    }).join("");
-    const rows = [...tbody.rows];
+    };
     const filter = () => {
       const q = $("#isr-q").value.trim().toLocaleLowerCase(BIEST_LC);
       const list = $("#isr-list").value;
       const st = $("#isr-status").value;
+      const bt = $("#isr-bt").value;
+      // One incident may include people in different comparison groups.
+      const visible = isr.filter((c) => !list || c.list === list).map((c) => ({
+        ...c, victims: c.victims.filter((v) => (!st || v.status === st) && (!bt || v.btMatch === (bt === "yes"))),
+      })).filter((c) => c.victims.length);
+      tbody.innerHTML = visible.map(renderRow).join("");
       let cases = 0, dead = 0;
-      rows.forEach((row, i) => {
-        const show = (!q || row.textContent.toLocaleLowerCase(BIEST_LC).includes(q)) && (!list || row.dataset.list === list) && (!st || row.dataset.status.includes(st));
-        row.hidden = !show;
-        if (show) { cases += 1; dead += st ? isr[i].victims.filter((v) => v.status === st).length : isr[i].victims.length; }
+      [...tbody.rows].forEach((row, i) => {
+        row.hidden = !!q && !row.textContent.toLocaleLowerCase(BIEST_LC).includes(q);
+        if (!row.hidden) { cases++; dead += visible[i].victims.length; }
       });
       $("#isr-count").textContent = L(`${cases} Vorfälle · ${dead} Tote`, `${cases} ${cases === 1 ? "incident" : "incidents"} · ${dead} dead`);
     };
-    ["#isr-q", "#isr-list", "#isr-status"].forEach((s) => $(s).addEventListener(s === "#isr-q" ? "input" : "change", filter));
+    ["#isr-q", "#isr-status", "#isr-bt"].forEach((s) => $(s).addEventListener(s === "#isr-q" ? "input" : "change", filter));
+    $("#isr-list").addEventListener("change", () => {
+      $("#isr-bt").value = "";
+      $("#isr-bt").disabled = ["D", "E"].includes($("#isr-list").value);
+      filter();
+    });
+    document.querySelector('a[href="#isr-bt"]').addEventListener("click", () => {
+      $("#isr-q").value = $("#isr-status").value = "";
+      $("#isr-list").value = "A";
+      $("#isr-bt").disabled = false;
+      $("#isr-bt").value = "no";
+      filter();
+    });
     filter();
   }
 
@@ -374,7 +402,7 @@
   groupedBars($("#settler-chart"), $("#settler-legend"), SETTLER_INC);
   groupedBars($("#attack-chart"), $("#attack-legend"), PAL_ATTACKS);
 
-  fetch("/js/data/cases.json?v=20261008")
+  fetch("/js/data/cases.json?v=20261220")
     .then((r) => r.json())
     .then((data) => {
       renderStats(data);

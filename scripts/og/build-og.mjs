@@ -219,8 +219,9 @@ const dossiers = {
     // Fälle aus public/js/data/cases.json; Kategorien und Farben wie in public/js/app.js
     const data = JSON.parse(read("js/data/cases.json"));
     const app = read("js/app.js");
-    const cats = Object.fromEntries([...app.matchAll(/(K1|K2|K3|K4|U): \{ label: "([^"]+)", short: "([^"]+)", color: "(#[0-9a-fA-F]+)"/g)]
-      .map((m) => [m[1], { label: m[2], color: m[4] }]));
+    const cats = Object.fromEntries([...app.matchAll(/(K[1-4]|U): \{ label: L\("([^"]+)".*?color: "(#[0-9a-fA-F]+)"/g)]
+      .map((m) => [m[1], { label: m[2], color: m[3] }]));
+    if (Object.keys(cats).length !== 5) throw Error("Missing /js category for social preview");
     const order = ["K1", "K2", "K3", "K4", "U"];
     const pal = Object.fromEntries(order.map((k) => [k, 0]));
     for (const c of data.palestinians) pal[c.cat] = (pal[c.cat] || 0) + c.n;
@@ -230,13 +231,13 @@ const dossiers = {
     const cw = 590, ch = 380, bw = 520, unit = bw / Math.max(palTotal, isr.length);
     let svg = `<svg width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">`;
     // Israelis
-    svg += `<text x="0" y="22" font-size="16" fill="#2b2a26">Israelis bei Anschlägen getötet</text>`;
+    svg += `<text x="0" y="22" font-size="16" fill="#2b2a26">Israelische Hauptliste · einschließlich Sonderfällen</text>`;
     svg += `<rect x="0" y="34" width="${(isrZ * unit).toFixed(1)}" height="46" fill="#1f2a44"/>`;
     svg += `<rect x="${(isrZ * unit).toFixed(1)}" y="34" width="${(isrS * unit).toFixed(1)}" height="46" fill="#55617d"/>`;
     svg += `<text x="${(isr.length * unit + 10).toFixed(1)}" y="65" font-size="22" font-weight="700" fill="#1a1a18">${isr.length}</text>`;
     svg += `<rect x="0" y="92" width="12" height="12" fill="#1f2a44"/><text x="18" y="103" font-size="13.5" fill="#2b2a26">${isrZ} Zivilisten</text><rect x="120" y="92" width="12" height="12" fill="#55617d"/><text x="138" y="103" font-size="13.5" fill="#2b2a26">${isrS} Sicherheitskräfte</text>`;
     // Palästinenser nach Kategorie
-    svg += `<text x="0" y="152" font-size="16" fill="#2b2a26">Palästinenser von israelischen Zivilisten getötet</text>`;
+    svg += `<text x="0" y="152" font-size="16" fill="#2b2a26">Palästinensische Liste · davon ${pal.U} mit offener Zuordnung</text>`;
     let x = 0;
     for (const k of order) {
       const w = pal[k] * unit;
@@ -255,10 +256,10 @@ const dossiers = {
       file: "og-js.jpg", accent: "#2a6fb0",
       kicker: "Judäa und Samaria · 2023–2026",
       title: "Getötet in Judäa und Samaria",
-      sub: "Angriff, Notwehr, Überfall: jede Tötung zwischen israelischen Zivilisten und Palästinensern seit dem 7. Oktober 2023, Fall für Fall.",
+      sub: "Todesfälle seit dem 7. Oktober 2023. Was die Quellen berichten und wo die Zuordnung offen bleibt.",
       url: "biest.com/js", source: "Quellen: israelische, palästinensische, UN-Angaben",
       chart: svg,
-      alt: `Getötete in Judäa und Samaria seit 7.10.2023: ${isr.length} Israelis bei Anschlägen, ${palTotal} Palästinenser durch israelische Zivilisten, nach Angriff, Notwehr und Überfall eingeordnet`,
+      alt: `Todesfälle seit 7.10.2023 in der israelischen Hauptliste (${isr.length}) und der palästinensischen Liste (${palTotal}, davon ${pal.U} offen)`,
     };
   },
 

@@ -1967,6 +1967,37 @@ blockquote {
 .js-video video.is-portrait { width: auto; max-width: 100%; height: min(78vh, 760px); aspect-ratio: 9 / 16; margin-inline: auto; }
 .js-video figcaption { max-width: 900px; margin-top: 10px; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
 .js-video figcaption a { color: var(--red-dark); font-weight: 600; }
+.review-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 20px; }
+.review-nav a, .review a { color: var(--red-dark); font-size: .9rem; font-weight: 650; text-underline-offset: .2em; }
+.review { border-top: 3px solid var(--ink); margin-bottom: 36px; padding: 22px 24px; background: var(--white); }
+.review h3 { margin: 6px 0 22px; font-size: clamp(1.45rem, 3vw, 2.2rem); letter-spacing: -.035em; }
+.review h4 { margin: 0 0 12px; font-size: 1.15rem; }
+.review p:not(.eyebrow), .archive > p { line-height: 1.55; font-size: .95rem; margin: 10px 0 14px; }
+.review details { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px; }
+.review summary, .archive summary { cursor: pointer; font-weight: 650; }
+.archive { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.bt-info { display: block; color: #355668; font-size: .76rem; margin: 6px 0; font-weight: 600; }
+#abgleich, #pal-bt, #isr-bt, #ortspruefung { scroll-margin-top: 90px; }
+.area-review { margin-top: 32px; }
+.area-review .wb-plain-table { margin-top: 16px; }
+.area-review td:nth-child(3) { width: 52%; line-height: 1.5; }
+.area-review td:last-child { font-weight: 650; }
+@media (min-width: 1000px) {
+  .wb-filters.pal-filters { grid-template-columns: 1.4fr 1.1fr .65fr 1.15fr 1fr; }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  .wb-filters { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .review { padding: 16px; }
+  .review-nav { gap: 10px 16px; }
+  .area-review table, .area-review tbody, .area-review caption { display: block; }
+  .area-review thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .area-review tr { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .area-review td { padding: 0; border: 0; }
+  .area-review td:nth-child(3), .area-review td:last-child { grid-column: 1 / -1; width: auto; }
+  .area-review td:last-child::before { content: "Physical assault · "; color: var(--muted); }
+}
 
 /* Sprachumschalter DE | EN im Header (/shared/biest-lang.js) */
 .site-header .back-link { margin-left: auto; }

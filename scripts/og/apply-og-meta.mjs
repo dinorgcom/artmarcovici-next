@@ -13,7 +13,7 @@ const pages = [
     desc: "Falldatenbank: alle dokumentierten Femizide seit 2019 – Opfer, Täter, Motive, Verfahren und Quellen. Mit Karte und Rückblick bis 1970.",
     alt: "Dokumentierte Femizide in Österreich pro Jahr seit 2019" },
   { file: "js/index.html", url: "https://biest.com/js/", image: "og-js.jpg",
-    alt: "Getötete in Judäa und Samaria seit 7.10.2023: Israelis bei Anschlägen und Palästinenser durch israelische Zivilisten, nach Angriff, Notwehr und Überfall eingeordnet" },
+    alt: "Todesfälle in den beiden Falllisten, einschließlich offener Zuordnungen" },
   { file: "frankreich-bildung/index.html", url: "https://biest.com/frankreich-bildung/", image: "og-frankreich-bildung.jpg",
     alt: "Bildungsausgaben pro Schüler in Frankreich seit 1980 und PISA-Mathematik im Vergleich" },
   { file: "mortality/index.html", url: "https://biest.com/mortality/", image: "og-mortality.jpg",
