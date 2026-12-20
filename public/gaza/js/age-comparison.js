@@ -86,7 +86,7 @@ window.createAgeComparison = function (families, open) {
       return '<div class="age-line"><div><b>'+l(mode)+' · '+nf.format(r.n)+'</b>'+delta(r.diff)+'</div><div>'+
         label("male",nf.format(r.m)+' · '+pct(r.observed))+label("female",nf.format(r.n-r.m))+
         label("expected",dec.format(r.expected)+' · '+pct(r.reference))+'</div></div>';
-    }).join("") + '<p>'+l("scope")+' <a href="familien.html#vergleich">'+l("link")+'</a></p></div>';
+    }).join("") + '<p>'+l("scope")+' <a href="#vergleich">'+l("link")+'</a></p></div>';
   }
 
   const cols = {k:"group",n:"size",observed:"male",reference:"expected",diff:"delta"};
@@ -101,7 +101,7 @@ window.createAgeComparison = function (families, open) {
     <div class="age-controls"><label>${l("age")}<select id="ageMode">${modes.map(m=>`<option value="${m}" ${m==="adult"?"selected":""}>${l(m)}</option>`).join("")}</select></label>
     <label>${l("min")}<select id="ageMin">${[1,20,50,100,200].map(n=>`<option ${n===50?"selected":""}>${n}</option>`).join("")}</select></label></div>
     <p id="ageBase"></p><p id="ageAbove" aria-live="polite"></p><p>${l("scope")}</p>
-    <p class="age-jumps"><a href="familien.html#namen">${l("jump")}</a> <a href="familien.html#idfPressFiles">${l("dossier")}</a></p>
+    <p class="age-jumps"><a href="#namen">${l("jump")}</a> <a href="#idfPressFiles">${l("dossier")}</a></p>
     <table aria-labelledby="compareHeading"><thead><tr>${Object.entries(cols).map(([k,v])=>`<th><button data-sort="${k}">${l(v)}</button></th>`).join("")}</tr></thead><tbody></tbody></table>
     <div class="age-pages"><button data-move="-1">${l("prev")}</button><span aria-live="polite"></span><button data-move="1">${l("next")}</button></div>`;
   const mode=root.querySelector("#ageMode"), min=root.querySelector("#ageMin");

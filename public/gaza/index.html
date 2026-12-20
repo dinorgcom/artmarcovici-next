@@ -20,8 +20,23 @@
 <meta name="twitter:description" content="74,794 names, examined — age pyramid, combatant deduction, your own calculation. EN · AR · HE · DE">
 <meta name="twitter:image" content="https://biest.com/gaza/og-pyramid.jpg?v=20261219">
 <meta name="twitter:image:alt" content="Age pyramid of the 74,794 named dead in Gaza, with the IDF combatant figure marked">
-<script>/* Unter biest.com liegt die Seite auf /gaza (ohne Slash-Redirect) — base fixiert alle relativen Pfade. Lokal neutral. */
-if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">');</script>
+<base href="/gaza/">
+<script>
+// Serve the same files at /gaza and in a local static preview.
+if (!/^\/gaza(?:\/|$)/.test(location.pathname)) document.querySelector("base").href = "./";
+// /gaza/ redirects to /gaza. Keep chapter links on the current document so the
+// calculator, current language and expanded sections survive the navigation.
+document.addEventListener("click", event => {
+  if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || link.target || !link.hash) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  if (location.hash === link.hash) target.scrollIntoView();
+  else location.hash = link.hash;
+});
+</script>
 <link rel="stylesheet" href="/shared/biest-brand.css">
 <link rel="stylesheet" href="css/style.css?v=20261220">
 <script src="js/i18n.js?v=20261220"></script>
