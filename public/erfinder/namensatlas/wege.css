@@ -37,6 +37,12 @@
 @media(max-width:442px){
   .atlas-links #atlas-tabs svg,.atlas-links .to-map svg,.atlas-links a svg{display:none}
 }
+@media(max-width:650px){
+  .main-research-nav.nav{flex-direction:column;align-items:stretch;gap:8px;padding:12px 0}
+  .main-research-nav.nav nav{display:flex;justify-content:space-between;gap:5px}
+  .main-research-nav.nav nav a:nth-child(2){display:inline;color:var(--gold)}
+  .main-research-nav.nav nav a{white-space:nowrap;font-size:clamp(.65rem,2.95vw,.76rem)}
+}
 @media(max-width:362px){
   .atlas-links a,.atlas-links #atlas-tabs button{font-size:.713rem}
 }

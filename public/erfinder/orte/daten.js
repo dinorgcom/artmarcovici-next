@@ -1,10 +1,14 @@
 // The country series are independent of optional city and ranking layers.
 // Scrubbing never has to scan all of their yearly files.
 const base=new URL("./",import.meta.url);
+export const international=new URLSearchParams(location.search).get("quelle")==="international";
 const inflight=new Map(), ready=new Map();
 export async function read(path,signal){
-  const version=path.startsWith("top/")&&Number(path.slice(4))>=1975?2:1;
-  const res=await fetch(new URL(path+".bin?v="+version,base),{signal});
+  const shared=path==="welt"||path==="staedte";
+  const prefix=international&&!shared?"international/":"";
+  const year=Number(path.split("/")[1]);
+  const version=path==="welt"||path==="masken"?1:path.startsWith("top/")?year<1900?3:year>=1975?2:1:path.startsWith("jahre/")&&year>=1900?1:2;
+  const res=await fetch(new URL(prefix+path+".bin?v="+version,base),{signal});
   if(!res.ok)throw new Error(`${path} · HTTP ${res.status}`);
   let b=await res.arrayBuffer();
   if(new Uint8Array(b)[0]===31){
@@ -17,7 +21,7 @@ export async function read(path,signal){
 function layer(b,city){
   const n=new DataView(b).getUint32(4,true);
   const mark=String.fromCharCode(...new Uint8Array(b,0,4));
-  if(mark!==(city?"ORT1":"GEO1")||b.byteLength!==8+(city?19:27)*n)throw new Error("Datenformat ungültig");
+  if(mark!==(city?"ORT1":"GEO2")||b.byteLength!==8+(city?19:28)*n)throw new Error("Datenformat ungültig");
   let offset=8;
   function col(type){
     const c=new type(b,offset,n);
@@ -26,7 +30,7 @@ function layer(b,city){
   }
   const w=col(Float64Array);
   if(city)return {w,place:col(Uint32Array),n:col(Uint32Array),mi:col(Uint16Array),tag:col(Uint8Array)};
-  return {w,tw:col(Float64Array),n:col(Uint32Array),tn:col(Uint32Array),year:col(Uint8Array),cc:col(Uint8Array),tag:col(Uint8Array)};
+  return {w,tw:col(Float64Array),n:col(Uint32Array),tn:col(Uint32Array),year:col(Uint16Array),cc:col(Uint8Array),tag:col(Uint8Array)};
 }
 export function load(path){
   const [part,id]=path.split("/");
@@ -80,6 +84,7 @@ const de=(a,b)=>a.label.localeCompare(b.label,"de");
 export function choices(m){
   const topic=[],origin=[],focus=[],named=m.names.meta;
   for(const [k,l,sub] of m.topics){
+    if(m.international&&k==="design")continue;
     const g=m.groups.find(group=>group[0]===k);
     const order=m.groups.findIndex(group=>group[0]===k);
     const labels=g?sub.map(i=>m.labels[i]).join(" "):"";
@@ -104,6 +109,16 @@ export function choices(m){
     id,label:m.cc[id][0],tag:"Länder und Gebiete",extra:[id,...m.cc[id],id==="US"?"Vereinigte Staaten USA Amerika":id==="GB"?"England Großbritannien UK":""].join(" "),hint:id
   }));
   focus.push(...countries.sort(de));
+  if(m.international){
+    // One row per application and country. Sources and overlap are independent dimensions.
+    origin.splice(0,origin.length,
+      {id:"alle",label:"Alle Erstanmeldungen",matches:()=>true},
+      {id:"neu",label:"Ohne Treffer im Atlas",tag:"Abgleich mit Dokumenten",extra:"neu zusätzlich Ergänzung",matches:a=>!a[1]},
+      {id:"treffer",label:"Mit Treffer im Atlas",tag:"Abgleich mit Dokumenten",extra:"bereits bekannt",matches:a=>a[1]},
+      {id:"direkt",label:"Aus Erstanmeldung",tag:"Herkunft des Orts",matches:a=>a[0]===1},
+      {id:"gleich",label:"Aus direktem Äquivalent",tag:"Herkunft des Orts",matches:a=>a[0]===2},
+      {id:"folge",label:"Aus weiterer Anmeldung",tag:"Herkunft des Orts",matches:a=>a[0]===3});
+  }
   return {topic,origin,focus};
 }
 export function chooseTags(m,row){

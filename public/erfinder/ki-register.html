@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KI-Register · Mathematik und Technik · BIEST.COM</title>
+  <meta name="description" content="Vom automatischen Beweis bis zum getesteten Werkstoff. Fallstudien zur Rolle von KI in Mathematik und Technik mit Quellen und Prüfstand.">
+  <link rel="canonical" href="https://biest.com/erfinder/ki-register">
+  <meta name="theme-color" content="#0e151b">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
+  <link rel="stylesheet" href="/erfinder/ki-register.css?v=1">
+  <script type="module" src="/erfinder/ki-register.js?v=1"></script>
+</head>
+<body class="atlas ki">
+  <a href="#auswahl" class="skip-main">Zu den Fällen</a>
+  <header class="top">
+    <div class="wrap nav">
+      <div class="brandline"><a href="/" class="brand">BIEST.COM</a><span aria-hidden="true">/</span><a href="/erfinder">Erfinder</a></div>
+      <nav aria-label="Weitere Auswertungen">
+        <a href="/erfinder/namensatlas">Namensatlas</a>
+        <a href="/erfinder/weltkarte">Weltkarte</a>
+        <a href="#methode">Methode</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <div>
+        <p class="eyebrow">Mathematik und Technik</p>
+        <h1>KI-Register</h1>
+        <p>Welche Ideen kamen von der Maschine? Was haben Menschen daraus gemacht und wie haben sie das Ergebnis geprüft?</p>
+      </div>
+      <div class="epochs">
+        <div class="axis-head"><span>Fälle nach Ereignisjahr</span><button type="button" id="all-years" aria-pressed="true">Alle Jahre</button></div>
+        <div id="years" role="group" aria-label="Jahr filtern"></div>
+        <div class="key"><span>Mathematik</span><span>Technik</span><small>Ein Zeichen je Fall</small></div>
+      </div>
+    </div>
+    <section id="auswahl" aria-label="Fälle durchsuchen">
+      <div class="tools" id="tools" hidden>
+        <div class="types" role="group" aria-label="Bereich wählen">
+          <button type="button" data-sector="" aria-pressed="true">Alle</button>
+          <button type="button" data-sector="Mathematik" aria-pressed="false">Mathematik</button>
+          <button type="button" data-sector="Technik" aria-pressed="false">Technik</button>
+        </div>
+        <select id="contribution" aria-label="Beitrag der Maschine"><option value="">Alle Beiträge</option></select>
+        <select id="stage" aria-label="Art des Ergebnisses"><option value="">Alle Ergebnisse</option></select>
+        <label class="seek"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></svg><input type="search" id="search" aria-label="Fälle und Quellen suchen" placeholder="Fall, Modell, Ort oder Quelle"></label>
+      </div>
+      <div class="result-head">
+        <p id="count" role="status">Die Einträge werden geladen …</p>
+        <button type="button" id="reset" hidden>Alle anzeigen</button>
+        <button type="button" id="export" hidden>Auswahl als CSV ↓</button>
+      </div>
+      <noscript>Für die interaktive Auswahl ist JavaScript erforderlich. <a href="/erfinder/ki-register.json">Alle Einträge als JSON öffnen</a></noscript>
+      <div id="records"></div>
+    </section>
+    <section id="methode">
+      <h2>Wie die Fälle gezählt werden</h2>
+      <div class="notes">
+        <article><h3>Ein Ergebnis je Eintrag</h3><p>Eine Veröffentlichung, ein späterer Test und ein Pressebericht zum gleichen Ergebnis gehören zusammen. Das Datum bezeichnet den im Eintrag genannten Meilenstein. Die ersten beiden Beispiele zeigen die Vorgeschichte heutiger KI. Auf der Zeitachse stehen nur Jahre, für die wir einen Fall ausgewählt haben.</p></article>
+        <article><h3>Was als Beleg zählt</h3><p>Ein neuer Beweis, die Formalisierung eines bekannten Beweises und ein Vorschlag haben unterschiedliche Aussagekraft. Der Beitrag der KI kann vom ersten Hinweis bis zum Beweis reichen. Bei technischen Entwürfen unterscheiden wir Simulation, Laborversuch und Einsatz. Betreiberangaben sind gekennzeichnet.</p></article>
+        <article><h3>Grenzen der Auswahl</h3><p>Die Auswahl dokumentiert auch Fortschritte außerhalb des Patentsystems. Aus ihr lässt sich kein Anteil der KI an allen Erfindungen ableiten. Patentstatus und Patentierbarkeit werden nicht bewertet. Die Fälle fließen in keine Patentzahl ein.</p></article>
+      </div>
+      <p class="locations">Bei sieben Fällen nennen wir die in den Quellen belegten Institutsorte. Sie können vom Versuchsort abweichen. Aus dem Sitz eines Modellanbieters oder dem Namen eines Forschenden leiten wir keinen Standort ab. Weitere Berichte und spätere Prüfungen bleiben beim ursprünglichen Eintrag.</p>
+      <p class="files"><a href="/erfinder/ki-register.json">Register als JSON</a><a href="/erfinder/weltkarte">Zur Patentkarte →</a><span id="revision"></span></p>
+    </section>
+  </main>
+</body>
+</html>

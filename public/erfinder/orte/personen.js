@@ -1,9 +1,16 @@
-import {read,num,pct,csv} from "./daten.js?v=4";
+import {read,num,pct,csv} from "./daten.js?v=6";
 
 const get=id=>document.getElementById(id);
-const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg"];
+const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];
 const explanations=["","Erfinderkennung von PatentsView","Namens- und Adresseintrag beim Europäischen Patentamt",
-  "Übereinstimmender Name oder Schreibvariante mit gemeinsamen Miterfindern","Vollständiger Name mit demselben Ort","Keine weitergehende Zusammenführung"];
+  "Übereinstimmender Name oder Schreibvariante mit gemeinsamen Miterfindern","Vollständiger Name mit demselben Ort","Keine weitergehende Zusammenführung","Personenkennung aus dem britischen Quellenregister"];
+function role(doc){
+  if(doc.startsWith("TUA"))return "Privilegieninhaber";
+  if(doc.startsWith("NLH"))return "Person im Octrooien-Register";
+  if(doc.startsWith("BRH"))return "Begünstigte Person";
+  if(doc.startsWith("USX")||doc.startsWith("USG"))return "Patentinhaber";
+  return /^GB1[6-8][0-9]{7}A$/.test(doc)?"In der Akte genannt":"";
+}
 function make(tag,text,cls){
   const node=document.createElement(tag);
   if(text!=null)node.textContent=text;
@@ -11,6 +18,14 @@ function make(tag,text,cls){
   return node;
 }
 function source(doc,gb){
+  if(doc.startsWith("TUA"))return "https://www.tuwien.at/fileadmin/Assets/dienstleister/universitaetsarchiv/Erfindungsprivilegien_online_mit_Text.pdf#page="+Number(gb);
+  if(doc.startsWith("NLH"))return "https://www.nationaalarchief.nl/onderzoeken/index/nt00315/"+encodeURIComponent(gb);
+  if(doc.startsWith("BRH"))return "https://nupep.com.br/base-de-dados/";
+  if(doc.startsWith("USX"))return "https://ipmall.info/content/patent-history-materials-index-list-all-us-patents-and-patentees-1790-1829";
+  if(doc.startsWith("USG")){
+    const volume={"1834":"SERIALSET-00272_00_00-036-0055-0000","1835":"SERIALSET-00288_00_00-007-0064-0000","1836":"SERIALSET-00304_00_00-032-0174-0000"}[doc.slice(3,7)];
+    return "https://www.govinfo.gov/content/pkg/"+volume+"/pdf/"+volume+".pdf#page="+Number(gb);
+  }
   return gb!=null?
     "https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents/viewer/default/train?row="+gb:
     "https://patents.google.com/patent/"+encodeURIComponent(doc)+"/de";
@@ -157,7 +172,7 @@ export class Leaders{
       this.message("Die Zeitreihe läuft.",this.stop,"Anhalten und Top 10 ansehen");
     }else{
       this.pending=true;
-      this.message("Die Erfinderrangliste für "+y+" wird geladen …");
+      this.message( "Die Rangliste für "+y+" wird geladen …");
       this.busy(true);
       if(this.near.size)this.schedule();
     }
@@ -224,8 +239,8 @@ export class Leaders{
     const item=make("li"),link=make("a");
     item.value=rank;
     link.href=url;link.target="_blank";link.rel="noopener noreferrer";
-    const label=name+" · "+this.countryName(cc)+" (Patentadresse) · "+num(n)+(n===1?" Nennung":" Nennungen");
-    link.title=label+" · Patent "+doc+" öffnen";
+    const label=name+" · "+this.countryName(cc)+ " ("+(role(doc)||"Patentadresse")+") · "+num(n)+(n===1?" Nennung":" Nennungen");
+    link.title=label+" · Beleg "+doc+" öffnen";
     link.setAttribute("aria-label","Platz "+rank+" · "+link.title+" (neuer Tab)");
     const title=make("strong",name);
     title.dir="auto";
@@ -245,7 +260,7 @@ export class Leaders{
     const person=make("div",null,"person");
     const label=make("strong",name);
     label.dir="auto";
-    const note=make("span",this.countryName(cc)+" · "+methods[method]);
+    const note=make("span",this.countryName(cc)+" · "+(role(doc)||methods[method]));
     note.title=explanations[method];
     person.append(label,note);
     const link=make("a",doc);
@@ -262,8 +277,8 @@ export class Leaders{
     if(!this.result)return;
     const {y,country,topic,origin}=this.selection;
     const rows=this.result.rows.map(r=>[y,topic.label,origin.label,country.label,r.rank,r.name,this.countryName(r.cc),
-      r.n,methods[r.method],r.doc,r.url]);
+      r.n,role(r.doc)||"Erfindernennung",methods[r.method],r.doc,r.url]);
     csv(["biest-erfinder",y,country.id,topic.id,origin.id].join("-"),
-      ["Jahr","Fachgebiet","Namensfilter","Gebiet","Rang","Erfindername","Land der Patentadresse","Nennungen","Zuordnung","Beispielbeleg","Quelle"],rows);
+      ["Jahr","Fachgebiet","Namensfilter","Gebiet","Rang","Name","Land der Ortsangabe","Nennungen","Rolle","Zuordnung","Beispielbeleg","Quelle"],rows);
   }
 }

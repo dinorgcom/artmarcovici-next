@@ -1,0 +1,620 @@
+{
+  "revision": "2026-12-20",
+  "entries": [
+    {
+      "id": "BIEST-SLIC-2026",
+      "date": "2026-11-10",
+      "event": "Vorabveröffentlichung",
+      "title": "Entwurf analoger Schaltungen",
+      "sector": "Technik",
+      "project": "MIT, IBM Research und Analog Devices · SLIC",
+      "method": "Kleines Sprachmodell mit bestärkendem Lernen",
+      "role": "Optimierung",
+      "focus": "Ein Sprachmodell überarbeitete Schaltungsentwürfe anhand von Simulationen.",
+      "machine": "Das Modell schlug neue Bauteilwerte vor und nutzte die simulierten Eigenschaften zur nächsten Verbesserung.",
+      "human": "Das Team um Yan Xu definierte die Aufgaben und verglich die berechneten Entwürfe mit anderen Verfahren.",
+      "result": "Verbesserte Entwürfe in Simulationen",
+      "stage": "sim",
+      "label": "Simulation",
+      "proof": "Vorabveröffentlichung mit Vergleichstests am Simulator",
+      "practice": "Schaltungsentwurf im Simulator",
+      "narrative": "Die Studie prüft, wie gut ein kleines Modell die Vorgaben für eine analoge Schaltung erfüllt. Die Tests im Bericht belegen die simulierte Leistung. Eine Messung am gefertigten Chip ist hier nicht erfasst.",
+      "sources": [
+        {
+          "label": "Xu et al. · Vorabveröffentlichung",
+          "url": "https://arxiv.org/abs/2611.13452"
+        },
+        {
+          "label": "MIT · Versuchsaufbau und Ergebnisse",
+          "url": "https://news.mit.edu/2026/ai-driven-technique-could-help-engineers-design-analog-chips-faster-and-less-expensive-1123"
+        }
+      ],
+      "teamSites": [],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": [
+        {
+          "date": "2026-11-23",
+          "event": "MIT erläutert den Testaufbau",
+          "source": "https://news.mit.edu/2026/ai-driven-technique-could-help-engineers-design-analog-chips-faster-and-less-expensive-1123"
+        }
+      ]
+    },
+    {
+      "id": "BIEST-NI-2026",
+      "date": "2026-09-30",
+      "event": "Online-Veröffentlichung",
+      "title": "Gefüge einer Nickellegierung",
+      "sector": "Technik",
+      "project": "Northwestern Polytechnical University",
+      "method": "Generatives Modell mit physikalischen Vorgaben",
+      "role": "Entwurf",
+      "focus": "Ein Modell entwarf eine innere Struktur für eine bekannte Legierung.",
+      "machine": "Das Modell schlug eine Kornstruktur für eine bekannte Nickellegierung vor.",
+      "human": "Das Team bestimmte die Zielwerte, stellte eine Probe mit dem entsprechenden Gefüge her und prüfte sie im Zugversuch.",
+      "result": "Werkstoffgefüge für höhere Festigkeit und Dehnbarkeit",
+      "stage": "lab",
+      "label": "Laborversuch",
+      "proof": "Versuch der Autorengruppe, unabhängige Replikation nicht erfasst",
+      "practice": "Labor",
+      "narrative": "Das Forschungsteam suchte eine Kombination aus hoher Festigkeit und guter Dehnbarkeit. Belegt ist die Laborprüfung an einer Probe mit dem vorgeschlagenen Gefüge.",
+      "sources": [
+        {
+          "label": "Liao et al. · Nickellegierung",
+          "url": "https://doi.org/10.1038/s41467-026-78118-3"
+        },
+        {
+          "label": "Fachartikel · Volltext",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720052/"
+        },
+        {
+          "label": "PubMed · Forschungseinrichtungen",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42957730/"
+        }
+      ],
+      "teamSites": [
+        {
+          "city": "Xi’an",
+          "country": "CN",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/42957730/"
+        },
+        {
+          "city": "Chongqing",
+          "country": "CN",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/42957730/"
+        }
+      ],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": []
+    },
+    {
+      "id": "BIEST-NS-2026",
+      "date": "2026-09-08",
+      "event": "Beweisbericht",
+      "title": "Navier–Stokes in drei Dimensionen",
+      "sector": "Mathematik",
+      "project": "OpenAI · Lean",
+      "method": "KI-System und Lean",
+      "role": "Beweissuche",
+      "focus": "Ein Lösungsvorschlag wurde öffentlich vorgelegt.",
+      "machine": "Ein Modell entwickelte einen Beweisvorschlag und eine Formalisierung in Lean.",
+      "human": "Die Forschenden führten die Untersuchung und veröffentlichten den Beweisvorschlag. Die mathematische Fachwelt prüft die Argumentation.",
+      "result": "Beweisvorschlag",
+      "stage": "pending",
+      "label": "Beweisvorschlag",
+      "proof": "Formalisierung publiziert, keine Preisentscheidung abgeleitet",
+      "practice": "Keine technische Nutzung erhoben",
+      "narrative": "Das Clay Mathematics Institute kommentierte die Ankündigung im September 2026 und berichtete im Dezember über den Stand der Diskussion. Eine formalisierte Argumentation und die Entscheidung über einen Millennium-Preis sind getrennte Schritte.",
+      "sources": [
+        {
+          "label": "Beweisvorschlag · Navier–Stokes",
+          "url": "https://openai.com/index/navier-stokes-solution/"
+        },
+        {
+          "label": "Clay Mathematics Institute",
+          "url": "https://www.claymath.org/news/navier-stokes-announcement/"
+        },
+        {
+          "label": "Clay · Stand vom 4. Dezember",
+          "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
+        },
+        {
+          "label": "Nature · KI und Mathematik",
+          "url": "https://www.nature.com/articles/d41586-026-04090-z"
+        },
+        {
+          "label": "Communications Physics · Einordnung",
+          "url": "https://www.nature.com/articles/s42005-026-02930-y"
+        }
+      ],
+      "teamSites": [],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": [
+        {
+          "date": "2026-09-11",
+          "event": "Das Clay Mathematics Institute ordnet die Ankündigung ein",
+          "source": "https://www.claymath.org/news/navier-stokes-announcement/"
+        },
+        {
+          "date": "2026-12-04",
+          "event": "Clay berichtet über die weitere fachliche Prüfung",
+          "source": "https://www.claymath.org/news/millennium-prize-problems-update/"
+        }
+      ]
+    },
+    {
+      "id": "BIEST-FERMAT-2026",
+      "date": "2026-09-04",
+      "event": "Bericht zur Formalisierung",
+      "title": "Fermats letzter Satz",
+      "sector": "Mathematik",
+      "project": "Anthropic · Lean",
+      "method": "Sprachmodell und Lean",
+      "role": "Formalisierung",
+      "focus": "Das Modell machte einen bekannten Beweis maschinenprüfbar.",
+      "machine": "Das System übersetzte mathematische Argumente in die Beweissprache Lean.",
+      "human": "Wiles bewies den Satz in den 1990er-Jahren. Forschende betreuten die Formalisierung.",
+      "result": "Formalisierung eines bekannten Satzes",
+      "stage": "formal",
+      "label": "Formalisierung",
+      "proof": "Maschinelle Prüfung berichtet, Fachpresse",
+      "practice": "Keine technische Nutzung erhoben",
+      "narrative": "Die Frage reicht bis etwa 1637 zurück. Die Leistung von 2026 liegt darin, einen bekannten Beweis für einen Computer überprüfbar zu machen.",
+      "sources": [
+        {
+          "label": "Anthropic · Formalisierung",
+          "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
+        },
+        {
+          "label": "Nature · Fermat",
+          "url": "https://www.nature.com/articles/d41586-026-02822-9"
+        }
+      ],
+      "teamSites": [],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": [
+        {
+          "date": "2026-09-07",
+          "event": "Nature berichtet über die Formalisierung",
+          "source": "https://www.nature.com/articles/d41586-026-02822-9"
+        }
+      ]
+    },
+    {
+      "id": "BIEST-WOVEN-2026",
+      "date": "2026-08-27",
+      "event": "Online-Veröffentlichung",
+      "title": "Schallabsorbierende Gewebe",
+      "sector": "Technik",
+      "project": "Akustik und Textiltechnik",
+      "method": "Maschinelles Lernen und Optimierung",
+      "role": "Optimierung",
+      "focus": "Ein Modell half bei der Auswahl der Webmuster.",
+      "machine": "Modellgestützte Suche nach geeigneten Webmustern",
+      "human": "Die Forschenden definierten herstellbare Muster und rechneten die optimierten Entwürfe numerisch nach.",
+      "result": "Entwurf schallabsorbierender Gewebe",
+      "stage": "sim",
+      "label": "Simulation",
+      "proof": "In Simulation geprüft, direkte Messung am optimierten Gewebe offen",
+      "practice": "Rechenmodell",
+      "narrative": "Ein Team aus Frankreich und Japan suchte nach Mustern, die über viele Frequenzen hinweg Schall dämpfen. Die Forschenden überprüften die Entwürfe mit einer zweiten Berechnung. Den direkten Versuch am optimierten Gewebe nennen sie als nächsten Schritt.",
+      "sources": [
+        {
+          "label": "Wanglomklang et al. · Gewebe",
+          "url": "https://doi.org/10.1038/s43246-026-01296-6"
+        },
+        {
+          "label": "Tohoku University · Projekt",
+          "url": "https://www.wpi-aimr.tohoku.ac.jp/en/achievements/press/2026/20261015_002285.html"
+        }
+      ],
+      "teamSites": [
+        {
+          "city": "Écully",
+          "country": "FR",
+          "source": "https://doi.org/10.1038/s43246-026-01296-6"
+        },
+        {
+          "city": "Sendai",
+          "country": "JP",
+          "source": "https://doi.org/10.1038/s43246-026-01296-6"
+        },
+        {
+          "city": "Wako",
+          "country": "JP",
+          "source": "https://doi.org/10.1038/s43246-026-01296-6"
+        }
+      ],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": [
+        {
+          "date": "2026-10-15",
+          "event": "Die Universität Tohoku stellt das Projekt vor",
+          "source": "https://www.wpi-aimr.tohoku.ac.jp/en/achievements/press/2026/20261015_002285.html"
+        }
+      ]
+    },
+    {
+      "id": "BIEST-ERDOS-2026",
+      "date": "2026-05-20",
+      "event": "Veröffentlichung",
+      "title": "Erdős und die Einheitsabstände",
+      "sector": "Mathematik",
+      "project": "OpenAI · Gegenbeispiel",
+      "method": "Sprachmodell und mathematische Suche",
+      "role": "Beweissuche",
+      "focus": "Das Modell widerlegte eine Vermutung.",
+      "machine": "Das Modell fand eine Konstruktion, die eine vermutete obere Schranke widerlegt.",
+      "human": "Fachleute prüften und verdichteten das Argument.",
+      "result": "Widerlegung einer Vermutung im 1946 formulierten Problem",
+      "stage": "partial",
+      "label": "Gegenbeispiel",
+      "proof": "Menschlich nachvollzogen, Vorabveröffentlichung",
+      "practice": "Keine technische Nutzung erhoben",
+      "narrative": "Wie oft können zwei Punkte einer Punktmenge in der Ebene genau den Abstand eins haben? Eine Gruppe um Noga Alon hat das Gegenbeispiel zu einer Vermutung im 1946 formulierten Problem nachvollzogen. Die exakte allgemeine Maximalzahl bleibt offen.",
+      "sources": [
+        {
+          "label": "Ergebnisbericht · Erdős",
+          "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
+        },
+        {
+          "label": "Alon et al. · Überprüfung",
+          "url": "https://arxiv.org/abs/2605.20695"
+        }
+      ],
+      "teamSites": [],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": []
+    },
+    {
+      "id": "BIEST-728-2026",
+      "date": "2026-01-12",
+      "event": "Erste Fassung der Ausarbeitung",
+      "title": "Erdős-Problem Nr. 728",
+      "sector": "Mathematik",
+      "project": "GPT-5.2 Pro und Aristotle",
+      "method": "Sprachmodell und formale Überprüfung in Lean",
+      "role": "Beweissuche",
+      "focus": "Zwei Systeme lieferten einen neuen, formal geprüften Beweis.",
+      "machine": "GPT-5.2 Pro fand ein Argument. Aristotle übertrug es in die Beweissprache Lean.",
+      "human": "Kevin Barreto steuerte den Einsatz der Systeme. Nat Sothanaphan veröffentlichte eine Ausarbeitung des formalen Beweises.",
+      "result": "Lösung der als Nr. 728 geführten Frage",
+      "stage": "proof",
+      "label": "Neuer Beweis",
+      "proof": "Formaler Beweis in Lean und Erläuterung als Vorabveröffentlichung",
+      "practice": "Keine technische Nutzung erhoben",
+      "narrative": "Die Lösung wurde Anfang Januar gemeldet. Hier zählt der Tag, an dem die Ausarbeitung öffentlich erschien. Der maschinengeprüfte Beweis und seine spätere Darstellung gehören zu demselben Ergebnis.",
+      "sources": [
+        {
+          "label": "Sothanaphan · Ausarbeitung des Beweises",
+          "url": "https://arxiv.org/abs/2601.07421"
+        },
+        {
+          "label": "Quanta Magazine · Verlauf und Einordnung",
+          "url": "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/"
+        }
+      ],
+      "teamSites": [],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": [
+        {
+          "date": "2026-01-26",
+          "event": "Überarbeitete fünfte Fassung der Ausarbeitung",
+          "source": "https://arxiv.org/abs/2601.07421"
+        },
+        {
+          "date": "2026-08-03",
+          "event": "Quanta Magazine zeichnet den Ablauf nach",
+          "source": "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/"
+        }
+      ]
+    },
+    {
+      "id": "BIEST-ALPHA-2025",
+      "date": "2025-05-14",
+      "event": "Bericht über früheren Einsatz",
+      "title": "AlphaEvolve in Rechenzentren",
+      "sector": "Technik",
+      "project": "Google DeepMind · AlphaEvolve",
+      "method": "Sprachmodell und Optimierung",
+      "role": "Optimierung",
+      "focus": "Ein System fand eine effizientere Aufgabenzuteilung.",
+      "machine": "Das System fand eine effizientere Regel für die Zuteilung von Rechenaufgaben.",
+      "human": "Menschen legten die Bewertung fest und setzten die Lösung im Betrieb ein.",
+      "result": "Technische Verbesserung",
+      "stage": "field",
+      "label": "Im Betrieb gemeldet",
+      "proof": "Betreiberbericht",
+      "practice": "Einsatz gemeldet, unabhängige Messung offen",
+      "narrative": "Google berichtet im Mai 2025, die Methode sei seit über einem Jahr im Betrieb und gewinne im Mittel 0,7 % der weltweiten Google-Rechenkapazität zurück. Hier zählt 2025 als Berichtsjahr.",
+      "sources": [
+        {
+          "label": "DeepMind · AlphaEvolve",
+          "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+        }
+      ],
+      "teamSites": [],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": []
+    },
+    {
+      "id": "BIEST-MAT-2024",
+      "date": "2024-03-18",
+      "event": "Veröffentlichung",
+      "title": "Materialien als Kunststoffersatz",
+      "sector": "Technik",
+      "project": "University of Maryland und National Tsing Hua University",
+      "method": "Maschinelles Lernen und Robotik",
+      "role": "Auswahl",
+      "focus": "Modelle halfen bei der Materialauswahl.",
+      "machine": "Ein lernendes System wählte Kandidaten für die nächsten Messungen aus.",
+      "human": "Menschen legten Materialeigenschaften fest und bewerteten die Messungen.",
+      "result": "Materialentwicklung",
+      "stage": "lab",
+      "label": "Laborversuch",
+      "proof": "Experimenteller Fachbeitrag",
+      "practice": "Labor",
+      "narrative": "Die Forschenden kombinierten Lernverfahren, Robotik und Messungen. Die Veröffentlichung belegt einen experimentellen Fortschritt. Die breite industrielle Nutzung bleibt offen.",
+      "sources": [
+        {
+          "label": "Nature Nanotechnology",
+          "url": "https://www.nature.com/articles/s41565-024-01635-z"
+        },
+        {
+          "label": "PubMed · Forschungseinrichtungen",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38499859/"
+        }
+      ],
+      "teamSites": [
+        {
+          "city": "College Park",
+          "country": "US",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/38499859/"
+        },
+        {
+          "city": "Hsinchu",
+          "country": "TW",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/38499859/"
+        }
+      ],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": []
+    },
+    {
+      "id": "BIEST-FUN-2023",
+      "date": "2023-12-14",
+      "event": "Veröffentlichung",
+      "title": "FunSearch und das Cap-Set-Problem",
+      "sector": "Mathematik",
+      "project": "Google DeepMind · FunSearch",
+      "method": "Sprachmodell und Suche",
+      "role": "Optimierung",
+      "focus": "Ein KI-System verbesserte eine Schranke.",
+      "machine": "Ein Sprachmodell lieferte Programme, aus denen das System bessere Konstruktionen auswählte.",
+      "human": "Menschen definierten Problem und Bewertungsverfahren.",
+      "result": "Bessere Schranke",
+      "stage": "partial",
+      "label": "Bessere Schranke",
+      "proof": "Ergebnis in Fachpublikation",
+      "practice": "Keine technische Nutzung erhoben",
+      "narrative": "Gesucht sind möglichst große Punktmengen ohne drei Punkte auf einer Geraden. FunSearch fand größere Beispiele und verbesserte so eine untere Schranke. Die allgemeine Frage blieb offen.",
+      "sources": [
+        {
+          "label": "Nature · FunSearch",
+          "url": "https://www.nature.com/articles/s41586-023-06924-6"
+        },
+        {
+          "label": "PubMed · Forschungseinrichtungen",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38096900/"
+        }
+      ],
+      "teamSites": [
+        {
+          "city": "London",
+          "country": "GB",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/38096900/"
+        },
+        {
+          "city": "Lyon",
+          "country": "FR",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/38096900/"
+        },
+        {
+          "city": "Madison",
+          "country": "US",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/38096900/"
+        }
+      ],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": []
+    },
+    {
+      "id": "BIEST-TCV-2022",
+      "date": "2022-02-16",
+      "event": "Fachveröffentlichung",
+      "title": "Plasmaformen im Experiment",
+      "sector": "Technik",
+      "project": "EPFL Lausanne und DeepMind · TCV",
+      "method": "Bestärkendes Lernen",
+      "role": "Steuerung",
+      "focus": "Ein lernendes System regelte die Form eines Plasmas im Forschungsreaktor.",
+      "machine": "Eine im Simulator trainierte Regelung erzeugte im Experiment mehrere vorgegebene Plasmaformen.",
+      "human": "Das Forschungsteam wählte die Zielvorgaben, trainierte die Regelung und erprobte sie am TCV des Swiss Plasma Center in Lausanne.",
+      "result": "Experimentell geprüfte Plasmaregelung",
+      "stage": "lab",
+      "label": "Laborversuch",
+      "proof": "An der Versuchsanlage erprobt, in Nature veröffentlicht",
+      "practice": "Versuchsanlage",
+      "narrative": "Das System wurde an einer realen Forschungsanlage geprüft. Der berichtete Fortschritt betrifft die Regelung. Ein kommerzieller Betrieb zur Stromerzeugung ist damit nicht belegt.",
+      "sources": [
+        {
+          "label": "Degrave et al. · Nature",
+          "url": "https://www.nature.com/articles/s41586-021-04301-9"
+        },
+        {
+          "label": "EPFL · Bericht zum Experiment",
+          "url": "https://actu.epfl.ch/news/epfl-and-deepmind-use-ai-to-control-plasmas-for-nu/"
+        }
+      ],
+      "teamSites": [
+        {
+          "city": "London",
+          "country": "GB",
+          "source": "https://www.nature.com/articles/s41586-021-04301-9"
+        },
+        {
+          "city": "Lausanne",
+          "country": "CH",
+          "source": "https://www.nature.com/articles/s41586-021-04301-9"
+        }
+      ],
+      "testSite": {
+        "city": "Lausanne",
+        "country": "CH",
+        "source": "https://actu.epfl.ch/news/epfl-and-deepmind-use-ai-to-control-plasmas-for-nu/"
+      },
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": []
+    },
+    {
+      "id": "BIEST-KNOTEN-2021",
+      "date": "2021-12-01",
+      "event": "Fachveröffentlichung",
+      "title": "Geometrie mathematischer Knoten",
+      "sector": "Mathematik",
+      "project": "Universität Oxford und DeepMind",
+      "method": "Maschinelle Mustererkennung",
+      "role": "Hypothese",
+      "focus": "Ein Modell entdeckte ein Muster. Mathematiker bewiesen einen neuen Satz.",
+      "machine": "Das Lernverfahren erkannte einen Zusammenhang zwischen geometrischen und algebraischen Eigenschaften von Knoten.",
+      "human": "Das Team in Oxford untersuchte den Hinweis, formulierte einen mathematischen Satz und bewies ihn.",
+      "result": "Neuer Satz in der Knotentheorie",
+      "stage": "proof",
+      "label": "Menschlicher Beweis",
+      "proof": "Beweis durch das Forschungsteam, in Nature veröffentlicht",
+      "practice": "Keine technische Nutzung erhoben",
+      "narrative": "In diesem Fall half das System bei der Suche nach einer aussichtsreichen Vermutung. Die anschließende Beweisführung lag bei den Forschenden. Der Eintrag erfasst nur das Ergebnis zur Knotentheorie aus dem gemeinsamen Artikel.",
+      "sources": [
+        {
+          "label": "Davies et al. · Nature",
+          "url": "https://www.nature.com/articles/s41586-021-04086-x"
+        },
+        {
+          "label": "Universität Oxford · Entstehung des Beweises",
+          "url": "https://www.ox.ac.uk/news/2021-12-01-machine-learning-helps-mathematicians-make-new-connections"
+        },
+        {
+          "label": "DeepMind · Rolle der Mustererkennung",
+          "url": "https://deepmind.google/blog/exploring-the-beauty-of-pure-mathematics-in-novel-ways/"
+        }
+      ],
+      "teamSites": [
+        {
+          "city": "Oxford",
+          "country": "GB",
+          "source": "https://www.ox.ac.uk/news/2021-12-01-machine-learning-helps-mathematicians-make-new-connections"
+        },
+        {
+          "city": "London",
+          "country": "GB",
+          "source": "https://www.nature.com/articles/s41586-021-04086-x"
+        }
+      ],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": []
+    },
+    {
+      "id": "BIEST-ST5-2006",
+      "date": "2006-03-22",
+      "event": "Satellitenstart",
+      "title": "Antenne für die NASA-Mission ST5",
+      "sector": "Technik",
+      "project": "NASA · ST5",
+      "method": "Evolutionäre Algorithmen",
+      "role": "Entwurf",
+      "focus": "Ein Algorithmus entwarf die Antenne.",
+      "machine": "Zwei evolutionäre Verfahren erzeugten und bewerteten Antennenformen.",
+      "human": "Menschen legten Anforderungen fest und testeten die Antennen.",
+      "result": "Technischer Entwurf",
+      "stage": "field",
+      "label": "Einsatz im All",
+      "proof": "Für den Einsatz qualifiziert",
+      "practice": "Einsatz im Raumfahrtsystem",
+      "narrative": "Drei Satelliten der Mission Space Technology 5 starteten 2006 mit Antennen des ausgewählten Typs. Das Datum bezeichnet den Einsatz eines algorithmisch erzeugten Entwurfs.",
+      "sources": [
+        {
+          "label": "NASA · ST5",
+          "url": "https://ntrs.nasa.gov/citations/20100023362"
+        }
+      ],
+      "teamSites": [
+        {
+          "city": "Moffett Field",
+          "country": "US",
+          "source": "https://ntrs.nasa.gov/citations/20100023362"
+        },
+        {
+          "city": "Santa Cruz",
+          "country": "US",
+          "source": "https://ntrs.nasa.gov/citations/20100023362"
+        }
+      ],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": []
+    },
+    {
+      "id": "BIEST-EQP-1996",
+      "date": "1996-10-10",
+      "event": "Beweis gefunden",
+      "title": "Robbins-Problem",
+      "sector": "Mathematik",
+      "project": "EQP · Argonne",
+      "method": "Symbolische Beweissuche",
+      "role": "Beweissuche",
+      "focus": "Ein Programm fand den Beweis.",
+      "machine": "EQP fand einen Beweis für die bis dahin offene Vermutung.",
+      "human": "Menschen bereiteten die Eingaben vor, prüften den Beweis und veröffentlichten ihn 1997.",
+      "result": "Erstlösung",
+      "stage": "proof",
+      "label": "Neuer Beweis",
+      "proof": "Nachvollziehbarer Beweis",
+      "practice": "Keine technische Nutzung erhoben",
+      "narrative": "William McCune berichtete im Oktober 1996 über das Ergebnis. Der Fachartikel erschien 1997. Die symbolische Beweissuche gehört zur Vorgeschichte heutiger KI-Systeme.",
+      "sources": [
+        {
+          "label": "McCune · EQP",
+          "url": "https://www.cs.unm.edu/~veroff/mccune/papers/robbins/"
+        }
+      ],
+      "teamSites": [],
+      "testSite": null,
+      "patentStatus": "Nicht systematisch untersucht",
+      "sample": "Gezielte Fallauswahl",
+      "updates": []
+    }
+  ]
+}

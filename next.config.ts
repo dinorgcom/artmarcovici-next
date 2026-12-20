@@ -57,6 +57,10 @@ const nextConfig: NextConfig = {
           destination: "/erfinder/weltkarte.html",
         },
         {
+          source: "/erfinder/ki-register",
+          destination: "/erfinder/ki-register.html",
+        },
+        {
           source: "/erfinder/namensatlas",
           destination: "/erfinder/namensatlas.html",
         },

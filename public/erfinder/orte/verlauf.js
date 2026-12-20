@@ -1,4 +1,4 @@
-import {num,short,pct} from "./daten.js?v=4";
+import {num,short,pct} from "./daten.js?v=6";
 const colors=["#ffc371","#58decf","#a5afff","#fc957b","#8bc9fb","#d7dd94"];
 const get=id=>document.getElementById(id);
 function context(el){
@@ -11,7 +11,10 @@ function context(el){
   const c=el.getContext("2d");c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
   return {c,w,h};
 }
-const ticksFor=w=>w<265?[1617,1900,2025]:w<460?[1617,1837,1950,2025]:w<755?[1617,1837,1900,1950,2000,2025]:[1617,1837,1875,1900,1925,1950,1975,2000,2025];
+function ticksFor(w,intl){
+  if(intl)return w<300?[1980,2000,2014]:w<560?[1980,1990,2000,2014]:[1980,1985,1990,1995,2000,2005,2010,2014];
+  return w<300?[1616,1836,2025]:w<475?[1616,1750,1836,1950,2025]:w<790?[1616,1700,1750,1836,1900,1950,2025]:[1616,1700,1750,1800,1836,1875,1900,1925,1950,1975,2000,2025];
+}
 function nice(max){
   if(max<=0)return 1;
   const p=10**Math.floor(Math.log10(max));
@@ -39,7 +42,7 @@ export class Curves{
   }
   updateTicks(){
     const ticks=get("ticks");
-    ticks.replaceChildren(...ticksFor(ticks.clientWidth).map(y=>{
+    ticks.replaceChildren(...ticksFor(ticks.clientWidth,this.m.international).map(y=>{
       const i=this.years.indexOf(y);
       const b=document.createElement("button");
       b.textContent=y;b.style.left=(100*i/(this.years.length-1))+"%";b.type="button";b.dataset.i=i;
@@ -53,7 +56,8 @@ export class Curves{
     // Keep comparisons stable while scrubbing. Across the period, select the
     // leading four and one more recent leader, plus the chosen geography.
     const all=[...data.totals.keys()].filter(k=>data.totals[k]).sort((a,b)=>data.totals[b]-data.totals[a]);
-    const recent=all.map(k=>[k,data.years.slice(-16,-3).reduce((a,r)=>a+r.by[k],0)]).sort((a,b)=>b[1]-a[1]);
+    const late=this.m.international?data.years.slice(-5):data.years.slice(-16,-3);
+    const recent=all.map(k=>[k,late.reduce((a,r)=>a+r.by[k],0)]).sort((a,b)=>b[1]-a[1]);
     const shown=all.slice(0,4);
     for(const [k,v]of recent)if(shown.length<5&&v&&!shown.includes(k))shown.push(k);
     if(focus!==-1&&!shown.includes(focus))shown.push(focus);
@@ -72,7 +76,7 @@ export class Curves{
       b.onclick=()=>this.focus(s.k===focus?"welt":s.cc);return b;
     });
     get("legends").replaceChildren(...buttons);
-    get("change-note").textContent=buttons.length?"Die Linien zeigen die führenden Länder im Gesamtzeitraum und einen weiteren Spitzenreiter von 2010 bis 2022. Ein ausgewähltes Land kommt hinzu. Frühe Einzelbelege stehen als Punkte, die Jahre ab 2023 sind gestrichelt.":"Für diese Kombination sind keine Länderwerte vorhanden.";
+    get("change-note").textContent=buttons.length?this.m.international?"Die Kurven zeigen führende Länder der Stichprobe und das ausgewählte Gebiet. Ab 2012 sind weniger japanische Adressen erfasst. Der gestrichelte Teil eignet sich nur eingeschränkt für Vergleiche.":"Die Linien zeigen die führenden Länder im Gesamtzeitraum und einen weiteren Spitzenreiter von 2010 bis 2022. Ein ausgewähltes Land kommt hinzu. Frühe Einzelbelege stehen als Punkte, die Jahre ab 2023 sind gestrichelt.":"Für diese Kombination sind keine Länderwerte vorhanden.";
   }
   draw(i=this.i){
     this.i=i;if(!this.data||i===undefined)return;
@@ -98,9 +102,9 @@ export class Curves{
     this.left=left;this.dx=dx;
     const x=i=>left+dx*i;
     const y=v=>h-bottom-v/this.max*height;
-    const end=this.years.indexOf(2022),begin=this.years.indexOf(1837);
+    const end=this.years.indexOf(this.m.international?2011:2022),begin=this.m.international?0:this.years.indexOf(1837);
     c.font=`${w>430?11:10}px Consolas, monospace`;c.lineWidth=.75;
-    c.fillStyle="#68808f12";c.fillRect(left,top,dx*(begin-.5),height);
+    if(begin){c.fillStyle="#68808f12";c.fillRect(left,top,dx*(begin-.5),height)}
     c.fillStyle="#fdb66612";c.fillRect(x(end+.5),top,dx*2.5,height);
     c.fillStyle="#9fadb7";c.textAlign="right";c.textBaseline="middle";
     for(let j=0;j<=4;j++){
@@ -109,7 +113,7 @@ export class Curves{
       c.strokeStyle="#33414b";c.beginPath();c.moveTo(left,y(v));c.lineTo(w-right,y(v));c.stroke();
     }
     c.textAlign="center";c.textBaseline="top";
-    for(const date of ticksFor(width)){
+    for(const date of ticksFor(width,this.m.international)){
       const x0=x(this.years.indexOf(date));
       c.fillText(date,x0,h-bottom+9);
     }
