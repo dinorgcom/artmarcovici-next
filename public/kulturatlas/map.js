@@ -185,7 +185,7 @@ export function globe(geo,state,pick,restrict) {
    disc(x,y,r+3,'transparent','#a44229',1.8)
    disc(x,y,2.4,'#fffdf4')
    const small=w<540
-   const words=small&&focus.title.length>18?focus.place:focus.title
+   const words=focus.ms?(small?focus.ms.text:focus.ms.title+' · '+focus.ms.text):small&&focus.title.length>18?focus.place:focus.title
    const label=words.length>(small?18:32)?words.slice(0,small?16:30)+'…':words
    ctx.font=(small?'650 10.5px':'600 12px')+' AtlasSans'
    const len=ctx.measureText(label).width+16,lh=small?21:25
@@ -237,7 +237,7 @@ export function globe(geo,state,pick,restrict) {
   if(hoverKey!==c.key||tool.hidden){
    const x=c.hot
    const set=new Set(c.values.map(v=>v.place))
-   tool.innerHTML=`${x.pic?art(x,true):''}<div><b>${esc(c.values.length>1?count(c.values.length):x.title)}</b><span>${c.values.length>1?esc([...set].slice(0,3).join(' · '))+(set.size>3?' …':''):esc(point(x))+' · '+date(x)}</span></div>`
+   tool.innerHTML=`${x.pic?art(x,true):''}<div><b>${esc(c.values.length>1?count(c.values.length):x.title)}</b><span>${c.values.length>1?esc([...set].slice(0,3).join(' · '))+(set.size>3?' …':''):esc(point(x))+' · '+date(x)+(x.ms?' · '+esc(x.ms.text):'')}</span></div>`
   }
   hover=c;hoverKey=c.key;tool.hidden=false
   const tx=c.x+20+tool.offsetWidth<w?c.x+20:c.x-20-tool.offsetWidth
@@ -252,7 +252,7 @@ export function globe(geo,state,pick,restrict) {
  function showTray(c){
   const onePlace=new Set(c.values.map(x=>x.place)).size===1
   tray.innerHTML=`<div class="tray-head"><b>${onePlace?esc(c.hot.place):'Im Umkreis'} · ${fmt(c.values.length)}</b><button class="toolbtn" title="Schließen" aria-label="Schließen" data-dismiss>${icon('x')}</button></div>
-  <div class="tray-scroll">${c.values.map(x=>`<button data-choose="${x.id}">${art(x)}<span><b>${esc(x.title)}</b><small>${date(x)} · ${esc(x.place)}</small></span></button>`).join('')}</div>
+  <div class="tray-scroll">${c.values.map(x=>`<button data-choose="${x.id}">${art(x)}<span><b>${esc(x.title)}</b><small>${date(x)} · ${esc(x.place)}${x.ms?' · '+esc(x.ms.text):''}</small></span></button>`).join('')}</div>
   ${trans.k<100&&!onePlace?' <button class="tray-zoom">'+icon('zoom-in',16)+'Orte vergrößern</button>':''}`
   tray.hidden=false
   const x=c.x+24+tray.offsetWidth<w?c.x+24:c.x-24-tray.offsetWidth
@@ -287,7 +287,7 @@ export function globe(geo,state,pick,restrict) {
   if(!w||!list.length)return
   const projected=list.map(x=>project([x.lon,x.lat]))
   const [x0,x1]=d3.extent(projected,d=>d[0]),[y0,y1]=d3.extent(projected,d=>d[1])
-  const z=clamp(Math.min((w-100)/Math.max(x1-x0,1),(h-90)/Math.max(y1-y0,1)),Math.min(125,min),min>1?125:18)
+  const z=clamp(Math.min((w-(w<540?122:152))/Math.max(x1-x0,1),(h-112)/Math.max(y1-y0,1)),Math.min(125,min),min>1?125:18)
   const t=d3.zoomIdentity.translate(w/2,h/2).scale(z).translate(-(x0+x1)/2,-(y0+y1)/2)
   move(t)
  }

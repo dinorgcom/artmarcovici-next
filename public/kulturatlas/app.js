@@ -6,8 +6,9 @@ import {method} from './method.js'
 
 for(const el of $$('[data-i]'))el.outerHTML=icon(el.dataset.i)
 const base='/kulturatlas/'
-const defaults=()=>({tab:'karte',a:lo,b:hi,q:'',region:'',source:'alle',topic:'',dating:'alle',linear:false,walk:'fenster',g:new Set(),scope:null,borders:false,list:false,sort:'asc',s:'kuppeln',id:'',subject:'',focus:'machu-picchu'})
-let trails=[],trip=0,stages=[]
+const defaults=()=>({tab:'karte',a:lo,b:hi,q:'',region:'',source:'alle',topic:'',reference:0,dating:'alle',linear:false,walk:'fenster',g:new Set(),scope:null,borders:false,list:false,sort:'asc',s:'kuppeln',id:'',subject:'',focus:'machu-picchu'})
+let trails=[],routes=[],trip=0,stages=[]
+const series=()=>routes.find(t=>t.code===state.topic)
 let state=defaults(),lookup=new Map(),entries=[],data=[],filtered=[],ordered=[],selected=null,chart,map,compare,years,modal=$('#detail'),loaded=false
 let cap=24,activeRows=null,renderKey='',toastId,previous
 const byId=id=>lookup.get(id)
@@ -24,6 +25,7 @@ function urlParams(){
   if(s.source!=='alle')put('bestand',s.source)
   if(s.dating!=='alle')put('zeitbezug',s.dating)
   if(s.topic)put('reihe',s.topic)
+  if(series()&&s.reference)put('jahre',s.reference)
   if(s.region)put('ort',s.region)
   if(s.walk==='bis')put('modus','bis')
   if(s.linear)put('achse','linear')
@@ -52,7 +54,8 @@ function restore(){
  s.tab=['chronik','vergleich','quellen'].includes(p.get('ansicht'))?p.get('ansicht'):'karte'
  s.a=readYear('von',lo);s.b=readYear('bis',hi);if(s.a>s.b)[s.a,s.b]=[s.b,s.a]
  s.q=(p.get('suche')||'').slice(0,180)
- if(trails.some(t=>t.code===p.get('reihe')))s.topic=p.get('reihe')
+ if([...trails,...routes].some(t=>t.code===p.get('reihe')))s.topic=p.get('reihe')
+ if(series())s.reference=compare.scope(+p.get('jahre'))
  s.g=new Set([...(p.get('kategorien')||'')].filter(k=>categories.includes(k)))
  s.walk=p.get('modus')==='bis'?'bis':'fenster';if(s.walk==='bis')s.a=lo
  s.linear=p.get('achse')==='linear';s.list=p.get('liste')==='ja'
@@ -80,15 +83,12 @@ function fields(){
  $('#topic').value=state.topic
 }
 function initControls(){
- const options=new Map()
- for(const x of entries) {
-  if(!options.has(x.reg))options.set(x.reg,new Map())
-  options.get(x.reg).set(x.cc,x.country)
- }
- $('#where').innerHTML=option('','Alle Regionen')+[...options.keys()].sort().map(k=>`<optgroup label="${esc(k)}">${option(k,'Gesamt · '+k)}${[...options.get(k)].sort((a,b)=>a[1].localeCompare(b[1],'de')).map(([cc,title])=>option(cc,title)).join('')}</optgroup>`).join('')
+ const regions=[...new Set(entries.map(x=>x.reg))].sort((a,b)=>a.localeCompare(b,'de'))
+ const countries=[...new Map(entries.map(x=>[x.cc,x.country]))].sort((a,b)=>a[1].localeCompare(b[1],'de'))
+ $('#where').innerHTML=option('','Alle Regionen')+`<optgroup label="Regionen">${regions.map(k=>option(k,k)).join('')}</optgroup><optgroup label="Heutige Länder und Gebiete">${countries.map(([cc,name])=>option(cc,name)).join('')}</optgroup>`
  $('#query').oninput=e=>{state.q=e.target.value;changed(true)}
- $('#topic').innerHTML=option('','Alle Themen')+trails.map(t=>option(t.code,t.name)).join('')
- $('#topic').onchange=e=>{state.topic=e.target.value;selected=null;changed();map.back()}
+ $('#topic').innerHTML=option('','Alle Themen')+'<optgroup label="Themenreihen">'+trails.map(t=>option(t.code,t.name)).join('')+'</optgroup><optgroup label="Technische Messreihen">'+routes.map(t=>option(t.code,t.name)).join('')+'</optgroup>'
+ $('#topic').onchange=e=>{state.topic=e.target.value;state.reference=0;selected=null;changed();if(series()&&filtered.length)map.frame(filtered);else map.back()}
  $('#asof').onclick=()=>{compare.until(yr(state.b));go('vergleich')}
  $('#trail-play').onclick=()=>{if(trip)stopTrip();else startTrip()}
  $('#where').onchange=e=>{state.region=e.target.value;state.scope=null;changed(true);if(!state.region)map.back()}
@@ -113,7 +113,18 @@ function initControls(){
 }
 function filter(){
  const s=state,terms=norm(s.q).split(' ').filter(Boolean)
- const topic=trails.find(t=>t.code===s.topic)
+ const route=series(),topic=route||trails.find(t=>t.code===s.topic)
+ if(route)s.dating='alle'
+ else s.reference=0
+ $('#trail-measure').dataset.years=String(s.reference)
+ $('#series-time').textContent=s.reference?'Vergleich je Werk · '+fmt(s.reference)+' Jahre':'Bezugsjahr der Messung'
+ $('#date-kind').closest('label').hidden=!!route
+ $('#series-time').hidden=!route
+ $('#trail-bar').classList.toggle('series-bar',!!route)
+ $('#trail-explain').textContent=route?route.metric+' · nach Bezugsjahr':'Die Abfolge zeigt Belege. Ein Wissenstransfer muss gesondert nachgewiesen sein.'
+ $('#trail-measure').hidden=!route
+ $('#trail-measure').dataset.measure=route?.default||''
+ if(!route)$('#date-kind').value=s.dating
  $('#trail-bar').hidden=!topic
  if(topic)$('#trail-title').textContent=topic.name
  data=entries.filter(x=>
@@ -124,6 +135,11 @@ function filter(){
   &&(s.source==='alle'||x.set===s.source||s.source==='haupt'&&x.set!=='b'||s.source==='star'&&x.star||s.source==='mess'&&compare.has(x))
   &&terms.every(v=>x.search.includes(v))
  )
+ if(route){
+  const values=route.points(s.reference)
+  data=data.map(x=>values.get(x.id)).sort((a,b)=>a.to-b.to)
+ }
+ if(selected)selected=data.find(x=>x.id===selected.id)||null
  for(const b of $$('[data-cat]')){
   const g=b.dataset.cat
   b.setAttribute('aria-pressed',g==='all'?String(!s.g.size):String(s.g.has(g)))
@@ -144,7 +160,8 @@ function startTrip(){
  stages=filtered.slice().sort((a,b)=>a.to-b.to||a.from-b.from)
  if(!stages.length)return
  if(state.tab==='chronik')go('karte')
- map.back()
+ if(series())map.frame(stages)
+ else map.back()
  let j=0
  function next(){
   const stage=stages[j++]
@@ -186,25 +203,27 @@ function pick(x,show=false){
  if(!x)return
  selected=x;state.focus=x.id;feature()
  map.update(filtered,x);map.show(x)
- if(show)detail(x)
+ if(show)detail(byId(x.id))
  else sync()
 }
 function feature(){
  const el=$('#feature'),x=selected
+ if(series())$('#trail-measure').dataset.measure=x?.id||series().default
  if(!x){el.innerHTML=`<div class="no"><b>Dieser Ausschnitt ist leer.</b><p>Verschiebe die Zeitgrenzen oder löse einen Filter.</p><button class="under" data-reset>Alles zeigen</button></div>`;renderKey='';return}
- if(renderKey===x.id&&el.querySelector('[data-open]')){
+ const key=x.id+'|'+(x.ms?.text||'')+'|'+state.reference
+ if(renderKey===key&&el.querySelector('[data-open]')){
   $('#where-in').textContent=fmt(filtered.indexOf(x)+1)+' / '+fmt(filtered.length)
   for(const b of $$('[data-step]'))b.disabled=filtered.length<2
   return
  }
- renderKey=x.id
+ renderKey=key
  el.innerHTML=`<button class="hero-photo" data-open="${x.id}" aria-label="${esc(x.title)} öffnen">${art(x,true)}
  <span class="hero-caption">${icon('arrows-maximize',16)}</span></button>
  <div class="feature-text">
- <div class="intro">${tag(x)}<span>${date(x)}</span></div>
+ <div class="intro">${x.ms?'<button class="map-read" data-years="'+state.reference+'" data-measure="'+x.id+'">'+esc(x.ms.text)+icon('arrow-up-right',15)+'</button>':tag(x)}<span>${date(x)}</span></div>
  <h2 class="${x.title.length>35?'long':''}"><button data-open="${x.id}">${esc(x.title)}</button></h2>
  ${place(x)}
- <p>${esc(subtitle(x))}</p>
+ <p>${x.ms?'<b>'+esc(x.ms.status)+'</b> · '+esc(x.ms.info):esc(subtitle(x))}</p>
  <div class="feature-foot"><button class="under" data-open="${x.id}">Details${icon('arrow-right',16)}</button>
  <div class="pager"><span id="where-in">${fmt(filtered.indexOf(x)+1)} / ${fmt(filtered.length)}</span>
  <button class="toolbtn" title="Vorheriger Eintrag" aria-label="Vorheriger Eintrag" data-step="-1" ${filtered.length<2?'disabled':''}>${icon('chevron-left',17)}</button>
@@ -227,7 +246,7 @@ function catalog(more=false){
  }
  const rowHtml=ordered.slice(more?Math.max(0,cap-36):0,cap).map(o=>`<button class="tile" data-open="${o.id}">
  <span class="thumb">${art(o)}</span>
- <span class="tiletext"><span class="tiletime">${date(o)}</span><b>${esc(o.title)}</b>${place(o)}${tag(o)}</span></button>`).join('')
+ <span class="tiletext"><span class="tiletime">${date(o)}${o.ms?' · '+esc(o.ms.text):''}</span><b>${esc(o.title)}</b>${place(o)}${tag(o)}</span></button>`).join('')
  if(more)t.insertAdjacentHTML('beforeend',rowHtml)
  else t.innerHTML=rowHtml
  $('#next-page').hidden=cap>=ordered.length
@@ -283,12 +302,12 @@ function detail(x,push=true){
  if(modal.contains($('#toast')))document.body.append($('#toast'))
  state.id=x.id
  const isArch=x.set==='b',met=x.set==='m'
- const related=compare.summary(x)
+ const related=compare.summary(x,series()?state.reference:0)
  const clickMap=x.where==='Standort'?'Standort':x.where
  const attr=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`
  const position=`${fmt(Math.abs(x.lat),3)}° ${x.lat<0?'S':'N'} · ${fmt(Math.abs(x.lon),3)}° ${x.lon<0?'W':'O'}`
  const times=x.time==='Bauzeit'?'Bauzeit bis zur Vollendung':isArch?'Gründung oder frühe Bauphase':x.time==='Näherung'?'Ungefähre Datierung':x.start===x.end?'Jahr des Eintrags':'Datierungszeitraum'
- const active=state.tab==='vergleich'?entries:ordered
+ const active=state.tab==='vergleich'?entries:ordered.map(item=>byId(item.id))
  activeRows=active.includes(x)?active:entries
  const index=activeRows.indexOf(x)
  modal.innerHTML=`<div class="detail-body">
@@ -375,13 +394,23 @@ function listeners(){
   if('close'in p)b.closest('dialog')===modal?close():b.closest('dialog')?.close()
   if('copy'in p)share()
   if(p.locate||p.around)gotoMap(byId(p.locate||p.around),!!p.around)
-  if(p.measure){compare.choose(p.measure);go('vergleich')}
+  if(p.measure){compare.choose(p.measure,+p.years||0);go('vergleich')}
   if(p.asof){compare.until(+p.asof);go('vergleich')}
+  if(p.series){
+   const route=routes.find(t=>t.key===p.series)
+   if(route){
+    const reference=compare.scope(+p.years)
+    Object.assign(state,{a:ord(+p.since||-20000),b:ord(+p.until||1800),topic:route.code,source:'alle',q:'',region:'',g:new Set(),scope:null,walk:reference?'fenster':'bis',dating:'alle',reference})
+    selected=byId(p.at)||byId(route.default);fields();chart.reset();go('karte')
+    if(filtered.length)map.frame(filtered)
+   }
+  }
   if('trail'in p){
    const route=trails[+p.trail]
-   Object.assign(state,{a:lo,b:ord(+p.until),topic:route.code,source:'alle',q:'',region:'',g:new Set(),scope:null,walk:'bis',dating:'ende'})
-   selected=byId(p.at)||route.ids.map(byId).filter(x=>x.to<=state.b).sort((a,b)=>b.to-a.to)[0]
-   chart.reset();fields();go('karte');map.back()
+   const start=ord(+p.since||-20000)
+   Object.assign(state,{a:start,b:ord(+p.until),topic:route.code,source:'alle',q:'',region:p.region||'',g:new Set(),scope:null,walk:start===lo?'bis':'fenster',dating:'ende'})
+   selected=byId(p.at)||route.ids.map(byId).filter(x=>x.to>=state.a&&x.to<=state.b&&(!p.region||x.reg===p.region)).sort((a,b)=>b.to-a.to)[0]
+   chart.reset();fields();go('karte');if(p.region&&filtered.length)map.frame(filtered);else map.back()
   }
   if(p.viewset){
    Object.assign(state,{source:p.viewset,q:'',region:'',scope:null,a:lo,b:hi,g:new Set(),dating:'alle',topic:''})
@@ -433,6 +462,18 @@ async function start(){
  }
  trails=topics.map(t=>({...t,code:norm(t.name).replaceAll(' ','-')}))
  compare=comparison(entries,measures,byId,()=>sync(),trails)
+ routes=measures.map(d=>{
+  function points(n){
+   const byId=new Map()
+   for(const z of compare.measured(d,n)){
+   const status=z.skip?(z.kind==='mittel'?'Mittlere Höhe':'Bestandsmaß'):!z.prev?(n?'Ohne früheren Vergleich':'Erster Wert'):z.num>z.prev?'Neuer Höchstwert der Reihe':z.num===z.prev?'Bisheriger Höchstwert erreicht':fmt(100*z.num/z.prev,1)+(d.unit==='km'?' % der bisher längsten Leitung':' % des bisherigen Höchstwerts')
+   const ms={key:d.key,y:z.y,metric:d.metric,unit:d.unit,num:z.num,text:fmt(z.num,3)+' '+d.unit,label:z.label,title:z.title,info:z.reason,status:status+(n?' ('+fmt(n)+' Jahre)':''),url:z.url}
+   byId.set(z.id,{...z.x,from:ord(z.y),to:ord(z.y),ms})
+   }
+   return byId
+  }
+  return {key:d.key,code:'messung-'+d.key,name:d.label,metric:d.metric,ids:d.rows.map(x=>x.id),points,default:d.default}
+ })
  method(entries,measures)
  initControls();restore()
  $('#status').hidden=true
@@ -446,7 +487,7 @@ async function start(){
  const id=state.id
  go(state.tab,false,false)
  if(id)detail(byId(id),false)
- if(state.tab==='karte'&&(state.q||state.region||state.scope)&&filtered.length)map.frame(filtered)
+ if(state.tab==='karte'&&(state.q||state.region||state.scope||series())&&filtered.length)map.frame(filtered)
 }
 start().catch(e=>{
  console.error(e);$('#status').hidden=false

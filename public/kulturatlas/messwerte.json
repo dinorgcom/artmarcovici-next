@@ -4,7 +4,7 @@
   "label": "Kuppeln",
   "metric": "Innerer Durchmesser",
   "default": "kuppel-von-santa-maria-del-fiore",
-  "info": "Verglichen wird die Weite des Innenraums. Grundriss, Material und Lastabtragung unterscheiden sich. Für Florenz gilt das vom Domwerk genannte Innenmaß des Achtecks. Die Hagia Sophia ist leicht unrund.",
+  "info": "Gemessen wird die Weite unter einer einzelnen Kuppel. Material und Lastabtragung unterscheiden sich, etwa bei den Holzkuppeln in Jerusalem und Kairo. Für Florenz gilt das Innenmaß des Achtecks. Die Hagia Sophia ist leicht unrund.",
   "unit": "m",
   "data": [
    [
@@ -30,6 +30,83 @@
     "562 · Neubau der Kuppel"
    ],
    [
+    "felsendom",
+    692,
+    20.3,
+    "Felsendom",
+    "Jerusalem",
+    "Ein Ring aus Säulen und Pfeilern trägt die obere Wand unter dem Kuppeldach. Die Holzkonstruktion wurde mehrfach erneuert. Für den frühen Bau dient die Weite des Innenraums als Näherung. Andere Aufmaße weichen leicht ab.",
+    "https://jerusalemjournal.concordia.ca/volumes/Jerusalem_Art_History_Journal_An_Undergraduate_eJournal-vol2.pdf#page=101",
+    "Jerusalem Art History Journal",
+    "um 692"
+   ],
+   [
+    "grosse-moschee-von-isfahan-kuppelsale",
+    1088,
+    15,
+    "Südkuppel",
+    "Isfahan",
+    "Der quadratische Raum geht über ein Achteck und ein Sechzehneck in die runde Basis der Kuppel über. Im Mauerwerk sind tragende Rippen angelegt. Die Datierung der südlichen Kuppel beruht auf einer Auswertung der Inschrift.",
+    "https://whc.unesco.org/document/152566#page=2",
+    "ICOMOS · Evaluation Isfahan",
+    "1086–1088 · Südkuppel"
+   ],
+   [
+    "oldscheitu-mausoleum",
+    1312,
+    25,
+    "Öldscheitü",
+    "Soltanije",
+    "Eine doppelschalige Ziegelkuppel erhebt sich über einem achteckigen Unterbau. Die innere Spannweite von rund 25 m ist schon gut ein Jahrhundert vor dem Dom in Florenz belegt. Daraus allein lässt sich kein Wissenstransfer ableiten.",
+    "https://whc.unesco.org/uploads/nominations/1188.pdf#page=80",
+    "ICOMOS · Evaluation Soltaniyeh",
+    "1302–1312"
+   ],
+   [
+    "moschee-und-madrasa-des-sultans-hasan",
+    1362,
+    21,
+    "Sultan Hasan",
+    "Kairo",
+    "Über dem quadratischen Grabraum stand eine Holzkonstruktion mit Bleideckung. Das Innenmaß von 21 m gilt für die ursprüngliche Kuppel. Diese stürzte im 17. Jahrhundert ein. Die heutige Kuppel ist ein Ersatzbau.",
+    "https://www.aaciaegypt.com/wp-content/uploads/2018/10/The-Aesthetical-Aspects-for-Monumentality-of-Mamluk-Architecture-Reasons-and-Analysis-Study-Case-Sultan-Hassan-Complex-in-Cairo.pdf#page=6",
+    "F. M. Mahmoud · Mamlukische Architektur",
+    "1362 · Mausoleum"
+   ],
+   [
+    "grosse-moschee-von-bursa",
+    1399,
+    11,
+    "Große Moschee",
+    "Bursa",
+    "Zwanzig gleich weite Kuppeln überspannen den Gebetssaal. Die 11 m beziehen sich auf ein einzelnes Feld. Durch die Wiederholung der Felder konnten die Baumeister eine große Fläche überdecken.",
+    "https://visitbursa.org.tr/en/mekanlar/ulucami-40",
+    "Visit Bursa · Ulu Cami",
+    "1396–1399"
+   ],
+   [
+    "wd-q46069",
+    1405,
+    18.2,
+    "Yasawi",
+    "Türkistan",
+    "Der Versammlungssaal Kazandyk unter der großen Ziegelkuppel ist quadratisch. Das Maß gehört zu dieser Halle. Der eigentliche Grabraum hat eine eigene Kuppel. 1405 brachen die Arbeiten am Gesamtbau ab.",
+    "https://whc.unesco.org/uploads/nominations/1103.pdf#page=85",
+    "ICOMOS · Evaluation Yasawi",
+    "bis 1405 · Bauende"
+   ],
+   [
+    "alte-moschee-von-edirne",
+    1414,
+    13,
+    "Alte Moschee",
+    "Edirne",
+    "Der Saal ist in neun überwölbte Felder geteilt. Das Maß gilt für eine der neun Kuppeln und ist gerundet. In derselben Stadt entstand später ein Bau mit großer, zentraler Kuppel.",
+    "https://edirne.gib.gov.tr/kultur/pdf/eskicami.pdf#page=4",
+    "Provinz Edirne · Eski Cami",
+    "1403–1414"
+   ],
+   [
     "kuppel-von-santa-maria-del-fiore",
     1436,
     45.5,
@@ -38,6 +115,16 @@
     "Brunelleschi ließ zwei Schalen über einem Achteck mauern. Das schwierige Problem lag auch im Bauvorgang in großer Höhe ohne raumfüllendes Lehrgerüst.",
     "https://duomo.firenze.it/en/discover/dome",
     "Opera di Santa Maria del Fiore"
+   ],
+   [
+    "uc-serefeli-moschee",
+    1447,
+    24,
+    "Üç Şerefeli",
+    "Edirne",
+    "Die zentrale Kuppel stützt sich auf sechs Pfeiler, vier davon an den Wänden. Zwei Pfeiler stehen frei im Raum. Der Vergleich mit der Alten Moschee von Edirne zeigt den Wechsel zu einem größeren zusammenhängenden Mittelfeld.",
+    "https://www.edirne.gov.tr/uc-serefeli-camii",
+    "Provinz Edirne · Üç Şerefeli Camii"
    ],
    [
     "suleymaniye-moschee",
@@ -70,6 +157,27 @@
     "Vatikan"
    ],
    [
+    "sultan-ahmed-moschee",
+    1617,
+    23.5,
+    "Sultan Ahmed",
+    "Istanbul",
+    "Vier Halbkuppeln stützen die mittlere Kuppel und erweitern den Gebetssaal in vier Richtungen. Der Messwert bezieht sich allein auf die mittlere Kuppel.",
+    "https://ekitap.ktb.gov.tr/TR-80059/sultan-ahmet-camii.html",
+    "Kulturministerium der Türkei"
+   ],
+   [
+    "taj-mahal-mausoleum",
+    1648,
+    17.7,
+    "Taj Mahal",
+    "Agra",
+    "Die innere Kuppel bildet den Abschluss der Grabhalle. Die große weiße Außenkuppel bestimmt die Silhouette. Für den Raum zählt das Innenmaß von 58 Fuß, hier auf 17,7 m gerundet.",
+    "https://www.tajmahal.gov.in/outlying-building.aspx",
+    "Tourismusbehörde von Uttar Pradesh",
+    "bis 1648 · Mausoleum"
+   ],
+   [
     "gol-gumbaz",
     1656,
     37.9,
@@ -79,6 +187,17 @@
     "https://imp-art.org/articles/gol-gumbaz-bijapur/",
     "Impart Encyclopedia of Art",
     "um 1656"
+   ],
+   [
+    "st-pauls-cathedral",
+    1708,
+    31.1,
+    "St Paul’s",
+    "London",
+    "W. J. Sparrow-Simpson gibt für die Kuppel selbst 102 Fuß an, etwa 31,1 m. Davon zu unterscheiden sind der weitere Unterbau und die äußere Dachhaut. 1708 wurde die Laterne vollendet.",
+    "https://www.gutenberg.org/cache/epub/48491/pg48491-images.html",
+    "W. J. Sparrow-Simpson · St Paul’s",
+    "1708 · Laterne"
    ]
   ]
  },
@@ -308,6 +427,432 @@
     "Arqueología · INAH Mexiko",
     "um 1100 · Bestand",
     "bestand"
+   ]
+  ]
+ },
+ {
+  "key": "gewoelbe",
+  "label": "Gewölbe",
+  "metric": "Höhe unter dem Gewölbe",
+  "default": "kathedrale-von-beauvais-erster-chor",
+  "info": "Vom Boden bis unter das Gewölbe des Hauptraums. Die Reihe umfasst Hallen, Kirchenschiffe und Chöre. Gemessen wird die lichte Höhe. Spannweite, Last und Standfestigkeit sind eigene Fragen. Der Zeitpunkt bezieht sich jeweils auf die angegebene Bauphase.",
+  "unit": "m",
+  "data": [
+   [
+    "maxentiusbasilika",
+    312,
+    35,
+    "Maxentiusbasilika",
+    "Rom",
+    "Die antike Halle war mit drei Kreuzgewölben aus römischem Beton überdeckt. Für das verlorene Mittelschiff nennt der Archäologische Park 35 m. Heute stehen Teile der seitlichen Tonnengewölbe.",
+    "https://colosseo.it/sito/wp-content/uploads/2018/12/Cartella-stampa-Roma-Universalist.-Limpero-e-la-dinastia-venuta-dallAfrica-1.pdf#page=15",
+    "Parco archeologico del Colosseo",
+    "312 · Rekonstruktion"
+   ],
+   [
+    "palastbogen-von-ktesiphon",
+    550,
+    35,
+    "Ktesiphon",
+    "al-Mada’in",
+    "Das Tonnengewölbe der Audienzhalle wurde aus Ziegeln gemauert. Der angegebene Wert folgt der Rekonstruktion von Ali Mousavi. Datierung und Maße variieren je nach Quelle. Die parallele Fassade ist gesondert zu betrachten.",
+    "https://www.academia.edu/44962536/MOUSAVI_Persia_Achaemenid_to_Sasanid_",
+    "Ali Mousavi · Sasanidische Architektur",
+    "um 550"
+   ],
+   [
+    "kathedrale-von-durham",
+    1133,
+    22,
+    "Durham",
+    "Durham",
+    "Das Langhaus hat ein steinernes Rippengewölbe. Die Rippen gliedern die Lastabtragung auf die Stützen. Die Jahreszahl bezeichnet den Abschluss der normannischen Hauptbauphase.",
+    "https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-nave",
+    "Durham Cathedral",
+    "bis 1133"
+   ],
+   [
+    "kathedrale-von-chartres-hauptbau",
+    1220,
+    37,
+    "Chartres",
+    "Chartres",
+    "Die älteren Fundamente bestimmten die Breite des Neubaus. Das Domkapitel gibt die Höhe der Gewölbe auf seiner Architekturübersicht mit rund 37 m an.",
+    "https://www.cathedrale-chartres.org/en/cathedrale/monument/larchitecture/la-cathedrale-du-xiiie-siecle/",
+    "Cathédrale de Chartres",
+    "um 1220"
+   ],
+   [
+    "notre-dame-de-paris-hauptbau",
+    1225,
+    33,
+    "Notre-Dame",
+    "Paris",
+    "Der Bau des Chors und der ersten Joche begann bereits vor dem Neubau von Chartres. Für den Vergleich zählt das Ende der Bauphase des Langhauses und der frühen Fassade. Der Ausbau der Westtürme folgte.",
+    "https://www.notredamedeparis.fr/en/understand/architecture/plans/",
+    "Notre-Dame de Paris",
+    "bis 1225 · Langhaus"
+   ],
+   [
+    "kathedrale-von-amiens-hauptbau",
+    1269,
+    42.3,
+    "Amiens",
+    "Amiens",
+    "Der Rohbau erreichte 1269 seine wesentliche Gestalt. Die volle Höhe der Rippengewölbe wurde mit einem Strebewerk außerhalb des Mittelschiffs möglich. Am Dach und den Türmen wurde weitergebaut.",
+    "https://www.culture.gouv.fr/regions/drac-hauts-de-france/actualites/Inauguration-de-la-fin-du-chantier-de-restauration-de-la-face-sud-de-la-nef-de-la-cathedrale-d-Amiens.",
+    "Französisches Kulturministerium",
+    "1269 · Rohbau"
+   ],
+   [
+    "kathedrale-von-beauvais-erster-chor",
+    1272,
+    48,
+    "Beauvais",
+    "Beauvais",
+    "Das Chorgewölbe erreichte etwa 48 m. Zwölf Jahre nach der Weihe stürzten Teile ein. Beim Wiederaufbau kamen weitere Stützen hinzu. Die erreichte Höhe allein sagt wenig über die dauerhafte Tragfähigkeit der ersten Konstruktion aus.",
+    "https://www.visitbeauvais.fr/content/uploads/2022/08/VISIT-BEAUVAIS-FOCUS-LES-CATHEDRALES-DE-BEAUVAIS-1.pdf#page=3",
+    "Stadt Beauvais · Baugeschichte",
+    "1272 · Chorweihe"
+   ],
+   [
+    "kathedrale-von-reims-hauptbau",
+    1300,
+    38,
+    "Reims",
+    "Reims",
+    "Die Höhe bis zum Schlussstein beträgt 38 m. Der Chor wurde 1241 vollendet. Für das verlängerte Langhaus gilt hier das Ende des 13. Jahrhunderts als Zeitmarke des Rohbaus.",
+    "https://www.cathedrale-reims.fr/content/download/9872219/file/fiche_visite_cathedrale_reims_CMN%20%28VF%29.pdf?version=1#page=9",
+    "Centre des monuments nationaux",
+    "Ende 13. Jh."
+   ],
+   [
+    "westminster-abbey-gotisches-langhaus",
+    1517,
+    31,
+    "Westminster",
+    "London",
+    "Der spät vollendete Westteil schließt an ältere Bauteile an. Schmale Seitenschiffe steigern den Eindruck von Höhe. Außen liegende Strebebögen nehmen den Schub des Gewölbes auf.",
+    "https://www.westminster-abbey.org/history/explore-our-history/nave",
+    "Westminster Abbey",
+    "1517 · Langhaus"
+   ]
+  ]
+ },
+ {
+  "key": "glocken",
+  "label": "Glocken",
+  "metric": "Masse einer gegossenen Glocke",
+  "default": "sigismundglocke",
+  "info": "Verglichen wird die Masse des einzelnen Bronzegusses in Tonnen. Sie zeigt, wie viel Metall auf einmal verarbeitet wurde. Klang, Beweglichkeit und tatsächlicher Einsatz sind eigene Leistungen. Die Quellen runden unterschiedlich.",
+  "unit": "t",
+  "data": [
+   [
+    "grosse-glocke-des-todai-ji",
+    752,
+    26.3,
+    "Tōdai-ji",
+    "Nara",
+    "Die Tempelchronik nennt 752 als überliefertes Gussjahr. Reparaturinschriften belegen, dass die Glocke trotz mehrerer Abstürze wieder in Gebrauch kam.",
+    "https://www.todaiji.or.jp/information/shoro/",
+    "Tempel Tōdai-ji",
+    "um 752"
+   ],
+   [
+    "glocke-fur-konig-seongdeok",
+    771,
+    18.9,
+    "Seongdeok",
+    "Gyeongju",
+    "Das Nationalmuseum in Gyeongju wog die Glocke 1997. Die Wägung gibt einen besonders guten Anhaltspunkt für ihre Masse. Aus dem Gewicht allein lässt sich der Aufwand für die Wandstärken und den Reliefschmuck kaum ablesen.",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94420",
+    "Korea Tourism Organization",
+    "771"
+   ],
+   [
+    "yongle-glocke",
+    1424,
+    46.5,
+    "Yongle",
+    "Peking",
+    "Die Glocke trägt innen und außen umfangreiche Inschriften. Die Fachliteratur diskutiert verschiedene Gussjahre. Für die zeitliche Einordnung zählt hier das Ende der gesicherten Epoche.",
+    "https://english.beijing.gov.cn/beijinginfo/culture/culturaltreasures/cityofmuseums/list/202604/t20260424_4608875.html",
+    "Stadt Peking · Glockenmuseum",
+    "1403–1424"
+   ],
+   [
+    "pretiosa-im-kolner-dom",
+    1448,
+    10.5,
+    "Pretiosa",
+    "Köln",
+    "Die Kölner Dombauhütte gibt 10.500 kg für die Pretiosa an. Bei einer schwingenden Glocke müssen Glockenstuhl und Turm auch die Kräfte der Pendelbewegung aufnehmen.",
+    "https://www.koelner-dom.de/erleben/domgelaeut",
+    "Kölner Dom · Domgeläut",
+    "1448"
+   ],
+   [
+    "glocke-von-bosingak",
+    1468,
+    19.66,
+    "Bosingak",
+    "Seoul",
+    "Der Originalguss kam aus dem Tempel Wongaksa. Nach Ortswechseln diente die Glocke als öffentliches Zeitzeichen. Heute zeigt das Nationalmuseum das historische Stück.",
+    "https://www.museum.go.kr/CHN/contents/E0403000000.do?relicId=4325&schM=relic_represent_view",
+    "Nationalmuseum von Korea",
+    "1468"
+   ],
+   [
+    "gloriosa-im-erfurter-dom",
+    1497,
+    11.5,
+    "Gloriosa",
+    "Erfurt",
+    "Gerhard van Wou goss die Glocke für den Mariendom. Der Wert folgt der gerundeten Angabe des Bistums. Die kunstvolle Abstimmung des Tons lässt sich mit der Masse allein nicht vergleichen.",
+    "https://www.bistum-erfurt.de/presse_archiv/nachrichtenarchiv/detail/nicht_wundern/",
+    "Bistum Erfurt",
+    "1497"
+   ],
+   [
+    "sigismundglocke",
+    1520,
+    9.65,
+    "Sigismund",
+    "Krakau",
+    "Die Kathedrale nennt 9.650 kg für den Bronzekörper. Mit Joch, Klöppel und weiteren Teilen wiegt die gesamte Anlage 12.600 kg. Für den Gussvergleich zählt allein der Bronzekörper.",
+    "https://www.katedra-wawelska.pl/en/katedra-wawelska/dzwony-i-wieze-katedralne/krolewski-dzwon-zygmunt/",
+    "Wawel-Kathedrale · technische Daten",
+    "1520"
+   ],
+   [
+    "glocke-des-hoko-ji",
+    1614,
+    82.7,
+    "Hōkō-ji",
+    "Kyōto",
+    "Die Gusswand erreicht rund 27 cm Stärke. Die Datierung folgt dem Institut für Archäologie in Kyōto und bezeichnet die Vollendung der Glocke. Der Zeitpunkt einzelner Gussarbeiten kann früher liegen.",
+    "https://kyoto-design.jp/event/48489",
+    "Kyoto Design · Hōkō-ji",
+    "1614 · vollendet"
+   ],
+   [
+    "glocke-des-chion-in",
+    1636,
+    70,
+    "Chion-in",
+    "Kyōto",
+    "Die Tempelgemeinschaft gibt rund 70 t an. Beim Anschlagen bewegt sich der Holzbalken. Die fest aufgehängte Glocke stellt andere Anforderungen an ihr Tragwerk als eine schwingende Turmglocke.",
+    "https://www.chion-in.or.jp/en/highlight/building/daishoro.php",
+    "Tempel Chion-in",
+    "1636"
+   ],
+   [
+    "emmanuel-von-notre-dame",
+    1686,
+    13,
+    "Emmanuel",
+    "Paris",
+    "Für die tiefe Glocke im Südturm nennt die Kathedrale die gerundete Masse von 13 t. Die bei jüngeren Restaurierungen hinzugekommenen weiteren Glocken zählen einzeln.",
+    "https://www.notredamedeparis.fr/oeuvre/grand-bourdon-emmanuel/",
+    "Kathedrale Notre-Dame de Paris",
+    "1686"
+   ],
+   [
+    "zarenglocke",
+    1735,
+    202,
+    "Zarenglocke",
+    "Moskau",
+    "Der Kreml nennt knapp 202 t für den ursprünglichen Guss. Nach dem Brand von 1737 war ein rund 11,5 t schweres Stück ausgebrochen. Die außerordentliche Gussmasse wurde erreicht, die Glocke kam nie zum Einsatz.",
+    "https://kreml.ru/en/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol",
+    "Museen des Moskauer Kremls",
+    "1735 · Guss"
+   ],
+   [
+    "santa-maria-de-guadalupe",
+    1791,
+    12,
+    "Santa María",
+    "Tacubaya",
+    "Je nach Quelle etwa 12 bis 13 t. Der Balken folgt der älteren Angabe der UNAM. Die abweichende Angabe der Stadt ist im Objektblatt verlinkt. Kleine Unterschiede zu anderen Glocken sind hier nicht aussagekräftig.",
+    "https://www.analesiie.unam.mx/pdf/25_39-45.pdf#page=4",
+    "UNAM · Instituto de Investigaciones Estéticas",
+    "1791"
+   ]
+  ]
+ },
+ {
+  "key": "wasser",
+  "label": "Wasser",
+  "metric": "Länge einer Wasserleitung",
+  "unit": "km",
+  "default": "wasserversorgung-von-machu-picchu",
+  "info": "Vom Einlass bis zum Ziel der jeweiligen Zuleitung, ohne nachgeschaltetes Verteilnetz. Eine lange Trasse kann auf weit entfernte Quellen zurückgehen. Gefälle, Durchfluss und Versorgungssicherheit zeigen andere Leistungen. Die Prozentwerte beziehen sich nur auf die Strecke.",
+  "data": [
+   [
+    "hiskija-tunnel",
+    -700,
+    0.533,
+    "Schiloach",
+    "Jerusalem",
+    "Der Tunnel führte das Wasser der Gihonquelle zum Teich von Schiloach. Auf rund 533 m Länge beträgt der Höhenunterschied zwischen Anfang und Ende nur etwa 30 cm. Die zeitliche Einordnung stützt sich unter anderem auf Radiokarbondaten.",
+    "https://cityofdavid.org.il/wp-content/uploads/2023/03/Traveler_COD_Eng_2022_lowrez.pdf#page=2",
+    "City of David · Tunnel und Gefälle",
+    "um 700 v. Chr."
+   ],
+   [
+    "tunnel-des-eupalinos",
+    -530,
+    2.5,
+    "Eupalinos",
+    "Samos",
+    "Die Angabe umfasst die bekannte Strecke von der Quelle bei Agiades zum antiken Stadtgebiet. Der von zwei Seiten vorgetriebene Tunnel liegt innerhalb dieser Wasserleitung. Der weitere Verlauf im Stadtgebiet ist teilweise ungeklärt.",
+    "https://www.eupalinos-tunnel.gr/uploads/1/2/2/2/12220305/angistalis.pdf#page=3",
+    "G. Angistalis · Eupalinos-Aquädukt",
+    "um 530 v. Chr."
+   ],
+   [
+    "aqua-appia",
+    -312,
+    16.4,
+    "Aqua Appia",
+    "Rom",
+    "Roms erste Fernwasserleitung führte Wasser zum Forum Boarium. Ein großer Teil der Leitung lag unter der Erde. Die Länge folgt der Angabe der Universität Notre Dame.",
+    "https://marble.nd.edu/item/3ec56093-1c9d-4269-b455-d32c0a6b9785",
+    "University of Notre Dame",
+    "312 v. Chr."
+   ],
+   [
+    "aqua-marcia",
+    -140,
+    91,
+    "Aqua Marcia",
+    "Rom",
+    "Der römische Archäologiepark gibt die Strecke von den Quellen im Anienetal bis nach Rom mit rund 91 km an. In flacherem Gelände trugen Arkaden den Kanal über dem Boden.",
+    "https://www.parcoarcheologicoappiaantica.it/luoghi/acquedotti-claudio-marcio-e-novus/",
+    "Archäologiepark Appia Antica",
+    "144–140 v. Chr."
+   ],
+   [
+    "wasserleitung-von-nimes",
+    50,
+    50,
+    "Nîmes",
+    "Nîmes",
+    "Der Kanal verlief von der Quelle bei Uzès zum Verteilerbecken in Nîmes. Seine Brücke über den Gardon lässt sich auch als Steinbogenbrücke mit anderen Bauwerken vergleichen.",
+    "https://pontdugard.fr/sites/default/files/2023-06/PlanGestionUNESCO.pdf#page=26",
+    "Pont du Gard · Verlauf des Aquädukts",
+    "um 50"
+   ],
+   [
+    "aquadukt-von-segovia",
+    138,
+    16.186,
+    "Segovia",
+    "Segovia",
+    "Die Stadt misst die Trasse vom Wehr in der Sierra de Guadarrama bis zum Tor des Alcázar. Die hohe Arkadenbrücke im Zentrum ist nur ein Ausschnitt. Für die zeitliche Einordnung zählt hier das Ende der Regierungszeit Hadrians.",
+    "https://www.turismodesegovia.com/sites/default/files/Media/Files/2022-12/Acueducto%20de%20Segovia-Cuadr%C3%ADptico.pdf#page=2",
+    "Stadt Segovia",
+    "nach 112 · bis etwa 138"
+   ],
+   [
+    "aquadukt-von-zaghouan-nach-karthago",
+    200,
+    90,
+    "Zaghouan",
+    "Karthago",
+    "Von der Hauptquelle bis Karthago sind es etwas mehr als 90 km. Mit Verzweigungen wären es rund 132 km. Die gerundeten Längen von Zaghouan und der Aqua Marcia liegen so dicht beieinander, dass der kleine Abstand wenig aussagt.",
+    "https://www.nature.com/articles/s40494-025-02144-5",
+    "Heritage Science · Untersuchung des Aquädukts",
+    "2. Jahrhundert"
+   ],
+   [
+    "valens-aquadukt",
+    373,
+    246,
+    "Valensleitung",
+    "Konstantinopel",
+    "Die Forschung rekonstruiert für die Leitung des 4. Jahrhunderts rund 246 km. Im 5. Jahrhundert kamen etwa 180 km hinzu. Die Erweiterung ist in diesem Wert nicht enthalten.",
+    "https://openscience.ub.uni-mainz.de/items/fc5cca1d-6b5b-420e-85b9-030e5631af5b",
+    "Sürmelihindi u. a. · Geoarchaeology",
+    "um 373 · erste Leitung"
+   ],
+   [
+    "acequia-real-der-alhambra",
+    1273,
+    6,
+    "Acequia Real",
+    "Granada",
+    "Die Strecke vom Wehr am Darro zur Palaststadt liegt bei rund sechs Kilometern. Auf dem Weg dorthin verlor die Leitung ungefähr 40 Höhenmeter. Die Zeitmarke bezeichnet das Ende der Regierung Muhammads I.",
+    "https://www.alhambra-patronato.es/la-acequia-real-una-ventana-abierta-de-la-historia-en-el-museo",
+    "Patronato de la Alhambra",
+    "1238–1273"
+   ],
+   [
+    "wasserversorgung-von-machu-picchu",
+    1450,
+    0.749,
+    "Machu Picchu",
+    "Urubamba-Tal",
+    "Der Kanal verlief 749 m über eine Terrasse am Steilhang. Ein Gefälle von 1 bis 4,8 % war für die Strömung und den Abtransport von Ablagerungen wichtig. Im Siedlungsbereich verteilte sich das Wasser über 16 Brunnen.",
+    "https://ascelibrary.com/doi/abs/10.1061/%28ASCE%290733-9429%281997%29123%3A10%28838%29",
+    "Wright, Kelly & Valencia Zegarra · ASCE",
+    "um 1450"
+   ],
+   [
+    "doppelleitung-von-chapultepec",
+    1466,
+    5.75,
+    "Chapultepec",
+    "Tenochtitlan",
+    "Die Länge bezieht sich auf den Weg von den Quellen bis zum Verteiler der Stadt. Die beiden parallelen Gerinne werden als eine Strecke gezählt. Der spätere koloniale Aquädukt hatte einen anderen Verlauf.",
+    "https://lugares.inah.gob.mx/images/publicaciones/325_urbanismo_y_arquitectura_low.pdf#page=46",
+    "INAH · Wasserbau in Tenochtitlan",
+    "1466 · laut Chimalpahin"
+   ],
+   [
+    "aquadukt-agua-de-prata",
+    1537,
+    18,
+    "Água de Prata",
+    "Évora",
+    "Die Stadt gibt die Strecke von den entferntesten Quellen auf der Herdade do Divor bis Évora mit ungefähr 18 km an. Francisco de Arruda leitete die Arbeiten bei der Fertigstellung.",
+    "https://www.cm-evora.pt/wp-content/uploads/2025/08/Cromoneta_PistasDaGI.pdf#page=48",
+    "Stadt Évora",
+    "1537"
+   ],
+   [
+    "kundi-bhandara-von-burhanpur",
+    1615,
+    3.9,
+    "Burhanpur",
+    "Burhanpur",
+    "Der unterirdische Wassergang erschloss die Hänge bei Burhanpur. Der Wert gilt für die rund 3,9 km lange, durch Schächte zugängliche Leitung. Mehrere weitere Anlagen halfen bei der Versorgung der Stadt.",
+    "https://whc.unesco.org/en/tentativelists/6731/",
+    "Indien · UNESCO-Vorschlagsliste",
+    "1615"
+   ],
+   [
+    "tamagawa-kanal",
+    1654,
+    43,
+    "Tamagawa",
+    "Edo",
+    "Der offene Kanal reichte vom Wehr in Hamura bis Yotsuya am Rand Edos. Von dort aus verteilten unterirdisch verlegte Holzrohre das Wasser weiter. Ihre Länge ist hier ausgeklammert.",
+    "https://www.waterworks.metro.tokyo.lg.jp/kouhou/meisho/tamagawa",
+    "Wasserwerke Tokio",
+    "1654"
+   ],
+   [
+    "aquadukt-der-aguas-livres",
+    1748,
+    14,
+    "Águas Livres",
+    "Lissabon",
+    "Verglichen wird die etwa 14 km lange Hauptstrecke von Belas bis zum Bereich der Amoreiras. Das Jahr bezeichnet die Ankunft des Wassers in Lissabon. Das Verteilnetz wuchs noch im 19. Jahrhundert weiter.",
+    "https://www.epal.pt/EPAL/menu/museu-da-%C3%A1gua/exposi%C3%A7%C3%A3o-permanente-patrim%C3%B3nio-associado/aqueduto-das-%C3%A1guas-livres",
+    "Wassermuseum der EPAL",
+    "1748"
    ]
   ]
  }

@@ -79,7 +79,7 @@ export function timeControl(state,refresh) {
    bounds.push([a,Math.max(a,b)])
   }
   paintTicks(w)
-  $('#bar-info').textContent=(state.dating==='ende'?'Balken nach Datierungsende':state.dating==='bau'?'Balken nach Bauabschluss':'Balken nach Beginn bzw. Vollendung')+' · bis '+count(max)+' je Abschnitt'
+  $('#bar-info').textContent=(state.topic.startsWith('messung-')?'Balken nach Bezugsjahr':state.dating==='ende'?'Balken nach Datierungsende':state.dating==='bau'?'Balken nach Bauabschluss':'Balken nach Beginn bzw. Vollendung')+' · bis '+count(max)+' je Abschnitt'
  }
  function paintTicks(w) {
   const formatT=y=>year(yr(y),y===1)

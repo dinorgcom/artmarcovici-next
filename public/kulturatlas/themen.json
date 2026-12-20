@@ -56,7 +56,8 @@
    "hieroglyphentreppe-von-copan",
    "stelen-von-quirigua",
    "kupferinschrift-von-laguna",
-   "singapur-stein"
+   "singapur-stein",
+   "stein-von-rosetta"
   ]
  },
  {
@@ -98,7 +99,15 @@
    "subak-bewasserung-auf-bali",
    "westlicher-baray-von-angkor",
    "kanale-am-salt-river",
-   "schleusenkanal-von-coteau-du-lac"
+   "schleusenkanal-von-coteau-du-lac",
+   "tunnel-des-eupalinos",
+   "wasserleitung-von-nimes",
+   "aquadukt-von-zaghouan-nach-karthago",
+   "acequia-real-der-alhambra",
+   "doppelleitung-von-chapultepec",
+   "aquadukt-agua-de-prata",
+   "kundi-bhandara-von-burhanpur",
+   "tamagawa-kanal"
   ]
  },
  {
@@ -122,7 +131,8 @@
    "la-geometrie",
    "pascaline",
    "staffelwalzenrechner",
-   "knotenschnure-von-chulpaca"
+   "knotenschnure-von-chulpaca",
+   "kerbknochen-von-ishango"
   ]
  },
  {
@@ -231,7 +241,10 @@
    "schwanenservice",
    "met-202192",
    "lapita-gefasse-von-teouma",
-   "grabgefass-von-manunggul"
+   "grabgefass-von-manunggul",
+   "portlandvase",
+   "lykurgbecher",
+   "tongefasse-aus-der-yuchanyan-hohle"
   ]
  },
  {
@@ -293,7 +306,13 @@
    "hofstaat-zu-delhi",
    "grosse-kaiserkrone-russlands",
    "halsschmuck-aus-moaknochen",
-   "doppelkopfige-turkis-schlange"
+   "doppelkopfige-turkis-schlange",
+   "goldboot-von-broighter",
+   "goldkrone-aus-dem-nordhugel-von-hwangnam",
+   "alfred-kleinod",
+   "goldener-agnesbecher",
+   "krone-rudolfs-ii",
+   "edwardskrone"
   ]
  },
  {
@@ -323,7 +342,8 @@
    "hochseekanu-von-anaweka",
    "godfreys-spiegelquadrant",
    "hafenstadt-hoi-an",
-   "baskische-galeone-von-red-bay"
+   "baskische-galeone-von-red-bay",
+   "goldboot-von-broighter"
   ]
  },
  {
@@ -349,7 +369,19 @@
    "iron-bridge",
    "fruhe-eisenverhuttung-von-douroula",
    "kupferinschrift-von-laguna",
-   "met-312290"
+   "met-312290",
+   "grosse-glocke-des-todai-ji",
+   "glocke-fur-konig-seongdeok",
+   "yongle-glocke",
+   "pretiosa-im-kolner-dom",
+   "glocke-von-bosingak",
+   "gloriosa-im-erfurter-dom",
+   "sigismundglocke",
+   "glocke-des-hoko-ji",
+   "glocke-des-chion-in",
+   "emmanuel-von-notre-dame",
+   "zarenglocke",
+   "santa-maria-de-guadalupe"
   ]
  },
  {
@@ -426,7 +458,22 @@
    "wd-q1568660",
    "wd-q4273784",
    "wd-q46069",
-   "suleymaniye-moschee"
+   "suleymaniye-moschee",
+   "maxentiusbasilika",
+   "palastbogen-von-ktesiphon",
+   "kathedrale-von-durham",
+   "kathedrale-von-chartres-hauptbau",
+   "notre-dame-de-paris-hauptbau",
+   "kathedrale-von-amiens-hauptbau",
+   "kathedrale-von-beauvais-erster-chor",
+   "kathedrale-von-reims-hauptbau",
+   "westminster-abbey-gotisches-langhaus",
+   "moschee-und-madrasa-des-sultans-hasan",
+   "grosse-moschee-von-bursa",
+   "alte-moschee-von-edirne",
+   "uc-serefeli-moschee",
+   "sultan-ahmed-moschee",
+   "st-pauls-cathedral"
   ]
  }
 ]

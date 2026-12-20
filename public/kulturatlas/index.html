@@ -46,7 +46,8 @@
    <button class="toolbtn" id="share" type="button" title="Ansicht verlinken" aria-label="Link zur Ansicht kopieren"><i data-i="link"></i></button>
   </section>
   <div id="trail-bar" hidden>
-   <div><b id="trail-title"></b><span>Die Abfolge zeigt Belege. Ein Wissenstransfer muss gesondert nachgewiesen sein.</span></div>
+   <div><b id="trail-title"></b><span id="trail-explain">Die Abfolge zeigt Belege. Ein Wissenstransfer muss gesondert nachgewiesen sein.</span></div>
+   <button id="trail-measure" class="under" hidden>Messreihe <i data-i="arrow-up-right"></i></button>
    <button id="trail-play" class="under">Stationen zeigen</button>
   </div>
   <div id="explore">
@@ -95,7 +96,7 @@
      </div>
     </div>
     <div class="time-help">
-     <label class="date-mode"><i data-i="calendar"></i><select id="date-kind" title="Wie soll das Zeitfenster die Einträge auswählen?" aria-label="Zeitbezug der Treffer">
+     <span id="series-time" hidden>Bezugsjahr der Messung</span><label class="date-mode"><i data-i="calendar"></i><select id="date-kind" title="Wie soll das Zeitfenster die Einträge auswählen?" aria-label="Zeitbezug der Treffer">
       <option value="alle">Auch Zeitspannen</option>
       <option value="jahr">Nur Jahresangaben</option>
       <option value="bau">Nur Bauabschlüsse</option>
