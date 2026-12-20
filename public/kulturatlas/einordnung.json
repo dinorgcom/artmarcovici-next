@@ -23,6 +23,70 @@
     "Ono u. a. · Radiocarbon",
     "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0033822200031854#page=7"
    ]
+  ],
+  "novelty": "Frühe Nutzung in Japan. Ältere Keramik ist in China belegt.",
+  "benchmark": "Schichtdaten und Speisereste geben ein Alter an. Für die Brennqualität fehlt ein gemeinsamer Maßstab.",
+  "impact": "offen",
+  "effect": "Ob spätere Töpfer die Arbeitsweise dieser Gruppe übernahmen, ist offen."
+ },
+ {
+  "key": "folsom",
+  "kind": "beleg",
+  "id": "folsom-spitze-zwischen-bisonrippen",
+  "other": "knochenspitze-von-manis",
+  "short": "Jagd auf große Tiere",
+  "headline": "Welche Spur verbindet eine Waffe mit ihrer Beute?",
+  "previous": "In der Rippe eines Mastodons von Manis stecken Splitter einer aus Knochen gefertigten Spitze. Ein Computertomogramm macht die Bruchstücke sichtbar.",
+  "fact": "Spitze zwischen Bisonrippen",
+  "contribution": "1927 ließen die Ausgräber in Folsom eine Steinspitze zwischen den Rippen eines ausgestorbenen Bisons liegen. So konnten Fachleute den Zusammenhang an der Fundstelle überprüfen.",
+  "limit": "Für die einzelne Spitze fehlt ein eigenes Datum. Die angegebene Spanne gilt für die Folsom-Tradition.",
+  "novelty": "Der ältere Fund in Manis belegt die Jagd auf Großtiere in Nordamerika schon vor Folsom.",
+  "benchmark": "Ob die Spitze im Körper steckt oder zwischen den Knochen liegt, ändert die Beweiskraft. Reichweite und Durchschlagskraft bleiben unbekannt.",
+  "impact": "rezeption",
+  "effect": "Folsom wurde zu einem Bezugspunkt in der Debatte darüber, wann Menschen und heute ausgestorbene Tiere in Nordamerika zusammenlebten.",
+  "sources": [
+   [
+    "Waters u. a. · Manis",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9891687/"
+   ],
+   [
+    "University Press of Colorado · Fundlage",
+    "https://upcolorado.com/about-us/news-features/why-the-famous-folsom-point-isn-t-a-smoking-gun"
+   ],
+   [
+    "Buchanan u. a. · Datierung",
+    "https://marcusjhamilton.weebly.com/uploads/2/5/5/3/25533140/buchanan_et_al_2021.pdf#page=6"
+   ],
+   [
+    "Universität Texas · Folsom",
+    "https://www.utep.edu/leb/pleistnm/sites/folsomsite.htm"
+   ]
+  ]
+ },
+ {
+  "key": "yarim",
+  "kind": "handwerk",
+  "id": "met-325601",
+  "other": "knochenspitze-von-manis",
+  "short": "Spitze und Schaft",
+  "headline": "Wie lässt sich eine Spitze am Schaft befestigen?",
+  "previous": "Bei der Knochenspitze von Manis erlauben die Splitter in der Rippe eine Rekonstruktion des vorderen Endes. Der Schaft fehlt.",
+  "fact": "Ein schmaler Fortsatz",
+  "contribution": "Die Metallspitze aus einem Grab in Yarim Tepe läuft am unteren Ende in eine schmale Angel aus. Diese ließ sich in einen Holzschaft einlassen.",
+  "limit": "Das Metropolitan Museum nennt im Materialfeld Kupfer, im Begleittext Bronze. Für eine Aussage über die Legierung wäre eine Analyse nötig.",
+  "novelty": "Das Stück zeigt eine Lösung für die Verbindung von Holz und Metall. Wann diese Technik erstmals zum Einsatz kam, bleibt offen.",
+  "benchmark": "Bei beiden Spitzen fehlen vollständige Schäfte. Halt, Gewicht und Flugverhalten der Waffen lassen sich daher kaum vergleichen.",
+  "impact": "offen",
+  "effect": "Aus der Form der Angel lässt sich keine bestimmte spätere Werkstatt ableiten.",
+  "sources": [
+   [
+    "Waters u. a. · Knochenfund",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9891687/"
+   ],
+   [
+    "The Met · Metallspitze",
+    "https://www.metmuseum.org/art/collection/search/325601"
+   ]
   ]
  },
  {
@@ -49,7 +113,11 @@
     "P. Tallet · Papyrus B",
     "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/RedSea/WadiJarf-Tallet2017.pdf#page=6"
    ]
-  ]
+  ],
+  "novelty": "Eine frühe Verwaltungsschrift auf einem bereits bekannten Material.",
+  "benchmark": "Das Logbuch beschreibt Fahrten. Aus den erhaltenen Blättern ergibt sich kein Zeitrekord für den Steintransport.",
+  "impact": "offen",
+  "effect": "Der Gebrauch von Papyrus ist gut belegt. Eine spätere Übernahme gerade von Merers Aufzeichnungspraxis ist ungeklärt."
  },
  {
   "key": "pektoral",
@@ -70,6 +138,66 @@
    [
     "The Met · El-Lahun",
     "https://www.metmuseum.org/art/collection/search/544232"
+   ]
+  ],
+  "novelty": "Die Leistung liegt in der passgenauen Einlage vieler Einzelteile.",
+  "benchmark": "372 zugeschnittene Steine sind belegt. Vergleichbare Maße für Passgenauigkeit und Arbeitsstunden fehlen.",
+  "impact": "offen",
+  "effect": "Eine konkrete Nachahmung dieses Brustschmucks ist hier nicht belegt."
+ },
+ {
+  "key": "farbkaesten",
+  "kind": "handwerk",
+  "id": "met-544518",
+  "other": "cma-94136",
+  "short": "Farben zum Mitnehmen",
+  "headline": "Was steckte im Farbkasten eines ägyptischen Malers?",
+  "previous": "Fünf Vertiefungen im Kasten des Wesirs Amenemope enthalten Spuren mineralischer Farben. Das Museum hat die Pigmente mittels Röntgenbeugung untersucht.",
+  "fact": "Sechs Farbkuchen",
+  "contribution": "Auf der Palette mit königlichem Namen sind in den ovalen Mulden noch sechs Farbkuchen erhalten. Die Werkzeuge zeigen, in welcher Form Maler ihren Vorrat bereithielten.",
+  "limit": "Ob der Herrscher persönlich mit diesen Farben malte, lässt sich an der Inschrift allein kaum ablesen.",
+  "novelty": "Getrennte Farbmulden sind im älteren Kasten bereits vorhanden.",
+  "benchmark": "Zählbar sind fünf und sechs Vertiefungen. Wie viele Farbtöne die Maler durch Mischen erzeugen konnten, geht daraus nicht hervor.",
+  "impact": "offen",
+  "effect": "Eine Werkstattfolge lässt sich aus dieser Anordnung allein nicht erschließen.",
+  "sources": [
+   [
+    "Cleveland · Farbanalyse",
+    "https://www.clevelandart.org/art/1914.680"
+   ],
+   [
+    "The Met · Palette",
+    "https://www.metmuseum.org/art/collection/search/544518"
+   ]
+  ]
+ },
+ {
+  "key": "hallstatt",
+  "kind": "kombination",
+  "id": "holzstiege-aus-dem-salzbergwerk-hallstatt",
+  "other": "holzrad-aus-dem-laibacher-moor",
+  "short": "Stiegen im Bergbau",
+  "headline": "Wie breit war der Weg durch den Salzberg?",
+  "previous": "Beim Radsatz von Stare Gmajne verwendeten Menschen Esche für das Rad und Eiche für die Achse. Mehrteilige Holzkonstruktionen sind also schon sehr viel früher erhalten.",
+  "fact": "Mehr als ein Meter Stufenbreite",
+  "contribution": "In Hallstatt bilden zwei parallel liegende Stämme die Wangen der Stiege. Die breiten Tritte dazwischen zeigen, wie viel Platz die Bergleute im Stollen hatten.",
+  "limit": "Die meisten Hölzer enden im Jahr 1144 v. Chr. Eine einzelne Stufe könnte von einer Reparatur um 1112 v. Chr. stammen. Der Baubericht verwendet noch die ältere Chronologie.",
+  "novelty": "Ein seltener früher Beleg für gezimmerte Treppen im europäischen Bergbau. Die Erfindung der Treppe lässt sich damit nicht datieren.",
+  "benchmark": "Der Abstand der Wangen beträgt rund 1,20 m. Für die Transportleistung fehlen Zahlen zu Lasten und Wegen pro Stunde.",
+  "impact": "offen",
+  "effect": "Eine mögliche Reparatur spricht für weitere Nutzung vor Ort. Eine Übernahme durch andere Bergwerke ist ungeklärt.",
+  "sources": [
+   [
+    "Stadtmuseum Ljubljana · Radsatz",
+    "https://mgml.si/media/froala/e_katalog%20Iz%20ozadja_5CH7UUG.pdf#page=26"
+   ],
+   [
+    "Dendrochronologia · Neudatierung 2021",
+    "https://www.sciencedirect.com/science/article/pii/S1125786521000102"
+   ],
+   [
+    "Hallstatt · Konstruktion",
+    "https://hallstatt.net/ueber-hallstatt/geschichte/eine-stiege-schreibt-geschichte/"
    ]
   ]
  },
@@ -92,6 +220,40 @@
    [
     "The Met · Verfahren",
     "https://www.metmuseum.org/essays/athenian-vase-painting-black-and-red-figure-techniques"
+   ],
+   [
+    "The Met · Zweisprachige Vase",
+    "https://www.metmuseum.org/art/collection/search/255154"
+   ]
+  ],
+  "novelty": "Die Werkstätten wechselten bei gleichem Brennverfahren von der Ritzung zur Pinselzeichnung.",
+  "benchmark": "Vergleichbar sind Linienführung und Arbeitsfolge. Für Bildqualität gibt es keine gemeinsame Einheit.",
+  "impact": "tradition",
+  "effect": "Spätere Werkstätten führten die rotfigurige Technik weiter. Die ersten Stücke lassen sich keinem einzelnen Erfinder sicher zuschreiben."
+ },
+ {
+  "key": "nikosthenes",
+  "kind": "kombination",
+  "id": "cma-147608",
+  "other": "met-255154",
+  "short": "Gefäße für Etrurien",
+  "headline": "Wie kamen etruskische Formen in eine Athener Werkstatt?",
+  "previous": "An der Amphora des Andokides sieht man zwei Malweisen auf einem Gefäß. Auch der Töpfer Nikosthenes arbeitete in Athen und signierte viele seiner Gefäße.",
+  "fact": "Breite Henkel und ein konischer Hals",
+  "contribution": "Nikosthenes nahm die Formen etruskischer Metall- und Keramikgefäße auf. Die breite Fläche der Bandhenkel bot zusätzlichen Platz für Malerei. Ein Teil des Henkels über der Signatur ist heute ergänzt.",
+  "limit": "Der Name des Töpfers ist lesbar. Wer die Bilder malte und wer genau diese Amphora kaufte, bleibt offen.",
+  "novelty": "Eine Athener Werkstatt übertrug eine aus Etrurien bekannte Form auf ihre bemalten Gefäße.",
+  "benchmark": "Handschrift, Gefäßform und Maltechnik sind vergleichbar. Die Zahl der Signaturen ist kein Maß für die Größe einer Werkstatt.",
+  "impact": "tradition",
+  "effect": "Viele Amphoren dieser Art wurden in Etrurien gefunden. Das spricht für einen Markt jenseits der Ägäis.",
+  "sources": [
+   [
+    "The Met · Andokides",
+    "https://www.metmuseum.org/art/collection/search/255154"
+   ],
+   [
+    "Cleveland · Nikosthenes",
+    "https://www.clevelandart.org/art/1974.10"
    ]
   ]
  },
@@ -114,8 +276,158 @@
    [
     "Akropolis · Baudenkmalpflege",
     "https://www.ysma.gr/en/monuments/parthenon/"
+   ],
+   [
+    "UNESCO · Wirkung der Akropolis",
+    "https://whc.unesco.org/en/list/404/"
+   ],
+   [
+    "Smarthistory · Tempel in Paestum",
+    "https://smarthistory.org/ancient-greek-temples-at-paestum/"
+   ]
+  ],
+  "novelty": "Die Architekten stimmten bekannte Formen mit feinen Krümmungen neu aufeinander ab.",
+  "benchmark": "Säulenzahl und Grundfläche geben weder die optische Wirkung noch die Abweichung vom Bauplan wieder.",
+  "impact": "tradition",
+  "effect": "Die UNESCO nennt die Akropolis mit dem Parthenon als Vorbild für die Architektur der Antike und des Klassizismus."
+ },
+ {
+  "key": "enderby",
+  "kind": "kombination",
+  "id": "rindenschild-von-enderby",
+  "other": "lederschild-von-clonbrin",
+  "short": "Schutz aus Rinde",
+  "headline": "Wie kann ein Schild aus Baumrinde steif bleiben?",
+  "previous": "Am Schild von Clonbrin lässt sich erkennen, wie Tierhaut zu einem runden Schild geformt wurde. Versuche zur Herstellung zeigen mehrere mögliche Arbeitsweisen.",
+  "fact": "Verstärkung durch Leisten",
+  "contribution": "In Enderby verbanden die Handwerker dünne Rinde mit Holzleisten und einem eigenen Griff. Die feuchte Umgebung bewahrte Teile, die in trockenen Böden oft zerfallen.",
+  "limit": "Die Abbildung gibt die geschätzte Größe vor dem Schrumpfen wieder. Belastungsversuche an Nachbauten hängen von Rinde, Feuchte und Bauweise ab.",
+  "novelty": "Ein seltener erhaltener Rindenschild aus der Eisenzeit. Wie verbreitet diese Lösung war, ist offen.",
+  "benchmark": "Die veröffentlichten Maße erlauben einen Größenvergleich. Für eine Rangfolge der Schutzwirkung fehlen gleichartige Versuche mit allen Bauweisen.",
+  "impact": "offen",
+  "effect": "Ähnliche Materialien an entfernten Orten reichen als Beleg für eine Weitergabe der Technik nicht aus.",
+  "sources": [
+   [
+    "National Museum of Ireland",
+    "https://microsites.museum.ie/bronzeagehandlingbox/timeline.html"
+   ],
+   [
+    "Versuche zu Clonbrin",
+    "https://www.sciencedirect.com/science/article/abs/pii/S2352409X21001632"
+   ],
+   [
+    "Universität Leicester",
+    "https://le.ac.uk/news/2019/may/23-enderby-iron-age-bark-shield"
+   ],
+   [
+    "Cambridge · Befund und Maße",
+    "https://www.cambridge.org/core/journals/proceedings-of-the-prehistoric-society/article/enderby-bark-shield-a-new-model-for-the-ancient-world/10AE09C5ABE68675CEB8AF8F4225AEF7"
    ]
   ]
+ },
+ {
+  "key": "chertsey",
+  "kind": "schritt",
+  "id": "bronzeschild-von-chertsey",
+  "other": "schild-von-witham",
+  "short": "Bronze als Schildkörper",
+  "headline": "Welche Teile eines Schildes tragen die Last?",
+  "previous": "Vom Witham-Schild ist die aufwendig verzierte Metallfront erhalten. Hinter der Front saß ein Träger aus organischem Material.",
+  "fact": "Neun Teile aus Bronze",
+  "contribution": "Bei Chertsey bilden neun Bronzeteile den Schildkörper. Ein hölzernes Brett als Unterlage entfällt. Der Griff besteht aus Esche und ermöglichte eine Radiokarbondatierung.",
+  "limit": "Die Zeiträume der beiden Schilde überschneiden sich. Die Reihenfolge ihrer Fertigung steht damit nicht fest.",
+  "novelty": "Der Werkstoff übernimmt hier eine andere Aufgabe. Für eine weltweit erste Anwendung fehlen Belege.",
+  "benchmark": "Chertsey misst 85,6 × 46,8 cm, Witham rund 108,6 × 34,5 cm. Größe und Dicke der Front allein sagen wenig über die Schutzwirkung aus.",
+  "impact": "offen",
+  "effect": "Eine spätere Übernahme genau dieses mehrteiligen Schildkörpers ist nicht belegt.",
+  "sources": [
+   [
+    "Smarthistory · Witham",
+    "https://smarthistory.org/witham-shield/"
+   ],
+   [
+    "Western Australian Museum",
+    "https://museum.wa.gov.au/extraordinary-stories/highlights/chertsey-shield/"
+   ],
+   [
+    "British Museum · Chertsey",
+    "https://artsandculture.google.com/asset/chertsey-shield/eAFSEFo73dneTQ?hl=en"
+   ],
+   [
+    "Cambridge · Vergleichsmaße",
+    "https://www.cambridge.org/core/journals/proceedings-of-the-prehistoric-society/article/enderby-bark-shield-a-new-model-for-the-ancient-world/10AE09C5ABE68675CEB8AF8F4225AEF7"
+   ]
+  ]
+ },
+ {
+  "key": "xunzi",
+  "kind": "argument",
+  "id": "xunzi-wie-moralisches-handeln-erlernt-wird",
+  "other": "mengzi-das-kind-am-brunnen",
+  "short": "Woher kommt Mitgefühl?",
+  "headline": "Was können wir aus dem Schrecken am Brunnen schließen?",
+  "previous": "Mengzi fragt in 2A6 nach der spontanen Reaktion auf ein Kind, das in einen Brunnen zu stürzen droht. Er sieht im Erschrecken einen Anfang des Mitgefühls, der sich weiter ausbilden lässt.",
+  "fact": "Eine Gegenposition in Kapitel 23",
+  "contribution": "Xunzi hält dagegen, dass Menschen erst durch bewusste Arbeit an ihren Neigungen, durch Unterricht und Riten zu geordnetem Handeln gelangen. Er bestreitet Mengzis Verständnis der menschlichen Natur.",
+  "limit": "Ein spontaner Impuls und dauerhaft verlässliches Handeln sind verschiedene Dinge. Beide Autoren kennen die Bedeutung des Lernens. Die genaue Chronologie der Texte ist unsicher.",
+  "novelty": "Neu am Einwand ist die ausdrückliche Frage, welcher Anteil einer moralischen Handlung bereits von Natur aus gegeben ist und welcher erst durch Übung entsteht.",
+  "benchmark": "Der Prüfstein ist ein Fall, in dem spontanes Mitgefühl und erlerntes Verhalten auseinanderfallen. Eine einzelne Reaktion entscheidet die Frage nicht.",
+  "impact": "rezeption",
+  "effect": "Die überlieferte Kontroverse prägt bis heute die Diskussion darüber, was beide Autoren mit menschlicher Natur meinen.",
+  "sources": [
+   [
+    "Stanford · Mengzi",
+    "https://plato.stanford.edu/entries/mencius/"
+   ],
+   [
+    "Stanford · Xunzi",
+    "https://plato.stanford.edu/entries/xunzi/"
+   ],
+   [
+    "Columbia · Übersetzung",
+    "https://cup.columbia.edu/book/xunzi/9780231129657/"
+   ]
+  ],
+  "way": "menschennatur"
+ },
+ {
+  "key": "orestes",
+  "kind": "fassung",
+  "id": "chor-aus-dem-orestes-musikpapyrus",
+  "other": "orestes-tragodie-des-euripides",
+  "short": "Ein Chor auf Papyrus",
+  "headline": "Wie viel von einer Aufführung überlebt auf sieben Zeilen?",
+  "previous": "Euripides brachte den Orestes 408 v. Chr. in Athen auf die Bühne. Zum Text der Tragödie gehört ein Chorlied über die Folgen des Muttermords.",
+  "fact": "Verse 338 bis 344",
+  "contribution": "Auf einem Papyrus aus Hermopolis stehen über Teilen dieser Verse Zeichen für Gesang und Instrumente. Damit lässt sich wenigstens ein Ausschnitt einer musikalischen Fassung untersuchen.",
+  "limit": "Der Papyrus ist rund zwei Jahrhunderte jünger als die Aufführung in Athen. Ob die Musik der ersten Inszenierung entsprach, bleibt offen.",
+  "novelty": "Ein früher Nachweis für die Aufzeichnung von Bühnenmusik. Der hurritische Hymnus aus Ugarit belegt eine andere Form von Musikinstruktionen schon viel früher.",
+  "benchmark": "Sieben fragmentarische Zeilen erlauben eine Zuordnung von Zeichen und Text. Für ein vollständiges Arrangement fehlen viele Angaben.",
+  "impact": "rezeption",
+  "effect": "Fachleute haben aus dem Fragment klingende Fassungen rekonstruiert. Jede ergänzt fehlende Informationen zur Ausführung.",
+  "sources": [
+   [
+    "Oxford · Aufführung",
+    "https://academic.oup.com/reference/62365/reference-article-abstract/561733237"
+   ],
+   [
+    "MIT · Text",
+    "https://classics.mit.edu/Euripides/orestes.html"
+   ],
+   [
+    "Österreichische Nationalbibliothek",
+    "https://www.onb.ac.at/en/museums/papyrus-museum/programme/permanent-exhibition/the-thematic-areas-of-the-exhibition/orestes-by-euripides"
+   ],
+   [
+    "Library of Congress · Fragment",
+    "https://www.loc.gov/item/2021667676/"
+   ],
+   [
+    "Staatliche Museen zu Berlin · Ugarit",
+    "https://islamic-art.smb.museum/en/story/diversity_music_syria?lang=en"
+   ]
+  ],
+  "way": "orestes"
  },
  {
   "key": "rom",
@@ -140,8 +452,16 @@
    [
     "Smarthistory",
     "https://smarthistory.org/the-colosseum-rome"
+   ],
+   [
+    "Smarthistory · Palazzo Rucellai",
+    "https://smarthistory.org/alberti-palazzo-rucellai/"
    ]
-  ]
+  ],
+  "novelty": "Ein Amphitheater gab es schon in Pompeji. Rom verband viele Zugänge mit einer fein abgestuften Platzordnung.",
+  "benchmark": "76 nummerierte Tore sind belegt. Die Dauer einer Räumung lässt sich daraus nicht berechnen.",
+  "impact": "rezeption",
+  "effect": "Alberti nahm am Palazzo Rucellai die Gliederung der Fassade auf. Einen Nachbau des Leitsystems belegt das nicht."
  },
  {
   "key": "papier",
@@ -166,6 +486,40 @@
    [
     "Smithsonian · Faseranalyse",
     "https://mci.si.edu/node/1184995"
+   ],
+   [
+    "Encyclopaedia Iranica · Papierherstellung",
+    "https://www.iranicaonline.org/articles/paper-and-papermaking/"
+   ]
+  ],
+  "novelty": "Früher Bericht über die Rohstoffe. Ältere Fasern und Papierfunde sind bekannt.",
+  "benchmark": "Zur Ausbeute je Arbeitsstunde und zur Festigkeit der Blätter fehlen Vergleichstests.",
+  "impact": "tradition",
+  "effect": "Die Papierherstellung verbreitete sich bis nach Samarkand. Welche Rolle dabei dieser Bericht spielte, bleibt offen."
+ },
+ {
+  "key": "bering",
+  "kind": "kombination",
+  "id": "met-310002",
+  "other": "met-310583",
+  "short": "Teile einer Harpune",
+  "headline": "Warum hat ein Jagdgerät Flügel?",
+  "previous": "Ein erhaltener Harpunenkopf von der Sankt-Lorenz-Insel zeigt den vorderen Teil der Ausrüstung. Er ist aus Walrosselfenbein geschnitzt.",
+  "fact": "Das andere Ende der Harpune",
+  "contribution": "Das symmetrische, flügelartige Stück aus derselben Kultur wird als Gegengewicht gedeutet. Der Museumsvergleich nennt Kopf, Vorschaft, Fassung und Gegengewicht als einzelne Bauteile.",
+  "limit": "Die zwei Stücke illustrieren dieselbe Bauweise. Ob sie je zu ein und derselben Waffe gehörten, ist unbekannt.",
+  "novelty": "Hier lässt sich die Verbindung mehrerer spezialisierter Teile untersuchen. Für eine weltweite Priorität fehlt der Beleg.",
+  "benchmark": "Für eine Berechnung der Balance bräuchte man auch Schaftlänge, Masse und Position jedes Bauteils.",
+  "impact": "tradition",
+  "effect": "Über Jahrhunderte ist die Jagd mit Harpunen am Beringmeer dokumentiert. Einzelne verzierte Teile blieben auf beiden Seiten des Meeres erhalten.",
+  "sources": [
+   [
+    "The Met · Harpunenkopf",
+    "https://www.metmuseum.org/art/collection/search/310583"
+   ],
+   [
+    "The Met · Funktion des Gegengewichts",
+    "https://www.metmuseum.org/art/collection/search/310002"
    ]
   ]
  },
@@ -193,7 +547,42 @@
     "I. Freestone · Glasanalyse",
     "https://discovery.ucl.ac.uk/1543113/1/Freestone%20Glass%20production%20in%20the%20first%20millennium%20CE.pdf#page=6"
    ]
-  ]
+  ],
+  "novelty": "Der Becher verbindet ein durchbrochenes Gefäß mit einem seltenen optischen Effekt.",
+  "benchmark": "Der Farbwechsel ist nachweisbar. Die Beherrschung einer Serie gleicher Gläser lässt sich damit nicht messen.",
+  "impact": "offen",
+  "effect": "Eine später übernommene Werkstattrezeptur für dieses Glas ist hier nicht belegt."
+ },
+ {
+  "key": "nyaya",
+  "kind": "argument",
+  "id": "nyaya-funf-teile-eines-beweises",
+  "other": "aristoteles-der-gultige-schluss",
+  "short": "Die fünf Teile eines Beweises",
+  "headline": "Was muss ein Gegenüber hören, um einem Schluss zu folgen?",
+  "previous": "In der Ersten Analytik I 4 untersucht Aristoteles, wann aus zwei allgemeinen Aussagen eine dritte folgen muss. Die Form bleibt gültig, wenn man die Begriffe durch andere ersetzt.",
+  "fact": "Nyāya-Sūtra 1.1.32",
+  "contribution": "Die indische Darstellung unterscheidet Behauptung, Grund, Beispiel, Anwendung und Schluss. Ein Beispiel kann dem Gegenüber verdeutlichen, warum der angeführte Grund für den fraglichen Fall zählt.",
+  "limit": "Die griechische Untersuchung der Gültigkeit und die indische Anleitung zur Darlegung behandeln verwandte Aufgaben. Ihre Datierung belegt keinen Austausch.",
+  "novelty": "Der Beitrag liegt in der ausdrücklichen Rolle von Beispiel und Anwendung im vorgetragenen Beweis. Ähnliche Gliederungen kommen auch in anderen indischen Texten vor.",
+  "benchmark": "Fünf Schritte sind hier keine Steigerung gegenüber einem kürzeren Schluss. Entscheidend ist, ob der Grund trägt und das Gegenüber die Anwendung prüfen kann.",
+  "impact": "tradition",
+  "effect": "Spätere indische Debatten über Schlussfolgerungen untersuchten genauer, wann ein Grund die behauptete Verbindung tatsächlich garantiert.",
+  "sources": [
+   [
+    "Stanford · Aristoteles",
+    "https://plato.stanford.edu/entries/aristotle-logic/"
+   ],
+   [
+    "Stanford · Logik in Indien",
+    "https://plato.stanford.edu/entries/logic-India/"
+   ],
+   [
+    "Stanford · Dharmakīrti",
+    "https://plato.stanford.edu/entries/dharmakiirti/"
+   ]
+  ],
+  "way": "logik"
  },
  {
   "key": "silla",
@@ -219,7 +608,11 @@
     "Schmuck der Silla-Zeit",
     "https://www.museum.go.kr/ENG/contents/E0401000000.do?relicRecommendId=519701&schM=view"
    ]
-  ]
+  ],
+  "novelty": "Der Befund erschließt die Montage einer Goldkrone der Silla-Zeit.",
+  "benchmark": "Zur Belastbarkeit der Nieten und zum Gewicht ähnlicher Aufsätze fehlen gleichartige Messungen.",
+  "impact": "offen",
+  "effect": "Ähnlicher Schmuck allein zeigt keine Werkstattfolge von diesem Grab aus."
  },
  {
   "key": "sutton",
@@ -240,6 +633,159 @@
    [
     "British Museum · Sutton Hoo",
     "https://artsandculture.google.com/asset/shoulder-clasps-from-the-ship-burial-at-sutton-hoo/SgEYH6jIJDt3cg"
+   ]
+  ],
+  "novelty": "Gelenk, Verschluss und Zelleneinlagen lösen gemeinsam eine Aufgabe am Körper.",
+  "benchmark": "Die Zahl der Einlagen misst weder den Sitz der Spange noch die Festigkeit des Gelenks.",
+  "impact": "offen",
+  "effect": "Für eine Weitergabe des genauen Verschlusses fehlt in dieser Auswahl ein Nachweis."
+ },
+ {
+  "key": "dharmakirti",
+  "kind": "argument",
+  "id": "dharmakirti-wann-ist-ein-anzeichen-verlasslich",
+  "other": "nyaya-funf-teile-eines-beweises",
+  "short": "Rauch als Beweis",
+  "headline": "Warum darf man aus Rauch auf Feuer schließen?",
+  "previous": "Die Nyāya-Tradition veranschaulicht einen Schluss durch ein Beispiel und die Übertragung auf den strittigen Fall. Doch woher wissen wir, dass diese Übertragung immer erlaubt ist?",
+  "fact": "Der Grund für die Verbindung",
+  "contribution": "Dharmakīrti sucht den Unterschied zwischen einer verlässlichen Verbindung und bloßem gemeinsamen Auftreten. Im Rauchbeispiel begründet die Abhängigkeit des Rauchs von seiner Ursache den Schluss auf Feuer.",
+  "limit": "Wer ein anderes Phänomen für Rauch hält, kann trotz der Regel irren. Die Bestimmung des Zeichens ist eine eigene Aufgabe.",
+  "novelty": "Der Beitrag ist die Forderung nach einer tragenden Beziehung zwischen Grund und Folgerung. Im Beispiel leistet das eine Ursache.",
+  "benchmark": "Eine Gegenprobe wäre ein Fall von echtem Rauch ohne die angenommene Ursache. Viele bestätigende Fälle allein entscheiden die Frage nach Notwendigkeit nicht.",
+  "impact": "offen",
+  "effect": "Die Verbindung zu älteren indischen Debatten ist nachvollziehbar. Eine Übernahme dieses Arguments in den späteren Streit um Feuer und Baumwolle ist hier nicht belegt.",
+  "sources": [
+   [
+    "Stanford · Indische Logik",
+    "https://plato.stanford.edu/entries/logic-India/"
+   ],
+   [
+    "Stanford · Dharmakīrti",
+    "https://plato.stanford.edu/entries/dharmakiirti/"
+   ],
+   [
+    "Stanford · Kausalität",
+    "https://plato.stanford.edu/entries/arabic-islamic-causation/"
+   ]
+  ]
+ },
+ {
+  "key": "kalila",
+  "kind": "fassung",
+  "id": "kalila-und-dimna-arabische-fabelsammlung",
+  "other": "pancatantra-funf-bucher-uber-kluges-handeln",
+  "short": "Fabeln in vielen Sprachen",
+  "headline": "Was macht eine Tiergeschichte zum Ratgeber für einen König?",
+  "previous": "Im Pañcatantra werden Prinzen durch ineinander verschachtelte Fabeln auf das Regieren vorbereitet. Die frühesten Fassungen des Sanskritwerks sind nur annähernd zu datieren.",
+  "fact": "Zwei Schakale geben dem Buch den Namen",
+  "contribution": "Ibn al-Muqaffaʿ griff in der arabischen Bearbeitung auf eine mittelpersische Fassung zurück. In Kalīla und Dimna erzählen Tiere Geschichten, deren Folgen die Ratschläge der Figuren auf die Probe stellen.",
+  "limit": "Die mittelpersische Zwischenstufe ist verloren. Die Karte verbindet zwei Sprachräume über eine bekannte Übersetzungsgeschichte. Der genaue Weg eines Manuskripts bleibt offen.",
+  "novelty": "Das Verfahren der Rahmenhandlung war älter. Die arabische Bearbeitung schuf eine neue Fassung, die ihrerseits zum Ausgangspunkt für weitere Übertragungen wurde.",
+  "benchmark": "Überlieferte Sprachen und Fassungen lassen sich zählen. Sie erlauben keine direkte Aussage über Leserzahl oder die Genauigkeit einer Übersetzung aus einem verlorenen Text.",
+  "impact": "direkt",
+  "effect": "Die arabische Fassung wurde in weitere Sprachen übertragen. Illustrierte arabische und persische Handschriften dokumentieren die Fortsetzung der Erzähltradition.",
+  "sources": [
+   [
+    "Institute of Ismaili Studies · Fabeltradition",
+    "https://www.iis.ac.uk/wp-content/uploads/2024/10/kal_wa_dimna2006-267621072.pdf#page=1"
+   ],
+   [
+    "Library of Congress · Arabische Fassung",
+    "https://www.loc.gov/item/2021667397/"
+   ],
+   [
+    "Library of Congress · Überlieferung",
+    "https://www.loc.gov/item/2021667224/"
+   ],
+   [
+    "The Met · Handschriften",
+    "https://resources.metmuseum.org/resources/metpublications/pdf/Notable_Acquisitions_1981_1982.pdf#page=16"
+   ]
+  ],
+  "way": "kalila"
+ },
+ {
+  "key": "kinderseide",
+  "kind": "kombination",
+  "id": "cma-159372",
+  "other": "cma-159373",
+  "short": "Seide aus zwei Regionen",
+  "headline": "Wie viele Orte gehören zu einem Kindermantel?",
+  "previous": "Zur Hose und zum Mantel gehört derselbe gemusterte Futterstoff. Der Vergleich der beiden Innenseiten zeigt ein Blütenmuster auf chinesischer Seide.",
+  "fact": "Fünf Farben auf dem Oberstoff",
+  "contribution": "In den Außenstoff des Mantels sind Entenpaare in runden Perlenrahmen eingewebt. Das Museum schreibt ihn wahrscheinlich sogdischen Webereien zu. Überliefert ist das Ensemble aus tibetischem Besitz.",
+  "limit": "Wo die Stoffe zusammengefügt wurden und ob ein Kind den Mantel tatsächlich trug, bleibt offen. Auf der Karte liegt der Mantel im vermuteten Herkunftsgebiet des Oberstoffs.",
+  "novelty": "Das Ensemble belegt den Austausch von Seidengeweben mit unterschiedlichen Webtechniken.",
+  "benchmark": "Zahl der Farben, Bindung und Muster lassen sich untersuchen. Ohne Angaben zu Webzeit und Materialaufwand ist keine Leistungsrangfolge möglich.",
+  "impact": "offen",
+  "effect": "Die gemeinsame Verarbeitung der Seiden belegt einen Kontakt. Ob der Mantel zum Vorbild für weitere Gewänder wurde, ist ungeklärt.",
+  "sources": [
+   [
+    "Cleveland · Mantel",
+    "https://www.clevelandart.org/art/1996.2.1"
+   ],
+   [
+    "Cleveland · Hose",
+    "https://www.clevelandart.org/art/1996.2.2"
+   ]
+  ],
+  "way": "seidenstoffe"
+ },
+ {
+  "key": "basra",
+  "kind": "schritt",
+  "id": "met-451715",
+  "other": "met-78432",
+  "short": "Weiß aus der Glasur",
+  "headline": "Wie gelang das Weiß chinesischer Keramik im Irak?",
+  "previous": "Chinesische Töpfer stellten helle Xing-Keramik mit weißer Glasur her. Im 8. und 9. Jahrhundert gelangten Stücke dieser Art als Handelsware oder Geschenk an den Hof der Abbasiden.",
+  "fact": "Eine deckende Glasur",
+  "contribution": "Im Irak erzeugten Töpfer eine helle Oberfläche mit einer durch Zinn getrübten Glasur. Auf der Schale wiederholt sich in Kobaltblau zweimal das arabische Wort für Glück.",
+  "limit": "Die Herkunft aus Basra ist eine Zuschreibung. Das chinesische Gefäß zeigt eine verwandte Warenart. Es ist keine direkte Vorlage für die Schale nachgewiesen.",
+  "novelty": "Die Werkstatt erreichte den gewünschten Farbeindruck auf einem anderen keramischen Grundkörper.",
+  "benchmark": "Der helle Eindruck ist vergleichbar. Für Härte, Lichtdurchlässigkeit und Brenntemperatur fehlen hier vergleichbare Messungen.",
+  "impact": "offen",
+  "effect": "Chinesische Vorbilder für irakische Werkstätten sind dokumentiert. Die Wirkung gerade dieser Schale auf spätere Produkte ist offen.",
+  "sources": [
+   [
+    "The Met · Xing-Ware",
+    "https://www.metmuseum.org/art/collection/search/78432"
+   ],
+   [
+    "The Met · Schale aus dem Irak",
+    "https://www.metmuseum.org/art/collection/search/451715"
+   ],
+   [
+    "Cleveland · Fernhandel",
+    "https://www.clevelandart.org/art/2020.186"
+   ]
+  ],
+  "way": "xing"
+ },
+ {
+  "key": "sarashina",
+  "kind": "beleg",
+  "id": "sarashina-tagebuch",
+  "other": "die-geschichte-vom-prinzen-genji",
+  "short": "Lesen am Heian-Hof",
+  "headline": "Wie erfahren wir, was ein Roman seinen ersten Lesern bedeutete?",
+  "previous": "Der Roman über Prinz Genji war am japanischen Hof schon 1008 in Teilen bekannt. Seine Figuren antworten einander häufig mit Gedichten.",
+  "fact": "Eine Leserin erzählt vom Lesen",
+  "contribution": "Die Verfasserin des Sarashina-Tagebuchs erinnert sich an ihren Wunsch, alle Teile des Romans zu bekommen. Eine Traumszene bringt ihre Leselust in Konflikt mit einer religiösen Ermahnung.",
+  "limit": "Die Erzählerin blickt Jahrzehnte zurück. Die Erinnerungen geben ihre Sicht auf das eigene Lesen wieder. Über den Anteil lesender Frauen am Hof sagen sie wenig aus.",
+  "novelty": "Der Text ist ein früher Beleg dafür, wie intensiv eine Leserin die fiktive Welt des Romans in ihr eigenes Leben einbezog.",
+  "benchmark": "Vergleichbar sind die genannten Werke und die beschriebenen Lektüresituationen. Daraus lässt sich keine Auflagenhöhe ableiten.",
+  "impact": "offen",
+  "effect": "Der Roman bewegte die Leserin. Wer später gerade durch ihr Tagebuch zu dem Roman fand, bleibt offen.",
+  "sources": [
+   [
+    "Nationalmuseum Kyōto · Roman",
+    "https://www.kyohaku.go.jp/eng/exhibitions/special/2026_genji/"
+   ],
+   [
+    "George Mason University · Tagebuchauszug",
+    "https://chnm.gmu.edu/wwh/p/220.html"
    ]
   ]
  },
@@ -263,7 +809,107 @@
     "The Met · Sicán",
     "https://www.metmuseum.org/art/collection/search/309959"
    ]
+  ],
+  "novelty": "Das Bearbeiten von Goldblech war bekannt. Charakteristisch ist die Farbgestaltung der Oberfläche.",
+  "benchmark": "Vergleichbar ist die Schichtenfolge am Metall. Die Funktion der Maske lässt sich daraus nicht abstufen.",
+  "impact": "offen",
+  "effect": "Für eine Übernahme von diesem Exemplar ist keine spätere Werkstatt benannt."
+ },
+ {
+  "key": "genji",
+  "kind": "deutung",
+  "id": "genji-monogatari-emaki-bildrollen-zum-prinzen-genji",
+  "other": "die-geschichte-vom-prinzen-genji",
+  "short": "Ein Roman in Bildern",
+  "headline": "Wie schaut man in einen Palast hinein, ohne die Figuren zu stören?",
+  "previous": "Murasaki Shikibus Geschichte vom Prinzen Genji führt über mehrere Generationen durch die Gemächer des Hofes. Gedichte, Gespräche und Briefe vermitteln die Perspektiven der Figuren.",
+  "fact": "Der Blick von oben",
+  "contribution": "In den Bildrollen folgen auf ausgewählte Textabschnitte gemalte Szenen. Teile der Dächer scheinen abgenommen. So werden zugleich Personen in verschiedenen Zimmern und die Trennwände zwischen ihnen sichtbar.",
+  "limit": "Die Rollen sind fragmentarisch erhalten. Das Datum bezeichnet die Bildfassung aus dem 12. Jahrhundert. Zur ursprünglichen Gestalt des Romans liefert sie eine spätere Lesart.",
+  "novelty": "Die räumliche Lösung verdeutlicht, wer wen sehen oder hören könnte. Die Erfindung dieser Darstellungsweise ist hier nicht datiert.",
+  "benchmark": "Text und Bild lassen sich Szene für Szene vergleichen. Die Zahl der dargestellten Figuren misst weder die Erzählzeit noch die Bedeutung einer Episode.",
+  "impact": "offen",
+  "effect": "Weitere Darstellungen des Romans sind überliefert. Für eine unmittelbare Kopie dieser erhaltenen Fragmente fehlt hier ein Nachweis.",
+  "sources": [
+   [
+    "Nationalmuseum Kyōto · Roman",
+    "https://www.kyohaku.go.jp/eng/exhibitions/special/2026_genji/"
+   ],
+   [
+    "Tokugawa Art Museum · Bildrollen",
+    "https://www.tokugawa-art-museum.jp/en/exhibits/planned/items/2021Genji_forWeb.pdf#page=1"
+   ],
+   [
+    "Tokugawa Art Museum · Szenen",
+    "https://www.tokugawa-art-museum.jp/wp-content/uploads/2026/01/exhibitions2026.pdf#page=3"
+   ]
   ]
+ },
+ {
+  "key": "rushd",
+  "kind": "argument",
+  "id": "ibn-ruschd-konnen-wir-ursachen-erkennen",
+  "other": "al-ghazali-feuer-und-baumwolle",
+  "short": "Feuer und Baumwolle",
+  "headline": "Was müsste die Beobachtung einer Flamme beweisen?",
+  "previous": "Al-Ghazālī fragt in der 17. Erörterung, ob man beim Verbrennen der Baumwolle mehr sieht als ein regelmäßiges Zusammentreffen. Die Beobachtung allein begründet für ihn keine zwingende Kraft des Feuers.",
+  "fact": "Die Antwort in der Widerlegung der Widerlegung",
+  "contribution": "Ibn Ruschd verteidigt die Wirksamkeit natürlicher Ursachen. Wenn Dinge keine verlässlichen eigenen Eigenschaften besitzen, auf welche sich Erklärungen stützen, gerät für ihn auch die Möglichkeit von Wissen in Gefahr.",
+  "limit": "Al-Ghazālī bestreitet die beobachtete Regelmäßigkeit nicht. Strittig ist der Schritt von der Beobachtung zur Notwendigkeit und deren Begründung.",
+  "novelty": "Die Antwort benennt eine Folge der Gegenposition für das Erklären und Wissen. Sie bezieht sich ausdrücklich auf das frühere Werk.",
+  "benchmark": "Die Leitfrage lautet, ob eine gelungene Erklärung eine notwendige Verbindung voraussetzt. Häufigere Beobachtungen allein beantworten diese Frage nicht.",
+  "impact": "offen",
+  "effect": "Ibn Ruschds Antwort auf al-Ghazālī ist belegt. Ein direkter Weg von dieser Antwort zu David Humes späterer Untersuchung ist hier ungeklärt.",
+  "sources": [
+   [
+    "Stanford · Kausalität in der islamischen Philosophie",
+    "https://plato.stanford.edu/entries/arabic-islamic-causation/"
+   ],
+   [
+    "Internet Encyclopedia of Philosophy · Ibn Ruschd",
+    "https://iep.utm.edu/ibn-rushd-averroes/"
+   ],
+   [
+    "Stanford · Induktionsproblem",
+    "https://plato.stanford.edu/entries/induction-problem/"
+   ]
+  ],
+  "way": "feuer"
+ },
+ {
+  "key": "schahname",
+  "kind": "deutung",
+  "id": "met-451377",
+  "other": "schahname-buch-der-konige",
+  "short": "Ein Epos auf einer Schale",
+  "headline": "Wie erzählt eine Schale zwei Momente nacheinander?",
+  "previous": "Im persischen Königsbuch tritt Bahram Gur bei der Jagd als meisterhafter Bogenschütze auf. Die Harfenspielerin Azada missbilligt seine Grausamkeit.",
+  "fact": "Jagd und Ende im selben Bild",
+  "contribution": "Auf der Schale trifft ein Pfeil zugleich Ohr und Huf einer Gazelle. Unten zeigt der Maler bereits den tragischen Ausgang. Das Kamel zertritt Azada.",
+  "limit": "Ein überlieferter Text und eine überlieferte Illustration verraten wenig darüber, ob der Maler aus einem Buch oder aus einem Vortrag schöpfte.",
+  "novelty": "Die bemalte Keramik gehört zu den frühen erhaltenen Bildzeugnissen des Epos. Manche dieser Schalen sind älter als die erhaltenen illustrierten Handschriften.",
+  "benchmark": "Die Abfolge lässt sich am gleichen Personal in zwei Szenen prüfen. Die Zahl der Szenen misst keine erzählerische Qualität.",
+  "impact": "tradition",
+  "effect": "Weitere Keramiken und Buchillustrationen überliefern die Geschichte. Welches einzelne Bild ein späterer Künstler vor Augen hatte, ist offen.",
+  "sources": [
+   [
+    "Smithsonian · Königsbuch",
+    "https://asia.si.edu/whats-on/exhibitions/the-shahnama-1000-years-of-the-persian-book-of-kings/"
+   ],
+   [
+    "The Met · Schale",
+    "https://www.metmuseum.org/art/collection/search/451377"
+   ],
+   [
+    "The Met · Zwei Schalen im Vergleich",
+    "https://www.metmuseum.org/art/collection/search/451388"
+   ],
+   [
+    "The Met · Buchillustration",
+    "https://www.metmuseum.org/art/collection/search/451411"
+   ]
+  ],
+  "way": "schahname"
  },
  {
   "key": "david",
@@ -288,8 +934,16 @@
    [
     "British Museum · David-Vasen",
     "https://artsandculture.google.com/asset/the-david-vases/dgEjTbxKC2D5mA?hl=en"
+   ],
+   [
+    "British Museum · Inschriften",
+    "https://www.britishmuseum.org/sites/default/files/2021-05/large_print_guide_room_95_chinese_ceramics.pdf#page=3"
    ]
-  ]
+  ],
+  "novelty": "Früher datierter Nachweis für blau-weißes Porzellan aus Jingdezhen.",
+  "benchmark": "Die Inschrift sichert 1351 als Bezugspunkt. Eine Rangfolge der Brennqualität ergibt sich daraus nicht.",
+  "impact": "rezeption",
+  "effect": "Die Vasen dienen der Forschung als Vergleich für die Datierung anderer blau-weißer Stücke."
  },
  {
   "key": "jikji",
@@ -315,7 +969,11 @@
     "Library of Congress · Druckspuren",
     "https://blogs.loc.gov/preservation/2023/05/jikji-gutenberg/"
    ]
-  ]
+  ],
+  "novelty": "Ältestes erhaltenes Buch mit beweglichen Metalllettern. Die Technik ist älter.",
+  "benchmark": "Ein Druckjahr ist überliefert. Für Satzgeschwindigkeit und Auflage fehlen vergleichbare Zahlen.",
+  "impact": "offen",
+  "effect": "Ein Weg der Technik vom Druckort Cheongju zu Gutenbergs Werkstatt ist offen."
  },
  {
   "key": "null",
@@ -338,7 +996,41 @@
     "https://www.slub-dresden.de/fileadmin/groups/slubsite/Sammlungen/PDF_Sammlungen/SLUB-Maya-Codex_EN_20241101_RZ.pdf#page=2"
    ]
   ],
-  "way": "null"
+  "way": "null",
+  "novelty": "Das Zeichen kennzeichnet eine freie Stelle im Zahlensystem der Maya.",
+  "benchmark": "Stellenwert und Rechnen mit der Null sind verschiedene mathematische Aufgaben.",
+  "impact": "offen",
+  "effect": "Ein Austausch mit der indischen Rechentradition ist für diesen Gebrauch der Null nicht belegt."
+ },
+ {
+  "key": "qin",
+  "kind": "schritt",
+  "id": "shenqi-mipu-spielbuch-fur-qin",
+  "other": "youlan-die-einsame-orchidee",
+  "short": "Die Bewegungen der Hände",
+  "headline": "Wie schreibt man Musik für eine siebensaitige Zither auf?",
+  "previous": "In der frühen Handschrift zu Youlan beschreiben ganze Schriftzeichen, wo und wie die Finger an den Saiten der Qin arbeiten.",
+  "fact": "Mehrere Anweisungen in einem Zeichen",
+  "contribution": "Im gedruckten Shenqi Mipu stehen Teile von Schriftzeichen zu kompakten Gruppen zusammen. Eine Gruppe hält mehrere Aktionen für die Hände fest. So finden viele Spielanweisungen auf einer Seite Platz.",
+  "limit": "Die beiden Quellen überliefern unterschiedliche Stücke. Die Zahl der Zeichen je Seite hängt auch von der Schwierigkeit der Musik ab.",
+  "novelty": "Die Schrift verdichtet Handgriffe, die Musiker bereits in längerer Form notierten. Der Druck von 1425 belegt, dass die Kurzschrift damals schon in Gebrauch war.",
+  "benchmark": "Für einen quantitativen Vergleich müsste dieselbe Passage in beiden Notationen vorliegen. Zeichen pro Handgriff wären hier aussagekräftiger als Noten pro Minute.",
+  "impact": "tradition",
+  "effect": "Das Spielbuch überliefert ältere Stücke für spätere Spieler. Die klangliche Ausführung erfordert weiterhin Kenntnisse der Spielpraxis.",
+  "sources": [
+   [
+    "University of Toronto · Youlan",
+    "https://omeka.ischool.utoronto.ca/items/show/104"
+   ],
+   [
+    "Bildungsbehörde Hongkong · Qin-Notation",
+    "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/arts-edu/resources/mus-curri/listening-to-chinese-music-e.pdf#page=100"
+   ],
+   [
+    "Smithsonian · Shenqi Mipu",
+    "https://archive.asia.si.edu/podcasts/related/yungpainting/progNotes.asp"
+   ]
+  ]
  },
  {
   "key": "florenz",
@@ -363,9 +1055,51 @@
    [
     "Domwerk Florenz",
     "https://duomo.firenze.it/en/discover/dome"
+   ],
+   [
+    "Dommuseum Florenz · Vorbild für St. Peter",
+    "https://duomo.firenze.it/en/opera-magazine/post/11998/michelangelo-and-the-dome-of-florence-a-legacy-sculpted-in-time"
+   ],
+   [
+    "Stadt Rom · Pantheon",
+    "https://www.turismoroma.it/en/places/pantheon"
    ]
   ],
-  "way": "kuppeln"
+  "way": "kuppeln",
+  "novelty": "Die Neuheit liegt in der Ausführung einer großen gemauerten Doppelschale in dieser Höhe.",
+  "benchmark": "45,5 m lichte Weite. Das sind 2,2 m mehr als beim Pantheon, dem vorherigen Höchstwert in der Kuppelreihe.",
+  "impact": "direkt",
+  "effect": "Für die Kuppel von St. Peter in Rom griff Michelangelo die doppelte Schale mit abschließender Laterne auf."
+ },
+ {
+  "key": "dufay",
+  "kind": "kombination",
+  "id": "nuper-rosarum-flores",
+  "other": "kuppel-von-santa-maria-del-fiore",
+  "short": "Musik zur Domweihe",
+  "headline": "Kann man die Kuppel in der Motette hören?",
+  "previous": "Die Kuppel überspannte den Florentiner Dom, als Papst Eugen IV. die Kirche am 25. März 1436 weihte. Für diesen Anlass schrieb Guillaume Du Fay eine vierstimmige Motette.",
+  "fact": "Vier Abschnitte mit wechselnden Dauern",
+  "contribution": "In den beiden Unterstimmen ändert sich das zeitliche Maß einer älteren Choralmelodie. Das Verhältnis 6 zu 4 zu 3 zu 2 hat viele Deutungen des musikalischen Bauplans angeregt.",
+  "limit": "Die Verbindung zur Weihe ist dokumentiert. Eine direkte Übersetzung von Maßen der Kuppel in die Musik ist umstritten.",
+  "novelty": "Die Motette ordnet überliefertes musikalisches Material für einen genau bestimmbaren Ort und Anlass neu.",
+  "benchmark": "Die Zeitverhältnisse in der Musik und die lichte Weite der Kuppel sind messbar. Um beide zu verbinden, müsste die Wahl der verglichenen Baumaße begründet werden.",
+  "impact": "rezeption",
+  "effect": "Musikforscher haben die Proportionen sowohl mit der Florentiner Architektur als auch mit dem biblischen Tempel Salomos verglichen.",
+  "sources": [
+   [
+    "Dommuseum Florenz",
+    "https://duomo.firenze.it/en/discover/dome"
+   ],
+   [
+    "Französische Nationalbibliothek",
+    "https://catalogue.bnf.fr/ark%3A/12148/cb139117026"
+   ],
+   [
+    "DIAMM · Edition und Deutungen",
+    "https://www.diamm.ac.uk/documents/175/09_Du_Fay_Nuper_rosarum_flores.pdf#page=12"
+   ]
+  ]
  },
  {
   "key": "machu",
@@ -390,6 +1124,40 @@
    [
     "Wright u. a. · Hydraulik",
     "https://ascelibrary.org/doi/abs/10.1061/%28ASCE%290733-9429%281997%29123%3A10%28838%29"
+   ]
+  ],
+  "novelty": "Wasserleitungen waren bekannt. Das exakt abgestimmte Gefälle löste hier ein örtliches Problem.",
+  "benchmark": "Der Kanal misst 749 m. Für die Aufgabe am Hang wären Durchfluss und Versorgung der 16 Brunnen aussagekräftiger als die Länge.",
+  "impact": "offen",
+  "effect": "Die Anlage belegt den Betrieb vor Ort. Eine spätere Übernahme ihres Gefälleplans ist offen."
+ },
+ {
+  "key": "paradiestuer",
+  "kind": "kombination",
+  "id": "paradiestur-des-baptisteriums",
+  "other": "dreifaltigkeit-in-santa-maria-novella",
+  "short": "Tiefe im Relief",
+  "headline": "Wie passen mehrere Orte in ein einziges Feld?",
+  "previous": "In Masaccios Dreifaltigkeit laufen gemalte Architekturlinien auf einen gemeinsamen Augenpunkt zu. Die Wand scheint sich in eine Kapelle zu öffnen.",
+  "fact": "Zehn quadratische Felder",
+  "contribution": "Ghiberti staffelte die Figuren seiner Bronzetür vom fast frei stehenden Vordergrund bis zum flachen Relief in der Ferne. Die Perspektive verbindet mehrere Episoden auf jedem Feld.",
+  "limit": "Masaccio und Ghiberti arbeiteten zeitweise parallel in Florenz. Aus dem Datum der fertigen Tür ergibt sich keine Unterrichtsfolge.",
+  "novelty": "Perspektivisch konstruierte Räume und abgestufte Reliefhöhen wirken hier zusammen.",
+  "benchmark": "Fluchtlinien und die Höhe des Reliefs wären messbar. Die Tiefe eines gemalten Raumes lässt sich dabei nicht in Zentimetern mit der Bronze gleichsetzen.",
+  "impact": "direkt",
+  "effect": "Seit 1990 steht am Baptisterium eine Kopie der Tür. Besucher können die ursprünglichen Reliefs heute im Dommuseum sehen.",
+  "sources": [
+   [
+    "National Gallery · Perspektive",
+    "https://www.nationalgallery.org.uk/research/publications/exhibition-catalogues/building-the-picture/constructing-the-picture/putting-perspective-into-perspective"
+   ],
+   [
+    "Dommuseum Florenz · Paradiestür",
+    "https://duomo.firenze.it/en/discover/opera-duomo-museum/the-halls/sala-del-paradiso/8622/lorenzo-ghiberti-porta-del-paradiso"
+   ],
+   [
+    "Dommuseum Florenz · Kopie",
+    "https://duomo.firenze.it/en/opera-magazine/post/4434/ghiberti-s-golden-door-one-of-the-greatest-masterpieces-from-the-renaissance"
    ]
   ]
  },
@@ -416,9 +1184,151 @@
    [
     "UNESCO",
     "https://media.unesco.org/sites/default/files/webform/mow001/korea_buljo_jikj_simch_yo_jeol.pdf#page=1"
+   ],
+   [
+    "Österreichische UNESCO-Kommission · Mainzer Psalter",
+    "https://www.unesco.at/en/communication/documentary-heritage/memory-of-the-world-in-austria/mainz-psalter"
    ]
   ],
-  "way": "lettern"
+  "way": "lettern",
+  "novelty": "Für Europa ein Durchbruch im Buchdruck mit Metalllettern. Ostasiatische Drucke sind älter.",
+  "benchmark": "Das Satzbild lässt sich prüfen. Für einen Leistungsvergleich fehlen übereinstimmende Formate, Auflagen und Arbeitszeiten.",
+  "impact": "tradition",
+  "effect": "Peter Schöffer führte den Buchdruck in Mainz weiter. Sein Psalter von 1457 zeigt, wie sich mehrere Farben drucken ließen."
+ },
+ {
+  "key": "jongmyo",
+  "kind": "deutung",
+  "id": "jongmyo-jeryeak-konigliche-ritualmusik",
+  "other": "jongmyo-ahnenschrein-der-joseon-dynastie",
+  "short": "Hofmusik im Schrein",
+  "headline": "Was änderte sich, als die Hofmusik in den Schrein einzog?",
+  "previous": "Am Jongmyo-Schrein gab es seit dem 14. Jahrhundert einen Ort für die Ahnentafeln des Königshauses. Musik und Tanz gehören zur Ausführung des Rituals.",
+  "fact": "Zwei Folgen für die königlichen Ahnen",
+  "contribution": "Unter König Sejo wurden die bereits vorhandenen Folgen Botaepyeong und Jeongdaeeop dem Ritual angepasst. 1464 ist ein zeitlicher Bezugspunkt für diese Verwendung am Schrein.",
+  "limit": "Nach der Zerstörung im Krieg wurde die Anlage 1608 neu errichtet. Der heutige Raum entspricht nur teilweise der Anlage des 15. Jahrhunderts.",
+  "novelty": "Der neue Gebrauch der Musik ist datierbar. Der Ursprung der einzelnen Melodien reicht weiter zurück.",
+  "benchmark": "Vergleichbar sind Abfolge, Besetzung und Funktion der Stücke. Eine größere Zahl von Mitwirkenden wäre kein Nachweis einer höheren musikalischen Leistung.",
+  "impact": "tradition",
+  "effect": "Die UNESCO dokumentiert die fortgeführte Zeremonie mit Gesang, Tanz und Instrumenten am Schrein. Einzelheiten des Ablaufs konnten sich über die Jahrhunderte ändern.",
+  "sources": [
+   [
+    "Korea Heritage Service · Schrein",
+    "https://royal.khs.go.kr/ENG/contents/E105010000.do"
+   ],
+   [
+    "National Institute of Korean History · Musik",
+    "https://contents.history.go.kr/front/tz/view.do?levelId=tz_b47"
+   ],
+   [
+    "UNESCO · Heutiges Ritual",
+    "https://ich.unesco.org/en/RL/jongmyo-jerye-and-jongmyo-jeryeak-00016"
+   ]
+  ]
+ },
+ {
+  "key": "schongauer",
+  "kind": "schritt",
+  "id": "cma-105001",
+  "other": "diamant-sutra-von-dunhuang",
+  "short": "Linie und Vervielfältigung",
+  "headline": "Wie weit konnte eine Gruppe von Dämonen reisen?",
+  "previous": "Die Eingangsillustration des Diamant-Sutra von 868 ist ein Holzschnitt. Beim Drucken gibt die erhabene Fläche des Holzblocks die Farbe an das Papier ab.",
+  "fact": "Eine Platte, viele Abzüge",
+  "contribution": "Beim Kupferstich halten gerade die vertieften Linien die Druckfarbe. Schongauer setzte damit die Dämonen wie einen Wirbel um den heiligen Antonius. Schnäbel, Schuppen und Krallen machen die Gruppe in späteren Werken wiedererkennbar.",
+  "limit": "Die beiden Drucke stehen für unterschiedliche Verfahren der Bildvervielfältigung. Sie liefern keine Hinweise auf eine Weitergabe des Verfahrens von Dunhuang nach Colmar.",
+  "novelty": "Der Kupferstich war bereits bekannt. Hier ist besonders gut zu verfolgen, wie ein gedrucktes Motiv in andere Werkstätten gelangte.",
+  "benchmark": "Für die Reichweite des Motivs zählen unabhängige Übernahmen. Wie viele Abzüge der Platte tatsächlich kursierten, ist unbekannt.",
+  "impact": "direkt",
+  "effect": "Michelangelo übertrug die Gruppe in Farbe. Lucas Cranach übernahm sie für einen Holzschnitt mit ausgedehnter Landschaft.",
+  "sources": [
+   [
+    "British Library · Diamant-Sutra",
+    "https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/"
+   ],
+   [
+    "The Met · Holzschnitt",
+    "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-woodcut"
+   ],
+   [
+    "The Met · Kupferstich",
+    "https://www.metmuseum.org/de/perspectives/materials-and-techniques-printmaking-engraving"
+   ],
+   [
+    "Cleveland · Antonius",
+    "https://www.clevelandart.org/art/1923.227"
+   ],
+   [
+    "The Met · Michelangelo",
+    "https://www.metmuseum.org/exhibitions/listings/2009/michelangelo"
+   ],
+   [
+    "Cleveland · Cranach",
+    "https://www.clevelandart.org/art/1945.340"
+   ]
+  ],
+  "way": "antonius"
+ },
+ {
+  "key": "lukas",
+  "kind": "handwerk",
+  "id": "cma-160940",
+  "other": "met-477148",
+  "short": "Lukas unter dem Bogen",
+  "headline": "Wie erkennt ein Leser den Evangelisten?",
+  "previous": "Ein beidseitig bemaltes Blatt aus Tigray belegt die Buchmalerei dieser Region bereits für die erste Hälfte des 14. Jahrhunderts.",
+  "fact": "Ein Ochse über dem Evangelisten",
+  "contribution": "Das spätere Blatt zeigt Lukas ganzseitig. Sein Symbol, der Ochse, sitzt im Bogen über ihm. Eine kurze Inschrift in Ge’ez verbindet die Figur, ihr Zeichen und eine Bitte um Segen.",
+  "limit": "Die beiden Blätter stammen aus verschiedenen Handschriften. Die gemeinsame Region reicht für die Zuschreibung an dieselbe Schule nicht aus.",
+  "novelty": "Die Verknüpfung von Figur, Zeichen und Text macht den Evangelisten auf einer einzelnen Seite erkennbar. Ein Ursprung des Symbols ist damit nicht datiert.",
+  "benchmark": "Position, Schrift und Farbe lassen sich vergleichen. Wie gut ein Leser die Zeichen verstand, lässt sich an der Zahl der Farben kaum ablesen.",
+  "impact": "offen",
+  "effect": "Eine direkte Kopie dieser Seite in einem späteren Buch ist hier ungeklärt.",
+  "sources": [
+   [
+    "The Met · Evangelienblatt",
+    "https://www.metmuseum.org/art/collection/search/477148"
+   ],
+   [
+    "Cleveland · Lukas",
+    "https://www.clevelandart.org/art/1999.212"
+   ]
+  ]
+ },
+ {
+  "key": "michelangelo",
+  "kind": "deutung",
+  "id": "die-peinigung-des-heiligen-antonius",
+  "other": "cma-105001",
+  "short": "Vom Stich zur Malerei",
+  "headline": "Wie verändert sich eine Vorlage beim Ausmalen?",
+  "previous": "Schongauers Kupferstich erzeugt Hell und Dunkel durch Linien. Die dicht gedrängte Gruppe aus Ungeheuern und Heiligem nimmt nahezu das ganze Bild ein.",
+  "fact": "Fischschuppen und ein fernes Boot",
+  "contribution": "Der junge Michelangelo verteilte Licht und Farbe neu. Er veränderte einzelne Tiere, gab einem Fischschuppen und ergänzte im Hintergrund eine Landschaft mit einem kleinen Boot.",
+  "limit": "Frühe Lebensbeschreibungen nennen die Arbeit nach Schongauer. Für die Zuschreibung des heute in Fort Worth bewahrten Bildes ist auch die Untersuchung der Tafel wichtig.",
+  "novelty": "Der Entwurf ist übernommen. Eigenständig sind die Ausarbeitung in Farbe und die neue Landschaft.",
+  "benchmark": "Die Übereinstimmung der Umrisse und die hinzugefügten Motive lassen sich überprüfen. Sie ergeben keinen Gradmesser für malerische Qualität.",
+  "impact": "offen",
+  "effect": "Cranach benutzte ebenfalls Schongauers Motiv. Dass er Michelangelos Gemälde kannte, ist damit nicht belegt.",
+  "sources": [
+   [
+    "Cleveland · Vorlage",
+    "https://www.clevelandart.org/art/1923.227"
+   ],
+   [
+    "Kimbell Art Museum · Tafel",
+    "https://kimbellart.org/collection/ap-200901"
+   ],
+   [
+    "The Met · Vergleich",
+    "https://www.metmuseum.org/exhibitions/listings/2009/michelangelo"
+   ],
+   [
+    "Cleveland · Cranach",
+    "https://www.clevelandart.org/art/1945.340"
+   ]
+  ],
+  "way": "antonius"
  },
  {
   "key": "vilcashuaman",
@@ -449,7 +1359,162 @@
     "https://qhapaqnan.cultura.pe/sites/default/files/mi/archivo/Nuevas%20tendencias.pdf#page=231"
    ]
   ],
-  "print": "R. Matos, Los Inka de la Sierra Central del Perú, Revista de Arqueología Americana 8 (1995), S. 183."
+  "print": "R. Matos, Los Inka de la Sierra Central del Perú, Revista de Arqueología Americana 8 (1995), S. 183.",
+  "novelty": "Die Stufenform war in den Anden bekannt. Neuheit im Weltmaßstab ist dafür nicht belegt.",
+  "benchmark": "Für die Höhe widersprechen sich die Angaben. Eine Zeremonialplattform lässt sich auch bei gesicherter Höhe nur bedingt mit einer überdachten Halle vergleichen.",
+  "impact": "offen",
+  "effect": "Für eine andere Anlage, die genau diesem Bauplan folgte, fehlt ein Nachweis."
+ },
+ {
+  "key": "noten",
+  "kind": "schritt",
+  "id": "harmonice-musices-odhecaton",
+  "other": "gutenberg-bibel",
+  "short": "Drucken für den Chor",
+  "headline": "Was macht das Drucken einer Note schwieriger als das eines Buchstabens?",
+  "previous": "An der Mainzer Bibel lässt sich ablesen, wie gleichmäßige Zeilen aus einzelnen Metalllettern entstehen. Eine Note bekommt ihre Tonhöhe erst durch ihren Platz auf oder zwischen Linien.",
+  "fact": "Stimmen auf gegenüberliegenden Seiten",
+  "contribution": "Ottaviano Petrucci druckte in Venedig eine Sammlung mehrstimmiger Musik. Mehrere Druckgänge mussten so genau zueinander passen, dass die Sänger die Zeichen auf den richtigen Linien lasen.",
+  "limit": "Der Erstdruck erschien 1501. Das digital einsehbare Exemplar der Library of Congress gehört zur dritten Ausgabe von 1504.",
+  "novelty": "Die Library of Congress nennt die Sammlung als ersten Druck mehrstimmiger Musik mit beweglichen Lettern. Einstimmige Gesänge waren schon früher gedruckt worden.",
+  "benchmark": "Messbar wäre die Verschiebung der Notenzeichen gegenüber dem Liniensystem. Die Auflagenhöhe allein sagt wenig über diese Genauigkeit aus.",
+  "impact": "direkt",
+  "effect": "Die dritte Ausgabe zeigt, dass die Sammlung in kurzer Zeit mehrfach in Druck ging.",
+  "sources": [
+   [
+    "Library of Congress · Bibel",
+    "https://blogs.loc.gov/preservation/2023/05/jikji-gutenberg/"
+   ],
+   [
+    "Library of Congress · Notendruck",
+    "https://www.loc.gov/resource/music.musihas-200154768/?st=text"
+   ],
+   [
+    "Library of Congress · Dritte Ausgabe",
+    "https://guides.loc.gov/music-anthologies/how-to-search"
+   ]
+  ]
+ },
+ {
+  "key": "davidmar",
+  "kind": "deutung",
+  "id": "david-des-michelangelo",
+  "other": "david-aus-bronze-von-donatello",
+  "short": "David vor dem Kampf",
+  "headline": "Wie erzählt eine Statue einen noch ausstehenden Sieg?",
+  "previous": "Donatellos David hat Goliath bereits besiegt. Der Kopf des Gegners liegt unter seinem Fuß. Auch Verrocchio machte ihn zu einem sichtbaren Bestandteil seiner Statue.",
+  "fact": "Die Schleuder vor dem Wurf",
+  "contribution": "Michelangelo wählte die Zeit vor dem Kampf. Er gab dem Blick und der Haltung das Gewicht, das bei den früheren Bronzen dem erlegten Gegner zukam.",
+  "limit": "Die drei Figuren stehen in verschiedenen räumlichen Zusammenhängen. Ihre ursprüngliche Wirkung hängt auch von Sockel, Abstand und Blickhöhe ab.",
+  "novelty": "Die Wahl des Augenblicks verändert hier die Bildaussage eines lange bekannten Motivs.",
+  "benchmark": "Die Marmorfigur ist über fünf Meter hoch. Das belegt den Maßstab, erlaubt aber keinen Vergleich der Schwierigkeit von Steinschnitt und Bronzeguss.",
+  "impact": "rezeption",
+  "effect": "Abgüsse verbreiteten die Figur weit über Florenz hinaus. Im 19. Jahrhundert gelangte ein Exemplar nach London.",
+  "sources": [
+   [
+    "Smarthistory · Donatello",
+    "https://smarthistory.org/donatello-david/"
+   ],
+   [
+    "National Gallery of Art · Verrocchio",
+    "https://www.nga.gov/press/verrocchios-first-comprehensive-exhibition-explores-his-innovation-renaissance-art-and-culture"
+   ],
+   [
+    "Galleria dell’Accademia",
+    "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/"
+   ],
+   [
+    "Smarthistory · Drei Davids",
+    "https://smarthistory.org/bernini-david-2/"
+   ],
+   [
+    "Victoria and Albert Museum · Abguss von 1857",
+    "https://www.vam.ac.uk/articles/the-story-of-michelangelos-david"
+   ]
+  ]
+ },
+ {
+  "key": "wang",
+  "kind": "argument",
+  "id": "wang-yangming-die-einheit-von-wissen-und-handeln",
+  "other": "zhu-xi-die-dinge-untersuchen",
+  "short": "Wissen und Handeln",
+  "headline": "Kennt jemand seine Pflicht, wenn er sie nie erfüllt?",
+  "previous": "Zhu Xi verbindet in seiner Auslegung des Großen Lernens die Untersuchung der Dinge mit moralischer Bildung. Er fragt, wie sich das Urteilsvermögen durch Einsicht in Prinzipien entwickelt.",
+  "fact": "Die Einheit von Wissen und Handeln",
+  "contribution": "Wang Yangming widerspricht einer Trennung in zwei abgeschlossene Schritte. Wer nur aufsagen kann, was richtig wäre, hat nach seiner Auffassung dieses Wissen noch nicht vollständig verwirklicht.",
+  "limit": "Schon Zhu Xi verbindet Lernen mit dem Handeln. Der Unterschied liegt darin, welche Rolle der Vollzug für das Wissen selbst spielt.",
+  "novelty": "Wang verändert das Kriterium dafür, wann man jemandem praktisches Wissen zuschreibt.",
+  "benchmark": "Der Vergleichsfall ist eine Person, die eine Pflicht fehlerfrei erklärt und ihr dauerhaft zuwiderhandelt. Die Positionen müssen erläutern, was dieser Person fehlt.",
+  "impact": "direkt",
+  "effect": "In Japan entwickelte sich eine eigene Rezeption von Wangs Lehre. Zu den Vertretern des Ōyōmeigaku gehörte im 17. Jahrhundert Nakae Tōju.",
+  "sources": [
+   [
+    "Stanford · Zhu Xi",
+    "https://plato.stanford.edu/entries/zhu-xi/"
+   ],
+   [
+    "Stanford · Wang Yangming",
+    "https://plato.stanford.edu/entries/wang-yangming/"
+   ]
+  ],
+  "way": "wissen"
+ },
+ {
+  "key": "monalisa",
+  "kind": "handwerk",
+  "id": "mona-lisa",
+  "other": "verkundigung-von-leonardo",
+  "short": "Gesicht und Hände",
+  "headline": "Wie verschwinden die Grenzen zwischen Licht und Schatten?",
+  "previous": "Schon in Leonardos Verkündigung öffnet sich die Landschaft weit hinter den Figuren. Bei der Mona Lisa rücken Gesicht und Hände der Dargestellten ins Zentrum.",
+  "fact": "Dünne Farbschichten",
+  "contribution": "Leonardo legte sehr dünne, durchscheinende Farbschichten übereinander. Die Übergänge zwischen Licht und Schatten erscheinen weich und rauchig. Daher der Name Sfumato.",
+  "limit": "Leonardo arbeitete lange am Bild. Andere Künstler konnten seine Lösungen bereits während dieser Zeit kennenlernen.",
+  "novelty": "Die außergewöhnlich feinen Übergänge und die Anordnung der Hände kennzeichnen dieses Bild. Die Anfänge der Lasurmalerei liegen früher.",
+  "benchmark": "Eine Messung der Schichtdicke würde die Maltechnik beschreiben. Die Wirkung des Blicks hängt auch von Licht, Umgebung und Betrachter ab.",
+  "impact": "direkt",
+  "effect": "Die Uffizien nennen Leonardos Mona Lisa und eine Figur Verrocchios als Vorbilder für Raffaels Porträts von Agnolo und Maddalena Doni.",
+  "sources": [
+   [
+    "Uffizien · Verkündigung",
+    "https://www.uffizi.it/en/artworks/annunciation"
+   ],
+   [
+    "Louvre · Sfumato",
+    "https://api-www.louvre.fr/sites/default/files/2022-10/Livret-Ressources_Portraits-BAT.pdf#page=5"
+   ],
+   [
+    "Uffizien · Raffaels Porträts",
+    "https://www.uffizi.it/en/artworks/portraits-doni-raffaello"
+   ]
+  ]
+ },
+ {
+  "key": "holbein",
+  "kind": "kombination",
+  "id": "die-gesandten",
+  "other": "dreifaltigkeit-in-santa-maria-novella",
+  "short": "Der zweite Blickpunkt",
+  "headline": "Warum verschwindet ein Schädel, wenn man gerade vor dem Bild steht?",
+  "previous": "Bei Masaccio stimmt die scheinbare Tiefe des gemalten Raums für einen Betrachter vor dem Bild. Die perspektivische Ordnung rechnet mit einem bevorzugten Standort.",
+  "fact": "Ein Bild für zwei Standorte",
+  "contribution": "Holbein stellt zwei Männer mit wissenschaftlichen Geräten und Büchern dar. Das lange helle Gebilde am unteren Rand wird erst bei schrägem Blick von rechts als Totenschädel erkennbar.",
+  "limit": "Die Verzerrung lässt sich nachvollziehen. Wie das Bild ursprünglich aufgehängt war und ob ein Besucher an genau dieser Stelle vorbeiging, ist eine andere Frage.",
+  "novelty": "Holbein fügte dem Porträt eine Anamorphose hinzu. Damit wechseln beim Gehen die erkennbaren Bildinhalte.",
+  "benchmark": "Ein sinnvoller Messwert wäre die Lage des zweiten Blickpunkts relativ zur Bildfläche. Ein größerer Winkel wäre keine bessere Leistung.",
+  "impact": "offen",
+  "effect": "Die Wirkung am Betrachter ist überprüfbar. Die spätere Übernahme dieser Anordnung durch einen bestimmten Künstler ist hier offen.",
+  "sources": [
+   [
+    "National Gallery · Masaccio",
+    "https://www.nationalgallery.org.uk/research/publications/exhibition-catalogues/building-the-picture/constructing-the-picture/putting-perspective-into-perspective"
+   ],
+   [
+    "National Gallery · Holbein",
+    "https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors"
+   ]
+  ]
  },
  {
   "key": "mexiko",
@@ -476,7 +1541,11 @@
     "https://gredos.usal.es/handle/10366/122892?locale-attribute=de&show=full"
    ]
   ],
-  "way": "mexiko"
+  "way": "mexiko",
+  "novelty": "Dokumentierte Verlagerung der Drucktechnik von Sevilla nach Neuspanien.",
+  "benchmark": "Belegt sind Ausstattung und Werkstatt. Für die Druckleistung pro Stunde fehlen vergleichbare Aufzeichnungen.",
+  "impact": "direkt",
+  "effect": "Aus der übertragenen Werkstatt gingen in Mexiko gedruckte Bücher hervor. Erhaltene Exemplare dokumentieren den Betrieb."
  },
  {
   "key": "anden",
@@ -498,7 +1567,11 @@
     "Smarthistory · Inka-Tunika",
     "https://smarthistory.org/all-toqapu-tunic/"
    ]
-  ]
+  ],
+  "novelty": "Das Gewand verbindet eine feine Webtechnik mit einem ungewöhnlich dichten Feld aus Mustern.",
+  "benchmark": "Rund 100 Fäden je Zentimeter sind beschrieben. Bei Stickerei und Gewebe müsste man verschiedene Maße ansetzen.",
+  "impact": "offen",
+  "effect": "Die Motivwahl lässt keine gesicherte Linie zu späteren Webereien erkennen."
  },
  {
   "key": "benin",
@@ -519,6 +1592,127 @@
    [
     "The Met · Benin",
     "https://www.metmuseum.org/art/collection/search/312290"
+   ]
+  ],
+  "novelty": "Der dünnwandige Guss verlangte Kontrolle über die Wandstärke und die Öffnung für einen Aufsatz.",
+  "benchmark": "Eine vergleichbare Reihe gemessener Wandstärken und Fehlgüsse fehlt.",
+  "impact": "offen",
+  "effect": "Der Kopf gehört zu einer längeren höfischen Tradition. Sein Einfluss auf einen konkreten späteren Guss ist offen."
+ },
+ {
+  "key": "adonis",
+  "kind": "deutung",
+  "id": "met-437826",
+  "other": "metamorphosen",
+  "short": "Mythos in Farbe",
+  "headline": "Welchen Augenblick wählt Tizian aus Ovids Erzählung?",
+  "previous": "In den Metamorphosen liebt Venus den jungen Jäger Adonis. Die Gefahr durch wilde Tiere und der spätere Tod des Jägers geben dem Abschied sein Gewicht.",
+  "fact": "Die Umarmung vor der Jagd",
+  "contribution": "Tizian konzentrierte die Geschichte auf die Trennung der beiden. Venus hält den aufbrechenden Adonis noch zurück. Für Bilder nach solchen poetischen Stoffen verwendete Tizian den Ausdruck poesie.",
+  "limit": "Es gibt mehrere gemalte Fassungen. Im Atlas ist das Werk im Metropolitan Museum aus den 1550er-Jahren zu sehen.",
+  "novelty": "Die Entscheidung für die auseinanderstrebenden Körper gibt dem Abschied eine sichtbare Richtung.",
+  "benchmark": "Erzählung und Bild setzen verschiedene Akzente. Die Zahl der übernommenen Einzelheiten misst keine größere Nähe zur Wirkung des Textes.",
+  "impact": "tradition",
+  "effect": "Auch Rubens stellte später den Abschied dar. Dass er gerade die hier gezeigte Fassung benutzte, bleibt offen.",
+  "sources": [
+   [
+    "Poetry Foundation · Ovid",
+    "https://www.poetryfoundation.org/poets/ovid"
+   ],
+   [
+    "The Met · Tizian",
+    "https://www.metmuseum.org/art/collection/search/437826"
+   ],
+   [
+    "The Met · Rubens",
+    "https://www.metmuseum.org/art/collection/search/437535"
+   ]
+  ],
+  "way": "adonis"
+ },
+ {
+  "key": "rama",
+  "kind": "fassung",
+  "id": "ramcaritmanas-die-geschichte-ramas-auf-awadhi",
+  "other": "ramayana",
+  "short": "Ramas Geschichte auf Awadhi",
+  "headline": "Was bewirkt ein Wechsel der Erzählsprache?",
+  "previous": "Das in Sanskrit überlieferte Rāmāyaṇa verbindet die Geschichte von Ramas Verbannung und der Suche nach Sita mit Fragen nach Pflicht und Herrschaft. Es wuchs über Jahrhunderte.",
+  "fact": "Ein datierter Beginn in Ayodhya",
+  "contribution": "Tulsidas erzählte den Stoff auf Awadhi. Im Text benennt er Ort und Zeitpunkt des Arbeitsbeginns. Die Sprache der Dichtung eröffnete einem weiteren Publikum den Zugang durch Hören und Rezitieren.",
+  "limit": "Der Ort des älteren Epos auf der Karte ist ein Schauplatz. Für die spätere Dichtung gibt es eine Angabe des Verfassers. Derselbe Ort hat deshalb zwei verschiedene Bedeutungen.",
+  "novelty": "Die Bearbeitung auf Awadhi ist ein neuer Zugang zu einem bereits weit verbreiteten Stoff.",
+  "benchmark": "Ein gemeinsamer Vers oder eine Episode lässt sich in ihren Sprachfassungen vergleichen. Den Zuwachs an Zuhörern können wir nicht beziffern.",
+  "impact": "direkt",
+  "effect": "Die UNESCO nennt Tulsidas’ Dichtung als Textgrundlage für die Ramlila. Im Festspiel wechseln Rezitation, Gesang und Dialog.",
+  "sources": [
+   [
+    "UCLA · Rāmāyaṇa",
+    "https://southasia.ucla.edu/culture/literature/ramayana/"
+   ],
+   [
+    "University of California Press · Tulsidas",
+    "https://publishing.cdlib.org/ucpressebooks/public/book/the-life-of-a-text-performing-the-ramcaritmanas-of-tulsidas.html"
+   ],
+   [
+    "UNESCO · Ramlila",
+    "https://ich.unesco.org/en/RL/ramlila-the-traditional-performance-of-the-ramayana-00110?lang=en"
+   ]
+  ]
+ },
+ {
+  "key": "medusa",
+  "kind": "kombination",
+  "id": "medusa-auf-einem-rundschild",
+  "other": "perseus-mit-dem-haupt-der-medusa",
+  "short": "Eine Waffe als Bildträger",
+  "headline": "Was ändert sich, wenn Medusas Kopf selbst auf dem Schild erscheint?",
+  "previous": "Bei Cellini hält Perseus den abgeschlagenen Kopf als Teil einer freistehenden Bronze in die Höhe. Körper und Held geben dem Betrachter die Geschichte vor.",
+  "fact": "Gewölbtes Holz und bemalte Leinwand",
+  "contribution": "Caravaggio ließ den Helden weg. Auf dem nach außen gewölbten Rundschild erzeugen gemalte Schatten den Eindruck, der Kopf löse sich von der Fläche. Im Mythos schmückt Medusas Kopf den Schild der Göttin.",
+  "limit": "Caravaggios Bild gibt es in zwei Fassungen. Die Datierung im Atlas gehört zum Florentiner Exemplar.",
+  "novelty": "Das Motiv war bekannt. Hier verknüpft der Künstler das dargestellte Ereignis mit der Form und Funktion des Bildträgers.",
+  "benchmark": "Die reale Wölbung und der gemalte Schatten werden gemeinsam wirksam. Die Festigkeit des Schildes würde diese Wirkung kaum beschreiben.",
+  "impact": "offen",
+  "effect": "Die gleiche Erzählung bei Cellini und Caravaggio reicht als Nachweis eines direkten Vorbilds nicht aus.",
+  "sources": [
+   [
+    "Toskana · Cellini",
+    "https://www.visittuscany.com/en/attractions/benvenuto-cellini-perseus-with-the-head-of-medusa/"
+   ],
+   [
+    "Uffizien · Caravaggio",
+    "https://artsandculture.google.com/asset/medusa/FAFPqU12CekL8Q?hl=en"
+   ],
+   [
+    "Uffizien · Mythos und Schild",
+    "https://ap.uffizi.it/1689171751-1571212171262809-monsters_mostri.pdf#page=18"
+   ]
+  ]
+ },
+ {
+  "key": "melekket",
+  "kind": "vergleich",
+  "id": "melekket-gedachtniszeichen-fur-den-athiopischen-gesang",
+  "other": "cantatorium-von-st-gallen",
+  "short": "Die Erinnerung der Sänger",
+  "headline": "Wie viel muss eine Sängerin oder ein Sänger schon wissen?",
+  "previous": "Im Cantatorium von St. Gallen markieren Neumen über den Silben den Verlauf und feine Unterschiede des Vortrags. Durchgehende Notenlinien fehlen in dieser Handschrift.",
+  "fact": "Eine bekannte Melodie aus wenigen Zeichen",
+  "contribution": "Im äthiopischen Kirchengesang rufen die Melekket vertraute melodische Wendungen auf. Die Zeichen arbeiten mit dem Gedächtnis der Ausführenden, die den Gesang gelernt haben.",
+  "limit": "Verglichen wird die Aufgabe der Zeichen in zwei Singtraditionen. Ob und wie sich die Systeme gegenseitig berührten, ist damit nicht entschieden.",
+  "novelty": "Die Handschriften belegen den Einsatz der Zeichen in Äthiopien. Gesänge und mündliche Unterweisung können wesentlich älter sein.",
+  "benchmark": "Die gleiche Zahl von Zeichen kann einzelne Töne oder ganze Wendungen angeben. Es kommt darauf an, welche Information der Sänger ergänzen muss.",
+  "impact": "tradition",
+  "effect": "Die Forschung vergleicht erhaltene Handschriften mit der Praxis des erlernten Gesangs. Aus dem Schriftbild allein lässt sich eine frühe Aufführung kaum rekonstruieren.",
+  "sources": [
+   [
+    "Stiftsbibliothek St. Gallen · Cod. 359",
+    "https://www.e-codices.unifr.ch/en/description/csg/0359/"
+   ],
+   [
+    "Harvard · Handschrift und mündliche Überlieferung",
+    "https://dash.harvard.edu/server/api/core/bitstreams/7312037c-6580-6bd4-e053-0100007fdf3b/content#page=19"
    ]
   ]
  },
@@ -546,6 +1740,294 @@
     "Die Welt der Habsburger",
     "https://www.habsburger.net/de/kapitel/zeichen-der-kaiserlichen-majestaet-die-rudolfinische-hauskrone"
    ]
+  ],
+  "novelty": "Mehrere bekannte Zeichen der Kaiserwürde sind in einer Krone vereint.",
+  "benchmark": "Maße und Material belegen die Herstellung. Für die Bedeutung der Zeichen gibt es keinen Höchstwert.",
+  "impact": "rezeption",
+  "effect": "1804 wurde die persönliche Krone zur österreichischen Kaiserkrone. Die spätere Nutzung liegt außerhalb der Atlaszeit."
+ },
+ {
+  "key": "lachrimae",
+  "kind": "fassung",
+  "id": "lachrimae-sieben-tranen",
+  "other": "flow-my-tears-lied-mit-laute",
+  "short": "Ein Motiv in sieben Tänzen",
+  "headline": "Wie wird aus vier fallenden Tönen eine ganze Sammlung?",
+  "previous": "Der Lautengesang Flow my tears erschien 1600 im Druck. Die markante absteigende Tonfolge war in unterschiedlichen Fassungen im Umlauf. Wahrscheinlich stand am Anfang ein Stück für Laute allein.",
+  "fact": "Sieben Pavanen",
+  "contribution": "John Dowland stellte 1604 sieben verwandte Pavanen an den Beginn seiner Sammlung. Die fallende Figur lässt sich im mehrstimmigen Instrumentalsatz wiedererkennen, auch wenn keine Worte zu hören sind.",
+  "limit": "Die Druckdaten geben eine Reihenfolge der Ausgaben an. Wer allein daraus das Lied zur Urfassung erklärt, übersieht die handschriftliche Überlieferung.",
+  "novelty": "Neu an der Sammlung ist die systematische Ausarbeitung eines vertrauten Motivs in einer Folge von Tänzen.",
+  "benchmark": "Die ersten vier Töne sind im Lied zu hören. Das zweite Hörbeispiel ist die Allemande am Ende des Drucks. Sie gibt einen Eindruck vom Gambenklang der Sammlung.",
+  "impact": "tradition",
+  "effect": "Die Melodie ist in Fassungen für verschiedene Besetzungen und Tonlagen überliefert. Die Folge der Bearbeitungen ist nur teilweise rekonstruierbar.",
+  "sources": [
+   [
+    "IMSLP · Zweites Liederbuch",
+    "https://imslp.org/wiki/Flow%20My%20Tears%20%28Dowland%2C%20John%29"
+   ],
+   [
+    "Cambridge · Sieben Pavanen",
+    "https://www.cambridge.org/core/books/abs/dowland-lachrimae-1604/seven-passionate-pavans/C32BB8B89FFF1C1A588B3DE1DCC40E3D"
+   ],
+   [
+    "Harvard · Melodie",
+    "https://www-current.chs.harvard.edu/anna-bonifazi-drops-of-poetry-drops-of-music-performing-as-weeping/"
+   ],
+   [
+    "Cambridge · Fassungen",
+    "https://www.cambridge.org/core/journals/royal-musical-association-research-chronicle/article/with-sound-of-lute-and-pleasing-words-the-lute-song-and-voice-types-in-late-sixteenth-and-early-seventeenthcentury-england/F6814C39F25D1B2BF52CF05F3AE31069"
+   ]
+  ]
+ },
+ {
+  "key": "quijote",
+  "kind": "deutung",
+  "id": "don-quijote-zweiter-teil",
+  "other": "don-quijote-erster-teil",
+  "short": "Leser im Roman",
+  "headline": "Was passiert, wenn der Held seinem eigenen Ruf begegnet?",
+  "previous": "1605 erschien das erste Buch über Don Quijote. Der Held liest seine Umwelt nach den Regeln der Ritterromane. Der Erzähler wiederum gibt vor, eine ältere Chronik zu übersetzen.",
+  "fact": "Ein fremdes Buch greift in die Handlung ein",
+  "contribution": "Im zweiten Teil von 1615 trifft Don Quijote auf Leser seiner eigenen Abenteuer. Auch die 1614 unter dem Namen Avellaneda veröffentlichte fremde Fortsetzung wird zum Thema des Romans.",
+  "limit": "Die Druckdaten sind gut belegt. Welche Kapitel Cervantes beim Erscheinen der anderen Fortsetzung schon ausgearbeitet hatte, lässt sich daraus allein nicht bestimmen.",
+  "novelty": "Cervantes machte die öffentliche Geschichte seines Buchs zu einer Kraft innerhalb der Handlung. Damit lässt sich eine konkrete Reaktion auf ein anderes Buch benennen.",
+  "benchmark": "Verweise auf die Drucke von 1605 und 1614 sind im Text auffindbar. Die Zahl der Verweise ist kein Maß für die literarische Leistung.",
+  "impact": "offen",
+  "effect": "Dass Cervantes auf den fremden zweiten Teil reagierte, ist belegt. Eine spätere Übernahme gerade dieses Verfahrens wird hier nicht behauptet.",
+  "sources": [
+   [
+    "Nationalbibliothek Spaniens · 1605",
+    "https://cervantes.bne.es/es/colecciones/impresos-antiguos/ingenioso-hidalgo-don-quijote-mancha"
+   ],
+   [
+    "Spanisches Kulturministerium · 1615",
+    "https://www.cultura.gob.es/dam/jcr%3A6462ab56-06e6-40a0-925f-4237ae955e45/capitulo-siglodeoro.pdf#page=14"
+   ],
+   [
+    "Centro Virtual Cervantes",
+    "https://cvc.cervantes.es/literatura/clasicos/quijote/introduccion/resumen/"
+   ],
+   [
+    "Nationalbibliothek Spaniens · Avellaneda",
+    "https://cervantes.bne.es/es/colecciones/impresos-antiguos/segunda-parte-ingenioso-caballero-don-quijote-mancha"
+   ]
+  ]
+ },
+ {
+  "key": "folio",
+  "kind": "fassung",
+  "id": "first-folio-shakespeares-dramen",
+  "other": "macbeth-ein-zuschauer-berichtet",
+  "short": "Vom Theater ins Buch",
+  "headline": "Was wüssten wir ohne die erste Folioausgabe über Macbeth?",
+  "previous": "Ein Zuschauer namens Simon Forman hielt fest, was er im Globe Theatre sah. Die Forschung datiert die von ihm beschriebene Vorstellung auf 1611. Sein Bericht fasst nur einzelne Szenen zusammen.",
+  "fact": "36 Stücke in einem Band",
+  "contribution": "Die Ausgabe von 1623 sichert einen gedruckten Text des Macbeth. Bei 18 der 36 aufgenommenen Stücke ist dies der erste bekannte Druck. Ein Lesebericht und ein Theatertext bewahren also sehr unterschiedliche Informationen.",
+  "limit": "Zwischen Aufführung und Druck konnten sich Wortlaut, Szenenfolge und Besetzung ändern. Die Folioausgabe gibt keine vollständige Inszenierung wieder.",
+  "novelty": "Der Beitrag ist editorisch. Eine Gruppe von Bühnenstücken wurde gesammelt und in großem Umfang als lesbarer Text überliefert.",
+  "benchmark": "Für 18 von 36 Stücken, also die Hälfte der Sammlung, gibt es keinen früheren bekannten Druck. Der Anteil bezieht sich nur auf die enthaltenen Stücke.",
+  "impact": "rezeption",
+  "effect": "Forschung und Editionen können bei Macbeth den gedruckten Text mit zeitgenössischen Zuschauerberichten abgleichen. Die Folger Shakespeare Library stellt beide Quellengattungen bereit.",
+  "sources": [
+   [
+    "Folger · Formans Bericht",
+    "https://shakespearedocumented.folger.edu/resource/document/formans-account-seeing-plays-globe-macbeth-cymbeline-winters-tale"
+   ],
+   [
+    "Folger · Folio",
+    "https://www.folger.edu/explore/shakespeare-in-print/first-folio/"
+   ],
+   [
+    "Library of Congress · Macbeth",
+    "https://blogs.loc.gov/bibliomania/2023/11/07/a-pair-of-shakespeare-first-folios-at-the-library-of-congress/?loclr=blogmus"
+   ]
+  ]
+ },
+ {
+  "key": "bernini",
+  "kind": "deutung",
+  "id": "david-von-bernini",
+  "other": "david-des-michelangelo",
+  "short": "David im Wurf",
+  "headline": "Wo steht Goliath, wenn der Bildhauer ihn weglässt?",
+  "previous": "Bei Michelangelo wartet David noch auf den Kampf. Blick und Schleuder lassen den Gegner erahnen, der im Marmor selbst fehlt.",
+  "fact": "Der Raum vor der Figur",
+  "contribution": "Bernini wählte den Moment des Ausholens. Aus der Drehung des Körpers und der Richtung des Blicks lässt sich der Gegner im Raum der Betrachter verorten.",
+  "limit": "Die Szene lässt sich aus mehreren Blickwinkeln lesen. Der ursprüngliche Aufstellungsort beeinflusste, wie Besucher auf die Figur zugingen.",
+  "novelty": "Ein bekannter Stoff gewinnt durch die genau gewählte Phase der Bewegung eine neue räumliche Wirkung.",
+  "benchmark": "Ein Winkel der Körperdrehung wäre messbar. Die Spannung vor dem Wurf hat keinen allgemeinen Höchstwert.",
+  "impact": "offen",
+  "effect": "Der Vergleich belegt verschiedene Lösungen für denselben Stoff. Die spätere Übernahme dieser genauen Pose bleibt hier ungeklärt.",
+  "sources": [
+   [
+    "Galleria dell’Accademia · Michelangelo",
+    "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/"
+   ],
+   [
+    "Smarthistory · Bernini",
+    "https://smarthistory.org/bernini-david/"
+   ],
+   [
+    "Smarthistory · Donatello",
+    "https://smarthistory.org/donatello-david/"
+   ]
+  ]
+ },
+ {
+  "key": "quechua",
+  "kind": "kombination",
+  "id": "hanacpachap-cussicuinin",
+  "other": "xicochi-xicochi-conetzintle-wiegenlied-auf-nahuatl",
+  "short": "Vier Stimmen in Amerika",
+  "headline": "Wie klingen christliche Texte in Nahuatl und Quechua?",
+  "previous": "In Xicochi singen vier Stimmen in Nahuatl für das Christuskind. Der Kapellmeister Gaspar Fernandes arbeitete in Puebla. Überliefert ist die Handschrift in Oaxaca.",
+  "fact": "Ein vierstimmiger Druck aus Lima",
+  "contribution": "Das Handbuch von 1631 endet mit einer Anrufung Marias in Quechua. Die Stimmen setzen einen Text mit Bildern aus der Pflanzenwelt der Anden in Musik um.",
+  "limit": "Die erste Quelle ist eine Handschrift, die zweite ein Druck. Der Vergleich datiert die erhaltenen Fassungen und belegt keinen direkten Austausch zwischen den Komponisten.",
+  "novelty": "Mehrstimmiger Gesang war in Amerika schon vor 1631 belegt. Der Druck liefert einen genauen Anhaltspunkt für vierstimmige Musik in Quechua.",
+  "benchmark": "Beide Stücke haben vier Stimmen. Die unterschiedlichen Sprachrhythmen und die Verteilung der Silben erfordern einen Vergleich der einzelnen Stimmen.",
+  "impact": "offen",
+  "effect": "Für eine direkte Übernahme des Liedes aus dem Druck durch eine bestimmte spätere Gemeinde fehlt hier ein Nachweis.",
+  "sources": [
+   [
+    "Xicochi · Überlieferung",
+    "https://soundingrace.com/listen/"
+   ],
+   [
+    "University of Oklahoma · Gesang aus Lima",
+    "https://soms.ou.edu/imc/files/Reading%20Session%20I.pdf#page=1"
+   ]
+  ],
+  "way": "vierstimmen"
+ },
+ {
+  "key": "registan",
+  "kind": "deutung",
+  "id": "schir-dor-medrese-am-registan",
+  "other": "ulugbek-medrese-am-registan",
+  "short": "Die Fassaden des Registan",
+  "headline": "Wie antwortet ein Neubau auf sein Gegenüber?",
+  "previous": "An der Westseite des Registan in Samarkand stand die Medrese Ulugbeks schon rund zwei Jahrhunderte, als die Arbeiten am östlichen Pendant begannen.",
+  "fact": "Zwei Portale über den Platz hinweg",
+  "contribution": "Die Baumeister der Schir-Dor-Medrese griffen das gegenüberliegende Portal auf. Die Proportionen gerieten gedrungener. Über dem Bogen jagen Raubkatzen unter Gesichtern im Sonnenkranz.",
+  "limit": "Der Registan zeigt heutige Restaurierungen. Die gegenwärtige Oberfläche allein reicht für die Rekonstruktion des Bauzustands von 1636 nicht aus.",
+  "novelty": "Ein vorhandener Bau wurde zum Bezugspunkt einer neuen Platzgestaltung.",
+  "benchmark": "Beim Vergleich zählen Portalbreite, Höhe und Abstand über den Platz. Eine gesicherte gemeinsame Maßaufnahme fehlt hier.",
+  "impact": "tradition",
+  "effect": "Mit der Tillakori-Medrese kam bis 1660 ein dritter großer Bau hinzu. Die drei Fassaden begrenzen bis heute den Platz.",
+  "sources": [
+   [
+    "Archnet · Ulugbek",
+    "https://www.archnet.org/sites/2123"
+   ],
+   [
+    "Archnet · Schir-Dor",
+    "https://www.archnet.org/sites/2146"
+   ],
+   [
+    "Archnet · Tillakori",
+    "https://www.archnet.org/sites/2148"
+   ],
+   [
+    "UNESCO · Samarkand",
+    "https://whc.unesco.org/uploads/nominations/603rev.pdf#page=18"
+   ]
+  ]
+ },
+ {
+  "key": "elisabeth",
+  "kind": "argument",
+  "id": "elisabeth-von-der-pfalz-wie-bewegt-denken-den-korper",
+  "other": "descartes-gewissheit-im-zweifel",
+  "short": "Geist und Bewegung",
+  "headline": "Wie bewegt ein Gedanke eine Hand?",
+  "previous": "Descartes sucht im Zweifel eine Gewissheit über das eigene Denken. Für Elisabeths Frage ist eine weitere Annahme entscheidend. Descartes unterscheidet den denkenden Geist vom räumlich ausgedehnten Körper.",
+  "fact": "Ein Einwand im Brief vom Mai 1643",
+  "contribution": "Elisabeth fragt, wie ein Geist ohne Ausdehnung einen Körper bewegen kann. Bei Körpern erklären Berührung, Form und Bewegung die Kraftübertragung. Welche Erklärung bleibt für einen Willensentschluss?",
+  "limit": "Das Argument richtet sich gegen eine Lücke in der Erklärung des Zusammenwirkens. Die Gewissheit des eigenen Denkens bleibt davon unberührt.",
+  "novelty": "Elisabeth prüft eine abstrakte Unterscheidung am konkreten Vorgang einer willentlichen Bewegung und fordert eine Erklärung für den Übergang.",
+  "benchmark": "Die Antwort muss erklären, wie das Geistige körperliche Veränderungen auslöst, ohne dem Geist stillschweigend räumliche Eigenschaften zu geben.",
+  "impact": "direkt",
+  "effect": "Descartes antwortete im Mai und Juni 1643 und unterschied die Begriffe von Seele, Körper und ihrer Vereinigung. Der Briefwechsel erlaubt, die Reaktion auf den Einwand nachzulesen.",
+  "sources": [
+   [
+    "Stanford · Descartes",
+    "https://plato.stanford.edu/entries/descartes-epistemology/"
+   ],
+   [
+    "Stanford · Elisabeth",
+    "https://plato.stanford.edu/entries/elisabeth-bohemia/"
+   ],
+   [
+    "Stanford · Grundbegriffe",
+    "https://plato.stanford.edu/entries/descartes-ideas/"
+   ],
+   [
+    "Internet Encyclopedia of Philosophy · Wechselwirkung",
+    "https://iep.utm.edu/descartes-mind-body-distinction-dualism/"
+   ]
+  ],
+  "way": "elisabeth"
+ },
+ {
+  "key": "cavendish",
+  "kind": "argument",
+  "id": "margaret-cavendish-was-zeigt-das-mikroskop",
+  "other": "micrographia",
+  "short": "Das Bild im Mikroskop",
+  "headline": "Welche Eigenschaften liegen im Floh und welche in der Linse?",
+  "previous": "Robert Hookes Micrographia von 1665 machte die feinen Borsten, Glieder und Panzerplatten eines Flohs auf einer großen Kupfertafel sichtbar. Das Instrument erschloss Strukturen, die das bloße Auge kaum erkennt.",
+  "fact": "Einwand gegen den Schluss vom Bild auf die Sache",
+  "contribution": "1666 fragt Margaret Cavendish, wie sich die Wirkung eines optischen Instruments von den Eigenschaften des untersuchten Dings trennen lässt. Für sie ist eine vergrößerte Gestalt noch keine Erklärung eines Naturvorgangs.",
+  "limit": "Die Frage nach möglichen Veränderungen durch das Instrument lässt offen, in welchem Umfang eine bestimmte Zeichnung eine solche Veränderung enthält.",
+  "novelty": "Der Einwand macht die Entstehungsbedingungen einer Beobachtung selbst zum Gegenstand der Prüfung.",
+  "benchmark": "Heute könnte man dasselbe Objekt mit verschiedenen Linsen beobachten und nach stabilen Merkmalen suchen. Das ist eine mögliche Prüfung, kein überlieferter Versuch von Cavendish.",
+  "impact": "offen",
+  "effect": "Cavendishs Auseinandersetzung mit der experimentellen Philosophie ist belegt. Ein bestimmter späterer Versuchsaufbau lässt sich hier nicht auf ihren Einwand zurückführen.",
+  "sources": [
+   [
+    "Royal Society · Hookes Floh",
+    "https://pictures.royalsociety.org/image-rs-1869"
+   ],
+   [
+    "Stanford · Cavendish",
+    "https://plato.stanford.edu/entries/margaret-cavendish/"
+   ],
+   [
+    "Stanford · Kritik an der Mikroskopie",
+    "https://plato.stanford.edu/archives/sum2026/entries/rationalism-early-modern/"
+   ]
+  ]
+ },
+ {
+  "key": "hatata",
+  "kind": "argument",
+  "id": "hatata-widersprechende-wahrheitsanspruche-prufen",
+  "other": "montaigne-gewohnheit-und-fremdurteil",
+  "short": "Gewohnheit und Wahrheit",
+  "headline": "Wessen Überlieferung darf als Maßstab gelten?",
+  "previous": "Montaigne zeigt in seinem Essay über die Bewohner Brasiliens, wie leicht Menschen die Gewohnheiten der eigenen Gesellschaft für einen allgemeinen Maßstab halten.",
+  "fact": "Was wäre bei anderen Eltern?",
+  "contribution": "Die Ḥatäta fragt, was geschieht, wenn Angehörige verschiedener Religionen jeweils die Lehre ihrer Eltern als die einzig wahre verteidigen. Allein mit der eigenen Herkunft kann niemand den Streit entscheiden.",
+  "limit": "1667 und die Region um Enfranz folgen der Selbstdarstellung des Textes. Urheberschaft und Entstehungszeit sind umstritten. Die überlieferten Handschriften sind jünger.",
+  "novelty": "Der gedankliche Beitrag lässt sich untersuchen, obwohl die Chronologie offen ist. Ein historischer Vorrang lässt sich daraus gerade nicht ableiten.",
+  "benchmark": "Die Probe ist ein Wechsel der Perspektive. Würde derselbe Grund auch dann überzeugen, wenn er von einem Anhänger der anderen Lehre vorgebracht würde?",
+  "impact": "rezeption",
+  "effect": "Fachleute diskutieren die Schrift heute auch als Prüfstein dafür, welche Quellen in eine Geschichte der Philosophie eingehen.",
+  "sources": [
+   [
+    "Stanford · Montaigne",
+    "https://plato.stanford.edu/entries/montaigne/"
+   ],
+   [
+    "Hegel Bulletin · Philosophiegeschichte",
+    "https://www.cambridge.org/core/journals/hegel-bulletin/article/hegel-and-the-hatata-zara-yaqob-africa-in-the-philosophy-of-history-and-the-history-of-philosophy/84406A55A4A91EA580F022985A3862CB"
+   ],
+   [
+    "Universität Oxford · Zuschreibung",
+    "https://intellectualhistory.site.ox.ac.uk/article/in-search-of-zera-yacob-philosophy-in-early-modern-ethiopia?page=0"
+   ]
   ]
  },
  {
@@ -571,6 +2053,214 @@
    [
     "Royal Society · Instrument",
     "https://pictures.royalsociety.org/image-rs-8462"
+   ],
+   [
+    "Museo Galileo · Hadley",
+    "https://catalogue.museogalileo.it/biography/JohnHadley.html"
+   ]
+  ],
+  "novelty": "Eine ältere optische Idee wurde als funktionierendes Spiegelfernrohr vorgeführt.",
+  "benchmark": "Der Spiegel vermeidet den Farbfehler der Linse. Für einen Schärfevergleich bräuchte man gleiche Öffnung und Testobjekte.",
+  "impact": "direkt",
+  "effect": "John Hadley verbesserte ab den 1720er-Jahren auch Spiegelfernrohre nach Newtons Bauart."
+ },
+ {
+  "key": "hayy",
+  "kind": "fassung",
+  "id": "philosophus-autodidactus-arabisch-und-latein",
+  "other": "ibn-tufail-was-kann-ein-mensch-ohne-lehrer-erkennen",
+  "short": "Ein Inselroman auf Latein",
+  "headline": "Wie gelangte ein arabisches Gedankenexperiment nach Oxford?",
+  "previous": "Ibn Tufail lässt Ḥayy ohne menschliche Lehrer aufwachsen. Der Vergleich zwischen eigener Beobachtung und überlieferter Lehre setzt ein, als dem Inselbewohner ein anderer Mensch begegnet.",
+  "fact": "Zwei Sprachen in einem Band",
+  "contribution": "Edward Pococke der Jüngere veröffentlichte 1671 den arabischen Text zusammen mit einer lateinischen Übersetzung. Beide Sprachfassungen lassen sich am selben Druck vergleichen.",
+  "limit": "Marrakesch bezeichnet eine Station des Autors. Oxford ist der Druckort. Ob ein bestimmter europäischer Philosoph daraus seine eigenen Ideen gewann, erfordert einen gesonderten Nachweis.",
+  "novelty": "Die philosophische Frage stammt aus dem arabischen Werk. Die Übersetzung erschloss es einem lateinisch lesenden Publikum.",
+  "benchmark": "Sinnvoll wäre ein Vergleich einzelner Schlüsselbegriffe in beiden Sprachen. Die zeitliche Distanz zwischen Text und Übersetzung misst keine philosophische Leistung.",
+  "impact": "direkt",
+  "effect": "1674 folgte George Keiths englische Fassung auf der Grundlage des lateinischen Textes. Der Oxforder Druck wurde so zur Zwischenstufe einer weiteren Übersetzung.",
+  "sources": [
+   [
+    "Oxford · Ibn Tufail",
+    "https://academic.oup.com/edited-volume/38657/chapter-abstract/335768370"
+   ],
+   [
+    "Boston Public Library · Druck",
+    "https://bpl.bibliocommons.com/v2/record/S75C9593961"
+   ],
+   [
+    "Oxford · Zweisprachige Ausgabe",
+    "https://media.podcasts.ox.ac.uk/sjoh/general/2014-02-06_sjoh_bray_lectureslides.pdf#page=10"
+   ],
+   [
+    "University of Oxford · Englische Fassung",
+    "https://newtonproject.ox.ac.uk/catalogue/record/OTHE00049"
+   ]
+  ],
+  "way": "hayy"
+ },
+ {
+  "key": "dido",
+  "kind": "deutung",
+  "id": "dido-and-aeneas",
+  "other": "aeneis",
+  "short": "Eine Klage über dem Bass",
+  "headline": "Was verändert die Musik an Didos Abschied?",
+  "previous": "Im vierten Buch der Aeneis führt der Aufbruch des Aeneas in die Katastrophe. Vergil erzählt von Didos Verlust und ihrem Entschluss zu sterben.",
+  "fact": "Die wiederkehrende Basslinie",
+  "contribution": "Nahum Tate und Henry Purcell machten aus dem Stoff eine Bühnenhandlung. In Didos letzter Klage wiederholt sich eine absteigende Bassfigur, während die Gesangslinie darüber eigene Bögen bildet.",
+  "limit": "Eine Aufführung an einer Mädchenschule in Chelsea ist für 1689 überliefert. Ob es die Uraufführung war, ist ungeklärt.",
+  "novelty": "Die wiederholte Bassfigur ist ein bekanntes Verfahren. Entscheidend ist hier, wie es den letzten Worten der Figur einen Zeitrahmen gibt.",
+  "benchmark": "Vergleichbar sind die Länge der wiederkehrenden Bassfigur und Didos Phrasen am Ende der Oper. Das Hörbeispiel isoliert den wiederkehrenden Bass.",
+  "impact": "offen",
+  "effect": "Die Bearbeitung von Vergils Stoff ist gut belegt. Welche späteren Klagen konkret Purcells Bass übernommen haben, bleibt in diesem Vergleich offen.",
+  "sources": [
+   [
+    "Poetry Foundation · Vergil",
+    "https://www.poetryfoundation.org/poets/virgil"
+   ],
+   [
+    "Oxford · Aufführungsfrage",
+    "https://academic.oup.com/em/article-abstract/37/3/417/346467"
+   ],
+   [
+    "English National Opera · Bühnenfassung",
+    "https://www.eno.org/discover-opera/articles/operas-based-on-myths-and-legends/"
+   ],
+   [
+    "Cambridge · Basslinie",
+    "https://www.cambridge.org/core/journals/tempo/article/i-am-a-textural-composer-jane-stanley-on-the-creative-process-immersive-textures-glow-and-a-new-song-cycle/D57B6D405FA90C355A8295212A4ED0BF"
+   ]
+  ],
+  "way": "dido"
+ },
+ {
+  "key": "sorjuana",
+  "kind": "argument",
+  "id": "sor-juana-wer-darf-wissen-erwerben",
+  "other": "christine-de-pizan-gegen-das-vorurteil-mangelnder-befahigung",
+  "short": "Die eigene Bildung als Beleg",
+  "headline": "Wem steht es zu, sich Wissen anzueignen?",
+  "previous": "Christine de Pizan fragt im Buch von der Stadt der Frauen I 27, was sich änderte, wenn Mädchen denselben Unterricht wie Jungen erhielten. Unterschiedliche Bildungsergebnisse setzen für sie keine naturgegebenen Unterschiede voraus.",
+  "fact": "Die Antwort an Sor Filotea",
+  "contribution": "Sor Juana schildert 1691 in der Antwort an Sor Filotea ihren eigenen Weg zum Wissen. Die Erfahrung einer lernenden Frau wird zum Gegenbeispiel gegen einen allgemeinen Ausschluss vom Studium.",
+  "limit": "Die Adressatin Sor Filotea war das Pseudonym des Bischofs von Puebla. Dass Sor Juana Christines Buch kannte, ist hier nicht belegt.",
+  "novelty": "Die Autorin bringt den Anspruch auf Bildung mit einer überprüfbaren Lebensgeschichte in die Form eines offenen Streits um das Studium.",
+  "benchmark": "Ein Gegenbeispiel kann eine Behauptung über alle Frauen widerlegen. Wie viele Frauen tatsächlich Zugang zu Unterricht hatten, ist damit noch nicht bestimmt.",
+  "impact": "rezeption",
+  "effect": "Die Antwort wurde 1700 nach Sor Juanas Tod in der Sammlung Fama y obras gedruckt. Aus dem Brief wurde so ein öffentlich zugänglicher Text.",
+  "sources": [
+   [
+    "Stanford · Christine de Pizan",
+    "https://plato.stanford.edu/entries/feminism-femhist/"
+   ],
+   [
+    "Library of Congress · Antwort und Druck",
+    "https://blogs.loc.gov/loc/2026/10/sor-juana-the-17th-century-nun-who-became-a-mexican-and-feminist-icon/?loclr=ealocb"
+   ],
+   [
+    "Cambridge · Sor Juana",
+    "https://www.cambridge.org/core/books/abs/cambridge-companion-to-latin-american-poetry/sor-juana-ines-de-la-cruz/779B3DAE332530894CC05A302F0BA825"
+   ]
+  ],
+  "way": "bildung"
+ },
+ {
+  "key": "locke",
+  "kind": "argument",
+  "id": "john-locke-was-macht-mich-zu-derselben-person",
+  "other": "nagasena-woraus-besteht-ein-wagen",
+  "short": "Die Identität einer Person",
+  "headline": "Wie weit reicht das eigene Ich in die Vergangenheit?",
+  "previous": "Im Gespräch mit König Milinda zerlegt Nāgasena die Bezeichnung Wagen in Räder, Achse und andere Teile. Das Gleichnis fragt, was man meint, wenn man von einer Person spricht.",
+  "fact": "Bewusstsein über die Zeit",
+  "contribution": "Locke fragt in Buch II, Kapitel 27, wie weit das heutige Bewusstsein frühere Gedanken und Handlungen als die eigenen erfasst. Er trennt die Identität der Person von der bloßen Fortdauer eines Körpers.",
+  "limit": "Das Wagenbeispiel untersucht Teile und ihre Bezeichnung. Locke untersucht den Fortbestand über die Zeit. Ein historischer Zusammenhang ist hier nicht nachgewiesen.",
+  "novelty": "Locke macht das Bewusstsein früherer Handlungen zu einem ausdrücklichen Kriterium für die Zuschreibung persönlicher Identität.",
+  "benchmark": "Ein Prüfstein sind drei Lebensphasen. Die älteste Person erinnert sich an die mittlere, diese an die früheste, die älteste aber nicht mehr an die früheste.",
+  "impact": "direkt",
+  "effect": "Thomas Reid stellte Lockes Position mit genau einer solchen Folge von Erinnerungen auf die Probe. Sein Beispiel vom tapferen Offizier fragt, wie die Identität über alle drei Phasen erhalten bleibt.",
+  "sources": [
+   [
+    "Milindapañha · Gleichnis",
+    "https://dhammatalks.net/suttacentral/sc2016/sc/en/mil3.1.1.html"
+   ],
+   [
+    "Stanford · Buddhistische Sicht",
+    "https://plato.stanford.edu/entries/mind-indian-buddhism/index.html"
+   ],
+   [
+    "Stanford · Locke",
+    "https://plato.stanford.edu/entries/locke-personal-identity/"
+   ],
+   [
+    "Stanford · Reids Einwand",
+    "https://plato.stanford.edu/entries/reid-memory-identity/"
+   ]
+  ]
+ },
+ {
+  "key": "leibniz",
+  "kind": "argument",
+  "id": "leibniz-der-marmor-und-seine-adern",
+  "other": "john-locke-was-macht-mich-zu-derselben-person",
+  "short": "Die Adern im Marmor",
+  "headline": "Wie kann im Denken etwas angelegt sein, bevor man es weiß?",
+  "previous": "Lockes Versuch über den menschlichen Verstand fragt in Buch I nach angeborenen Ideen und Grundsätzen. Seine Untersuchung der Person in Buch II ist ein anderes Kapitel desselben Werks.",
+  "fact": "Eine Figur im Stein",
+  "contribution": "Leibniz vergleicht den Geist im Vorwort seiner Neuen Abhandlungen mit geädertem Marmor. Manche Figuren sind im Verlauf der Adern angelegt. Erst durch die Arbeit am Stein treten sie hervor.",
+  "limit": "Das Bild veranschaulicht den Unterschied zwischen einer Anlage und fertigem Wissen. Es beweist für sich genommen keine angeborenen Wahrheiten.",
+  "novelty": "Der Einwand lässt eine dritte Möglichkeit zwischen bewusst vorhandenem Wissen und völlig ungeformtem Ausgangsmaterial erkennen.",
+  "benchmark": "Zu prüfen wäre, welche Erkenntnis eine bestimmte Anlage voraussetzt und welche sich durch Erfahrung erklären lässt.",
+  "impact": "rezeption",
+  "effect": "Die 1704 fertiggestellte Antwort erschien erst 1765. Die Zeitleiste zeigt die Arbeit am Text. Seine öffentliche Rezeption im Druck konnte erst später einsetzen.",
+  "sources": [
+   [
+    "Stanford · Rationalismus",
+    "https://plato.stanford.edu/entries/rationalism-early-modern/"
+   ],
+   [
+    "Stanford · Leibniz",
+    "https://plato.stanford.edu/entries/leibniz/"
+   ],
+   [
+    "Stanford · Lockes und Leibniz’ Bilder",
+    "https://plato.stanford.edu/archives/fall2025/entries/rationalism-empiricism/"
+   ],
+   [
+    "Stanford · Identitätskapitel",
+    "https://plato.stanford.edu/entries/locke-personal-identity/"
+   ]
+  ],
+  "way": "marmor"
+ },
+ {
+  "key": "nara",
+  "kind": "handwerk",
+  "id": "grosse-buddha-halle-des-todai-ji",
+  "other": "grosser-buddha-von-nara",
+  "short": "Wiederaufbau in Nara",
+  "headline": "Wie viel Platz braucht der Große Buddha?",
+  "previous": "752 feierte der Tempel die Augenöffnung des bronzenen Buddha. Skulptur und Holzhalle des Tōdai-ji erlebten später Zerstörungen und mehrere Erneuerungen.",
+  "fact": "Rund 60 Prozent der früheren Breite",
+  "contribution": "Die heutige Haupthalle wurde 1709 geweiht. Nach den Angaben des Tempels fiel die Front deutlich schmaler aus als beim ursprünglichen Bau. Die Halle umschließt weiterhin die große Bronzefigur.",
+  "limit": "Das Verhältnis bezieht sich allein auf die Breite. Die erhaltene Statue besteht aus Teilen verschiedener Epochen.",
+  "novelty": "Die Leistung besteht im erneuten Aufbau einer großen Holzhalle um ein bereits verehrtes Kultbild.",
+  "benchmark": "Die neue Halle ist in der Breite rund 40 Prozent kleiner als die ursprüngliche. Flächeninhalt, Volumen und Spannweite einzelner Holzbalken sind eigene Größen.",
+  "impact": "offen",
+  "effect": "Die fortgesetzte Nutzung als Tempel ist belegt. Eine Übernahme der Bauweise durch eine bestimmte spätere Halle ist offen.",
+  "sources": [
+   [
+    "UNESCO · Nara",
+    "https://whc.unesco.org/en/list/870/"
+   ],
+   [
+    "Tōdai-ji · Wiederaufbau",
+    "https://www.todaiji.or.jp/en/history/edoki/"
+   ],
+   [
+    "Tōdai-ji · Gründungszeit",
+    "https://www.todaiji.or.jp/information/shoro/"
    ]
   ]
  },
@@ -597,6 +2287,44 @@
    [
     "Manufaktur Meißen",
     "https://www.meissen.com/net/geschichte"
+   ],
+   [
+    "The Met · Porzellan in Wien",
+    "https://www.metmuseum.org/essays/german-and-austrian-porcelain-in-the-eighteenth-century"
+   ]
+  ],
+  "novelty": "In Sachsen gelang die Herstellung von Hartporzellan nach langem chinesischem Vorlauf.",
+  "benchmark": "Der Brennerfolg ist dokumentiert. Vergleichsdaten zu Festigkeit und Ausschuss fehlen.",
+  "impact": "direkt",
+  "effect": "Ein ehemaliger Meißener Ofenmeister half der Wiener Manufaktur Du Paquiers, um 1719 Hartporzellan herzustellen."
+ },
+ {
+  "key": "piano",
+  "kind": "schritt",
+  "id": "met-501788",
+  "other": "met-502377",
+  "short": "Von der Taste zur Saite",
+  "headline": "Wie wird eine einzige Taste laut und leise?",
+  "previous": "Beim Cembalo löst die Taste einen Zupfvorgang aus. Der Spieler kann die Lautstärke der einzelnen Saite dabei nur begrenzt über die Geschwindigkeit des Tastendrucks verändern.",
+  "fact": "Kleine Hämmer unter den Saiten",
+  "contribution": "Bartolomeo Cristofori verband die Taste mit einem Hammer. Die Bewegung der Taste steuert, wie kräftig die Saite angeschlagen wird. Der Hammer muss danach den Weg für die schwingende Saite wieder freigeben.",
+  "limit": "Ein Instrument dieser Art ist bereits für 1700 dokumentiert. Das hier erhaltene Instrument stammt von 1720.",
+  "novelty": "Das Metropolitan Museum schreibt Cristofori die erste erfolgreiche Umsetzung eines Tasteninstruments mit dieser Hammermechanik zu.",
+  "benchmark": "Ein Vergleich der Lautstärke müsste Anschlag, Tonhöhe und Messabstand festlegen. Dafür fehlen an den beiden Instrumenten gleichartige Messungen.",
+  "impact": "tradition",
+  "effect": "Das Prinzip der Anschlagdynamik blieb in späteren Hammerklavieren erhalten. Die konkrete Mechanik veränderte sich weiter.",
+  "sources": [
+   [
+    "The Met · Cembalo",
+    "https://www.metmuseum.org/art/collection/search/502377"
+   ],
+   [
+    "The Met · Cristofori",
+    "https://www.metmuseum.org/art/collection/search/501788"
+   ],
+   [
+    "The Met · Hammermechanik",
+    "https://www.metmuseum.org/essays/the-piano-the-pianofortes-of-bartolomeo-cristofori-1655-1731"
    ]
   ]
  },
@@ -621,7 +2349,11 @@
     "https://www.vam.ac.uk/articles/japans-encounter-with-europe-1573-1853"
    ]
   ],
-  "way": "meissen"
+  "way": "meissen",
+  "novelty": "Die Werkstatt übertrug eine japanische Dekorvorlage auf Meißener Porzellan.",
+  "benchmark": "Motiv und Farbanordnung lassen sich direkt vergleichen. Die Rezeptur ist ein eigener Befund.",
+  "impact": "offen",
+  "effect": "Der Weg der Bilder nach Meißen ist dokumentiert. Ob diese Tasse selbst zum Vorbild wurde, bleibt offen."
  },
  {
   "key": "oktant",
@@ -642,9 +2374,138 @@
    [
     "Royal Museums Greenwich",
     "https://www.rmg.co.uk/collections/objects/rmgc-object-14205"
+   ],
+   [
+    "Royal Museums Greenwich · Vom Oktanten zum Sextanten",
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-6222"
    ]
   ],
-  "way": "oktant"
+  "way": "oktant",
+  "novelty": "Zwei unabhängig entwickelte Instrumente nutzten die doppelte Reflexion.",
+  "benchmark": "Das Messprinzip ist vergleichbar. Ein Fehlervergleich verlangt Messreihen unter denselben Bedingungen.",
+  "impact": "tradition",
+  "effect": "Aus dem Oktanten ging im 18. Jahrhundert der Sextant hervor. Der Oktant blieb daneben weiter in Gebrauch."
+ },
+ {
+  "key": "amo",
+  "kind": "argument",
+  "id": "anton-wilhelm-amo-wem-kommt-das-empfinden-zu",
+  "other": "elisabeth-von-der-pfalz-wie-bewegt-denken-den-korper",
+  "short": "Empfindung und Körper",
+  "headline": "Was wird eigentlich berührt, wenn ich etwas fühle?",
+  "previous": "Elisabeth von der Pfalz fragt nach einer Bewegung vom Willen zum Körper. Die andere Richtung ist ebenso erklärungsbedürftig. Was geschieht, wenn die Sinne einem Reiz ausgesetzt sind?",
+  "fact": "Die Dissertation von 1734",
+  "contribution": "Anton Wilhelm Amo ordnet Sinnesempfindung dem lebenden Körper zu. Ein unkörperlicher Geist könne keine körperliche Einwirkung erleiden. Die Fähigkeit zu empfinden und die Fähigkeit zu denken rücken auseinander.",
+  "limit": "Der Vergleich stellt zwei Richtungen des Problems gegenüber. Eine Lektüre von Elisabeths Briefen durch Amo ist damit nicht belegt.",
+  "novelty": "Amo prüft die Trennung von Körper und Geist am Begriff der Empfindung und zieht daraus eine konkrete Folgerung für ihren Träger.",
+  "benchmark": "Eine Theorie muss erklären, was am Körper geschieht und welche Rolle dem Denken beim Wahrnehmen bleibt. Die beiden Fragen sind auseinanderzuhalten.",
+  "impact": "offen",
+  "effect": "Ob eine bestimmte spätere Theorie der Wahrnehmung Amos Argument übernahm, ist hier offen.",
+  "sources": [
+   [
+    "Stanford · Elisabeth",
+    "https://plato.stanford.edu/entries/elisabeth-bohemia/"
+   ],
+   [
+    "Universität Halle · Dissertation",
+    "https://amo-lectures.uni-halle.de/de/about"
+   ],
+   [
+    "Stanford · Amo",
+    "https://plato.stanford.edu/archives/spr2025/entries/18thGerman-preKant/"
+   ],
+   [
+    "Internet Encyclopedia of Philosophy · Körper und Geist",
+    "https://iep.utm.edu/descartes-mind-body-distinction-dualism/"
+   ]
+  ]
+ },
+ {
+  "key": "goldberg",
+  "kind": "kombination",
+  "id": "goldberg-variationen",
+  "other": "das-wohltemperierte-klavier-erster-teil",
+  "short": "Ein Bass, viele Formen",
+  "headline": "Was hält dreißig ganz verschiedene Stücke zusammen?",
+  "previous": "Im ersten Teil des Wohltemperierten Klaviers ordnete Bach Präludien und Fugen nach den Tonarten. Die Goldberg-Variationen folgen einem anderen Plan.",
+  "fact": "Jede dritte Variation bis Nummer 27 ist ein Kanon",
+  "contribution": "Die Veränderungen folgen der Bass- und Harmonieordnung der Aria. In den Kanons antworten die Stimmen in wachsenden Abständen von der Prime bis zur None. Nach der letzten Variation kehrt die Aria zurück.",
+  "limit": "Der erste Nürnberger Druck trägt keine Jahreszahl. Das Datierungsfenster berücksichtigt die Unsicherheit um das Ausgabejahr.",
+  "novelty": "Die Besonderheit liegt in der Verbindung von Variationsfolge, Regel der Kanons und wiederkehrender Aria. Die einzelnen Verfahren waren bereits bekannt.",
+  "benchmark": "Neun Kanons lassen sich in der Folge abzählen. Der Aufbau ist damit überprüfbar, seine musikalische Wirkung bleibt Sache des Hörens.",
+  "impact": "rezeption",
+  "effect": "Die Nederlandse Bachvereniging dokumentiert den Bauplan und seine Umsetzung in einer heutigen Einspielung.",
+  "sources": [
+   [
+    "German History in Documents · Band I",
+    "https://germanhistorydocs.org/en/the-holy-roman-empire-1648-1815/johann-sebastian-bach-the-well-tempered-clavier-1722.pdf#page=1"
+   ],
+   [
+    "Erstdruck · Goldberg-Variationen",
+    "https://www.abel.at/shop/prme/225037.pdf#page=5"
+   ],
+   [
+    "Nederlandse Bachvereniging · Aufbau",
+    "https://www.bachvereniging.nl/en/bwv/bwv-988"
+   ]
+  ]
+ },
+ {
+  "key": "garrick",
+  "kind": "deutung",
+  "id": "met-404776",
+  "other": "richard-iii-erster-quartdruck",
+  "short": "Ein Auftritt auf Papier",
+  "headline": "Wie hält man den Schreck eines Schauspielers fest?",
+  "previous": "Shakespeares Richard III. lag 1597 als gedrucktes Schauspiel vor. Im Traum verfolgen den König vor der Entscheidungsschlacht die Geister seiner Opfer.",
+  "fact": "Vom Bühnenmoment über ein Gemälde zum Druck",
+  "contribution": "David Garrick ist in dem Moment zu sehen, in dem der König aufschreckt. Der Druck von 1746 greift William Hogarths Gemälde von 1745 auf. Die Geste konnte damit auch außerhalb des Theaters betrachtet werden.",
+  "limit": "Das Blatt zeigt eine künstlerisch gestaltete Pose. Es überliefert weder den Wortlaut einer konkreten Aufführung noch Garricks Stimme.",
+  "novelty": "Entscheidend ist der Wechsel zwischen Schauspiel, Malerei und einem vervielfältigten Bild.",
+  "benchmark": "Textstelle und Körperhaltung lassen sich aufeinander beziehen. Dauer, Lautstärke und Publikumsreaktion fehlen.",
+  "impact": "offen",
+  "effect": "Die Übertragung des Gemäldes in den Druck ist dokumentiert. Ob spätere Schauspieler gerade nach diesem Blatt spielten, bleibt offen.",
+  "sources": [
+   [
+    "Folger · Quartdruck",
+    "https://shakespearedocumented.folger.edu/resource/document/richard-iii-first-edition"
+   ],
+   [
+    "The Met · Garrick",
+    "https://www.metmuseum.org/art/collection/search/404776"
+   ]
+  ]
+ },
+ {
+  "key": "hume",
+  "kind": "argument",
+  "id": "david-hume-warum-erwarten-wir-wiederholung",
+  "other": "al-ghazali-feuer-und-baumwolle",
+  "short": "Erfahrung und Erwartung",
+  "headline": "Warum erwarten wir, dass der nächste Fall dem letzten gleicht?",
+  "previous": "Al-Ghazālī fragt am Verbrennen von Baumwolle, welche Art von Notwendigkeit eine Beobachtung erkennen lässt. Eine regelmäßig beobachtete Folge von Ereignissen verlangt noch eine Begründung ihrer Verbindung.",
+  "fact": "Untersuchung, Abschnitte IV und V",
+  "contribution": "Hume untersucht den Schritt von vergangenen Fällen zu künftigen. Wer diesen Schritt allein mit seinem bisherigen Erfolg rechtfertigt, setzt bereits voraus, dass die Zukunft der Vergangenheit gleichen wird. Gewohnheit kann die Erwartung erklären.",
+  "limit": "Humes Frage betrifft die Rechtfertigung des Schlusses und die Entstehung der Erwartung. Ein direkter Einfluss al-Ghazālīs auf Hume ist hier nicht belegt.",
+  "novelty": "Der Beitrag ist die genaue Bestimmung eines drohenden Zirkels in der Begründung von Erfahrungswissen.",
+  "benchmark": "Der Test für einen Lösungsvorschlag lautet, ob er das gesuchte Prinzip in einer seiner eigenen Voraussetzungen bereits verwendet.",
+  "impact": "rezeption",
+  "effect": "Die heutige Diskussion des Induktionsproblems setzt an Humes Frage an. Die Stanford Encyclopedia ordnet zahlreiche Lösungsvorschläge danach, wie sie auf seinen Einwand reagieren.",
+  "sources": [
+   [
+    "Stanford · Feuer und Baumwolle",
+    "https://plato.stanford.edu/entries/arabic-islamic-causation/"
+   ],
+   [
+    "Stanford · Induktionsproblem",
+    "https://plato.stanford.edu/entries/induction-problem/"
+   ],
+   [
+    "Stanford · Hume",
+    "https://plato.stanford.edu/entries/hume/"
+   ]
+  ],
+  "way": "erfahrung"
  },
  {
   "key": "sevres",
@@ -666,7 +2527,11 @@
     "The Met · Sèvres",
     "https://www.metmuseum.org/art/collection/search/202192"
    ]
-  ]
+  ],
+  "novelty": "Das Gefäß verbindet durchbrochenes Porzellan, figürliche Form und die Abgabe von Duft.",
+  "benchmark": "Für die Zahl der erfolgreichen Brände und die Luftdurchlässigkeit fehlen Vergleichswerte.",
+  "impact": "offen",
+  "effect": "Ob andere Werkstätten gerade diese Konstruktion übernahmen, ist ungeklärt."
  },
  {
   "key": "harrison",
@@ -691,8 +2556,86 @@
    [
     "Seiko Museum · Testfahrt",
     "https://museum.seiko.co.jp/en/knowledge/inventors_02/"
+   ],
+   [
+    "Royal Museums Greenwich · K1",
+    "https://www.rmg.co.uk/sites/default/files/import/media/pdf/K1.pdf#page=1"
    ]
-  ]
+  ],
+  "novelty": "Harrison brachte eine auf See geprüfte Zeitmessung in einem tragbaren Uhrwerk unter.",
+  "benchmark": "5,1 Sekunden Verlust in 81 Tagen. Das ist der Endfehler einer Fahrt und kein allgemeiner Tageshöchstwert.",
+  "impact": "direkt",
+  "effect": "Larcum Kendall kopierte H4 im Auftrag der Längengradkommission. James Cook erprobte die Kopie K1 auf seiner zweiten Weltreise."
+ },
+ {
+  "key": "gluck",
+  "kind": "deutung",
+  "id": "orfeo-ed-euridice",
+  "other": "lorfeo",
+  "short": "Orpheus auf der Bühne",
+  "headline": "Wer erzählt die Handlung einer Oper?",
+  "previous": "Bereits 1607 begegnen bei Monteverdi Chöre, Tänze, Instrumentalstücke und der erzählende Gesang der Solisten. Der Aufbruch des Orfeo in die Unterwelt verändert auch die Klangfarben.",
+  "fact": "Die Bühne als gemeinsamer Handlungsraum",
+  "contribution": "Gluck und Calzabigi gaben in der Wiener Oper von 1762 Chor und Tanz eine tragende Rolle. Der Weg zu Eurydike spielt sich im Austausch von Orfeo mit den Gruppen ab, denen er begegnet.",
+  "limit": "Die Aufführungen liegen über 150 Jahre auseinander. Ein gleicher antiker Stoff belegt keine direkte Benutzung von Monteverdis Partitur.",
+  "novelty": "Das Zusammenspiel schon bekannter Mittel steht im Zentrum dieser Opernreform. Die Rolle des Chors lässt sich an einzelnen Szenen überprüfen.",
+  "benchmark": "Die Anzahl der Arien erfasst die Verteilung der Handlung auf Solisten, Chor und Tanz nur zum Teil.",
+  "impact": "direkt",
+  "effect": "Gluck arbeitete sein eigenes Werk für Paris um. 1774 kam eine französische Fassung auf die Bühne, mit veränderter Stimmlage der Hauptrolle.",
+  "sources": [
+   [
+    "Journal of Seventeenth-Century Music",
+    "https://sscm-jscm.org/jscm-issues/volume-18-no-1/claudio-monteverdi-a-chronology/"
+   ],
+   [
+    "Opera Australia · Reform",
+    "https://opera.org.au/features/what-is-orpheus-eurydice/"
+   ],
+   [
+    "Metropolitan Opera · Pariser Bearbeitung",
+    "https://www.metopera.org/user-information/nightly-met-opera-streams/week-34/program-notes/orfeo-ed-euridice/"
+   ]
+  ],
+  "way": "orfeo"
+ },
+ {
+  "key": "norinaga",
+  "kind": "argument",
+  "id": "motoori-norinaga-warum-eine-erzahlung-beruhrt",
+  "other": "die-geschichte-vom-prinzen-genji",
+  "short": "Warum berührt uns Genji?",
+  "headline": "Muss man eine Handlung gutheißen, um die Figur zu verstehen?",
+  "previous": "Die Geschichte vom Prinzen Genji zeigt am Hof Menschen, deren Wünsche mit ihren Pflichten in Konflikt geraten. Im Sarashina-Tagebuch ist die intensive Lektüre des Romans schon im 11. Jahrhundert bezeugt.",
+  "fact": "Eine Deutung von 1763",
+  "contribution": "Motoori Norinaga sieht im Vermögen, sich vom Schicksal anderer berühren zu lassen, einen Schlüssel zum Roman. So kann die Erzählung auch Beweggründe einer moralisch fragwürdigen Figur verständlich machen.",
+  "limit": "Der Ausdruck mono no aware hat eine längere Geschichte. Norinagas Lektüre des Romans ist eine bestimmte Deutung dieses Ausdrucks.",
+  "novelty": "Er setzt der moralischen Beurteilung einer Figur eine eigene Frage nach der Fähigkeit zur Anteilnahme an die Seite.",
+  "benchmark": "An derselben Szene kann man fragen, ob man die Entscheidung ablehnt und dennoch die Trauer der Figur versteht. Die beiden Urteile dürfen auseinanderfallen.",
+  "impact": "rezeption",
+  "effect": "Norinagas Genji-Lektüre wurde zu einem Bezugspunkt der japanischen Literaturtheorie. Die Forschung untersucht seine Deutungsmethode noch heute.",
+  "sources": [
+   [
+    "Nationalmuseum Kyōto · Roman",
+    "https://www.kyohaku.go.jp/eng/exhibitions/special/2026_genji/"
+   ],
+   [
+    "George Mason University · Lektüre",
+    "https://chnm.gmu.edu/wwh/p/220.html"
+   ],
+   [
+    "Stanford · Kokugaku",
+    "https://plato.stanford.edu/entries/kokugaku-school/"
+   ],
+   [
+    "Stanford · Ästhetik",
+    "https://plato.stanford.edu/entries/japanese-aesthetics/"
+   ],
+   [
+    "Forschung · Abhandlung von 1763",
+    "https://www.jstor.org/stable/25791016"
+   ]
+  ],
+  "way": "genji"
  },
  {
   "key": "watt",
@@ -713,9 +2656,142 @@
    [
     "Science Museum · James Watt",
     "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/"
+   ],
+   [
+    "Birmingham Museums · Smethwick",
+    "https://www.birminghammuseums.org.uk/objects/smethwick-engine-1779"
    ]
   ],
-  "way": "watt"
+  "way": "watt",
+  "novelty": "Die Kondensation verlagerte sich in ein eigenes Gefäß. Damit entfiel das ständige Abkühlen des Zylinders.",
+  "benchmark": "Der Vorteil betrifft die Wärmeverluste. Vergleichbare Verbrauchswerte je gleicher Pumparbeit liegen hier nicht vor.",
+  "impact": "direkt",
+  "effect": "Boulton und Watt setzten das Prinzip in die Praxis um. Die Smethwick-Dampfmaschine von 1779 ist ein erhaltenes Beispiel."
+ },
+ {
+  "key": "popayan",
+  "kind": "handwerk",
+  "id": "met-21698",
+  "other": "reichskrone-des-heiligen-romischen-reichs",
+  "short": "Eine Krone in Etappen",
+  "headline": "Wie alt ist eine Krone, deren Bügel später dazukamen?",
+  "previous": "Die Reichskrone setzt sich aus beweglich verbundenen Platten mit Edelsteinen und Emailbildern zusammen. Bei einer mehrteiligen Krone kann jedes Bauteil eine eigene Geschichte haben.",
+  "fact": "Rund 110 Jahre zwischen zwei Arbeiten",
+  "contribution": "In Popayán fertigten Goldschmiede um 1660 das Diadem für ein Marienbild. Um 1770 kamen die Bügel hinzu. Das Museum führt beide Teile heute als ein Werk.",
+  "limit": "Die Zeitspanne ist kein Beleg für 110 Jahre fortlaufender Arbeit. Die Kronen hatten unterschiedliche Träger und Aufgaben.",
+  "novelty": "Das Stück dokumentiert, wie sich eine Goldschmiedearbeit durch spätere Ergänzungen verändern ließ.",
+  "benchmark": "Vergleichbar sind die Verbindungen der Teile. Das Gewicht der Steine würde keine Auskunft über die Güte der Fassungen geben.",
+  "impact": "direkt",
+  "effect": "Die jüngeren Goldschmiede bauten die Bügel auf dem vorhandenen Diadem auf. Die Weiterverwendung des älteren Werkstücks ist unmittelbar erhalten.",
+  "sources": [
+   [
+    "Habsburger · Reichskrone",
+    "https://www.habsburger.net/de/medien/die-krone-des-heiligen-romischen-reiches"
+   ],
+   [
+    "The Met · Krone der Anden",
+    "https://www.metmuseum.org/art/collection/search/21698"
+   ]
+  ]
+ },
+ {
+  "key": "gweagal",
+  "kind": "beleg",
+  "id": "vier-speere-der-gweagal-von-kamay",
+  "other": "rindenschild-von-enderby",
+  "short": "Speere aus Kamay",
+  "headline": "Welches Datum ist für eine Holzwaffe gesichert?",
+  "previous": "Beim Rindenschild von Enderby überdauerte Holz im feuchten Boden. Für die Speere aus Kamay geben zusätzlich Schriftquellen und die Überlieferung der Gemeinschaft Auskunft.",
+  "fact": "Eine Begegnung am 29. April 1770",
+  "contribution": "James Cook und Joseph Banks nahmen Speere aus Kamay an sich. Die vier erhaltenen Stücke in diesem Eintrag kamen 2024 aus Cambridge zur Gemeinschaft von La Perouse zurück.",
+  "limit": "1770 bezeichnet die Wegnahme. Die Speere waren damals schon gefertigt. Aus der Rückgabe lässt sich ihr genaues Alter nicht bestimmen.",
+  "novelty": "Die Stücke dokumentieren eine örtliche Tradition der Jagd und des Fischfangs. Ein Erfindungsdatum ist unbekannt.",
+  "benchmark": "Erhaltene Schäfte und Spitzen ermöglichen eine Beschreibung. Ohne einheitliche Fangversuche ergibt sich keine Rangfolge gegenüber anderen Geräten.",
+  "impact": "tradition",
+  "effect": "Die Gweagal nutzen weiterhin mehrzinkige Fischspeere. Die Darstellung aus Cambridge beschreibt auch heutige Metallspitzen anstelle früherer Knochenspitzen.",
+  "sources": [
+   [
+    "Universität Leicester · Erhaltung",
+    "https://le.ac.uk/news/2019/may/23-enderby-iron-age-bark-shield"
+   ],
+   [
+    "Trinity College · Rückgabe",
+    "https://www.trin.cam.ac.uk/news/return-of-the-gweagal-spears-to-the-la-perouse-aboriginal-community/"
+   ],
+   [
+    "Museum of Archaeology and Anthropology · Fischspeere",
+    "https://maa.cam.ac.uk/gweagal-spears"
+   ],
+   [
+    "National Museum of Australia",
+    "https://www.nma.gov.au/about/media/media-releases-listing-by-year/media-releases-2024/return-gweagal-spears-la-perouse-community"
+   ]
+  ]
+ },
+ {
+  "key": "wheatley",
+  "kind": "beleg",
+  "id": "gedicht-an-george-washington",
+  "other": "poems-on-various-subjects",
+  "short": "Ein Gedicht mit Antwort",
+  "headline": "Wie lässt sich die Wirkung eines einzelnen Gedichts belegen?",
+  "previous": "1773 erschien in London ein Band von Phillis Wheatley. Die in Westafrika geborene Dichterin lebte damals in Boston, wohin sie als versklavtes Kind verschleppt worden war.",
+  "fact": "Ein Brief an George Washington",
+  "contribution": "Wheatley sandte Washington im Herbst 1775 ein Gedicht, in dem Columbia als weibliche Gestalt auftritt. Der Brief macht aus dem literarischen Werk zugleich eine datierbare politische Ansprache.",
+  "limit": "Der Ort Cambridge in Massachusetts gehört zum Lager des Empfängers. Der früher in London erschienene Gedichtband ist ein anderes Werk.",
+  "novelty": "Die besondere Quellenlage erlaubt, zum Text eine nachprüfbare Reaktion des Adressaten zu lesen. Die Personifikation selbst ist älter.",
+  "benchmark": "Ein Antwortbrief belegt mindestens einen Leser. Er sagt wenig über die Zahl weiterer Leser oder die Wirkung auf politische Entscheidungen aus.",
+  "impact": "direkt",
+  "effect": "Washington bedankte sich schriftlich und lud Wheatley ein, ihn zu besuchen. Ob das Treffen stattfand, lässt sich aus dieser Antwort allein nicht schließen.",
+  "sources": [
+   [
+    "Museum of the American Revolution · Erstdruck",
+    "https://timeline.amrevmuseum.org/objects/phillis-wheatleys-poetry-book"
+   ],
+   [
+    "Library of Congress · Briefwechsel",
+    "https://blogs.loc.gov/bibliomania/2026/02/25/the-siege-of-boston-general-washington-and-phillis-wheatley/"
+   ],
+   [
+    "Gedicht im Wortlaut",
+    "https://encyclopediavirginia.org/primary-documents/enclosure-poem-by-phillis-wheatley-october-26-1775/"
+   ],
+   [
+    "Library of Congress · Leben",
+    "https://www.loc.gov/exhibits/treasures/tr33b.html"
+   ],
+   [
+    "Washingtons Antwort · 1776",
+    "https://www.loc.gov/resource/mgw3h.001/?q=wheatley&sp=13&st=text"
+   ]
+  ],
+  "way": "wheatley"
+ },
+ {
+  "key": "billings",
+  "kind": "fassung",
+  "id": "the-singing-masters-assistant",
+  "other": "the-new-england-psalm-singer",
+  "short": "Ein Gesangbuch für den Unterricht",
+  "headline": "Was übernimmt ein Komponist aus seinem eigenen Buch?",
+  "previous": "William Billings ließ 1770 in Boston die umfangreiche Sammlung The New-England Psalm-Singer drucken. Der mehrstimmige Gesang war für gemeinsames Singen bestimmt.",
+  "fact": "Kürzung und Ergänzung",
+  "contribution": "Der Titel der neuen Ausgabe erklärt, dass Billings Stücke aus der älteren Sammlung auswählte und neue, bisher ungedruckte Melodien hinzufügte. Das Buch richtet sich an Gesangslehrer.",
+  "limit": "Die Auswahl verändert den Umfang. Ob ein bestimmter Schüler dadurch schneller lernte, ist aus den Büchern allein nicht abzulesen.",
+  "novelty": "Die Weiterarbeit am eigenen Unterrichtsmaterial ist direkt an den Ausgaben nachweisbar.",
+  "benchmark": "Ein Vergleich könnte gemeinsame Stücke, überarbeitete Stimmen und Neuzugänge zählen. Für Lernerfolg wären Unterrichtsaufzeichnungen nötig.",
+  "impact": "offen",
+  "effect": "Das ältere Buch floss nachweislich in die neue Auswahl ein. Die Nutzung eines konkreten Exemplars im Unterricht bleibt hier offen.",
+  "sources": [
+   [
+    "Library of Congress · 1770",
+    "https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/ethnic/english-american-song/"
+   ],
+   [
+    "Wellcome Collection · 1778",
+    "https://wellcomecollection.org/works/us2ep2jc"
+   ]
+  ]
  },
  {
   "key": "mule",
@@ -740,8 +2816,500 @@
    [
     "Science Museum Group · Spinning Jenny",
     "https://collection.sciencemuseumgroup.org.uk/objects/co44544"
+   ],
+   [
+    "Science Museum Group · Spinning Mule",
+    "https://collection.sciencemuseumgroup.org.uk/objects/co8405253/spinning-mule"
    ]
   ],
-  "way": "garn"
+  "way": "garn",
+  "novelty": "Ein beweglicher Wagen ergänzte die Streckwalzen. So ließ sich sehr feines Garn ausspinnen.",
+  "benchmark": "Spindelzahlen allein genügen nicht. Feinheit, Garnmenge und Arbeitszeit müssten gemeinsam vorliegen.",
+  "impact": "tradition",
+  "effect": "Die Mule wurde in Lancashire zur verbreitetsten Textilmaschine. Spätere Modelle automatisierten den Arbeitsgang."
+ },
+ {
+  "key": "buson",
+  "kind": "deutung",
+  "id": "cma-146037",
+  "other": "die-geschichte-der-heike-kakuichi-fassung",
+  "short": "Text auf der Bildrolle",
+  "headline": "Was bleibt von einem Kriegsepos auf einer einzigen Bildrolle?",
+  "previous": "Von der Geschichte der Heike gab es verschiedene Vortragsfassungen. Eine davon ließ der Erzähler Kakuichi 1371 niederschreiben.",
+  "fact": "Fast eine ganze Episode",
+  "contribution": "Yosa Buson schrieb die Episode der Mondbetrachtung nahezu vollständig auf die Rolle. Wer das Bild anschaut, kann die Erzählung gleich daneben lesen.",
+  "limit": "Das Datum des Vergleichstexts gehört zu Kakuichis Fassung. Welche Abschrift Buson bei der Arbeit verwendete, ist nicht angegeben.",
+  "novelty": "Die Besonderheit liegt in der Verbindung eines konkreten langen Textauszugs mit dem gemalten Augenblick.",
+  "benchmark": "Der Textumfang ist prüfbar. Verszahl und Bildfläche erlauben keine Rangfolge zwischen Vortrag und Malerei.",
+  "impact": "offen",
+  "effect": "Die Wirkung des Epos auf den Maler ist belegt. Eine spätere Kopie dieser Rolle ist hier unbekannt.",
+  "sources": [
+   [
+    "Regionalmuseum · Heike",
+    "https://toyotomi-kyodo-museum.note.jp/n/n33820094c548?hl=en"
+   ],
+   [
+    "Grove Music · Vortrag",
+    "https://musc102.blogs.wesleyan.edu/files/2021/03/Hugh-de-Ferranti-et-al._Japan.pdf#page=13"
+   ],
+   [
+    "Cleveland · Buson",
+    "https://www.clevelandart.org/art/1971.233"
+   ]
+  ],
+  "way": "heike"
+ },
+ {
+  "key": "sokrates",
+  "kind": "deutung",
+  "id": "met-436105",
+  "other": "platon-woran-erkennen-wir-gleichheit",
+  "short": "Platon am Sterbebett",
+  "headline": "Warum sitzt Platon im Bild, obwohl er laut Text fehlte?",
+  "previous": "Im Phaidon schildert Phaidon den letzten Tag des Sokrates. Als er die Anwesenden aufzählt, erwähnt er, Platon sei wohl krank gewesen.",
+  "fact": "Der Autor als Figur im Gemälde",
+  "contribution": "Jacques-Louis David setzte Platon an das Fußende des Bettes. Der Maler macht so sichtbar, wem die spätere Überlieferung der Szene ihren Text verdankt.",
+  "limit": "Der Dialog ist ein literarisch gestaltetes Gespräch. Auch das Bild von 1787 trifft eigene Entscheidungen darüber, wer an diesem Tag zu sehen sein soll.",
+  "novelty": "Die bewusste Abweichung von der Textvorlage lässt sich an einer einzigen Figur überprüfen.",
+  "benchmark": "Die Anwesenheitsliste ist vergleichbar. Die historische Zuverlässigkeit einer Darstellung und ihre künstlerische Wirkung sind getrennte Fragen.",
+  "impact": "offen",
+  "effect": "Die Rezeption des Dialogs durch David ist belegt. Eine konkrete Nachfolge gerade dieser Anordnung ist hier offen.",
+  "sources": [
+   [
+    "Internet Encyclopedia of Philosophy · Phaidon",
+    "https://iep.utm.edu/phaedo/"
+   ],
+   [
+    "Stanford · Platons Abwesenheit",
+    "https://plato.stanford.edu/entries/socrates/"
+   ],
+   [
+    "The Met · David",
+    "https://www.metmuseum.org/art/collection/search/436105"
+   ]
+  ],
+  "way": "phaidon"
+ },
+ {
+  "key": "madison",
+  "kind": "argument",
+  "id": "james-madison-kann-vielfalt-die-macht-von-interessengruppen-begrenzen",
+  "other": "rousseau-gemeinwille-und-mehrheitswunsch",
+  "short": "Interessen in der Republik",
+  "headline": "Wann schützt politische Vielfalt eine Minderheit?",
+  "previous": "Rousseau unterscheidet im Gesellschaftsvertrag II 3 das gemeinsame Interesse von der Summe einzelner Wünsche. Zusammenschlüsse können das Urteil der Bürger auf ein Gruppeninteresse verengen.",
+  "fact": "Federalist Nr. 10",
+  "contribution": "Madison unterscheidet die Ursachen politischer Gruppenbildung von ihren Folgen. In einer großen Republik mit vielen Interessen werde es für eine Mehrheit schwieriger, sich zur Unterdrückung anderer zusammenzuschließen.",
+  "limit": "Rousseau und Madison fragen nach unterschiedlichen Bedingungen gemeinsamer Entscheidungen. Die Gegenüberstellung ist kein Beleg dafür, dass Madison hier auf Rousseau antwortete.",
+  "novelty": "Madison behandelt die Größe und Vielfalt einer Republik als mögliche Mittel, die Folgen eines Machtblocks zu begrenzen.",
+  "benchmark": "Zu prüfen wäre, ob in einer größeren politischen Einheit schädliche Mehrheiten seltener zustande kommen. Die Argumentation selbst ist noch keine empirische Prüfung.",
+  "impact": "rezeption",
+  "effect": "Der Aufsatz wurde Teil der gesammelten Federalist Papers. Die Library of Congress dokumentiert die Texte und ihre Veröffentlichung in der Verfassungsdebatte.",
+  "sources": [
+   [
+    "Stanford · Rousseau",
+    "https://plato.stanford.edu/entries/rousseau/"
+   ],
+   [
+    "Internet Encyclopedia of Philosophy · Gemeinwille",
+    "https://iep.utm.edu/rousseau/"
+   ],
+   [
+    "ConSource · Federalist Nr. 10",
+    "https://www.consource.org/document/the-federalist-no-10-1787-11-22/"
+   ],
+   [
+    "Library of Congress · Zeitungen",
+    "https://guides.loc.gov/federalist-essays-in-historic-newspapers"
+   ],
+   [
+    "Library of Congress · Sammlung",
+    "https://guides.loc.gov/federalist-papers/text-1-10"
+   ]
+  ],
+  "way": "republik"
+ },
+ {
+  "key": "banneker",
+  "kind": "argument",
+  "id": "benjamin-banneker-fur-wen-gilt-die-freiheit",
+  "other": "thomas-paine-weshalb-sollte-macht-erblich-sein",
+  "short": "Gleichheit als Gegenprobe",
+  "headline": "Für wen gilt ein allgemeines Recht?",
+  "previous": "Thomas Paine bestreitet 1776, dass eine Generation alle Nachkommen an einen Herrscher binden darf. Banneker wendet sich 1791 an Thomas Jefferson. Seine wörtliche Bezugsquelle ist die amerikanische Unabhängigkeitserklärung.",
+  "fact": "Brief vom 19. August 1791",
+  "contribution": "Benjamin Banneker hält Jefferson die von ihm selbst formulierte Gleichheit aller Menschen vor. Wie kann derselbe Grundsatz die Freiheit von Herrschaft tragen und zugleich die Versklavung anderer zulassen?",
+  "limit": "Der Vergleich mit Paine dient der zeitlichen Einordnung. Die Dokumente belegen Jeffersons Antwort. Eine Änderung seiner Haltung zur Sklaverei lässt sich daraus allein nicht ablesen.",
+  "novelty": "Das Argument prüft eine universelle Aussage an denjenigen, die von ihrer Anwendung ausgeschlossen bleiben.",
+  "benchmark": "Die Gegenprobe besteht darin, denselben Freiheitsgrundsatz unabhängig davon anzuwenden, wer Macht besitzt und wer ihr unterliegt.",
+  "impact": "direkt",
+  "effect": "Jefferson antwortete am 30. August. Er schrieb, er habe Bannekers beigefügten Almanach an Condorcet in Paris weitergeleitet. Das belegt einen konkreten Umgang mit dem Werk.",
+  "sources": [
+   [
+    "Library of Congress · Paine",
+    "https://www.loc.gov/exhibitions/declarations-promise/drafting-the-declaration/common-sense/"
+   ],
+   [
+    "National Archives · Erklärung",
+    "https://www.archives.gov/files/founding-docs/declaration-of-independence.pdf#page=1"
+   ],
+   [
+    "Encyclopedia Virginia · Brief",
+    "https://encyclopediavirginia.org/primary-documents/letter-from-benjamin-banneker-to-thomas-jefferson-august-19-1791/"
+   ],
+   [
+    "Library of Congress · Antwort",
+    "https://tile.loc.gov/storage-services/service/mss/mtj/mtj1/014/014_1009_1009.pdf#page=1"
+   ],
+   [
+    "Library of Congress · Almanach",
+    "https://guides.loc.gov/benjamin-banneker/digital-resources"
+   ]
+  ]
+ },
+ {
+  "key": "marseillaise",
+  "kind": "regional",
+  "id": "la-marseillaise",
+  "other": "the-new-england-psalm-singer",
+  "short": "Ein Lied für eine Republik",
+  "headline": "Wie wird aus einem Kriegslied ein Staatssymbol?",
+  "previous": "Der Bostoner Druck von William Billings steht für eine andere Möglichkeit, ein gemeinsames Repertoire aufzubauen. Sänger lernten mehrstimmige Stücke aus einem gedruckten Buch.",
+  "fact": "Von Straßburg über Marseille nach Paris",
+  "contribution": "Rouget de Lisle schrieb sein Kriegslied für die Rheinarmee in Straßburg. Freiwillige aus Marseille trugen es auf dem Weg nach Paris weiter. Auf sie verweist der spätere Name des Liedes.",
+  "limit": "Die heutige Instrumentalfassung im Hörbeispiel entstand viel später. Besetzung und Tempo der frühen Aufführungen bleiben offen.",
+  "novelty": "Die besondere Entwicklung betrifft die öffentliche Rolle eines bestimmten Liedes. Daraus folgt kein weltweiter Vorrang für die Form der Hymne.",
+  "benchmark": "Für die Reichweite gibt es datierte Anlässe und Beschlüsse. Die Zahl der Mitsingenden ist für diese frühen Stationen unbekannt.",
+  "impact": "direkt",
+  "effect": "Am 14. Juli 1795 wurde das Lied zum Nationalgesang erklärt. 1879 wählte es die Dritte Republik zur Nationalhymne.",
+  "sources": [
+   [
+    "Library of Congress · Billings",
+    "https://www.loc.gov/collections/songs-of-america/articles-and-essays/musical-styles/ethnic/english-american-song/"
+   ],
+   [
+    "Élysée · Geschichte des Liedes",
+    "https://www.elysee.fr/en/la-presidence/la-marseillaise-de-rouget-de-lisle"
+   ],
+   [
+    "Élysée · Beschlüsse",
+    "https://www.elysee.fr/la-presidence/la-marseillaise-de-rouget-de-lisle"
+   ]
+  ]
+ },
+ {
+  "key": "wollstonecraft",
+  "kind": "argument",
+  "id": "mary-wollstonecraft-urteilskraft-durch-bildung",
+  "other": "mary-astell-ein-ort-zum-selbststandigen-denken",
+  "short": "Erziehung zum eigenen Urteil",
+  "headline": "Welche Ausbildung verlangt moralische Verantwortung?",
+  "previous": "Mary Astell entwirft 1694 eine Gemeinschaft, in der Frauen selbstständig studieren und einander unterrichten. Sie verbindet freie Zeit zum Nachdenken mit der Fähigkeit, das eigene Urteil auszubilden.",
+  "fact": "Verteidigung der Rechte der Frau, Kapitel 12",
+  "contribution": "Mary Wollstonecraft fragt nach der öffentlichen Erziehung. Wer von Frauen vernünftige Entscheidungen verlangt, muss ihnen Gelegenheit geben, den eigenen Verstand zu gebrauchen. Dazu gehört der gemeinsame Unterricht von Mädchen und Jungen.",
+  "limit": "Beide Autorinnen behandeln Bildung. Ihre Vorschläge für das Zusammenleben der Lernenden unterscheiden sich. Eine direkte Übernahme von Astell wird hier nicht vorausgesetzt.",
+  "novelty": "Wollstonecraft verbindet die Kritik an der Erziehung zur Abhängigkeit mit einem konkreten Entwurf für Schulen.",
+  "benchmark": "Eine mögliche Prüfung wäre, wie die vorgeschlagene Schule eigenständige Entscheidungen ermöglicht. Eine höhere Zahl an Unterrichtsstunden allein würde das Ziel kaum erfassen.",
+  "impact": "rezeption",
+  "effect": "Schon 1792 erschien eine zweite Ausgabe. Die Bibliografie dokumentiert auch einen Nachdruck von 1796. Das belegt Nachfrage im Druck, keine unmittelbare Schulreform.",
+  "sources": [
+   [
+    "University of Virginia · Astell",
+    "https://anthology.lib.virginia.edu/work/Astell/astell-serious-proposal"
+   ],
+   [
+    "Stanford · Astell",
+    "https://plato.stanford.edu/entries/astell/"
+   ],
+   [
+    "Stanford · Wollstonecraft",
+    "https://plato.stanford.edu/entries/wollstonecraft/"
+   ],
+   [
+    "Stanford · Bibliografie",
+    "https://plato.stanford.edu/archives/sum2026/entries/wollstonecraft/"
+   ]
+  ]
+ },
+ {
+  "key": "auld",
+  "kind": "fassung",
+  "id": "auld-lang-syne-druck-des-liedtexts-von-robert-burns",
+  "other": "la-marseillaise",
+  "short": "Wann gehören Text und Melodie zusammen?",
+  "headline": "Kann ein bekanntes Lied zuerst ganz anders geklungen haben?",
+  "previous": "Bei der Marseillaise lassen sich schon kurz nach der Entstehung Text, Melodie und ein bestimmter Anlass miteinander verbinden. Bei Auld Lang Syne ist die Überlieferung verzweigter.",
+  "fact": "Musikdruck von 1796",
+  "contribution": "Robert Burns erwähnte das Lied bereits 1788 in einem Brief. Der fünfte Band des Scots Musical Museum verband den Text mit einer anderen Melodie als der heute vertrauten.",
+  "limit": "Das Hörbeispiel folgt der heute bekannten Melodie. Der Druck von 1796 kann daher als Beleg für den Text, aber nur für eine seiner Vertonungen dienen.",
+  "novelty": "Die Leistung besteht in der Fassung und Überlieferung eines älteren schottischen Liedes. Die Herkunft der Melodien ist gesondert zu prüfen.",
+  "benchmark": "Beim Vergleich derselben Strophe lassen sich Melodieverlauf und Silbenverteilung prüfen. Die Auflage des Buchs misst die Verbreitung des Gesangs nur zum Teil.",
+  "impact": "direkt",
+  "effect": "Eine weitere Druckfassung erschien 1799 mit der heute gebräuchlichen Melodie.",
+  "sources": [
+   [
+    "Élysée · Marseillaise",
+    "https://www.elysee.fr/en/la-presidence/la-marseillaise-de-rouget-de-lisle"
+   ],
+   [
+    "Morgan Library · Druck",
+    "https://www.themorgan.org/collection/Auld-Lang-Syne/7"
+   ],
+   [
+    "Scottish Poetry Library",
+    "https://www.scottishpoetrylibrary.org.uk/poem/auld-lang-syne/"
+   ],
+   [
+    "Morgan Library · Melodie",
+    "https://www.themorgan.org/collection/Auld-Lang-Syne/8"
+   ],
+   [
+    "Library of Congress · Fassungen",
+    "https://blogs.loc.gov/folklife/2013/12/auld-acquaintance-for-the-new-year-burnss-auld-lang-syne/"
+   ]
+  ]
+ },
+ {
+  "key": "hwarot",
+  "kind": "handwerk",
+  "id": "cma-98875",
+  "other": "cma-159372",
+  "short": "Ein geteiltes Hochzeitsgewand",
+  "headline": "Was verraten die Flicken eines Festgewands?",
+  "previous": "Beim Seidenmantel für ein Kind geben Außenstoff und Futter Hinweise auf den Austausch von Geweben. Ob ihn jemand trug, bleibt unklar. Beim koreanischen Brautgewand ist es umgekehrt.",
+  "fact": "Papier an Kragen und Ärmeln",
+  "contribution": "Zahlreiche Reparaturen zeigen die lange Nutzung des aufwendig bestickten Gewands. An den besonders beanspruchten Stellen ersetzten die Frauen für jede Braut das weiße Papier.",
+  "limit": "Die Zahl der Bräute und die Gebrauchsdauer jeder einzelnen Ausbesserung sind unbekannt.",
+  "novelty": "Austauschbare Teile ermöglichten es, die Stickerei für viele Hochzeiten zu bewahren. Das Alter dieser Praxis bleibt offen.",
+  "benchmark": "Die Reparaturstellen sind sichtbar. Für eine Haltbarkeitsmessung fehlen die Zahl der Nutzungen und vergleichbare Beanspruchungen.",
+  "impact": "direkt",
+  "effect": "Das Museum erkennt an den Ausbesserungen eine Weitergabe des Gewands über mehrere Generationen.",
+  "sources": [
+   [
+    "Cleveland · Kindermantel",
+    "https://www.clevelandart.org/art/1996.2.1"
+   ],
+   [
+    "Cleveland · Brautgewand",
+    "https://www.clevelandart.org/art/1918.550"
+   ]
+  ]
+ },
+ {
+  "key": "obakragen",
+  "kind": "handwerk",
+  "id": "met-316475",
+  "other": "met-312290",
+  "short": "Kronen aus Messing",
+  "headline": "Woran erkennt man die Entstehungszeit eines Gedenkkopfes?",
+  "previous": "Der frühe Kopf aus Benin-Stadt hat vergleichsweise dünne Gusswände und ein fein modelliertes Gesicht. Auf dem oberen Rand konnte ein Aufsatz stehen.",
+  "fact": "Ein Kragen bis ans Kinn",
+  "contribution": "Beim jüngeren Gedenkkopf reichen die dargestellten Perlenschnüre bis über das Kinn. Die zylindrische Grundform und Perlengruppen an der Krone helfen dem Museum, das Werk ins 18. Jahrhundert einzuordnen.",
+  "limit": "Stilmerkmale liefern ein Zeitfenster. Sie belegen weder ein einzelnes Gussjahr noch die Identität des dargestellten Oba.",
+  "novelty": "Verändert haben sich vor allem die Gewichtung der Insignien und die Form des Kopfes. Der Messingguss am Hof ist älter.",
+  "benchmark": "Ein hoher Kragen ist ein Merkmal des höfischen Bildprogramms. Eine Aussage über Gussqualität würde auch Wandstärken und Fehlstellen erfordern.",
+  "impact": "tradition",
+  "effect": "Beide Werke stehen in der über viele Generationen belegten Praxis, für königliche Ahnen Gedenkköpfe anzufertigen.",
+  "sources": [
+   [
+    "The Met · Früher Kopf",
+    "https://www.metmuseum.org/art/collection/search/312290"
+   ],
+   [
+    "The Met · Später Kopf",
+    "https://www.metmuseum.org/art/collection/search/316475"
+   ],
+   [
+    "The Met · Königinmutter",
+    "https://www.metmuseum.org/art/collection/search/310282"
+   ]
+  ]
+ },
+ {
+  "key": "odyssee",
+  "kind": "kombination",
+  "id": "odyssee",
+  "other": "die-geschichte-vom-schiffbruchigen",
+  "short": "Die Rückblende der Odyssee",
+  "headline": "Wann erzählt der Held seine eigene Geschichte?",
+  "previous": "In der ägyptischen Geschichte vom Schiffbrüchigen erzählt ein Heimkehrer, wie er auf eine Insel geriet und dort einer Schlange begegnete.",
+  "fact": "Vier Gesänge aus der Sicht des Reisenden",
+  "contribution": "Odysseus erscheint zunächst als der Mann, auf den andere warten. Erst bei den Phaiaken erzählt er die Abenteuer mit dem Kyklopen, mit Kirke und den Toten aus seiner eigenen Sicht.",
+  "limit": "Die Datierung beider Dichtungen ist unsicher. Ein direkter Kontakt zwischen den beiden Erzähltraditionen ist hier nicht belegt.",
+  "novelty": "Ein Heimkehrer als Erzähler ist bereits im ägyptischen Text belegt. An der Odyssee fällt auf, wie lange sie die Vorgeschichte aufschiebt und wie viel Raum sie der Rückschau gibt.",
+  "benchmark": "Die Gesänge 9 bis 12 gehören zur Erzählung des Odysseus. Ein Vergleich kann fragen, wer an welcher Stelle schon etwas über die Reise weiß. Der Umfang einer Rückblende ergibt keine literarische Rangfolge.",
+  "impact": "direkt",
+  "effect": "In einem Gemälde um 1670 hat Gerard de Lairesse Odysseus neben Kalypso versetzt. Beim Gespräch mit dem Götterboten ist Odysseus im Epos selbst abwesend. Auch Kirke und der Zaubertrank wurden zum Bildmotiv.",
+  "sources": [
+   [
+    "UCL · Der Schiffbrüchige",
+    "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/midegsummaries.html"
+   ],
+   [
+    "Cambridge · Mündliche Überlieferung",
+    "https://www.cambridge.org/core/books/abs/homer-odyssey-books-xviixviii/introduction/441556F3B40BBB8E23B9C92DAFA126AA"
+   ],
+   [
+    "Dickinson College · Gesänge 9 bis 12",
+    "https://dcc.dickinson.edu/homer-odyssey/intro/essays-book-9"
+   ],
+   [
+    "Odyssee · 10. Gesang",
+    "https://www.poetryintranslation.com/PITBR/Greek/Odyssey10.php"
+   ],
+   [
+    "Cleveland · Kirke im Holzschnitt",
+    "https://www.clevelandart.org/art/1925.1220"
+   ],
+   [
+    "Odyssee · 5. Gesang",
+    "https://www.poetryintranslation.com/PITBR/Greek/Odyssey5.php"
+   ],
+   [
+    "Cleveland · Gemälde",
+    "https://www.clevelandart.org/art/1992.2"
+   ]
+  ],
+  "way": "kalypso"
+ },
+ {
+  "key": "abschrift",
+  "kind": "fassung",
+  "id": "met-248134",
+  "other": "odyssee",
+  "short": "Drei Verse im Papyrus",
+  "headline": "Was verraten drei zusätzliche Verse?",
+  "previous": "Die Odyssee geht auf eine lange Tradition mündlicher Dichtung zurück. Der Zeitpunkt, an dem einzelne Teile aufgeschrieben wurden, ist unsicher.",
+  "fact": "Der 20. Gesang auf einem Blatt aus Ägypten",
+  "contribution": "Das in der Nähe von El-Hibeh gefundene Papyrusfragment enthält drei Verse, die im heute üblichen Text des Gesangs fehlen.",
+  "limit": "Mit einem einzigen Fragment lässt sich weder die ursprüngliche Versfolge noch der genaue Schreibort ermitteln.",
+  "novelty": "Die Besonderheit dieses Fundstücks liegt im Wortlaut. Für die Erfindung des Schreibens auf Papyrus liefert es keinen Anhaltspunkt.",
+  "benchmark": "Vergleichbar sind dieselben Zeilen in verschiedenen Textzeugen. Die Zahl der abweichenden Verse lässt sich prüfen. Ob die längere Fassung die ältere war, bleibt offen.",
+  "impact": "offen",
+  "effect": "Die abweichende Fassung ist belegt. Ob weitere Schreiber gerade dieses Blatt als Vorlage nutzten, ist unbekannt.",
+  "sources": [
+   [
+    "Cambridge · Mündliche Überlieferung",
+    "https://www.cambridge.org/core/books/abs/homer-odyssey-books-xviixviii/introduction/441556F3B40BBB8E23B9C92DAFA126AA"
+   ],
+   [
+    "The Met · Papyrus 09.182.50",
+    "https://www.metmuseum.org/art/collection/search/248134"
+   ],
+   [
+    "The Met · Katalog und Fundort",
+    "https://resources.metmuseum.org/resources/metpublications/pdf/Pergamon_and_the_Hellenistic_Kingdoms_of_the_Ancient_World.pdf#page=161"
+   ]
+  ],
+  "way": "hibeh"
+ },
+ {
+  "key": "lager",
+  "kind": "deutung",
+  "id": "met-468417",
+  "other": "ilias",
+  "short": "Hektor auf dem Bildteppich",
+  "headline": "Wer tritt bei Achill ins Zelt?",
+  "previous": "In der Ilias erschlägt Achill seinen Gegner Hektor. Später besucht ihn Hektors Vater Priamos und bittet um den Leichnam seines Sohnes.",
+  "fact": "Eine Waffenruhe in der mittelalterlichen Überlieferung",
+  "contribution": "Im rechten unteren Teil des Teppichs besucht der noch lebende Hektor selbst das griechische Lager. Spruchbänder in französischer und lateinischer Sprache erläutern die Szenen. Auf Kleidung und Rüstung stehen Namen.",
+  "limit": "Die beiden Besuche gehören zu verschiedenen Fassungen der Troja-Erzählung. Der Figurenwechsel allein erklärt ihre Entstehung nicht.",
+  "novelty": "Text und Bild führen hier durch eine dicht besetzte Schlacht. Der Besuch Hektors war schon Teil mittelalterlicher Erzählungen. Wer das Motiv zuerst verwendete, bleibt offen.",
+  "benchmark": "Drei Details helfen beim Lesen des Bildes. Namen identifizieren die Figuren, längere Verse beschreiben den Ablauf und die Anordnung trennt die Szenen.",
+  "impact": "tradition",
+  "effect": "Für 1488 ist der Kauf von elf Troja-Teppichen durch den englischen König Heinrich VII. belegt. Ob dieses Fragment zu der gekauften Folge gehörte, ist unbekannt.",
+  "sources": [
+   [
+    "Ilias · 22. Gesang",
+    "https://www.poetryintranslation.com/PITBR/Greek/Iliad22.php"
+   ],
+   [
+    "Ilias · 24. Gesang",
+    "https://www.poetryintranslation.com/PITBR/Greek/Iliad24.php"
+   ],
+   [
+    "The Met · Bildteppich",
+    "https://www.metmuseum.org/art/collection/search/468417"
+   ]
+  ],
+  "way": "achill"
+ },
+ {
+  "key": "melencolia",
+  "kind": "kombination",
+  "id": "melencolia-i",
+  "other": "zahlenquadrat-von-khajuraho",
+  "short": "Zahlenquadrat in der Kunst",
+  "headline": "Wie brachte Dürer die Jahreszahl 1514 in einem Quadrat unter?",
+  "previous": "In Khajuraho steht am Eingang des Pārśvanātha-Tempels ein älteres Quadrat aus den Zahlen 1 bis 16. Zeilen, Spalten und beide Hauptdiagonalen ergeben jeweils 34.",
+  "fact": "Die Zahlen 15 und 14 in der letzten Reihe",
+  "contribution": "Hinter der geflügelten Figur hat Dürer ein Quadrat mit derselben Summe in die Wand eingefügt. In der unteren Reihe steht zwischen der 4 und der 1 das Jahr des Stichs.",
+  "limit": "Die beiden Zahlentafeln folgen unterschiedlichen Anordnungen. Eine Übernahme aus Khajuraho ist nicht belegt. Die Rechenprobe erfasst eine einzige Eigenschaft der Bilder.",
+  "novelty": "Das Prinzip des magischen Quadrats war lange bekannt. Dürer verknüpfte die Rechenaufgabe mit der Datierung seines Bildes.",
+  "benchmark": "In jedem Quadrat lassen sich neun benachbarte Blöcke von 2 × 2 Zahlen prüfen. In Khajuraho ergeben alle neun die Summe 34. Bei Dürer sind es die vier Eckblöcke und die Mitte.",
+  "impact": "direkt",
+  "effect": "Lucas Cranach der Ältere griff Dürers geflügelte Figur in mehreren Gemälden auf. In der Tafel von 1532 in Colmar spielen vier Kinder neben ihr.",
+  "sources": [
+   [
+    "Indian Journal of History of Science · Inschrift",
+    "https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/01-43539_2024_127_OnlinePDF123-142.pdf#page=3"
+   ],
+   [
+    "Harvard · Zahlentafel",
+    "https://legacy-www.math.harvard.edu/archive/21b_spring_18/final/solution1.pdf#page=13"
+   ],
+   [
+    "The Met · Dürers Kupferstich",
+    "https://www.metmuseum.org/art/collection/search/336228"
+   ],
+   [
+    "University of Washington · Dürers Quadrat",
+    "https://sites.math.washington.edu/~mathcircle/mathhour/archive/talks_2012/slides-04-15-2012.pdf#page=17"
+   ],
+   [
+    "Wolfram MathWorld · Jahreszahl",
+    "https://mathworld.wolfram.com/DuerersMagicSquare.html"
+   ],
+   [
+    "Cranach Digital Archive · Die Melancholie",
+    "https://lucascranach.org/de/F_MUC_83-5-1"
+   ],
+   [
+    "Musée Unterlinden · Bildquelle",
+    "https://www.musee-unterlinden.com/de/oeuvres/die-melancholie/"
+   ]
+  ],
+  "way": "melancholie"
+ },
+ {
+  "key": "kalypso",
+  "kind": "deutung",
+  "id": "cma-156420",
+  "other": "odyssee",
+  "short": "Kalypso und Odysseus",
+  "headline": "Wer war dabei, als Hermes seine Nachricht brachte?",
+  "previous": "Im fünften Gesang der Odyssee findet Hermes die Nymphe Kalypso in ihrer Höhle. Odysseus sitzt zu dieser Zeit am Ufer und sieht hinaus aufs Meer.",
+  "fact": "Drei Figuren in einem Augenblick",
+  "contribution": "Gerard de Lairesse führt die getrennten Situationen zusammen. Hermes kommt von oben, Kalypso liegt neben Odysseus. Die Trennung, die der Götterbote fordert, wird im Bild unmittelbar sichtbar.",
+  "limit": "Welche Ausgabe oder Übersetzung der Maler kannte, bleibt offen. Das ungefähre Datum erlaubt keine Reihenfolge zwischen Gemälde und Radierung.",
+  "novelty": "Mit der Nähe von Kalypso und Odysseus verändert de Lairesse eine konkrete Szene. Einen weltweiten Vorrang für diese Art der Bilderzählung belegen die Quellen nicht.",
+  "benchmark": "Der Text lässt sich unmittelbar gegen das Bild halten. Im Gespräch des Epos sind zwei Beteiligte anwesend. Im Gemälde sind alle drei Hauptfiguren der Szene zusammen zu sehen.",
+  "impact": "offen",
+  "effect": "Von de Lairesse ist auch eine Radierung der Szene erhalten. Ob das Gemälde als Vorlage diente und wer das Motiv später übernahm, ist hier ungeklärt.",
+  "sources": [
+   [
+    "Odyssee · 5. Gesang",
+    "https://www.poetryintranslation.com/PITBR/Greek/Odyssey5.php"
+   ],
+   [
+    "Cleveland · Gemälde",
+    "https://www.clevelandart.org/art/1992.2"
+   ],
+   [
+    "Cleveland · Radierung",
+    "https://www.clevelandart.org/art/2023.210"
+   ]
+  ],
+  "way": "kalypso"
  }
 ]

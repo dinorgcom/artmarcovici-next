@@ -1,4 +1,5 @@
 import {studies} from './einordnung.js'
+import {juxtapose} from './gegenueber.js'
 import {connections} from './wege.js'
 import {knowledge,spans} from './stand.js'
 import {$,esc,icon,art,fmt,date,place,year,point,download,external,at,ord,yr,span,clamp} from './shared.js'
@@ -9,6 +10,7 @@ const cases=[
   ['machu-picchu','749 m','Länge des Versorgungskanals','Anpassung an den Standort','Die Inka führten Quellwasser im natürlichen Gefälle über einen schmalen Berghang zu einer Folge von 16 Brunnen. Terrassen und Entwässerung waren für den Umgang mit Niederschlägen entscheidend.','Gegenüber dem langen Kanal der Alhambra fällt die Strecke kurz aus. Das Gefälle am Hang und die Versorgung der Brunnen waren hier entscheidend. Für einen Leistungsvergleich fehlen einheitliche Durchflusswerte.','https://ascelibrary.com/doi/abs/10.1061/%28ASCE%290733-9429%281997%29123%3A10%28838%29','Wright, Kelly & Valencia Zegarra · ASCE']
  ],other:['pantheon','oldscheitu-mausoleum','moschee-und-madrasa-des-sultans-hasan','wasserversorgung-von-machu-picchu','kathedrale-von-beauvais-erster-chor','wassergarten-von-tipon','westlicher-baray-von-angkor','tempel-iv-von-tikal','acequia-real-der-alhambra','doppelleitung-von-chapultepec']},
  {id:'neu',name:'Was war neu?',items:[]},
+ {id:'werke',name:'Zwei Werke',items:[]},
  {id:'druck',name:'Buchdruck',q:'Wann wurde mit einzelnen Lettern gedruckt?',detail:'Drei Zeugnisse aus Asien und Europa. Die Datierung erklärt die Reihenfolge. Eine direkte Verbindung benötigt zusätzliche Quellen.',items:[
   ['bewegliche-lettern-aus-ton','Ton','Bewegliche Zeichen','Schriftlich beschrieben','Shen Kuo beschreibt, wie Bi Sheng Zeichen aus Ton zu wechselnden Druckformen zusammenstellte. Die Beschreibung ist jünger als die berichteten Versuche.','Eine historische Beschreibung erlaubt andere Schlüsse als ein datiertes Druckexemplar.','https://www.getty.edu/news/a-beginners-guide-to-the-renaissance-book/','Getty Museum'],
   ['jikji','Metall','Erhaltener Druck','Objektbeleg','Im Tempel Heungdeok wurde 1377 ein buddhistisches Werk mit beweglichen Metalllettern gedruckt. Ein Band blieb erhalten.','Dieses Exemplar belegt, dass die Technik damals in Korea eingesetzt wurde. Seine Datierung verrät kein exaktes Erfindungsjahr.','https://blogs.loc.gov/preservation/2023/05/jikji-gutenberg/','Library of Congress'],
@@ -21,7 +23,7 @@ const cases=[
  ],other:['wasseruhr-von-karnak','astronomischer-uhrturm-von-kaifeng','elefantenuhr-des-al-dschazari','prager-rathausuhr','schiffsuhr-h1']},
  {id:'wege',name:'Wissenstransfer',items:[]}
 ]
-export function comparison(entries,measures,find,save,trails,links,geo,profiles){
+export function comparison(entries,measures,find,save,trails,links,geo,profiles,matches){
  const el=$('#compare'),ways=connections(links,find,geo,save)
  let current='hang',selected='',horizon=0,matched=new Map()
  for(const d of cases)for(const item of d.items){
@@ -41,6 +43,7 @@ export function comparison(entries,measures,find,save,trails,links,geo,profiles)
   })
  }
  const review=studies(profiles,find,save,x=>!!matched.get(x.id)?.row)
+ const duo=juxtapose(entries,find,review,save,matches)
  const now=knowledge(trails,measures,find,save,entries)
  const scope=n=>spans.includes(n)?n:0
  const lower=(y,n=horizon)=>yr(Math.max(ord(-20000),ord(y)-n+1))
@@ -52,7 +55,7 @@ export function comparison(entries,measures,find,save,trails,links,geo,profiles)
    return {...x,leader:high?.id||null,prev,peak:x.skip?prev:Math.max(prev,x.num)}
   })
  }
- function keyLabel(k){return k==='stand'?'Zeitstand':measures.find(s=>s.key===k)?.label||cases.find(v=>v.id===k)?.name}
+ function keyLabel(k){return k==='stand'?'Stichtag':measures.find(s=>s.key===k)?.label||cases.find(v=>v.id===k)?.name}
  function choose(id,n=0){
   const m=matched.get(id)
   if(m){selected=id;current=m.key;horizon=scope(n)}
@@ -169,10 +172,10 @@ export function comparison(entries,measures,find,save,trails,links,geo,profiles)
   ways.off()
   const set=measures.find(d=>d.key===current)
   el.innerHTML=`<div class="cmp-tools">
-   <div><button data-case="stand" aria-pressed="${current==='stand'}">Technikstand</button>${cases.map(t=>`<button data-case="${t.id}" aria-pressed="${current===t.id}">${t.name}</button>`).join('')}</div>
+   <div><button data-case="stand" aria-pressed="${current==='stand'}">Stichtag</button>${cases.map(t=>`<button data-case="${t.id}" aria-pressed="${current===t.id}">${t.name}</button>`).join('')}</div>
    <div>${icon('ruler',19)}${measures.map(t=>`<button data-case="${t.key}" aria-pressed="${current===t.key}">${t.label}</button>`).join('')}</div></div>
-   ${current==='stand'?now.render():current==='wege'?ways.render():current==='neu'?review.render():set?measure(set):story(cases.find(t=>t.id===current)||cases[0])}
-   <div class="caveat">${icon('info-circle',21)}<p>${current==='neu'?'Die Einordnung beschreibt das ausgewählte Merkmal. Die Beispiele zeigen, was sich belegen lässt. Aus zeitlicher Abfolge allein folgt kein Wissenstransfer.':current==='wege'?'Für die Reihenfolge zählt das spätere Endjahr der beiden Datierungen. Es muss nicht mit dem Zeitpunkt eines Austauschs übereinstimmen.':'Der Vergleich bezieht sich auf die dokumentierten Beispiele im Atlas. Ein hoher Messwert sagt wenig über die Bedeutung eines Werks, den erfinderischen Anteil oder die Gesellschaft aus, in der es entstand.'} <a data-nav="quellen" href="?ansicht=quellen">Zur Methode</a></p></div>`
+   ${current==='stand'?now.render():current==='wege'?ways.render():current==='neu'?review.render():current==='werke'?duo.render():set?measure(set):story(cases.find(t=>t.id===current)||cases[0])}
+   <div class="caveat">${icon('info-circle',21)}<p>${current==='werke'?'Die Bilder sind an die verfügbare Fläche angepasst. Größe und Maßstab können sich unterscheiden. Bei Zeiträumen zeigen wir den kleinsten und den größten möglichen Abstand zwischen den angegebenen Jahren.':current==='neu'?'Die Einordnung beschreibt das ausgewählte Merkmal. Die Beispiele zeigen, was sich belegen lässt. Aus zeitlicher Abfolge allein folgt kein Wissenstransfer.':current==='wege'?'Für die Reihenfolge zählt das spätere Endjahr der beiden Datierungen. Es muss nicht mit dem Zeitpunkt eines Austauschs übereinstimmen.':'Der Vergleich bezieht sich auf die dokumentierten Beispiele im Atlas. Ein hoher Messwert sagt wenig über die Bedeutung eines Werks, den erfinderischen Anteil oder die Gesellschaft aus, in der es entstand.'} <a data-nav="quellen" href="?ansicht=quellen">Zur Methode</a></p></div>`
   if(current==='wege')ways.mount()
  }
  el.addEventListener('change',e=>{
@@ -220,5 +223,5 @@ export function comparison(entries,measures,find,save,trails,links,geo,profiles)
    ...measured(set).map(r=>[r.x.title,r.y,r.label,r.x.place,horizon||'Seit Beginn',horizon?lower(r.y):-20000,r.num,r.prev&&!r.skip?r.prev:'',r.skip||!r.prev?'':Math.round(r.num/r.peak*1000)/10,r.skip?(r.kind==='mittel'?'Mittlere Höhe':'Heutiger Bestand'):'Historischer Vergleich',r.url])])
   }
  }
- return {render,summary,choose,measured,scope,review,related:ways.related,openProfile(key,filter=''){current='neu';selected='';review.open(key,filter)},openPair(key){current='wege';selected='';ways.open(key)},until(year){current='stand';selected='';now.set(year)},has:x=>matched.has(x.id)||ways.has(x)||!!review.get(x),params(p){p.set('thema',current);if(selected)p.set('beispiel',selected);if(current==='stand')now.params(p);else if(current==='wege')ways.params(p);else if(current==='neu')review.params(p);else if(horizon&&measures.some(x=>x.key===current))p.set('jahre',horizon)},restore(p){ways.restore(p);review.restore(p);current=keyLabel(p.get('thema'))?p.get('thema'):'hang';selected=find(p.get('beispiel'))?.id||'';horizon=measures.some(x=>x.key===current)?scope(+p.get('jahre')):0;now.set(+p.get('jahr'),current==='stand'?+p.get('jahre'):0,p.get('gebiet'))}}
+ return {render,summary,choose,measured,scope,review,related:ways.related,openDuo(a,b){current='werke';selected='';duo.open(a,b)},openProfile(key,filter='',group=''){current='neu';selected='';review.open(key,filter,group)},openPair(key){current='wege';selected='';ways.open(key)},until(year){current='stand';selected='';now.set(year)},has:x=>matched.has(x.id)||ways.has(x)||!!review.get(x),params(p){p.set('thema',current);if(selected)p.set('beispiel',selected);if(current==='stand')now.params(p);else if(current==='wege')ways.params(p);else if(current==='neu')review.params(p);else if(current==='werke')duo.params(p);else if(horizon&&measures.some(x=>x.key===current))p.set('jahre',horizon)},restore(p){ways.restore(p);review.restore(p);duo.restore(p);current=keyLabel(p.get('thema'))?p.get('thema'):'hang';selected=find(p.get('beispiel'))?.id||'';horizon=measures.some(x=>x.key===current)?scope(+p.get('jahre')):0;now.set(+p.get('jahr'),current==='stand'?+p.get('jahre'):0,p.get('gebiet'))}}
 }

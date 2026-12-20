@@ -13,19 +13,39 @@ export const cat={
  I:{label:'Infrastruktur',name:'Infrastruktur',color:'#548352',icon:'building-bridge-2'},
  K:{label:'Objekte',name:'Objekt & Gefäß',color:'#956450',icon:'hexagon'},
  J:{label:'Schmuck',name:'Schmuck & Insignien',color:'#bf8f20',icon:'crown'},
- A:{label:'Kunst',name:'Bildende Kunst',color:'#924464',icon:'palette'},
+ V:{label:'Textilien',name:'Textil & Kleidung',color:'#b1554e',icon:'needle-thread'},
+ F:{label:'Waffen & Rüstungen',name:'Waffe & Schutzausrüstung',color:'#7a5141',icon:'shield-half'},
+ P:{label:'Malerei',name:'Malerei',color:'#a34568',icon:'brush'},
+ D:{label:'Skulptur',name:'Skulptur & Relief',color:'#836799',icon:'building-monument'},
+ A:{label:'Weitere Kunst',name:'Grafik, Mosaik & weitere Kunst',color:'#9b635e',icon:'palette'},
+ U:{label:'Instrumente',name:'Musikinstrument',color:'#457883',icon:'piano'},
+ M:{label:'Musik',name:'Musik',color:'#3b718f',icon:'music'},
+ L:{label:'Literatur',name:'Literatur',color:'#6d4e98',icon:'feather'},
+ H:{label:'Philosophie',name:'Philosophie',color:'#99395a',icon:'message-circle-question'},
  T:{label:'Technik',name:'Technik & Erfindung',color:'#007977',icon:'settings-2'},
  W:{label:'Wissen',name:'Schrift & Wissen',color:'#405986',icon:'book-2'}
 }
+export const roles={werk:'Entstehung',fassung:'Überlieferung',druck:'Druck',auffuehrung:'Aufführung',kontext:'Zeitlicher Bezug'}
+export const dateInfo=x=>x.ms?'':roles[x.eventGroup]||''
 export const sets={a:'Grundauswahl',m:'Museum',b:'Baukatalog'}
 export const esc=s=>String(s??'').replace(/[<>"'&]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]))
 export const icon=(id,size=19)=>`<svg class="icon" aria-hidden="true" width="${size}" height="${size}"><use href="/kulturatlas/static/icons.svg#i-${id}"></use></svg>`
 export const path=x=>'/kulturatlas/bilder/'+x.pic.src
-export const art=(x,high=false)=>x.schema?`<img class="diagram" src="/kulturatlas/schema/${x.schema.src}" alt="${esc(x.schema.title)}" ${high?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`:x.pic?`<img src="${path(x)}" alt="${esc(x.caption||x.title)}" ${high?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`:`<span class="blank">${icon(cat[x.g].icon,48)}<small>Kein gesichertes Bild</small></span>`
+export const art=(x,high=false)=>x.schema?`<img class="diagram" src="/kulturatlas/schema/${x.schema.src}" alt="${esc(x.schema.title)}" ${high?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`:x.pic?`<img class="${x.pic.width/x.pic.height<.94?'portrait':x.pic.width/x.pic.height>2.12?'panorama':''}" width="${x.pic.width}" height="${x.pic.height}" src="${path(x)}" alt="${esc(x.caption||x.title)}" ${high?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`:`<span class="blank">${icon(cat[x.g].icon,48)}<small>Kein gesichertes Bild</small></span>`
 export const tag=x=>`<span class="tag" style="--cat:${cat[x.g].color}">${cat[x.g].name}</span>`
+export function placeType(x){
+ const w=x.where
+ if(['Standort','Früherer Standort','Historischer Standort','Ursprünglicher Standort','Inschriftenort'].includes(w))return 'standort'
+ if(['Herstellungsort','Entstehungsort','Abfassungsort','Beginn der Niederschrift','Ort der Abschrift'].includes(w))return 'werk'
+ if(w.startsWith('Fundort'))return 'fund'
+ if(/^(Druck|Verlag|Publikationsort)/.test(w))return 'druck'
+ if(['Aufführungsort','Vortragsort'].includes(w))return 'auffuehrung'
+ if(['Ungefähre Zuordnung','Herkunftsregion'].includes(w))return 'raum'
+ return 'kontext'
+}
 export const point=x=>x.place===x.country?x.place:x.place+', '+x.country
 export const place=x=>`<span class="place">${icon('map-pin',15)}${esc(point(x))}</span>`
-export const norm=s=>s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[^a-z0-9\u3000-\u9FFF]+/g,' ').trim()
+export const norm=s=>s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/\p{Diacritic}/gu,'').replaceAll('œ','oe').replaceAll('æ','ae').replaceAll('ø','o').replaceAll('ł','l').replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim()
 export const wiki=(name,lang='en')=>'https://'+lang+'.wikipedia.org/wiki/'+encodeURIComponent(name.replaceAll(' ','_'))
 export const external=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon('arrow-up-right',14)}</a>`
 export const caption=x=>x.schema?`<figcaption><b>Grafik · Kulturatlas</b> · ${esc(x.schema.note)} ${external(x.schema.url,'Datengrundlage')} · ${external('/kulturatlas/schema/'+x.schema.src,'Grafik öffnen')}</figcaption>`:x.pic?`<figcaption>${x.caption?'<b>'+esc(x.caption)+'</b> · ':''}${external(x.pic.url,x.pic.title)} · ${x.pic.creditUrl?external(x.pic.creditUrl,x.pic.author):esc(x.pic.author)} · ${x.pic.link&&/^https?:/.test(x.pic.link)?external(x.pic.link,x.pic.license):esc(x.pic.license)}</figcaption>`:''
@@ -45,7 +65,7 @@ export const download=(file,values)=>{
 }
 export function csv(rows,review){
  download('Kulturatlas.csv',[
-  ['Titel','Von','Bis','Zeitangabe','Kategorie','Ort','Ortsbezug','Heutiges Gebiet','Region','Breitengrad','Längengrad','Beteiligte','Bestand','Hinweis','Nachweis','Weitere Quelle','Bildnachweis','Bildautor','Lizenz','Eintrag','Messgröße','Messwert','Einheit','Bezugsjahr','Datierung der Messung','Quelle des Messwerts','Themengrafik','Quellen der Grafik','Weitere Nachweise','Art des Beitrags','Technische Einordnung','Link zum Vergleich'],
-  ...rows.map(x=>[x.title,x.start,x.end,x.time,cat[x.g].name,x.place,x.where,x.country,x.reg,x.lat,x.lon,x.by,sets[x.set],x.note,x.ref||(x.set==='b'?'https://www.wikidata.org/wiki/'+x.q+'#P571':wiki(x.wiki)),x.de?wiki(x.de,'de'):'',x.pic?.url,x.pic?.author,x.pic?.license,'https://biest.com/kulturatlas?objekt='+x.id,x.ms?.metric,x.ms?.num,x.ms?.unit,x.ms?.y,x.ms?.label,x.ms?.url,x.schema?'https://biest.com/kulturatlas/schema/'+x.schema.src:'',x.schema?.url,(x.links||[]).map(t=>t[1]).join(' | '),review.label(x),review.get(x)?.headline,review.get(x)?'https://biest.com/kulturatlas?ansicht=vergleich&thema=neu&werk='+review.get(x).key:''])
+  ['Titel','Von','Bis','Zeitangabe','Kategorie','Ort','Ortsbezug','Heutiges Gebiet','Region','Breitengrad','Längengrad','Beteiligte','Bestand','Hinweis','Nachweis','Weitere Quelle','Bildnachweis','Bildautor','Lizenz','Eintrag','Messgröße','Messwert','Einheit','Bezugsjahr','Datierung der Messung','Quelle des Messwerts','Themengrafik','Quellen der Grafik','Weitere Nachweise','Art des Beitrags','Einordnung','Datierter Vorgang','Art der Datierung','Sammlung','Inventarnummer','Titel laut Museum','Material laut Museum','Maße laut Museum','Kulturangabe laut Museum','Originaldatierung','Link zum Vergleich','Hörbeispiel','Aufnahme','Audiokommentar','Quelle der Aufnahme','Audiolizenz','Lizenzlink','MP3-Ausschnitt','Neuheit weltweit','Zeitvergleich oder Prüfung','Wirkungsbeleg','Spätere Wirkung','Grenzen der Einordnung','Quellen der Einordnung','In Beziehung zu','Bildinhalt'],
+  ...rows.map(x=>[x.title,x.start,x.end,x.time,cat[x.g].name,x.place,x.where,x.country,x.reg,x.lat,x.lon,x.by,sets[x.set],x.note,x.ref||(x.set==='b'?'https://www.wikidata.org/wiki/'+x.q+'#P571':wiki(x.wiki)),x.de?wiki(x.de,'de'):'',x.pic?.url,x.pic?.author,x.pic?.license,'https://biest.com/kulturatlas?objekt='+x.id,x.ms?.metric,x.ms?.num,x.ms?.unit,x.ms?.y,x.ms?.label,x.ms?.url,x.schema?'https://biest.com/kulturatlas/schema/'+x.schema.src:'',x.schema?.url,(x.links||[]).map(t=>t[1]).join(' | '),review.label(x),review.get(x)?.headline,x.event,dateInfo(x),x.collection,x.objectNo,x.origTitle,x.medium,x.dimensions,x.culture,x.original,review.get(x)?'https://biest.com/kulturatlas?ansicht=vergleich&thema=neu&werk='+review.get(x).key:'',x.audio?.title,x.audio?.artist,x.audio?.note,x.audio?.url,x.audio?.license,x.audio?.link,x.audio?'https://biest.com/kulturatlas/klang/'+x.audio.src:'',review.get(x)?.novelty,review.get(x)?.benchmark,review.impact(x),review.get(x)?.effect,review.get(x)?.limit,review.get(x)?.sources.map(t=>t[1]).join(' | '),x.connections?.map(t=>t.name).join(' | '),x.caption||x.schema?.title])
  ])
 }

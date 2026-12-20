@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f6f0">
   <title>Kulturatlas · 20.000 v. Chr. bis 1800 · BIEST.COM</title>
-  <meta name="description" content="Bauwerke, Kunst, Wissen und Erfindungen auf einer Weltkarte. Orte erkunden, Zeitfenster verschieben und technische Leistungen ihrer Epoche gegenüberstellen.">
+  <meta name="description" content="Bauwerke, Objekte, Malerei, Skulptur, Musik, Literatur, Philosophie und Technik auf einer Weltkarte von 20.000 v. Chr. bis 1800.">
   <link rel="canonical" href="https://biest.com/kulturatlas">
   <link rel="icon" href="/kulturatlas/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/kulturatlas/static/serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,7 @@
   <nav aria-label="Ansichten">
    <a data-nav="karte" href="/kulturatlas" aria-current="page"><i data-i="world"></i>Karte</a>
    <a data-nav="chronik" href="?ansicht=chronik"><i data-i="timeline"></i>Chronik</a>
-   <a data-nav="vergleich" href="?ansicht=vergleich"><i data-i="scale"></i>Technikvergleich</a>
+   <a data-nav="vergleich" href="?ansicht=vergleich"><i data-i="scale"></i>Vergleiche</a>
    <a data-nav="quellen" href="?ansicht=quellen"><i data-i="book-2"></i>Quellen</a>
   </nav>
   <a href="/" class="publisher">BIEST.COM<i data-i="arrow-up-right"></i></a>
@@ -37,10 +37,10 @@
  <noscript>Für die interaktive Karte bitte JavaScript einschalten. Die <a href="/kulturatlas/werke.json">Einträge als JSON-Datei</a> sind auch ohne JavaScript zugänglich.</noscript>
  <div id="atlas" hidden>
   <section class="toolbar" aria-label="Sammlung filtern">
-   <label class="find"><i data-i="search"></i><input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Werk, Ort, Kultur oder Name suchen" placeholder="Werk, Ort oder Name suchen"><kbd>/</kbd></label>
+   <label class="find"><i data-i="search"></i><input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Werk, Ort, Kultur oder Name suchen" placeholder="Werk, Ort, Thema oder Name"><kbd>/</kbd></label>
    <div class="field"><i data-i="map-pin"></i><select id="where" aria-label="Region oder heutiges Land auswählen"></select><i data-i="chevron-down"></i></div>
    <div class="field topic"><i data-i="route"></i><select id="topic" aria-label="Themenreihe auswählen"></select><i data-i="chevron-down"></i></div>
-   <div class="field"><i data-i="stack-2"></i><select id="source" aria-label="Datenbestand"><option value="alle">Alle Bestände</option><option value="haupt">Grundauswahl &amp; Museum</option><option value="a">Grundauswahl</option><option value="m">Museumsobjekte</option><option value="b">Baukatalog</option><option value="star">Höhepunkte</option><option value="mess">Technikbeispiele</option></select><i data-i="chevron-down"></i></div>
+   <div class="field"><i data-i="stack-2"></i><select id="source" aria-label="Datenbestand"><option value="alle">Alle Bestände</option><option value="haupt">Grundauswahl &amp; Museum</option><option value="a">Grundauswahl</option><option value="m">Museumsobjekte</option><option value="b">Baukatalog</option><option value="star">Höhepunkte</option><option value="mess">Vergleiche</option><option value="paare">Verwandte Werke</option><option value="audio">Mit Hörbeispiel</option><optgroup label="Sammlungen"><option value="met">The Met, New York</option><option value="cma">Cleveland Museum of Art</option></optgroup><optgroup label="Zeugnisse und Werke"><option value="bezug-werk">Entstehung</option><option value="bezug-druck">Druckausgaben</option><option value="bezug-fassung">Überlieferung</option><option value="bezug-auffuehrung">Aufführungen</option><option value="bezug-kontext">Zeitlicher Bezug</option></optgroup></select><i data-i="chevron-down"></i></div>
    <button type="button" class="clear quiet" id="clear" title="Alle Filter zurücksetzen" hidden><i data-i="x"></i>Zurücksetzen</button>
    <div class="total" id="total" aria-live="polite"></div>
    <button class="toolbtn" id="share" type="button" title="Ansicht verlinken" aria-label="Link zur Ansicht kopieren"><i data-i="link"></i></button>
@@ -103,7 +103,18 @@
       <option value="ereignis">Beginn oder Vollendung</option>
       <option value="ende">Ende der Datierung</option>
      </select><i data-i="chevron-down"></i></label>
-     <span id="axes"></span><span id="bar-info"></span><button class="under" id="asof">Technikstand <i data-i="arrow-right"></i></button></div>
+     <label class="date-mode geo-mode"><i data-i="map-pin"></i><select id="geo-kind" aria-label="Welche Ortsangabe liegt vor?" title="Welche Orte sollen in Karte und Chronik erscheinen?">
+      <option value="alle">Alle Ortsbezüge</option>
+      <option value="entstehung">Bau &amp; Entstehung</option>
+      <option value="standort">Nur Standorte</option>
+      <option value="werk">Entstehungsort</option>
+      <option value="fund">Nur Fundorte</option>
+      <option value="druck">Druck oder Verlag</option>
+      <option value="auffuehrung">Aufführung</option>
+      <option value="raum">Ungefähre Region</option>
+      <option value="kontext">Andere Bezüge</option>
+     </select><i data-i="chevron-down"></i></label>
+     <span id="axes"></span><span id="bar-info"></span><button class="under" id="asof">Stichtag <i data-i="arrow-right"></i></button></div>
    </section>
   </div>
   <section id="results" aria-labelledby="listing-title">
@@ -124,6 +135,7 @@
  <footer><span>BIEST.COM &nbsp; / &nbsp; Kulturatlas</span><a href="?ansicht=quellen" data-nav="quellen">Zur Auswahl und den Bildnachweisen<i data-i="arrow-up-right"></i></a></footer>
 </main>
 <dialog id="detail" aria-labelledby="detail-title"></dialog>
+<dialog id="lightbox" aria-label="Bild in Großansicht"></dialog>
 <dialog id="year-dialog" aria-labelledby="years-title">
  <form id="years">
   <div class="modal-head"><h2 id="years-title">Zeitraum festlegen</h2><button class="toolbtn" type="button" data-close title="Schließen" aria-label="Schließen"><i data-i="x"></i></button></div>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="580" viewBox="0 0 920 580" role="img" aria-labelledby="tit desc">
+<title id="tit">Clonbrin</title><desc id="desc">Gerbung und Formgebung sind Gegenstand der Forschung. Kreisförmiger Schild mit erhabener Mitte und Rippen.</desc>
+<defs><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse" x="42" y="24"><path d="M44 0H0V44" fill="none" stroke="#bcb8a8" stroke-opacity=".62" stroke-width="1"/></pattern>
+<pattern id="bark" width="12" height="9" patternUnits="userSpaceOnUse"><rect width="12" height="9" fill="#b68e64"/><path d="M0 4h6M10 8h2" stroke="#946f48" stroke-width="1.3"/></pattern>
+<pattern id="weave" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#b58a54"/><path d="M0 6h12M6 0v12" fill="none" stroke="#ecd5a7" stroke-width="2.5"/></pattern></defs>
+<rect width="920" height="580" fill="#efe9db"/>
+<path d="M18 18H902V562H18Z M42 78H878 M42 500H878" fill="none" stroke="#bdb69e" stroke-width="1.2"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#203936">
+<g font-size="19" font-weight="bold" letter-spacing="3"><text x="44" y="56" fill="#983d25">KULTURATLAS</text><text x="876" y="56" text-anchor="end">SCHILDE / MASSE</text></g>
+<rect x="42" y="84" width="360" height="408" fill="url(#grid)"/>
+<g fill="#ae7451" stroke="#493f32" stroke-width="3" transform="translate(218,288)">
+<ellipse cx="0" cy="0" rx="110.00000000000001" ry="110.00000000000001"/><g fill="none" stroke="#73442e" stroke-width="4"><circle r="42"/><circle r="68"/><circle r="92"/></g><g stroke="#d2a577" stroke-width="2" fill="none"><circle r="46"/><circle r="72"/><circle r="96"/></g><circle r="24" fill="#7f5337"/><path d="M-18 -3Q-13 -21 3 -18" stroke="#d2a577" stroke-width="3" fill="none"/></g><path d="M107.99999999999999 403.0v17m0 -6H328.0M328.0 403.0v17" fill="none" stroke="#7d3624" stroke-width="1.6"/>
+ <text x="218" y="489" text-anchor="middle" font-size="19" font-weight="bold" fill="#823a26">Ø etwa 50 cm</text>
+ <text x="433" y="149" font-family="Georgia, serif" font-size="40" font-weight="bold">Clonbrin</text><text x="435" y="213" fill="#9d3e25" font-size="17" font-weight="bold" letter-spacing="2">SCHILDKÖRPER</text><text x="435" y="244" font-size="23">Geformte Tierhaut</text><text x="435" y="304" fill="#9d3e25" font-size="17" font-weight="bold" letter-spacing="2">STÄRKE</text><text x="435" y="335" font-size="23">Etwa 4 bis 5 mm</text><text x="435" y="395" fill="#9d3e25" font-size="17" font-weight="bold" letter-spacing="2">MITTE</text><text x="435" y="426" font-size="23">Erhöhter Buckel für die Hand</text><text x="43" y="539" font-size="18">Gerbung und Formgebung sind Gegenstand der Forschung.</text><path d="M729 532h44m-44 -5v10m44 -10v10" fill="none" stroke="#203936" stroke-width="2"/><text x="785" y="539" font-weight="bold" font-size="18">10 cm</text></g></svg>

@@ -46,14 +46,14 @@ export function knowledge(trails,measures,find,save,entries){
   }).join('')
   return `<div class="stand-head"><span>${info}</span>${restricted?'<button class="under" data-all-stand>Filter lösen '+icon('x',15)+'</button>':''}</div>
    ${top?`<section class="peaks"><h3>Höchste dokumentierte Werte in der Auswahl</h3><div>${top}</div></section>`:''}
-   ${seq?`<section class="stand-list"><h3>Letztes erfasstes Beispiel je Thema</h3><div>${seq}</div></section>`:'<div class="no"><b>Hier liegen keine Beispiele aus den Themenreihen vor.</b><p>Verschiebe den Stichtag oder erweitere die Auswahl.</p></div>'}`
+   ${seq?`<section class="stand-list"><h3>Jüngstes Beispiel je Thema</h3><div>${seq}</div></section>`:'<div class="no"><b>Hier liegen keine Beispiele aus den Themenreihen vor.</b><p>Verschiebe den Stichtag oder erweitere die Auswahl.</p></div>'}`
  }
  function render(){
-  return `<div class="comparison-title"><div><p class="kicker">Technikstand</p><h2>Was war bis <span id="stand-year">${year(cut)}</span> belegt?</h2></div>
+  return `<div class="comparison-title"><div><p class="kicker">Stichtag · Kultur und Technik</p><h2>Was war bis <span id="stand-year">${year(cut)}</span> belegt?</h2></div>
   <p>„Seit Beginn“ zeigt, was bis dahin mindestens einmal belegt ist. Wähle eine kürzere Zeitspanne für zeitnahe Beispiele. Ein älterer Höchstwert sagt wenig darüber aus, ob das Wissen später noch verfügbar war.</p></div>
   <div class="stand-control">
    <button class="toolbtn" title="Eine Station zurück" aria-label="Eine Station zurück" data-stand-step="-1">${icon('chevron-left')}</button>
-   <div><input id="stand-range" aria-label="Technikstand bis zum Jahr" type="range" min="0" max="100000" value="${Math.round(scale(ord(cut))*100000)}" aria-valuetext="${year(cut)}"><span><small>20.000 v. Chr.</small><small>1 n. Chr.</small><small>1800</small></span></div>
+   <div><input id="stand-range" aria-label="Stichtag bis zum Jahr" type="range" min="0" max="100000" value="${Math.round(scale(ord(cut))*100000)}" aria-valuetext="${year(cut)}"><span><small>20.000 v. Chr.</small><small>1 n. Chr.</small><small>1800</small></span></div>
    <button class="toolbtn" title="Eine Station weiter" aria-label="Eine Station weiter" data-stand-step="1">${icon('chevron-right')}</button>
    <label>Jahr<input type="number" min="-20000" max="1800" value="${cut}" aria-label="Bezugsjahr, vor Christus mit Minus" id="stand-number"></label>
   </div>

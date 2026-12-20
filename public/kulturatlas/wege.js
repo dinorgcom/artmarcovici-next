@@ -1,14 +1,15 @@
 import {$,esc,fmt,icon,date,year,art,point,download,external,clamp} from './shared.js'
 
 const kind={
- direkt:['Bezug belegt','Der Pfeil verbindet die Orte einer dokumentierten Übernahme, Übersetzung oder Weiterentwicklung. Er bildet keine Reiseroute ab.'],
- tradition:['Form, Technik oder Handel','Die gestrichelte Linie steht für einen Zusammenhang über eine Technik, eine Form oder einen Handelsweg. Die beiden Stücke sind Beispiele.'],
+ direkt:['Bezug belegt','Der Pfeil steht für eine nachweisbare Übernahme, Bearbeitung oder Auseinandersetzung mit einem Werk. Zwischenstationen bleiben ausgeblendet.'],
+ tradition:['Gemeinsame Tradition','Die gestrichelte Linie verbindet Werke über eine Form, eine Praxis, ihre Urheber oder einen Handelsweg. Eine direkte Übernahme bleibt offen.'],
  parallel:['Unabhängig entwickelt','Die beiden Entwicklungen sind unabhängig voneinander belegt. Die Karte verbindet sie deshalb nicht mit einem Pfeil.'],
  offen:['Verbindung offen','Beide Werke sind belegt. Ob zwischen ihnen eine direkte Verbindung bestand, bleibt offen.'],
  gleichzeitig:['Zeitgleich beobachtet','Die beiden Orte gehören zum selben Ereignis. Die Karte stellt keine direkte Weitergabe zwischen ihnen dar.']
 }
 const coords=x=>[x.lon,x.lat]
 const distance=d=>d3.geoDistance(...d.ends.map(coords))*6371
+const approximate=d=>d.ends.some(x=>x.where==='Ungefähre Zuordnung'||x.where==='Herkunftsregion'||x.where.includes('Schauplatz'))
 const rounded=d=>{
  const km=distance(d),unit=km<100?1:km<1000?10:100
  return Math.round(km/unit)*unit
@@ -134,6 +135,7 @@ export function connections(links,find,geo,save){
     <div class="way-map"><canvas id="pair-map" role="img" aria-label="${esc(d.ends.map(x=>point(x)).join(' und '))}. ${kind[d.kind][0]}."></canvas>
      ${d.ends.map((x,i)=>`<button data-pin="${i}" data-open="${x.id}" aria-label="${esc(x.title)} öffnen">${i?'B':'A'}</button>`).join('')}</div>
     <div class="pair-sites">${d.ends.map(spot).join('')}</div>
+    <button class="duo-review" data-duo="${d.ids[0]}" data-with="${d.ids[1]}">${icon('scale',18)}${d.key==='quadrate'?'Zahlenquadrate ausprobieren':'Beide Werke nebeneinander'} ${icon('arrow-right',16)}</button>
    </div>
    <article class="way-facts" aria-live="polite">
     <div><p class="kicker">${kind[d.kind][0]}</p><h3>${esc(d.title)}</h3></div>
@@ -142,14 +144,14 @@ export function connections(links,find,geo,save){
     <div class="way-sources">${d.sources.map(([label,url])=>external(url,label)).join('')}</div>
    </article>
   </div>
-  <div class="way-key"><span class="sample ${d.kind}" aria-hidden="true">${d.kind==='direkt'?'⟶':d.kind==='tradition'?'┄┄':'•　•'}</span><p>${kind[d.kind][1]}</p><span class="way-distance" title="Abstand der beiden Kartenpunkte">Luftlinie ca. ${fmt(rounded(d))} km</span></div>`
+  <div class="way-key"><span class="sample ${d.kind}" aria-hidden="true">${d.kind==='direkt'?'⟶':d.kind==='tradition'?'┄┄':'•　•'}</span><p>${kind[d.kind][1]}</p>${approximate(d)?'<span class="way-distance">Orte zur Orientierung</span>':`<span class="way-distance" title="Abstand der beiden Kartenpunkte">Luftlinie ca. ${fmt(rounded(d))} km</span>`}</div>`
  }
  const cards=()=>shown().map(d=>`<button data-way-item="${d.key}" aria-pressed="${d===selected}">
    <span><small>${year(d.when)} · ${kind[d.kind][0]}</small><b>${esc(d.title)}</b><span>${esc(d.ends.map(tagName).join(' · '))}</span></span>${icon('arrow-up-right',16)}
    </button>`).join('')
  function render(){
   return `<section id="paths"><div class="comparison-title"><div><p class="kicker">Wissenstransfer · ${all.length} Vergleiche</p><h2>Wie gelangte Wissen von Ort zu Ort?</h2></div>
-   <p>Wer übernahm eine Technik, wer entwickelte sie selbst? Wähle einen Fall oder blättere durch die Jahrhunderte. Die Punkte A und B öffnen die beiden Einträge.</p></div>
+   <p>Wer griff ein Bild, ein Argument oder eine Technik auf? Wo bleibt die Verbindung offen? Blättere durch die Jahrhunderte. Die Punkte A und B öffnen die beiden Einträge.</p></div>
    <div class="way-tools">
     <label>Zusammenhang<select id="way-filter">${option('','Alle Fälle ('+all.length+')',!filter)}${counts.map(([v,s])=>option(v,s,v===filter)).join('')}</select></label>
     <label>Fall auswählen<select id="way-choice">${choices()}</select></label>
@@ -215,8 +217,8 @@ export function connections(links,find,geo,save){
    $('#way-choice').focus({preventScroll:true});$('.way-tools').scrollIntoView({block:'start'})
   }
   if('waysExport'in node.dataset)download('Kulturatlas-Wissenstransfer.csv',[
-   ['Vergleich','Zusammenhang','Eintrag A','Ort A','Von A','Bis A','Eintrag B','Ort B','Von B','Bis B','Luftlinie gerundet (km)','Einordnung','Befund','Grenzen','Quellen','Link'],
-   ...shown().map(d=>[d.title,kind[d.kind][0],...d.ends.flatMap(x=>[x.title,point(x),x.start,x.end]),rounded(d),d.fact,d.text,d.scope,d.sources.map(s=>s[1]).join(' | '),'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+d.key])
+   ['Vergleich','Zusammenhang','Eintrag A','Ort A','Von A','Bis A','Eintrag B','Ort B','Von B','Bis B','Luftlinie gerundet (km, bei ungefähren Gebieten leer)','Einordnung','Befund','Grenzen','Quellen','Link'],
+   ...shown().map(d=>[d.title,kind[d.kind][0],...d.ends.flatMap(x=>[x.title,point(x),x.start,x.end]),approximate(d)?'':rounded(d),d.fact,d.text,d.scope,d.sources.map(s=>s[1]).join(' | '),'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+d.key])
   ])
  })
  function open(key){

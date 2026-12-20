@@ -38,8 +38,68 @@
     "https://lrc.la.utexas.edu/eieol/grkol/0"
    ],
    [
-    "Cambridge Grammar of Classical Greek",
-    "https://www.cs.toronto.edu/~simon/Athens/Thucydides3/cgcg.pdf#page=50"
+    "World History Encyclopedia · Griechisches Alphabet",
+    "https://www.worldhistory.org/Greek_Alphabet/"
+   ]
+  ]
+ },
+ {
+  "key": "menschennatur",
+  "kind": "direkt",
+  "title": "Entsteht Güte aus einer Anlage?",
+  "ids": [
+   "mengzi-das-kind-am-brunnen",
+   "xunzi-wie-moralisches-handeln-erlernt-wird"
+  ],
+  "fact": "Ein ausdrücklicher Widerspruch",
+  "text": "Xunzi nennt Mengzis These von der guten menschlichen Natur und greift sie an. Am Beispiel des Kindes am Brunnen lässt sich prüfen, was der erste Impuls für lebenslange moralische Bildung bedeutet.",
+  "scope": "Die Orte stehen für die Tätigkeit der Denker und ihre Überlieferung. Ob sie sich begegneten, ist damit nicht entschieden.",
+  "sources": [
+   [
+    "Stanford · Mengzi",
+    "https://plato.stanford.edu/entries/mencius/"
+   ],
+   [
+    "Stanford · Xunzi",
+    "https://plato.stanford.edu/entries/xunzi/"
+   ],
+   [
+    "Columbia · Übersetzung",
+    "https://cup.columbia.edu/book/xunzi/9780231129657/"
+   ]
+  ]
+ },
+ {
+  "key": "orestes",
+  "kind": "direkt",
+  "title": "Ein Chor zwischen Athen und Ägypten",
+  "ids": [
+   "orestes-tragodie-des-euripides",
+   "chor-aus-dem-orestes-musikpapyrus"
+  ],
+  "fact": "Sieben Zeilen einer Tragödie",
+  "text": "Eine Aufführung von Euripides’ Orestes ist für 408 v. Chr. in Athen belegt. Rund zwei Jahrhunderte später stehen auf einem Papyrus aus Hermopolis neben den erhaltenen Versen musikalische Zeichen.",
+  "scope": "Die Textstelle ist identifizierbar. Der Pfeil sagt nichts darüber, auf welchem Weg der Text nach Ägypten gelangte oder welche Melodie in Athen erklang.",
+  "sources": [
+   [
+    "Oxford · Aufführung",
+    "https://academic.oup.com/reference/62365/reference-article-abstract/561733237"
+   ],
+   [
+    "MIT · Text",
+    "https://classics.mit.edu/Euripides/orestes.html"
+   ],
+   [
+    "Österreichische Nationalbibliothek",
+    "https://www.onb.ac.at/en/museums/papyrus-museum/programme/permanent-exhibition/the-thematic-areas-of-the-exhibition/orestes-by-euripides"
+   ],
+   [
+    "Library of Congress · Fragment",
+    "https://www.loc.gov/item/2021667676/"
+   ],
+   [
+    "Staatliche Museen zu Berlin · Ugarit",
+    "https://islamic-art.smb.museum/en/story/diversity_music_syria?lang=en"
    ]
   ]
  },
@@ -62,6 +122,32 @@
    [
     "Michael C. Carlos Museum · Emory",
     "https://collections.carlos.emory.edu/objects/12387/pyramid-of-caius-cestius"
+   ]
+  ]
+ },
+ {
+  "key": "logik",
+  "kind": "offen",
+  "title": "Wie führt man einen Beweis?",
+  "ids": [
+   "aristoteles-der-gultige-schluss",
+   "nyaya-funf-teile-eines-beweises"
+  ],
+  "fact": "Gültigkeit und Darlegung",
+  "text": "Aristoteles beschreibt die Form eines gültigen Schlusses. Das Nyāya-Sūtra gliedert die Darlegung in fünf Teile. Dabei hat das Beispiel eine eigene Aufgabe für den Zuhörer.",
+  "scope": "Athen ist eine Wirkungsstätte, Nordindien eine grobe regionale Zuordnung. Für eine direkte Übertragung zwischen diesen Texten fehlt ein Beleg.",
+  "sources": [
+   [
+    "Stanford · Aristoteles",
+    "https://plato.stanford.edu/entries/aristotle-logic/"
+   ],
+   [
+    "Stanford · Logik in Indien",
+    "https://plato.stanford.edu/entries/logic-India/"
+   ],
+   [
+    "Stanford · Dharmakīrti",
+    "https://plato.stanford.edu/entries/dharmakiirti/"
    ]
   ]
  },
@@ -106,6 +192,58 @@
    [
     "Grabungsbericht · Tikal",
     "https://www.mesoweb.com/Simposio/pdf/24/Ponciano.2011.pdf#page=4"
+   ]
+  ]
+ },
+ {
+  "key": "kalila",
+  "kind": "direkt",
+  "title": "Über eine verlorene Übersetzung",
+  "ids": [
+   "pancatantra-funf-bucher-uber-kluges-handeln",
+   "kalila-und-dimna-arabische-fabelsammlung"
+  ],
+  "fact": "Von Sanskrit über Mittelpersisch ins Arabische",
+  "text": "Die Fabeln des Pañcatantra gelangten über eine mittelpersische Bearbeitung in die arabische Literatur. Die Geschichte der zwei Schakale Kalīla und Dimna gab der neuen Fassung ihren Namen.",
+  "scope": "Der erste Punkt bezeichnet eine vermutete Großregion, der zweite den Wirkungsort Ibn al-Muqaffaʿs. Die Zwischenstufe ist schriftlich bezeugt, ihr Text ging verloren.",
+  "sources": [
+   [
+    "Institute of Ismaili Studies · Fabeltradition",
+    "https://www.iis.ac.uk/wp-content/uploads/2024/10/kal_wa_dimna2006-267621072.pdf#page=1"
+   ],
+   [
+    "Library of Congress · Arabische Fassung",
+    "https://www.loc.gov/item/2021667397/"
+   ],
+   [
+    "Library of Congress · Überlieferung",
+    "https://www.loc.gov/item/2021667224/"
+   ],
+   [
+    "The Met · Handschriften",
+    "https://resources.metmuseum.org/resources/metpublications/pdf/Notable_Acquisitions_1981_1982.pdf#page=16"
+   ]
+  ]
+ },
+ {
+  "key": "seidenstoffe",
+  "kind": "tradition",
+  "title": "Zwei Seiden in einem Kindermantel",
+  "ids": [
+   "cma-159373",
+   "cma-159372"
+  ],
+  "fact": "Das Futter stellt die Verbindung her",
+  "text": "Mantel und Hose sind mit derselben chinesischen Seide gefüttert. Der gemusterte Oberstoff des Mantels stammt vermutlich aus Sogdien. Zum Ensemble ist eine tibetische Besitzgeschichte überliefert.",
+  "scope": "Die Punkte markieren die Herkunftsräume der Stoffe. Wo die Teile zugeschnitten, zusammengenäht oder getragen wurden, wissen wir nicht. Die Linie hat keine Richtung.",
+  "sources": [
+   [
+    "Cleveland · Mantel",
+    "https://www.clevelandart.org/art/1996.2.1"
+   ],
+   [
+    "Cleveland · Hose",
+    "https://www.clevelandart.org/art/1996.2.2"
    ]
   ]
  },
@@ -172,6 +310,32 @@
   ]
  },
  {
+  "key": "xing",
+  "kind": "tradition",
+  "title": "Die helle Keramik der Tang-Zeit im Irak",
+  "ids": [
+   "met-78432",
+   "met-451715"
+  ],
+  "fact": "Ein Farbeindruck, zwei Werkstoffe",
+  "text": "Chinesische Xing-Ware gelangte als Geschenk und Handelsgut an den Hof der Abbasiden. Im heutigen Irak erreichten Töpfer ein ähnlich leuchtendes Weiß mit einer durch Zinn getrübten Glasur.",
+  "scope": "Überliefert ist die Wirkung der chinesischen Ware. Welches Stück die Töpfer betrachteten, bleibt offen. Der Ort Basra ist eine Zuschreibung.",
+  "sources": [
+   [
+    "The Met · Xing-Ware",
+    "https://www.metmuseum.org/art/collection/search/78432"
+   ],
+   [
+    "The Met · Schale aus dem Irak",
+    "https://www.metmuseum.org/art/collection/search/451715"
+   ],
+   [
+    "Cleveland · Fernhandel",
+    "https://www.clevelandart.org/art/2020.186"
+   ]
+  ]
+ },
+ {
   "key": "toledo",
   "title": "Ein astronomischer Text in Toledo",
   "kind": "direkt",
@@ -186,6 +350,32 @@
    [
     "Bayerische Akademie der Wissenschaften",
     "https://ptolemaeus.badw.de/work/3"
+   ]
+  ]
+ },
+ {
+  "key": "feuer",
+  "kind": "direkt",
+  "title": "Die Widerlegung einer Widerlegung",
+  "ids": [
+   "al-ghazali-feuer-und-baumwolle",
+   "ibn-ruschd-konnen-wir-ursachen-erkennen"
+  ],
+  "fact": "Feuer, Baumwolle und Wissen",
+  "text": "Ibn Ruschd antwortet in seinem Werk zur Widerlegung der Widerlegung auf al-Ghazālīs Kritik an den Philosophen. Strittig ist der Zusammenhang zwischen sichtbaren Vorgängen und notwendigen Ursachen.",
+  "scope": "Bagdad und Córdoba stehen für die Tätigkeit der beiden Autoren. Die Verbindung ergibt sich aus der Auseinandersetzung mit dem Text.",
+  "sources": [
+   [
+    "Stanford · Kausalität in der islamischen Philosophie",
+    "https://plato.stanford.edu/entries/arabic-islamic-causation/"
+   ],
+   [
+    "Internet Encyclopedia of Philosophy · Ibn Ruschd",
+    "https://iep.utm.edu/ibn-rushd-averroes/"
+   ],
+   [
+    "Stanford · Induktionsproblem",
+    "https://plato.stanford.edu/entries/induction-problem/"
    ]
   ]
  },
@@ -230,6 +420,36 @@
    [
     "Institut de recherche pour le développement",
     "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2024-03/010051485.pdf#page=13"
+   ]
+  ]
+ },
+ {
+  "key": "schahname",
+  "kind": "direkt",
+  "title": "Vom Königsbuch auf die Schale",
+  "ids": [
+   "schahname-buch-der-konige",
+   "met-451377"
+  ],
+  "fact": "Ein Bild erzählt zwei Momente",
+  "text": "Bahram Gurs Jagd und der Tod der Harfenspielerin Azada sind als Szenen aus dem persischen Epos erkennbar. Ein Keramikmaler brachte beide Momente auf ein und derselben Schale unter.",
+  "scope": "Die Fassung des Textes und die Erzählung auf dem Gefäß hängen zusammen. Ob der Maler eine Handschrift vorliegen hatte oder die Geschichte hörte, ist unbekannt. Kaschan gilt als möglicher Werkstattort.",
+  "sources": [
+   [
+    "Smithsonian · Königsbuch",
+    "https://asia.si.edu/whats-on/exhibitions/the-shahnama-1000-years-of-the-persian-book-of-kings/"
+   ],
+   [
+    "The Met · Schale",
+    "https://www.metmuseum.org/art/collection/search/451377"
+   ],
+   [
+    "The Met · Zwei Schalen im Vergleich",
+    "https://www.metmuseum.org/art/collection/search/451388"
+   ],
+   [
+    "The Met · Buchillustration",
+    "https://www.metmuseum.org/art/collection/search/451411"
    ]
   ]
  },
@@ -370,6 +590,80 @@
   ]
  },
  {
+  "key": "antonius",
+  "kind": "direkt",
+  "title": "Eine Dämonengruppe aus dem Elsass in Florenz",
+  "ids": [
+   "cma-105001",
+   "die-peinigung-des-heiligen-antonius"
+  ],
+  "fact": "Ein Stich als Vorlage",
+  "text": "Frühe Lebensbeschreibungen berichten von Michelangelos Arbeit nach einem Kupferstich Schongauers. Die Haltungen der Ungeheuer kehren im Gemälde wieder. Neu hinzu kommen Farbe und Landschaft.",
+  "scope": "Die Punkte stehen für Schongauers Tätigkeit in Colmar und das frühe Gemälde in Florenz. Der Weg des einzelnen Abzugs ist unbekannt.",
+  "sources": [
+   [
+    "Cleveland · Vorlage",
+    "https://www.clevelandart.org/art/1923.227"
+   ],
+   [
+    "Kimbell Art Museum · Tafel",
+    "https://kimbellart.org/collection/ap-200901"
+   ],
+   [
+    "The Met · Vergleich",
+    "https://www.metmuseum.org/exhibitions/listings/2009/michelangelo"
+   ],
+   [
+    "Cleveland · Cranach",
+    "https://www.clevelandart.org/art/1945.340"
+   ]
+  ]
+ },
+ {
+  "key": "cranach",
+  "kind": "direkt",
+  "title": "Schongauers Dämonen im Holzschnitt",
+  "ids": [
+   "cma-105001",
+   "cma-124367"
+  ],
+  "fact": "Dasselbe Motiv in einem anderen Druckverfahren",
+  "text": "Lukas Cranach d. Ä. übernahm für die Versuchung des heiligen Antonius die angreifenden Dämonen aus Schongauers Kupferstich. Den Raum darunter füllte er mit einer eigenen, weit ausgreifenden Landschaft.",
+  "scope": "Die beiden Blätter belegen einen Motivtransfer. Die Städte markieren die Tätigkeit der Künstler. Der genaue Weg des verwendeten Abzugs ist unbekannt.",
+  "sources": [
+   [
+    "Cleveland · Schongauer",
+    "https://www.clevelandart.org/art/1923.227"
+   ],
+   [
+    "Cleveland · Cranach",
+    "https://www.clevelandart.org/art/1945.340"
+   ]
+  ]
+ },
+ {
+  "key": "wissen",
+  "kind": "direkt",
+  "title": "Was heißt es, etwas wirklich zu wissen?",
+  "ids": [
+   "zhu-xi-die-dinge-untersuchen",
+   "wang-yangming-die-einheit-von-wissen-und-handeln"
+  ],
+  "fact": "Ein Kommentar und seine Kritik",
+  "text": "Wang Yangming setzt sich mit der Lehre Zhu Xis über das Untersuchen der Dinge auseinander. Er sieht eine Gefahr darin, Wissen und seine Verwirklichung durch Handeln gedanklich weit auseinanderzurücken.",
+  "scope": "Die Karte zeigt zwei Wirkungsorte. Guiyang bezieht sich auf Wangs frühe Lehrtätigkeit. Seine Schüler zeichneten die Lehre in verschiedenen Gesprächen auf.",
+  "sources": [
+   [
+    "Stanford · Zhu Xi",
+    "https://plato.stanford.edu/entries/zhu-xi/"
+   ],
+   [
+    "Stanford · Wang Yangming",
+    "https://plato.stanford.edu/entries/wang-yangming/"
+   ]
+  ]
+ },
+ {
   "key": "mexiko",
   "title": "Eine Druckwerkstatt überquert den Atlantik",
   "kind": "direkt",
@@ -404,12 +698,38 @@
   "scope": "Die Orte beziehen sich auf das antike Werk und die Drucklegung von 1543. Zwischen ihnen lagen Jahrhunderte von Abschriften, Übersetzungen und Forschung.",
   "sources": [
    [
-    "University of Texas · Copernicus’s Model",
-    "https://farside.ph.utexas.edu/Books/Syntaxis/Almagest/node4.html"
+    "Stanford · Kopernikus",
+    "https://plato.stanford.edu/entries/copernicus/index.html"
    ],
    [
     "Quellenauszug · New York University",
     "https://research.engineering.nyu.edu/~jbain/mms/texts/57Munitz%28Copernicus%29.pdf#page=3"
+   ]
+  ]
+ },
+ {
+  "key": "adonis",
+  "kind": "direkt",
+  "title": "Ovid in Tizians Werkstatt",
+  "ids": [
+   "metamorphosen",
+   "met-437826"
+  ],
+  "fact": "Ein Augenblick des Abschieds",
+  "text": "Tizian griff Geschichten aus Ovids Metamorphosen für seine poesie auf. In der erhaltenen Fassung von Venus und Adonis versucht Venus, den aufbrechenden Jäger festzuhalten.",
+  "scope": "Rom und Venedig bezeichnen Orte der Arbeit der Künstler. Der konkrete Weg eines Buches nach Venedig ist offen.",
+  "sources": [
+   [
+    "Poetry Foundation · Ovid",
+    "https://www.poetryfoundation.org/poets/ovid"
+   ],
+   [
+    "The Met · Tizian",
+    "https://www.metmuseum.org/art/collection/search/437826"
+   ],
+   [
+    "The Met · Rubens",
+    "https://www.metmuseum.org/art/collection/search/437535"
    ]
   ]
  },
@@ -432,6 +752,32 @@
    [
     "Smarthistory · Moscheebau",
     "https://smarthistory.org/common-types-of-mosque-architecture/"
+   ]
+  ]
+ },
+ {
+  "key": "nagasa",
+  "kind": "tradition",
+  "title": "Europäischer Notendruck in Japan",
+  "ids": [
+   "harmonice-musices-odhecaton",
+   "manuale-ad-sacramenta-notendruck-in-japan"
+  ],
+  "fact": "Gedruckte Noten im Gebrauch",
+  "text": "1501 veröffentlichte Petrucci in Venedig eine Sammlung mehrstimmiger Lieder. Im japanischen Nagasaki druckten Jesuiten 1605 ein liturgisches Handbuch mit Melodien in europäischer Notation.",
+  "scope": "Die Drucke veranschaulichen die Ausbreitung der Praxis. Eine Übernahme von Petruccis konkretem Letternsatz in der Missionspresse ist unbekannt.",
+  "sources": [
+   [
+    "Library of Congress · Musikdruck",
+    "https://www.loc.gov/resource/music.musihas-200154768/?st=text"
+   ],
+   [
+    "Library of Congress · Ausgaben",
+    "https://guides.loc.gov/music-anthologies/how-to-search"
+   ],
+   [
+    "Cambridge · Buchdruck in Asien",
+    "https://www.cambridge.org/core/journals/early-music-history/article/abs/dissemination-and-use-of-european-music-books-in-early-modern-asia/40D9D2A792BB6E971075865BF455A977"
    ]
   ]
  },
@@ -474,8 +820,8 @@
     "https://catalogue.museogalileo.it/multimedia/TelescopeBis.html"
    ],
    [
-    "Encyclopedia of the History of Science",
-    "https://ethos.lps.library.cmu.edu/article/id/480/"
+    "Museo Galileo · Ein erhaltenes Fernrohr",
+    "https://catalogue.museogalileo.it/object/GalileosTelescope_n01.html"
    ]
   ]
  },
@@ -502,6 +848,58 @@
   ]
  },
  {
+  "key": "vierstimmen",
+  "kind": "tradition",
+  "title": "Mehrstimmigkeit in Nahuatl und Quechua",
+  "ids": [
+   "xicochi-xicochi-conetzintle-wiegenlied-auf-nahuatl",
+   "hanacpachap-cussicuinin"
+  ],
+  "fact": "Zwei Gesänge, vier Stimmen",
+  "text": "In Xicochi gilt der Gesang dem Christuskind. Der Druck von Hanacpachap aus Lima ruft Maria an. Beide verbinden christliche Mehrstimmigkeit mit einer in Amerika gesprochenen Sprache.",
+  "scope": "Puebla ist der Wirkungsort des Kapellmeisters, Lima der Druckort des Handbuchs. Die gemeinsame musikalische Praxis ist belegt, ein Austausch zwischen den Urhebern bleibt offen.",
+  "sources": [
+   [
+    "Xicochi · Überlieferung",
+    "https://soundingrace.com/listen/"
+   ],
+   [
+    "University of Oklahoma · Gesang aus Lima",
+    "https://soms.ou.edu/imc/files/Reading%20Session%20I.pdf#page=1"
+   ]
+  ]
+ },
+ {
+  "key": "elisabeth",
+  "kind": "direkt",
+  "title": "Wie kann der Wille den Körper bewegen?",
+  "ids": [
+   "descartes-gewissheit-im-zweifel",
+   "elisabeth-von-der-pfalz-wie-bewegt-denken-den-korper"
+  ],
+  "fact": "Eine Frage mit datierter Antwort",
+  "text": "Elisabeth von der Pfalz stellt Descartes im Mai 1643 eine Schwierigkeit seiner Trennung von Geist und Körper vor. Die folgenden Briefe zeigen, wie Descartes seinen Begriff ihrer Vereinigung zu erläutern versucht.",
+  "scope": "Leiden ist der Druckort des Discours. Den Haag gehört zu Elisabeths Brief. Die Linie beschreibt den Gedankenaustausch, keine Poststrecke.",
+  "sources": [
+   [
+    "Stanford · Descartes",
+    "https://plato.stanford.edu/entries/descartes-epistemology/"
+   ],
+   [
+    "Stanford · Elisabeth",
+    "https://plato.stanford.edu/entries/elisabeth-bohemia/"
+   ],
+   [
+    "Stanford · Grundbegriffe",
+    "https://plato.stanford.edu/entries/descartes-ideas/"
+   ],
+   [
+    "Internet Encyclopedia of Philosophy · Wechselwirkung",
+    "https://iep.utm.edu/descartes-mind-body-distinction-dualism/"
+   ]
+  ]
+ },
+ {
   "key": "arita",
   "title": "Blauweiß für den Überseehandel",
   "kind": "tradition",
@@ -520,6 +918,144 @@
    [
     "The Met · Japanische Exportkeramik",
     "https://resources.metmuseum.org/resources/metpublications/pdf/Japanese_Art_from_the_Gerry_Collection_in_The_Metropolitan_Museum_of_Art.pdf#page=69"
+   ]
+  ]
+ },
+ {
+  "key": "hayy",
+  "kind": "direkt",
+  "title": "Ein philosophischer Inselroman in Oxford",
+  "ids": [
+   "ibn-tufail-was-kann-ein-mensch-ohne-lehrer-erkennen",
+   "philosophus-autodidactus-arabisch-und-latein"
+  ],
+  "fact": "Arabisch und Latein im selben Buch",
+  "text": "Die Geschichte vom selbstständig lernenden Ḥayy wurde in Oxford 1671 mit der lateinischen Übersetzung Edward Pocockes des Jüngeren gedruckt. 1674 folgte eine englische Fassung.",
+  "scope": "Marrakesch bezeichnet den Hof, an dem Ibn Tufail wirkte. Die Druckausgabe belegt die Rezeption. Welche europäische Erzählung später daraus schöpfte, bleibt eine eigene Frage.",
+  "sources": [
+   [
+    "Oxford · Ibn Tufail",
+    "https://academic.oup.com/edited-volume/38657/chapter-abstract/335768370"
+   ],
+   [
+    "Boston Public Library · Druck",
+    "https://bpl.bibliocommons.com/v2/record/S75C9593961"
+   ],
+   [
+    "Oxford · Zweisprachige Ausgabe",
+    "https://media.podcasts.ox.ac.uk/sjoh/general/2014-02-06_sjoh_bray_lectureslides.pdf#page=10"
+   ],
+   [
+    "University of Oxford · Englische Fassung",
+    "https://newtonproject.ox.ac.uk/catalogue/record/OTHE00049"
+   ]
+  ]
+ },
+ {
+  "key": "dido",
+  "kind": "direkt",
+  "title": "Von Karthago auf die Londoner Bühne",
+  "ids": [
+   "aeneis",
+   "dido-and-aeneas"
+  ],
+  "fact": "Der Stoff der Aeneis als Oper",
+  "text": "Nahum Tate und Henry Purcell machten aus der Geschichte von Dido und Aeneas eine Oper. Im Zentrum stehen die Liebe der Königin und der Aufbruch des trojanischen Helden.",
+  "scope": "Karthago ist der Schauplatz. Die Karte zeigt Vergils Tätigkeit in Kampanien und die frühe belegte Aufführung in Chelsea. Die Wege der literarischen Vorlage bleiben offen.",
+  "sources": [
+   [
+    "Poetry Foundation · Vergil",
+    "https://www.poetryfoundation.org/poets/virgil"
+   ],
+   [
+    "Oxford · Aufführungsfrage",
+    "https://academic.oup.com/em/article-abstract/37/3/417/346467"
+   ],
+   [
+    "English National Opera · Bühnenfassung",
+    "https://www.eno.org/discover-opera/articles/operas-based-on-myths-and-legends/"
+   ],
+   [
+    "Cambridge · Basslinie",
+    "https://www.cambridge.org/core/journals/tempo/article/i-am-a-textural-composer-jane-stanley-on-the-creative-process-immersive-textures-glow-and-a-new-song-cycle/D57B6D405FA90C355A8295212A4ED0BF"
+   ]
+  ]
+ },
+ {
+  "key": "bildung",
+  "kind": "offen",
+  "title": "Wer darf lernen?",
+  "ids": [
+   "christine-de-pizan-gegen-das-vorurteil-mangelnder-befahigung",
+   "sor-juana-wer-darf-wissen-erwerben"
+  ],
+  "fact": "Zwei Begründungen für den Zugang zu Bildung",
+  "text": "Christine de Pizan vergleicht die Lernmöglichkeiten von Mädchen und Jungen. Sor Juana beschreibt später die eigene Beharrlichkeit beim Lernen als Antwort auf die Forderung, ihre Studien einzuschränken.",
+  "scope": "Die ähnliche Frage rechtfertigt den Vergleich. Für Sor Juanas Lektüre der Stadt der Frauen liegt hier kein Beleg vor.",
+  "sources": [
+   [
+    "Stanford · Christine de Pizan",
+    "https://plato.stanford.edu/entries/feminism-femhist/"
+   ],
+   [
+    "Library of Congress · Antwort und Druck",
+    "https://blogs.loc.gov/loc/2026/10/sor-juana-the-17th-century-nun-who-became-a-mexican-and-feminist-icon/?loclr=ealocb"
+   ],
+   [
+    "Cambridge · Sor Juana",
+    "https://www.cambridge.org/core/books/abs/cambridge-companion-to-latin-american-poetry/sor-juana-ines-de-la-cruz/779B3DAE332530894CC05A302F0BA825"
+   ]
+  ]
+ },
+ {
+  "key": "adonislima",
+  "kind": "tradition",
+  "title": "Eine Liebesgeschichte von Venedig bis Lima",
+  "ids": [
+   "met-437826",
+   "la-purpura-de-la-rosa"
+  ],
+  "fact": "Derselbe Mythos im Bild und auf der Bühne",
+  "text": "Tizian wählte den Abschied von Venus und Adonis für sein Gemälde. 1701 kam in Lima die Oper La púrpura de la rosa über dieselben Figuren zur Aufführung. Die Nationalbibliothek Perus bewahrt eine handschriftliche Partitur.",
+  "scope": "Die Werke teilen den antiken Stoff. Eine Reise des Bildes nach Lima oder einen Einfluss des Gemäldes auf die Inszenierung belegt das nicht.",
+  "sources": [
+   [
+    "The Met · Tizian",
+    "https://www.metmuseum.org/art/collection/search/437826"
+   ],
+   [
+    "Nationalbibliothek Perus · Partitur",
+    "https://www.gob.pe/institucion/bnp/noticias/1369485-declaran-patrimonio-cultural-de-la-nacion-la-partitura-manuscrita-la-purpura-de-la-rosa-custodiada-por-la-biblioteca-nacional-del-peru"
+   ]
+  ]
+ },
+ {
+  "key": "marmor",
+  "kind": "direkt",
+  "title": "Das leere Blatt und der geäderte Marmor",
+  "ids": [
+   "john-locke-was-macht-mich-zu-derselben-person",
+   "leibniz-der-marmor-und-seine-adern"
+  ],
+  "fact": "Eine Antwort auf ein Buch",
+  "text": "Leibniz baut seine Neuen Abhandlungen als Antwort auf Lockes Versuch über den menschlichen Verstand auf. Der Marmor im Vorwort veranschaulicht, wie eine Veranlagung dem bewussten Wissen vorausgehen kann.",
+  "scope": "Das ausgewählte Locke-Kapitel stammt aus der Ausgabe von 1694. Die Auseinandersetzung über angeborene Ideen betrifft Buch I. Leibniz’ Antwort wurde erst 1765 gedruckt.",
+  "sources": [
+   [
+    "Stanford · Rationalismus",
+    "https://plato.stanford.edu/entries/rationalism-early-modern/"
+   ],
+   [
+    "Stanford · Leibniz",
+    "https://plato.stanford.edu/entries/leibniz/"
+   ],
+   [
+    "Stanford · Lockes und Leibniz’ Bilder",
+    "https://plato.stanford.edu/archives/fall2025/entries/rationalism-empiricism/"
+   ],
+   [
+    "Stanford · Identitätskapitel",
+    "https://plato.stanford.edu/entries/locke-personal-identity/"
    ]
   ]
  },
@@ -564,6 +1100,92 @@
    [
     "Royal Museums Greenwich",
     "https://www.rmg.co.uk/collections/objects/rmgc-object-14205"
+   ]
+  ]
+ },
+ {
+  "key": "erfahrung",
+  "kind": "offen",
+  "title": "Beobachtung, Ursache und Gewohnheit",
+  "ids": [
+   "al-ghazali-feuer-und-baumwolle",
+   "david-hume-warum-erwarten-wir-wiederholung"
+  ],
+  "fact": "Zwei verschiedene Zweifel",
+  "text": "Al-Ghazālī fragt, ob wir eine zwingende Kraft des Feuers sehen. Hume fragt, weshalb wir aus beobachteten Fällen auf zukünftige schließen dürfen. Beide machen einen unausgesprochenen Schritt der Begründung sichtbar.",
+  "scope": "Die Beispiele haben eine philosophische Gemeinsamkeit. Sie belegen für sich keinen Übertragungsweg aus dem arabischen Text zu Hume.",
+  "sources": [
+   [
+    "Stanford · Feuer und Baumwolle",
+    "https://plato.stanford.edu/entries/arabic-islamic-causation/"
+   ],
+   [
+    "Stanford · Induktionsproblem",
+    "https://plato.stanford.edu/entries/induction-problem/"
+   ],
+   [
+    "Stanford · Hume",
+    "https://plato.stanford.edu/entries/hume/"
+   ]
+  ]
+ },
+ {
+  "key": "orfeo",
+  "kind": "tradition",
+  "title": "Orpheus in Mantua und Wien",
+  "ids": [
+   "lorfeo",
+   "orfeo-ed-euridice"
+  ],
+  "fact": "Ein Stoff in zwei Opern",
+  "text": "Bei Monteverdi wie bei Gluck stehen Solostimmen, Chor und Tanz auf der Bühne. An der Begegnung mit den Mächten der Unterwelt lässt sich verfolgen, wie sie jeweils die Handlung tragen.",
+  "scope": "Beide Werke stehen in der Orpheus-Tradition. Die Karte markiert die frühen Aufführungen. Ob Gluck Monteverdis Partitur benutzte, bleibt offen.",
+  "sources": [
+   [
+    "Journal of Seventeenth-Century Music",
+    "https://sscm-jscm.org/jscm-issues/volume-18-no-1/claudio-monteverdi-a-chronology/"
+   ],
+   [
+    "Opera Australia · Reform",
+    "https://opera.org.au/features/what-is-orpheus-eurydice/"
+   ],
+   [
+    "Metropolitan Opera · Pariser Bearbeitung",
+    "https://www.metopera.org/user-information/nightly-met-opera-streams/week-34/program-notes/orfeo-ed-euridice/"
+   ]
+  ]
+ },
+ {
+  "key": "genji",
+  "kind": "direkt",
+  "title": "Genji und die Kunst der Anteilnahme",
+  "ids": [
+   "die-geschichte-vom-prinzen-genji",
+   "motoori-norinaga-warum-eine-erzahlung-beruhrt"
+  ],
+  "fact": "Literatur als Gegenstand der Philosophie",
+  "text": "Motoori Norinaga las den Roman gut sieben Jahrhunderte nach seiner ersten Erwähnung. Er stellte die Fähigkeit, vom Schicksal anderer berührt zu werden, in den Mittelpunkt seiner Deutung.",
+  "scope": "Kyōto steht für die frühe Rezeption am Hof. Matsusaka war Norinagas Wirkungsort. Die Lektüre ist durch sein eigenes Werk belegt.",
+  "sources": [
+   [
+    "Nationalmuseum Kyōto · Roman",
+    "https://www.kyohaku.go.jp/eng/exhibitions/special/2026_genji/"
+   ],
+   [
+    "George Mason University · Lektüre",
+    "https://chnm.gmu.edu/wwh/p/220.html"
+   ],
+   [
+    "Stanford · Kokugaku",
+    "https://plato.stanford.edu/entries/kokugaku-school/"
+   ],
+   [
+    "Stanford · Ästhetik",
+    "https://plato.stanford.edu/entries/japanese-aesthetics/"
+   ],
+   [
+    "Forschung · Abhandlung von 1763",
+    "https://www.jstor.org/stable/25791016"
    ]
   ]
  },
@@ -630,6 +1252,62 @@
   ]
  },
  {
+  "key": "endeavour",
+  "kind": "tradition",
+  "title": "Bilder auf und nach der Endeavour-Reise",
+  "ids": [
+   "languste-gegen-tuch-eine-begegnung-in-neuseeland",
+   "das-kanguru-aus-neuholland"
+  ],
+  "fact": "Zeichnen an Bord und Malen in London",
+  "text": "Die Tupaia zugeschriebene Zeichnung zeigt einen Tausch in Aotearoa. Nach der Rückkehr der Expedition malte George Stubbs für Joseph Banks in London ein Känguru. An beiden Bildern lässt sich fragen, wessen Blick die Darstellung formte.",
+  "scope": "Beide Werke gehören zur Geschichte derselben Reise. Stubbs arbeitete in England. Seine Bildquelle war keine Zeichnung des hier gezeigten Tauschs.",
+  "sources": [
+   [
+    "British Library · Zeichnung",
+    "https://searcharchives.bl.uk/catalog/040-003395028"
+   ],
+   [
+    "Royal Museums Greenwich · Gemälde",
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-573621"
+   ]
+  ]
+ },
+ {
+  "key": "wheatley",
+  "kind": "tradition",
+  "title": "Die Leserschaft von Phillis Wheatley",
+  "ids": [
+   "poems-on-various-subjects",
+   "gedicht-an-george-washington"
+  ],
+  "fact": "Ein Gedichtband und ein persönlicher Brief",
+  "text": "Wheatleys Gedichte erschienen in London. Zwei Jahre später sandte sie ein neues Gedicht an George Washington in Massachusetts. Sein Antwortbrief macht einen konkreten Leser greifbar.",
+  "scope": "Die beiden Texte stammen von derselben Autorin. Die Karte verbindet den Druckort des Buches und den Ort des Empfängers. Sie gibt keine Reise der Dichterin wieder.",
+  "sources": [
+   [
+    "Museum of the American Revolution · Erstdruck",
+    "https://timeline.amrevmuseum.org/objects/phillis-wheatleys-poetry-book"
+   ],
+   [
+    "Library of Congress · Briefwechsel",
+    "https://blogs.loc.gov/bibliomania/2026/02/25/the-siege-of-boston-general-washington-and-phillis-wheatley/"
+   ],
+   [
+    "Gedicht im Wortlaut",
+    "https://encyclopediavirginia.org/primary-documents/enclosure-poem-by-phillis-wheatley-october-26-1775/"
+   ],
+   [
+    "Library of Congress · Leben",
+    "https://www.loc.gov/exhibits/treasures/tr33b.html"
+   ],
+   [
+    "Washingtons Antwort · 1776",
+    "https://www.loc.gov/resource/mgw3h.001/?q=wheatley&sp=13&st=text"
+   ]
+  ]
+ },
+ {
   "key": "garn",
   "title": "Zwei Verfahren in einer Spinnmaschine",
   "kind": "direkt",
@@ -656,6 +1334,282 @@
    [
     "Historic England · Chronik",
     "https://historicengland.org.uk/images-books/publications/iha-textile-mills/heag320-textile-mills/#page=25"
+   ]
+  ]
+ },
+ {
+  "key": "heike",
+  "kind": "direkt",
+  "title": "Die Heike auf einer Hängerolle",
+  "ids": [
+   "die-geschichte-der-heike-kakuichi-fassung",
+   "cma-146037"
+  ],
+  "fact": "Lesen und Sehen",
+  "text": "Yosa Buson malte eine Szene aus der Mondbetrachtung und übertrug fast die ganze zugehörige Episode auf die Rolle. Der Wortlaut verbindet das Werk mit dem Epos.",
+  "scope": "Kyōto steht für die Tätigkeit Kakuichis, die Karte der Rolle nur für Japan. Die herangezogene Textfassung und der genaue Malort sind unbekannt.",
+  "sources": [
+   [
+    "Regionalmuseum · Heike",
+    "https://toyotomi-kyodo-museum.note.jp/n/n33820094c548?hl=en"
+   ],
+   [
+    "Grove Music · Vortrag",
+    "https://musc102.blogs.wesleyan.edu/files/2021/03/Hugh-de-Ferranti-et-al._Japan.pdf#page=13"
+   ],
+   [
+    "Cleveland · Buson",
+    "https://www.clevelandart.org/art/1971.233"
+   ]
+  ]
+ },
+ {
+  "key": "phaidon",
+  "kind": "direkt",
+  "title": "Wer war am Sterbebett des Sokrates?",
+  "ids": [
+   "platon-woran-erkennen-wir-gleichheit",
+   "met-436105"
+  ],
+  "fact": "Ein Schritt von Athen nach Paris",
+  "text": "Im Phaidon zählt der Erzähler die Anwesenden auf. Jacques-Louis David setzte auch den abwesenden Platon ins Bild. Er zeigt damit den Autor, dessen Text die Szene überliefert.",
+  "scope": "Die Darstellung ist eine Deutung des Dialogs. Der Pfeil verbindet die Werke über die Textvorlage.",
+  "sources": [
+   [
+    "Internet Encyclopedia of Philosophy · Phaidon",
+    "https://iep.utm.edu/phaedo/"
+   ],
+   [
+    "Stanford · Platons Abwesenheit",
+    "https://plato.stanford.edu/entries/socrates/"
+   ],
+   [
+    "The Met · David",
+    "https://www.metmuseum.org/art/collection/search/436105"
+   ]
+  ]
+ },
+ {
+  "key": "republik",
+  "kind": "offen",
+  "title": "Gefährden Gruppen das gemeinsame Interesse?",
+  "ids": [
+   "rousseau-gemeinwille-und-mehrheitswunsch",
+   "james-madison-kann-vielfalt-die-macht-von-interessengruppen-begrenzen"
+  ],
+  "fact": "Zwei Antworten auf politische Vielfalt",
+  "text": "Rousseau unterscheidet den Willen aller vom Gemeinwillen. Madison prüft, wie eine große Vielfalt von Interessen die Vorherrschaft einer einzelnen Gruppe erschweren könnte.",
+  "scope": "Die Karte verbindet zwei Veröffentlichungsorte. Ein unmittelbarer Bezug Madisons auf diese Passage bei Rousseau ist in der Gegenüberstellung nicht belegt.",
+  "sources": [
+   [
+    "Stanford · Rousseau",
+    "https://plato.stanford.edu/entries/rousseau/"
+   ],
+   [
+    "Internet Encyclopedia of Philosophy · Gemeinwille",
+    "https://iep.utm.edu/rousseau/"
+   ],
+   [
+    "ConSource · Federalist Nr. 10",
+    "https://www.consource.org/document/the-federalist-no-10-1787-11-22/"
+   ],
+   [
+    "Library of Congress · Zeitungen",
+    "https://guides.loc.gov/federalist-essays-in-historic-newspapers"
+   ],
+   [
+    "Library of Congress · Sammlung",
+    "https://guides.loc.gov/federalist-papers/text-1-10"
+   ]
+  ]
+ },
+ {
+  "key": "chushingura",
+  "kind": "direkt",
+  "title": "Vom Puppentheater zum Farbholzschnitt",
+  "ids": [
+   "kanadehon-chushingura-die-treuen-gefolgsleute",
+   "cma-126698"
+  ],
+  "fact": "Der siebte Akt auf Papier",
+  "text": "In Osaka kam 1748 die elfaktige Geschichte um Loyalität und Rache auf die Puppenbühne. Jahrzehnte später nahm Kitagawa Utamaro in Edo den siebten Akt des Stücks für einen Farbholzschnitt auf.",
+  "scope": "Der Akt und die Vorlage sind identifizierbar. Der Druck stellt keine fotografisch genaue Ansicht der Premiere von 1748 dar.",
+  "sources": [
+   [
+    "Columbia University · Stück",
+    "https://www.columbia.edu/~hds2/chushingura/exhibition/pt1.html"
+   ],
+   [
+    "Nationaltheater Japan · Takemoto-za",
+    "https://www2.ntj.jac.go.jp/dglib/modules/kabuki_dic_en/entry.php?entryid=1073"
+   ],
+   [
+    "Cleveland · Akt VII",
+    "https://www.clevelandart.org/art/1949.131"
+   ]
+  ]
+ },
+ {
+  "key": "ramakien",
+  "kind": "tradition",
+  "title": "Ramas Geschichte in Thailand",
+  "ids": [
+   "ramayana",
+   "ramakien-die-fassung-unter-rama-i"
+  ],
+  "fact": "Die Fassung am Hof von Bangkok",
+  "text": "Das Sanskrit-Epos erzählt von Rama, seiner Verbannung und der Suche nach Sita. Die thailändische Ramakien-Tradition entwickelte auch eigene Szenen. Unter Rama I. wurde 1797 eine umfassende Fassung abgeschlossen.",
+  "scope": "Der indische Punkt ist ein Schauplatz im Epos. Bangkok steht für die Arbeit an der thailändischen Fassung. Der Weg der vielen Zwischenfassungen wird hier nicht rekonstruiert.",
+  "sources": [
+   [
+    "UCLA · Rāmāyaṇa",
+    "https://southasia.ucla.edu/culture/literature/ramayana/"
+   ],
+   [
+    "Forschung · Ramakien",
+    "https://elibrary.tsri.or.th/fullP/MRG6180031/MRG6180031_full.pdf#page=14"
+   ],
+   [
+    "Chulalongkorn University · Datierung",
+    "https://doi.nrct.go.th/ListDoi/Download/478088?Resolve_DOI=10.14457%2FCU.the.2007.2106#page=25"
+   ]
+  ]
+ },
+ {
+  "key": "hibeh",
+  "kind": "direkt",
+  "title": "Die Odyssee auf einem Blatt aus El-Hibeh",
+  "ids": [
+   "odyssee",
+   "met-248134"
+  ],
+  "fact": "Ein anderer Wortlaut",
+  "text": "Ein Papyrus aus der Nähe von El-Hibeh enthält Verse aus dem 20. Gesang der Odyssee. Drei davon fehlen im heute geläufigen Text. Der Vergleich zeigt, dass unterschiedliche Fassungen im Umlauf waren.",
+  "scope": "Der erste Punkt bezeichnet eine vermutete Region der Dichtung, der zweite den späteren Fundort. Der Weg der Abschrift nach Ägypten lässt sich daraus nicht rekonstruieren.",
+  "sources": [
+   [
+    "Cambridge · Mündliche Überlieferung",
+    "https://www.cambridge.org/core/books/abs/homer-odyssey-books-xviixviii/introduction/441556F3B40BBB8E23B9C92DAFA126AA"
+   ],
+   [
+    "The Met · Papyrus 09.182.50",
+    "https://www.metmuseum.org/art/collection/search/248134"
+   ],
+   [
+    "The Met · Katalog und Fundort",
+    "https://resources.metmuseum.org/resources/metpublications/pdf/Pergamon_and_the_Hellenistic_Kingdoms_of_the_Ancient_World.pdf#page=161"
+   ]
+  ]
+ },
+ {
+  "key": "achill",
+  "kind": "tradition",
+  "title": "Hektors Besuch im griechischen Lager",
+  "ids": [
+   "ilias",
+   "met-468417"
+  ],
+  "fact": "Ein Motiv aus einer späteren Troja-Erzählung",
+  "text": "In der Ilias sucht Hektors Vater Priamos den siegreichen Achill auf. Auf dem flämischen Bildteppich kommt Hektor selbst ins griechische Lager. Mittelalterliche Fassungen des Trojanischen Kriegs erzählen von einem Waffenstillstand, der den Besuch ermöglicht.",
+  "scope": "Die Figuren verbinden die beiden Erzählungen. Der dargestellte Besuch folgt einer späteren Überlieferung. Welche Vorlage die Werkstatt benutzte, bleibt offen.",
+  "sources": [
+   [
+    "Ilias · 22. Gesang",
+    "https://www.poetryintranslation.com/PITBR/Greek/Iliad22.php"
+   ],
+   [
+    "Ilias · 24. Gesang",
+    "https://www.poetryintranslation.com/PITBR/Greek/Iliad24.php"
+   ],
+   [
+    "The Met · Bildteppich",
+    "https://www.metmuseum.org/art/collection/search/468417"
+   ]
+  ]
+ },
+ {
+  "key": "kalypso",
+  "kind": "direkt",
+  "title": "Warum erscheint Odysseus neben Kalypso?",
+  "ids": [
+   "odyssee",
+   "cma-156420"
+  ],
+  "fact": "Eine Begegnung und eine Botschaft",
+  "text": "Im Epos führt Kalypso das Gespräch mit Hermes, während Odysseus allein am Ufer sitzt. Gerard de Lairesse rückt ihn dicht an Kalypso heran. So sind der Überbringer der Nachricht und das Paar, das sie trennen wird, auf einen Blick zu sehen.",
+  "scope": "Das Museum identifiziert die Episode. Der benutzte Text und ein möglicher Vermittler sind unbekannt. Die Punkte stehen für zwei Regionen.",
+  "sources": [
+   [
+    "Odyssee · 5. Gesang",
+    "https://www.poetryintranslation.com/PITBR/Greek/Odyssey5.php"
+   ],
+   [
+    "Cleveland · Gemälde",
+    "https://www.clevelandart.org/art/1992.2"
+   ],
+   [
+    "Cleveland · Radierung",
+    "https://www.clevelandart.org/art/2023.210"
+   ]
+  ]
+ },
+ {
+  "key": "quadrate",
+  "kind": "offen",
+  "title": "Zweimal 34 in Khajuraho und Nürnberg",
+  "ids": [
+   "zahlenquadrat-von-khajuraho",
+   "melencolia-i"
+  ],
+  "fact": "Zwei unterschiedliche Zahlentafeln",
+  "text": "Die Inschrift am Tempel und Dürers Kupferstich ordnen die Zahlen von 1 bis 16 so an, dass jede Zeile, jede Spalte und beide Hauptdiagonalen 34 ergeben. Im Detail unterscheiden sich die Anordnungen. Bei Dürer stehen in der untersten Zeile die 15 und die 14 nebeneinander.",
+  "scope": "Die ältere Inschrift belegt die Rechenaufgabe Jahrhunderte vor dem Kupferstich. Ob Dürer dieses konkrete Quadrat je gesehen hat, wissen wir nicht.",
+  "sources": [
+   [
+    "Indian Journal of History of Science · Inschrift",
+    "https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/01-43539_2024_127_OnlinePDF123-142.pdf#page=3"
+   ],
+   [
+    "Harvard · Zahlentafel",
+    "https://legacy-www.math.harvard.edu/archive/21b_spring_18/final/solution1.pdf#page=13"
+   ],
+   [
+    "The Met · Dürers Kupferstich",
+    "https://www.metmuseum.org/art/collection/search/336228"
+   ],
+   [
+    "University of Washington · Dürers Quadrat",
+    "https://sites.math.washington.edu/~mathcircle/mathhour/archive/talks_2012/slides-04-15-2012.pdf#page=17"
+   ],
+   [
+    "Wolfram MathWorld · Jahreszahl",
+    "https://mathworld.wolfram.com/DuerersMagicSquare.html"
+   ]
+  ]
+ },
+ {
+  "key": "melancholie",
+  "kind": "direkt",
+  "title": "Von Dürers Kupferstich zu Cranachs Gemälde",
+  "ids": [
+   "melencolia-i",
+   "die-melancholie-cranachs-tafel-in-colmar"
+  ],
+  "fact": "Eine geflügelte Figur wechselt die Umgebung",
+  "text": "Bei Dürer sitzt die geflügelte Frau zwischen Messgeräten. Cranach übernimmt die Figur und zeigt vier Kinder beim Spielen. Sein Gemälde legt eine andere Deutung der Melancholie nahe. Das Museum in Colmar sieht darin einen Bezug zu Luthers Predigten.",
+  "scope": "Der Punkt in Wittenberg steht für Cranachs damaligen Wirkungsort. Die Museen belegen den Bildbezug. Wie der Stich zum Maler gelangte, ist offen.",
+  "sources": [
+   [
+    "The Met · Dürers Kupferstich",
+    "https://www.metmuseum.org/art/collection/search/336228"
+   ],
+   [
+    "Cranach Digital Archive · Die Melancholie",
+    "https://lucascranach.org/de/F_MUC_83-5-1"
+   ],
+   [
+    "Musée Unterlinden · Bildquelle",
+    "https://www.musee-unterlinden.com/de/oeuvres/die-melancholie/"
    ]
   ]
  }
