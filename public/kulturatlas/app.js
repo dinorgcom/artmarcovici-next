@@ -332,6 +332,7 @@ function detail(x,push=true){
   </div>
   ${related}
   <button class="asof-detail" data-asof="${x.end}">${icon('timeline',17)}Technikstand bis ${year(x.end)}${icon('arrow-right',16)}</button>
+  ${compare.related(x)}
   ${topicLinks(x)}
   <div class="source-list"><h3>Quellen &amp; Einordnung</h3>${sources(x)}${x.credit?`<small>${esc(x.credit)}</small>`:''}</div>
   <div class="switcher"><button data-skip="-1">${icon('arrow-left',16)}Zurück</button><span>${fmt(index+1)} / ${fmt(activeRows.length)}</span><button data-skip="1">Weiter${icon('arrow-right',16)}</button></div>
@@ -395,6 +396,7 @@ function listeners(){
   if('copy'in p)share()
   if(p.locate||p.around)gotoMap(byId(p.locate||p.around),!!p.around)
   if(p.measure){compare.choose(p.measure,+p.years||0);go('vergleich')}
+  if(p.pair){compare.openPair(p.pair);go('vergleich')}
   if(p.asof){compare.until(+p.asof);go('vergleich')}
   if(p.series){
    const route=routes.find(t=>t.key===p.series)
@@ -451,7 +453,7 @@ function aliases(x){
  return words.join(' ')
 }
 async function start(){
- const [db,geo,measures,topics]=await Promise.all(['werke','welt','messwerte','themen'].map(async name=>{
+ const [db,geo,measures,topics,links]=await Promise.all(['werke','welt','messwerte','themen','wege'].map(async name=>{
   const res=await fetch(base+name+'.json');if(!res.ok)throw Error('Fehlende Datei '+name);return res.json()
  }))
  entries=db.entries
@@ -461,7 +463,7 @@ async function start(){
   lookup.set(x.id,x)
  }
  trails=topics.map(t=>({...t,code:norm(t.name).replaceAll(' ','-')}))
- compare=comparison(entries,measures,byId,()=>sync(),trails)
+ compare=comparison(entries,measures,byId,()=>sync(),trails,links,geo)
  routes=measures.map(d=>{
   function points(n){
    const byId=new Map()

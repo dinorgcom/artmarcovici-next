@@ -1,3 +1,4 @@
+import {connections} from './wege.js'
 import {knowledge,spans} from './stand.js'
 import {$,esc,icon,art,fmt,date,place,year,point,download,external,at,ord,yr,span,clamp} from './shared.js'
 const florence='kuppel-von-santa-maria-del-fiore'
@@ -16,20 +17,14 @@ const cases=[
   ['pendeluhr-von-huygens','< 1 min','Fehler pro Tag','Regelmäßiger Takt','Die frühe Pendeluhr von Huygens wich laut NIST um weniger als eine Minute pro Tag ab. Verbesserungen senkten den Fehler auf unter zehn Sekunden täglich.','Der Wert betrifft einen ruhenden Zeitmesser. Schiffsbewegungen verändern die Bedingungen beträchtlich.','https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-revolution','NIST'],
   ['marinezeitmesser-h4','5,1 s','Verlust in 81 Tagen','Seereise von 1761 bis 1762','Harrisons Uhr wurde auf der Fahrt nach Jamaika getestet. Das Seiko Museum nennt eine Gesamtabweichung von 5,1 Sekunden.','Eine einzelne Endabweichung ist kein Maß für die größte tägliche Abweichung. Daher gibt es hier keine gemeinsame Rangzahl.','https://museum.seiko.co.jp/en/knowledge/inventors_02/','Seiko Museum']
  ],other:['wasseruhr-von-karnak','astronomischer-uhrturm-von-kaifeng','elefantenuhr-des-al-dschazari','prager-rathausuhr','schiffsuhr-h1']},
- {id:'wege',name:'Wissenstransfer',q:'Wie gelangte eine Idee an einen anderen Ort?',detail:'Quellen können eine Anregung, die Arbeit an einem vorhandenen Objekt oder eine unabhängige Entwicklung belegen. Ähnlichkeit allein gibt die Richtung nicht vor.',items:[
-  ['galileis-fernrohre','Den Haag · Padua','Fernrohr, 1608–1609','Anregung belegt','Die Nachricht vom niederländischen Fernrohr erreichte Galilei. Er baute eigene Instrumente und setzte sie für astronomische Beobachtungen ein.','Die Überlieferung stützt einen Wissenstransfer auch ohne einen überlieferten Austausch von Bauplänen.','https://catalogue.museogalileo.it/multimedia/TelescopeBis.html','Museo Galileo'],
-  ['godfreys-spiegelquadrant','Philadelphia · London','Spiegelquadrant, um 1730','Unabhängig entwickelt','Der Glaser Thomas Godfrey und der Mathematiker John Hadley lösten fast zeitgleich dasselbe Problem. Zwei Spiegel ließen Seeleute ein Gestirn und den Horizont gleichzeitig anpeilen.','Die Berichte über die ersten Instrumente und ihre Erprobung sprechen für eine unabhängige Entwicklung. Beide Orte sind einzeln auf der Karte verzeichnet.','https://www.usni.org/magazines/proceedings/1936/november/evolution-sextant','U.S. Naval Institute'],
-  ['getrennter-kondensator','Glasgow','Dampfmaschine, 1765','Weiterentwicklung belegt','James Watt hatte an einem Modell der Newcomen-Maschine gearbeitet. Mit der Kondensation in einem getrennten Gefäß vermied er das wiederholte Abkühlen des Zylinders.','Der Zusammenhang mit der Vorgängertechnik lässt sich über ein konkretes Gerät und die dokumentierte Arbeit daran erschließen.','https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/','Science Museum'],
-  ['jikji','Cheongju · Mainz','Druck mit Metalllettern','Zusammenhang offen','Die erhaltenen Drucke zeigen, dass ein ähnliches Grundprinzip in weit voneinander entfernten Werkstätten eingesetzt wurde.','Ob und auf welchem Weg Wissen zwischen den Orten weitergegeben wurde, bleibt offen.','https://blogs.loc.gov/preservation/2023/05/jikji-gutenberg/','Library of Congress']
- ],other:['oktant-fur-die-navigation','patentantrag-fur-ein-fernrohr','spiegelteleskop-newtons','atmospharische-dampfmaschine','erste-kommerzielle-watt-dampfmaschinen','gutenberg-bibel']}
+ {id:'wege',name:'Wissenstransfer',items:[]}
 ]
-export function comparison(entries,measures,find,save,trails){
- const el=$('#compare')
+export function comparison(entries,measures,find,save,trails,links,geo){
+ const el=$('#compare'),ways=connections(links,find,geo,save)
  let current='hang',selected='',horizon=0,matched=new Map()
  for(const d of cases)for(const item of d.items){
   if(!matched.has(item[0]))matched.set(item[0],{key:d.id,str:item[3],number:item[1]+' · '+item[2]})
  }
- matched.set('oktant-fur-die-navigation',{key:'wege',str:'Unabhängig entwickelt',number:'Philadelphia und London · um 1730'})
  matched.set('wasserversorgung-von-machu-picchu',{key:'hang',str:'Wassertechnik am Hang',number:'749 m · Versorgungskanal'})
  for(const set of measures){
   let peak=0,record=null
@@ -89,7 +84,9 @@ export function comparison(entries,measures,find,save,trails){
    <div><button data-measure="${florence}" class="under">Kuppelweite ${icon('arrow-right',16)}</button><button data-measure="kathedrale-von-beauvais-erster-chor" class="under">Gewölbehöhe ${icon('arrow-right',16)}</button>
    <button data-measure="tempel-iv-von-tikal" class="under">Pyramidenhöhe ${icon('arrow-right',16)}</button>
    <button data-measure="wasserversorgung-von-machu-picchu" class="under">Wasserleitungen ${icon('arrow-right',16)}</button>
-   <button data-asof="1450" class="under">Alle Messreihen bis 1450 ${icon('arrow-right',16)}</button></div></aside>`:''}
+   <button data-asof="1450" class="under">Alle Messreihen bis 1450 ${icon('arrow-right',16)}</button>
+   <button data-pair="kuppeln" class="under">Soltanije und Florenz ${icon('arrow-right',16)}</button>
+   <button data-pair="wari" class="under">Wege der Inka ${icon('arrow-right',16)}</button></div></aside>`:''}
   <section class="relate"><h3>Zum Weitervergleichen</h3><div>${d.other.map(find).filter(Boolean).map(x=>`<button data-open="${x.id}">${art(x)}<span><small>${date(x)}</small>${esc(x.title)}</span>${icon('chevron-right',16)}</button>`).join('')}</div></section>`
  }
  function score(x){
@@ -118,7 +115,20 @@ export function comparison(entries,measures,find,save,trails){
     <div><b>${diff?(diff>0?'+':'−')+fmt(delta,1)+' %':'Gleiches Maß'}</b><span>${[z.label,x.label].some(v=>/um |[–]|Jh\.|Ende|Rekonstruktion/.test(v))?'ca. ':''}${time}</span></div>
    </div>`
   }
-  return `<div class="references">${bar(prior,horizon?'Alle Regionen':'Gesamte Auswahl',combined)}${combined||local.length===prior.length?'':bar(local,x.x.reg)}</div>`
+  return `<div class="references">${bar(prior,(horizon?fmt(horizon)+' Jahre':'Seit Beginn')+' · alle Regionen',combined)}${combined||local.length===prior.length?'':bar(local,x.x.reg)}</div>`
+ }
+ function alternative(d,x){
+  if(x.skip)return ''
+  const n=horizon?0:100,prior=precedents(d,x,n)
+  if(!prior.length)return ''
+  const z=prior.reduce((a,b)=>a.num>=b.num?a:b)
+  if(z.id===x.leader||z.num===x.prev)return ''
+  const diff=x.num-z.num,delta=Math.abs(100*(x.num/z.num-1))
+  const when=n?'Letzte 100 Jahre':'Seit Beginn'
+  return `<button data-horizon="${n}" class="alt-base" title="${when} für die Messreihe wählen">
+   <span><small>${when} · alle Regionen · ${prior.length} ${prior.length===1?'früherer Wert':'frühere Werte'}</small>
+   <b>${esc(z.title)} · ${fmt(z.num,3)} ${esc(d.unit)}</b></span><strong>${diff?(diff>0?'+':'−')+fmt(delta,1)+' %':'Gleiches Maß'}</strong>${icon('arrow-right',16)}
+  </button>`
  }
  function measure(d){
   d={...d,rows:measured(d)}
@@ -146,17 +156,20 @@ export function comparison(entries,measures,find,save,trails){
    <div class="story-info"><button class="story-link" data-open="${chosen.id}">${esc(chosen.x.title)} ${icon('arrow-up-right',18)}</button>${place(chosen.x)}
     <div class="reading"><strong>${fmt(chosen.num,3)} ${esc(d.unit)}</strong><h3>${label}</h3></div>
     ${reference(d,chosen)}
-    ${statement&&(!chosen.prev||chosen.skip)?'<p>'+statement+'</p>':''}<p>${chosen.reason}</p>
+    ${statement&&(!chosen.prev||chosen.skip)?'<p>'+statement+'</p>':''}${alternative(d,chosen)}
+    <p>${chosen.reason}</p>
     <div class="story-foot">${external(chosen.url,chosen.source)}<button data-around="${chosen.id}" class="under">Zeitumfeld${icon('arrow-right',16)}</button></div>
    </div></article></div>`
  }
  function render(){
+  ways.off()
   const set=measures.find(d=>d.key===current)
   el.innerHTML=`<div class="cmp-tools">
    <div><button data-case="stand" aria-pressed="${current==='stand'}">Technikstand</button>${cases.map(t=>`<button data-case="${t.id}" aria-pressed="${current===t.id}">${t.name}</button>`).join('')}</div>
    <div>${icon('ruler',19)}${measures.map(t=>`<button data-case="${t.key}" aria-pressed="${current===t.key}">${t.label}</button>`).join('')}</div></div>
-   ${current==='stand'?now.render():set?measure(set):story(cases.find(t=>t.id===current)||cases[0])}
-   <div class="caveat">${icon('info-circle',21)}<p>Der Vergleich bezieht sich auf die dokumentierten Beispiele im Atlas. Ein hoher Messwert sagt wenig über die Bedeutung eines Werks, den erfinderischen Anteil oder die Gesellschaft aus, in der es entstand. <a data-nav="quellen" href="?ansicht=quellen">Zur Methode</a></p></div>`
+   ${current==='stand'?now.render():current==='wege'?ways.render():set?measure(set):story(cases.find(t=>t.id===current)||cases[0])}
+   <div class="caveat">${icon('info-circle',21)}<p>${current==='wege'?'Für die Reihenfolge zählt das spätere Endjahr der beiden Datierungen. Es muss nicht mit dem Zeitpunkt eines Austauschs übereinstimmen.':'Der Vergleich bezieht sich auf die dokumentierten Beispiele im Atlas. Ein hoher Messwert sagt wenig über die Bedeutung eines Werks, den erfinderischen Anteil oder die Gesellschaft aus, in der es entstand.'} <a data-nav="quellen" href="?ansicht=quellen">Zur Methode</a></p></div>`
+  if(current==='wege')ways.mount()
  }
  el.addEventListener('change',e=>{
   if(e.target.id!=='ref-window')return
@@ -166,6 +179,15 @@ export function comparison(entries,measures,find,save,trails){
  el.onclick=e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if('horizon'in b.dataset){
+   horizon=scope(+b.dataset.horizon)
+   render();save()
+   const dest=el.querySelector('.metric-card')
+   const next=dest.querySelector('.alt-base')||el.querySelector('#ref-window')
+   next.focus({preventScroll:true})
+   dest.querySelector('.reading').scrollIntoView({block:'center'})
+   return
+  }
   if('cardJump'in b.dataset||'graphJump'in b.dataset){
    const toCard='cardJump'in b.dataset
    const dest=el.querySelector(toCard?'.metric-card':'.graph')
@@ -194,5 +216,5 @@ export function comparison(entries,measures,find,save,trails){
    ...measured(set).map(r=>[r.x.title,r.y,r.label,r.x.place,horizon||'Seit Beginn',horizon?lower(r.y):-20000,r.num,r.prev&&!r.skip?r.prev:'',r.skip||!r.prev?'':Math.round(r.num/r.peak*1000)/10,r.skip?(r.kind==='mittel'?'Mittlere Höhe':'Heutiger Bestand'):'Historischer Vergleich',r.url])])
   }
  }
- return {render,summary,choose,measured,scope,until(year){current='stand';selected='';now.set(year)},has:x=>matched.has(x.id),params(p){p.set('thema',current);if(selected)p.set('beispiel',selected);if(current==='stand')now.params(p);else if(horizon&&measures.some(x=>x.key===current))p.set('jahre',horizon)},restore(p){current=keyLabel(p.get('thema'))?p.get('thema'):'hang';selected=find(p.get('beispiel'))?.id||'';horizon=measures.some(x=>x.key===current)?scope(+p.get('jahre')):0;now.set(+p.get('jahr'),current==='stand'?+p.get('jahre'):0,p.get('gebiet'))}}
+ return {render,summary,choose,measured,scope,related:ways.related,openPair(key){current='wege';selected='';ways.open(key)},until(year){current='stand';selected='';now.set(year)},has:x=>matched.has(x.id)||ways.has(x),params(p){p.set('thema',current);if(selected)p.set('beispiel',selected);if(current==='stand')now.params(p);else if(current==='wege')ways.params(p);else if(horizon&&measures.some(x=>x.key===current))p.set('jahre',horizon)},restore(p){ways.restore(p);current=keyLabel(p.get('thema'))?p.get('thema'):'hang';selected=find(p.get('beispiel'))?.id||'';horizon=measures.some(x=>x.key===current)?scope(+p.get('jahre')):0;now.set(+p.get('jahr'),current==='stand'?+p.get('jahre'):0,p.get('gebiet'))}}
 }

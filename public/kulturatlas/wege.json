@@ -1,0 +1,654 @@
+[
+ {
+  "key": "keilschrift",
+  "title": "Keilschrift im diplomatischen Dienst",
+  "kind": "tradition",
+  "ids": [
+   "fruhe-schrift-auf-tontafeln",
+   "amarna-briefe"
+  ],
+  "fact": "Schrift im Gebrauch",
+  "text": "In Uruk entstanden frühe Vorformen der Keilschrift. Über anderthalb Jahrtausende später erreichten Briefe in dieser Schrift den ägyptischen Hof. Viele waren auf Akkadisch verfasst.",
+  "scope": "Tell el-Amarna ist der Fundort eines Archivs. Die Absender saßen an verschiedenen Höfen. Uruk steht für die frühe Schrifttradition.",
+  "sources": [
+   [
+    "Metropolitan Museum of Art",
+    "https://www.metmuseum.org/essays/the-amarna-letters"
+   ],
+   [
+    "University College London",
+    "https://www.ucl.ac.uk/museums-static/digitalegypt/amarna/cuneiform2.html"
+   ]
+  ]
+ },
+ {
+  "key": "alphabet",
+  "title": "Buchstaben für Vokale",
+  "kind": "tradition",
+  "ids": [
+   "sarkophag-des-ahiram-inschrift",
+   "dipylon-inschrift"
+  ],
+  "fact": "Ein Zeichensystem wird umgebaut",
+  "text": "Griechische Schreiber übernahmen das phönizische Alphabet und gaben einigen Zeichen eine neue Aufgabe. Sie notierten damit Vokale. Eine frühe griechische Inschrift ist auf einer Kanne aus Athen eingeritzt.",
+  "scope": "Byblos und Athen stehen für zwei Schriftzeugnisse. Die Inschrift auf dem Sarkophag war keine nachgewiesene Vorlage für die Kanne.",
+  "sources": [
+   [
+    "University of Texas · Linguistics Research Center",
+    "https://lrc.la.utexas.edu/eieol/grkol/0"
+   ],
+   [
+    "Cambridge Grammar of Classical Greek",
+    "https://www.cs.toronto.edu/~simon/Athens/Thucydides3/cgcg.pdf#page=50"
+   ]
+  ]
+ },
+ {
+  "key": "rom",
+  "title": "Eine Pyramide am Stadtrand von Rom",
+  "kind": "tradition",
+  "ids": [
+   "cheops-pyramide",
+   "cestius-pyramide"
+  ],
+  "fact": "Ein ägyptisches Motiv in Rom",
+  "text": "Nach der römischen Eroberung Ägyptens kamen ägyptische Formen in Rom in Mode. Gaius Cestius ließ sein Grab als steile Pyramide errichten.",
+  "scope": "Gizeh steht hier für die ägyptische Grabform. Welches Bauwerk die römischen Handwerker konkret vor Augen hatten, ist offen.",
+  "sources": [
+   [
+    "University of Chicago · Tomb of Cestius",
+    "https://penelope.uchicago.edu/encyclopaedia_romana/romanurbs/cestius.html"
+   ],
+   [
+    "Michael C. Carlos Museum · Emory",
+    "https://collections.carlos.emory.edu/objects/12387/pyramid-of-caius-cestius"
+   ]
+  ]
+ },
+ {
+  "key": "bamiyan",
+  "title": "Wie Stein zu Stoff wird",
+  "kind": "tradition",
+  "ids": [
+   "gandhara-buddhas",
+   "buddhas-von-bamiyan"
+  ],
+  "fact": "Eine Bildtradition wandert",
+  "text": "An den großen Buddhafiguren von Bamiyan ließen sich die Stofffalten und die Form der Haare mit früheren Darstellungen aus Gandhara verbinden. In Bamiyan wurden solche Motive in monumentalem Maßstab ausgeführt.",
+  "scope": "Die Formen belegen eine künstlerische Verwandtschaft. Ein einzelner Bildhauer oder eine konkrete Vorlage lässt sich daraus kaum bestimmen.",
+  "sources": [
+   [
+    "Melody Rod-ari · Smarthistory",
+    "https://smarthistory.org/bamiyan-buddhas/"
+   ],
+   [
+    "UNESCO · Bamiyan",
+    "https://whc.unesco.org/uploads/nominations/208rev.pdf#page=141"
+   ]
+  ]
+ },
+ {
+  "key": "tikal",
+  "title": "Zwei Pyramiden, zwei Bauaufgaben",
+  "kind": "offen",
+  "ids": [
+   "cheops-pyramide",
+   "tempel-iv-von-tikal"
+  ],
+  "fact": "Keine Verbindung belegt",
+  "text": "In Gizeh enthielt die Pyramide königliche Grabkammern. In Tikal trug ein gestufter Pyramidenkörper einen Tempel. Die ähnliche Silhouette allein lässt keinen Rückschluss auf eine gemeinsame Bautechnik zu.",
+  "scope": "Die beiden Baubefunde erlauben einen Höhenvergleich. In den hier herangezogenen Quellen gibt es keinen Beleg für eine Übertragung zwischen diesen Orten.",
+  "sources": [
+   [
+    "Ägyptische Antikenverwaltung",
+    "https://egymonuments.gov.eg/en/monuments/the-great-pyramid"
+   ],
+   [
+    "Grabungsbericht · Tikal",
+    "https://www.mesoweb.com/Simposio/pdf/24/Ponciano.2011.pdf#page=4"
+   ]
+  ]
+ },
+ {
+  "key": "papier",
+  "title": "Papier gelangt nach Zentralasien",
+  "kind": "tradition",
+  "ids": [
+   "bericht-zur-papierherstellung",
+   "papierherstellung-in-samarkand"
+  ],
+  "fact": "Verbreitung über viele Stationen",
+  "text": "Die chinesische Papierherstellung ist älter als der bekannte Hofbericht von 105. In Zentralasien beschäftigten sich Werkstätten spätestens im 8. Jahrhundert mit der Technik.",
+  "scope": "Die Geschichte von gefangenen Papiermachern nach der Schlacht am Talas 751 ist umstritten. Sie eignet sich nicht als gesichertes Datum für den Beginn der Produktion in Samarkand.",
+  "sources": [
+   [
+    "Encyclopaedia Iranica · Paper",
+    "https://www.iranicaonline.org/articles/paper-and-papermaking/"
+   ],
+   [
+    "Georgia Tech · Museum of Papermaking",
+    "https://paper.gatech.edu/early-papermaking"
+   ]
+  ]
+ },
+ {
+  "key": "bagdad",
+  "title": "Papier für Bagdad",
+  "kind": "tradition",
+  "ids": [
+   "papierherstellung-in-samarkand",
+   "papierwerkstatten-in-bagdad"
+  ],
+  "fact": "Eine neue Werkstattregion",
+  "text": "Von Zentralasien gelangte die Herstellung von Papier in die islamische Welt. Samarkand und Bagdad gelten als wichtige frühe Zentren dieser Entwicklung.",
+  "scope": "Die Daten grenzen den Zeitraum ein. Einzelne Handwerker oder eine bestimmte erste Lieferung sind für diese Verbindung hier nicht erfasst.",
+  "sources": [
+   [
+    "Georgia Tech · Museum of Papermaking",
+    "https://paper.gatech.edu/early-papermaking"
+   ],
+   [
+    "Encyclopaedia Iranica",
+    "https://www.iranicaonline.org/articles/paper-and-papermaking/"
+   ]
+  ]
+ },
+ {
+  "key": "arabisch",
+  "title": "Ptolemaios auf Arabisch",
+  "kind": "direkt",
+  "ids": [
+   "almagest",
+   "arabischer-almagest-von-al-haddschadsch"
+  ],
+  "fact": "Ein bestimmtes Werk wird übersetzt",
+  "text": "Am Hof des Kalifen al-Maʾmūn entstand 827 oder 828 eine arabische Übersetzung des astronomischen Werks des Ptolemaios. Der Text behandelte unter anderem die Bewegung der Himmelskörper.",
+  "scope": "Alexandria ist der Entstehungsort des Werks, Bagdad ein Bezugspunkt für den Hof. Der Pfeil bezeichnet die Übersetzung über Jahrhunderte hinweg.",
+  "sources": [
+   [
+    "Bayerische Akademie der Wissenschaften",
+    "https://ptolemaeus.badw.de/work/200"
+   ]
+  ]
+ },
+ {
+  "key": "toledo",
+  "title": "Ein astronomischer Text in Toledo",
+  "kind": "direkt",
+  "ids": [
+   "arabischer-almagest-von-al-haddschadsch",
+   "lateinischer-almagest-aus-toledo"
+  ],
+  "fact": "Zwei arabische Fassungen als Vorlage",
+  "text": "Gerhard von Cremona nutzte für seinen lateinischen Almagest die Übersetzungen von al-Haddschādsch und Isḥāq. Das Werk kam so in einer weiteren Sprache in Umlauf.",
+  "scope": "Eine datierte Abschrift zeigt, dass die Übersetzung 1175 schon vorlag. Die Arbeit kann Jahrzehnte früher begonnen haben.",
+  "sources": [
+   [
+    "Bayerische Akademie der Wissenschaften",
+    "https://ptolemaeus.badw.de/work/3"
+   ]
+  ]
+ },
+ {
+  "key": "giralda",
+  "title": "Minarette mit einer Rampe im Inneren",
+  "kind": "offen",
+  "ids": [
+   "kutubiyya-moschee",
+   "giralda-von-sevilla-minarett"
+  ],
+  "fact": "Gemeinsame Bautradition",
+  "text": "Das Minarett der Kutubiyya in Marrakesch und die Giralda in Sevilla gehören zur Architektur der Almohaden. In beiden Türmen steigt man auf einer Rampe mit rechteckigem Verlauf nach oben.",
+  "scope": "Gemeinsame Form und Bauzeit erklären die Verwandtschaft. Sie belegen für sich noch keinen direkten Weg eines Bauplans von einem Turm zum anderen.",
+  "sources": [
+   [
+    "Archnet · Aga Khan Documentation Center",
+    "https://www.archnet.org/sites/19431?media_content_id=139372"
+   ],
+   [
+    "Kathedrale von Sevilla",
+    "https://www.catedraldesevilla.es/en/the-cathedral/building/the-giralda/"
+   ]
+  ]
+ },
+ {
+  "key": "fibonacci",
+  "title": "Rechnen zwischen Béjaïa und Pisa",
+  "kind": "direkt",
+  "ids": [
+   "rechenunterricht-in-bejaia",
+   "liber-abaci"
+  ],
+  "fact": "Der Schüler berichtet selbst",
+  "text": "Leonardo von Pisa lernte in Béjaïa das Rechnen mit indischen Ziffern. In seinem Liber abaci erläuterte er das Verfahren später anhand von Aufgaben aus Handel und Alltag.",
+  "scope": "Die Verbindung ist durch Leonardos eigenen Bericht greifbar. Das angezeigte Jahr für den Unterricht ist nur eine Näherung.",
+  "sources": [
+   [
+    "University of St Andrews · MacTutor",
+    "https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/"
+   ],
+   [
+    "Institut de recherche pour le développement",
+    "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2024-03/010051485.pdf#page=13"
+   ]
+  ]
+ },
+ {
+  "key": "fabriano",
+  "title": "Papiermühlen am Mittelmeer",
+  "kind": "tradition",
+  "ids": [
+   "papier-aus-xativa",
+   "papiermuhlen-von-fabriano"
+  ],
+  "fact": "Handwerk über Sprachgrenzen hinweg",
+  "text": "In Xàtiva wurde Papier für den Export hergestellt. In Italien griffen die Papiermacher von Fabriano auf Verfahren der arabischsprachigen Welt zurück und entwickelten eigene Arbeitsweisen.",
+  "scope": "Xàtiva belegt die Herstellung auf der Iberischen Halbinsel. Eine bestimmte Werkstatt als Lehrbetrieb der Papiermacher aus Fabriano ist damit nicht identifiziert.",
+  "sources": [
+   [
+    "Smithsonian Libraries",
+    "https://library.si.edu/finding-aid/when-middle-east-met-west"
+   ],
+   [
+    "Universität Granada",
+    "https://digibug.ugr.es/bitstream/handle/10481/35127/24362955.pdf?isAllowed=y&sequence=1#page=67"
+   ]
+  ]
+ },
+ {
+  "key": "null",
+  "title": "Zwei Aufgaben für die Null",
+  "kind": "parallel",
+  "ids": [
+   "brahmasphutasiddhanta",
+   "codex-dresdensis"
+  ],
+  "fact": "Unabhängige Entwicklungen",
+  "text": "Brahmagupta beschrieb in Indien Rechenregeln mit der Null. Im Dresdner Maya-Codex hält ein muschelförmiges Zeichen eine leere Stelle in einer Zahl frei.",
+  "scope": "Beide Beispiele verwenden eine Null, auf unterschiedliche Weise. Die Daten bezeichnen erhaltene oder überlieferte Zeugnisse und erlauben keine Rangfolge der ersten Erfindung.",
+  "sources": [
+   [
+    "Maya Exploration Center · Catepillán und Méndez",
+    "https://www.mayaexploration.org/pdf/ZeroInPreColumbianAmericas_CatepillanMendez_Sept2017.pdf#page=1"
+   ],
+   [
+    "SLUB Dresden · Der Maya-Codex",
+    "https://www.slub-dresden.de/fileadmin/groups/slubsite/Sammlungen/PDF_Sammlungen/SLUB-Maya-Codex_EN_20241101_RZ.pdf#page=2"
+   ]
+  ]
+ },
+ {
+  "key": "kuppeln",
+  "title": "Kannte Brunelleschi die Kuppel von Soltanije?",
+  "kind": "offen",
+  "ids": [
+   "oldscheitu-mausoleum",
+   "kuppel-von-santa-maria-del-fiore"
+  ],
+  "fact": "Eine offene Forschungshypothese",
+  "text": "In Soltanije trug ein achteckiger Unterbau eine zweischalige Ziegelkuppel. Mehr als ein Jahrhundert später löste Brunelleschi in Florenz eine verwandte Bauaufgabe mit weit größerer Öffnung.",
+  "scope": "Ein Austausch von Ideen wird in der Forschung diskutiert. Handelskontakte machen ihn denkbar. Aus der Ähnlichkeit allein ergibt sich kein gesicherter Weg zu Brunelleschi.",
+  "sources": [
+   [
+    "Universität Bologna · Migrating Inventions",
+    "https://cris.unibo.it/handle/11585/1020051"
+   ],
+   [
+    "Domwerk Florenz",
+    "https://duomo.firenze.it/en/discover/dome"
+   ],
+   [
+    "Universität Bologna · Projektbericht",
+    "https://amsacta.unibo.it/id/eprint/8457/1/DOMES_scientific_report_20250701_02.pdf#page=54"
+   ]
+  ]
+ },
+ {
+  "key": "wari",
+  "title": "Straßen vor und unter den Inka",
+  "kind": "tradition",
+  "ids": [
+   "stadt-und-wegenetz-der-wari",
+   "strassennetz-der-inka"
+  ],
+  "fact": "Ein bestehendes Netz wird ausgebaut",
+  "text": "Die Wari verbanden regionale Zentren durch Straßen. Die Inka integrierten ältere Wege in ihr eigenes Netz und bauten Verbindungen über unterschiedliche Höhenstufen aus.",
+  "scope": "Die Karte markiert zwei Zentren. Welcher Abschnitt auf welche Vorgänger zurückgeht, muss jeweils am konkreten Wegstück untersucht werden.",
+  "sources": [
+   [
+    "Smithsonian · National Museum of the American Indian",
+    "https://americanindian.si.edu/nk360/inka-innovation/timeline/timeline"
+   ],
+   [
+    "ICOMOS · Qhapaq Ñan",
+    "https://whc.unesco.org/document/152728#page=5"
+   ]
+  ]
+ },
+ {
+  "key": "gedi",
+  "title": "Porzellan aus China an der Küste Kenias",
+  "kind": "tradition",
+  "ids": [
+   "david-vasen",
+   "zweite-grosse-moschee-von-gedi"
+  ],
+  "fact": "Import von Waren",
+  "text": "An der Swahili-Küste gelangte chinesisches Porzellan bis in die Architektur. In Gedi schmückten importierte Stücke Moscheen und Grabbauten. Die David-Vasen zeigen beispielhaft die Porzellanmalerei in China im 14. Jahrhundert.",
+  "scope": "In Gedi sind andere Stücke belegt. Der Befund zeigt den Handel mit fertigen Waren. Die Übernahme ihrer Herstellungstechnik wäre eigens nachzuweisen.",
+  "sources": [
+   [
+    "UNESCO · Gedi",
+    "https://whc.unesco.org/en/list/1720/"
+   ],
+   [
+    "UNESCO · Baubefund der Moschee",
+    "https://whc.unesco.org/document/199048#page=23"
+   ]
+  ]
+ },
+ {
+  "key": "lettern",
+  "title": "Von Jikji zu Gutenberg?",
+  "kind": "offen",
+  "ids": [
+   "jikji",
+   "gutenberg-bibel"
+  ],
+  "fact": "Reihenfolge gesichert, Übertragung offen",
+  "text": "Der erhaltene Band des Jikji belegt den Druck mit beweglichen Metalllettern in Korea 1377. Die Mainzer Bibel entstand rund acht Jahrzehnte später ebenfalls mit beweglichen Metalllettern.",
+  "scope": "Ein Weg von Cheongju zu Gutenbergs Werkstatt ist bislang nicht nachgewiesen. Beides bleibt denkbar, eine Anregung über Zwischenstationen oder eine eigenständige Entwicklung.",
+  "sources": [
+   [
+    "Library of Congress · Jikji und Gutenberg",
+    "https://blogs.loc.gov/preservation/2023/05/jikji-gutenberg/"
+   ],
+   [
+    "Library of Congress · Druckgeschichte in Asien",
+    "https://blogs.loc.gov/international-collections/2021/06/the-history-of-printing-in-asia-according-to-library-of-congress-asian-collections-part-1/"
+   ]
+  ]
+ },
+ {
+  "key": "mexiko",
+  "title": "Eine Druckwerkstatt überquert den Atlantik",
+  "kind": "direkt",
+  "ids": [
+   "suma-de-geographia",
+   "druckwerkstatt-von-juan-pablos"
+  ],
+  "fact": "Drucker und Ausrüstung reisen gemeinsam",
+  "text": "1519 druckte Jacobo Cromberger in Sevilla ein Handbuch der Seefahrt. 1539 entsandte sein Sohn Juan den Drucker Juan Pablos mit einer Werkstattausrüstung nach Mexiko-Stadt.",
+  "scope": "Das Buch steht für die Ausgangswerkstatt in Sevilla. Ob ein Exemplar davon mitreiste, bleibt offen.",
+  "sources": [
+   [
+    "Library of Congress · Frühe Drucke Amerikas",
+    "https://blogs.loc.gov/loc/2018/10/hispanic-heritage-month-early-titles-by-the-americas-first-printing-press/"
+   ],
+   [
+    "Provinzarchiv Sevilla · Die Familie Cromberger",
+    "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/archivos/archivos-consejeria/archivo-historico-provincial-sevilla/ahps-recomienda/paginas/documento-ahps-oct-2018.html"
+   ]
+  ]
+ },
+ {
+  "key": "kopernikus",
+  "title": "Ein neues Modell für den Himmel",
+  "kind": "direkt",
+  "ids": [
+   "almagest",
+   "de-revolutionibus"
+  ],
+  "fact": "Ein Werk wird kritisch weiterentwickelt",
+  "text": "Kopernikus setzte sich eingehend mit dem Almagest des Ptolemaios auseinander. In De revolutionibus gab er auch der Erde eine Bewegung um die Sonne und ordnete die Bahnen der Planeten neu.",
+  "scope": "Die Orte beziehen sich auf das antike Werk und die Drucklegung von 1543. Zwischen ihnen lagen Jahrhunderte von Abschriften, Übersetzungen und Forschung.",
+  "sources": [
+   [
+    "University of Texas · Copernicus’s Model",
+    "https://farside.ph.utexas.edu/Books/Syntaxis/Almagest/node4.html"
+   ],
+   [
+    "Quellenauszug · New York University",
+    "https://research.engineering.nyu.edu/~jbain/mms/texts/57Munitz%28Copernicus%29.pdf#page=3"
+   ]
+  ]
+ },
+ {
+  "key": "sinan",
+  "title": "Sinan misst sich an der Hagia Sophia",
+  "kind": "direkt",
+  "ids": [
+   "hagia-sophia",
+   "selimiye-moschee"
+  ],
+  "fact": "Das Vorbild ist benannt",
+  "text": "Sinan nahm die Kuppel der Hagia Sophia als Maßstab für die Selimiye-Moschee in Edirne. Die überlieferten Äußerungen des Architekten machen diesen Wettbewerb ungewöhnlich gut greifbar.",
+  "scope": "Sein Anspruch, die Hagia Sophia übertroffen zu haben, ist selbst eine historische Aussage. Ob und um wie viel, hängt von Messrichtung und Bauphase ab.",
+  "sources": [
+   [
+    "Gülru Necipoğlu · Challenging the Past",
+    "https://scholar.harvard.edu/files/gnecipoglu/files/necipoglu_g._challenging_the_past_sinan_and_the_competitive_discourse_of_early_modern_islamic_architecture.pdf#page=8"
+   ],
+   [
+    "Smarthistory · Moscheebau",
+    "https://smarthistory.org/common-types-of-mosque-architecture/"
+   ]
+  ]
+ },
+ {
+  "key": "euklid",
+  "title": "Geometrie in einer neuen Sprache",
+  "kind": "direkt",
+  "ids": [
+   "die-elemente",
+   "jihe-yuanben-euklid-auf-chinesisch"
+  ],
+  "fact": "Eine Übersetzung über Zwischenstufen",
+  "text": "Xu Guangqi und Matteo Ricci übersetzten die ersten sechs Bücher von Euklids Elementen ins Chinesische. Ihre 1607 in Peking gedruckte Arbeit beruhte auf einer lateinischen Ausgabe von Christoph Clavius.",
+  "scope": "Der Text ist identifizierbar. Der Pfeil fasst viele Zwischenstufen zusammen. Er zeichnet weder die Reise eines einzelnen Exemplars noch den Weg einer Person nach.",
+  "sources": [
+   [
+    "Man-Keung Siu · Euclid in China",
+    "https://material.riccimac.org/doc/monographs/1/when_mr_ou_came_to_china.pdf#page=1"
+   ],
+   [
+    "Joseph W. Dauben · Science and Art in China",
+    "https://web.gc.cuny.edu/sites/default/files/2021-09/paging-Dauben-when-the-Jesuits-introduced-western-science-to-China.pdf#page=1"
+   ]
+  ]
+ },
+ {
+  "key": "fernrohr",
+  "title": "Was Galilei aus einer Nachricht machte",
+  "kind": "direkt",
+  "ids": [
+   "patentantrag-fur-ein-fernrohr",
+   "galileis-fernrohre"
+  ],
+  "fact": "Eine Anregung ist überliefert",
+  "text": "1608 beantragte Hans Lipperhey in Den Haag ein Patent für sein Fernrohr. Im Jahr darauf erfuhr Galilei von einem solchen Instrument aus den Niederlanden. Er baute eigene Fernrohre mit stärkerer Vergrößerung.",
+  "scope": "Den Haag steht für den Antrag, Padua für Galileis Arbeit. Die Nachricht von der Erfindung genügt als Beleg für eine Anregung. Der Austausch vollständiger Baupläne ist damit nicht belegt.",
+  "sources": [
+   [
+    "Museo Galileo · Fernrohr",
+    "https://catalogue.museogalileo.it/multimedia/TelescopeBis.html"
+   ],
+   [
+    "Encyclopedia of the History of Science",
+    "https://ethos.lps.library.cmu.edu/article/id/480/"
+   ]
+  ]
+ },
+ {
+  "key": "kepler",
+  "title": "Vom gemessenen Mars zur Ellipse",
+  "kind": "direkt",
+  "ids": [
+   "sternwarte-uraniborg",
+   "astronomia-nova"
+  ],
+  "fact": "Messdaten werden weiterverwendet",
+  "text": "Tycho Brahe sammelte präzise Positionsmessungen. Johannes Kepler untersuchte seine Marsdaten und veröffentlichte 1609 in der Astronomia nova das Ergebnis. Die Bahn des Mars lässt sich als Ellipse beschreiben.",
+  "scope": "Uraniborg steht für Brahes Beobachtungsarbeit, Prag für Keplers Auswertung. Der Bau der Sternwarte und die einzelne Messung haben verschiedene Daten.",
+  "sources": [
+   [
+    "Smithsonian Libraries · Astronomia nova",
+    "https://library.si.edu/es/digital-library/book/astronomianovaa00kepl"
+   ],
+   [
+    "The Essential Cosmic Perspective",
+    "https://astro.swarthmore.edu/astro94/reading/EssentialCosmicPerspective_Ch3and4.pdf#page=1"
+   ]
+  ]
+ },
+ {
+  "key": "arita",
+  "title": "Blauweiß für den Überseehandel",
+  "kind": "tradition",
+  "ids": [
+   "blau-weisses-kraakporzellan",
+   "met-49294"
+  ],
+  "fact": "Ein Dekor wird auf Bestellung übernommen",
+  "text": "Niederländische Händler bestellten bei japanischen Werkstätten Porzellan in der Art chinesischer Kraakware. Auf dem Teller aus Arita steht zwischen den vertrauten Mustern das Zeichen der niederländischen Ostindien-Kompanie.",
+  "scope": "Der Auftrag erklärt die Ähnlichkeit im Dekor. Er besagt wenig darüber, auf welchem Weg Brenntechnik oder Rezepturen weitergegeben wurden.",
+  "sources": [
+   [
+    "The Met · Teller aus Arita",
+    "https://www.metmuseum.org/art/collection/search/49294"
+   ],
+   [
+    "The Met · Japanische Exportkeramik",
+    "https://resources.metmuseum.org/resources/metpublications/pdf/Japanese_Art_from_the_Gerry_Collection_in_The_Metropolitan_Museum_of_Art.pdf#page=69"
+   ]
+  ]
+ },
+ {
+  "key": "meissen",
+  "title": "Japanische Vorbilder in Meißen",
+  "kind": "tradition",
+  "ids": [
+   "kakiemon-porzellan",
+   "met-199185"
+  ],
+  "fact": "Ein Vorbild aus der Sammlung",
+  "text": "Japanisches Kakiemon-Porzellan gelangte in europäische Sammlungen. Die Meißener Tasse von etwa 1730 folgt japanischen Vorbildern, die wie die Tasse selbst zum Besitz Augusts des Starken gehörten.",
+  "scope": "Hier wird ein Stil aufgegriffen. Die technische Herstellung von Hartporzellan in Sachsen hat eine eigene Geschichte.",
+  "sources": [
+   [
+    "The Met · Meißener Tasse",
+    "https://www.metmuseum.org/art/collection/search/199185"
+   ],
+   [
+    "Victoria and Albert Museum",
+    "https://www.vam.ac.uk/articles/japans-encounter-with-europe-1573-1853"
+   ]
+  ]
+ },
+ {
+  "key": "oktant",
+  "title": "Zwei Spiegel für die Navigation",
+  "kind": "parallel",
+  "ids": [
+   "godfreys-spiegelquadrant",
+   "oktant-fur-die-navigation"
+  ],
+  "fact": "Unabhängig entwickelt",
+  "text": "In Philadelphia und in England entwickelten Thomas Godfrey und John Hadley fast gleichzeitig ein Instrument mit doppelter Reflexion. Damit ließ sich die Höhe eines Gestirns über dem Horizont messen.",
+  "scope": "Die zeitliche Nähe belegt hier keinen Austausch. Die Berichte trennen die beiden Entwicklungen voneinander. London markiert die Vorstellung von Hadleys Instrument.",
+  "sources": [
+   [
+    "U.S. Naval Institute · The Evolution of the Sextant",
+    "https://www.usni.org/magazines/proceedings/1936/november/evolution-sextant"
+   ],
+   [
+    "Royal Museums Greenwich",
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-14205"
+   ]
+  ]
+ },
+ {
+  "key": "watt",
+  "title": "Das Problem des kalten Zylinders",
+  "kind": "direkt",
+  "ids": [
+   "atmospharische-dampfmaschine",
+   "getrennter-kondensator"
+  ],
+  "fact": "Weiterentwicklung an einem Modell",
+  "text": "James Watt reparierte in Glasgow ein Modell einer Newcomen-Maschine. Bei seinen Versuchen stieß er auf Wärmeverluste durch das Abkühlen und Wiederaufheizen des Zylinders. Seine Lösung war ein getrennter Kondensator.",
+  "scope": "Dudley steht für die frühe Anwendung des Maschinentyps. Gegenstand von Watts Untersuchung war das Modell in Glasgow.",
+  "sources": [
+   [
+    "Science Museum · James Watt",
+    "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/"
+   ]
+  ]
+ },
+ {
+  "key": "tahiti",
+  "title": "Die Entfernung zur Sonne",
+  "kind": "direkt",
+  "ids": [
+   "halleys-messvorschlag-zum-venusdurchgang",
+   "beobachtung-des-venusdurchgangs-auf-tahiti"
+  ],
+  "fact": "Ein Messprogramm wird umgesetzt",
+  "text": "Edmond Halley schlug vor, Venusdurchgänge von weit auseinanderliegenden Orten aus zu messen. 1769 beobachteten James Cook und Charles Green das Ereignis auf Tahiti im Rahmen einer internationalen Messkampagne.",
+  "scope": "Entscheidend war der Vergleich mit Beobachtungen an anderen Orten. Eine einzelne Messstation reichte für die Entfernungsbestimmung nicht aus.",
+  "sources": [
+   [
+    "Royal Society · Venusdurchgänge",
+    "https://royalsociety.org/news/2012/transit-venus-archive/"
+   ],
+   [
+    "Linda Hall Library · Die Expedition",
+    "https://voyages.lindahall.org/cook.shtml"
+   ]
+  ]
+ },
+ {
+  "key": "venus",
+  "title": "Dasselbe Himmelsereignis an zwei Orten",
+  "kind": "gleichzeitig",
+  "ids": [
+   "beobachtung-des-venusdurchgangs-in-norriton",
+   "beobachtung-des-venusdurchgangs-auf-tahiti"
+  ],
+  "fact": "Am 3. Juni 1769",
+  "text": "Am selben Tag richteten Beobachter auf Tahiti und in Pennsylvania ihre Instrumente auf die Sonne. Für die Bestimmung der Sonnenentfernung nutzten Astronomen gerade die Unterschiede der beobachteten Durchgänge.",
+  "scope": "Beide Stationen verfolgten dasselbe Ereignis. Ein unmittelbarer Austausch zwischen diesen zwei Gruppen geht aus den hier verknüpften Berichten nicht hervor.",
+  "sources": [
+   [
+    "American Philosophical Society · Rittenhouse",
+    "https://as.amphilsoc.org/repositories/2/resources/3183"
+   ],
+   [
+    "Linda Hall Library · Cook und Green",
+    "https://voyages.lindahall.org/cook.shtml"
+   ]
+  ]
+ },
+ {
+  "key": "garn",
+  "title": "Zwei Verfahren in einer Spinnmaschine",
+  "kind": "direkt",
+  "ids": [
+   "spinning-jenny",
+   "spinning-mule"
+  ],
+  "fact": "Kombination bewährter Lösungen",
+  "text": "Samuel Crompton vereinte in der Spinning Mule den beweglichen Wagen der Spinning Jenny mit der Streckung durch Walzen, wie sie in der Waterframe zum Einsatz kam. Damit ließ sich feines Garn spinnen.",
+  "scope": "Die zwei Punkte zeigen die Jenny und Cromptons Maschine. Die Waterframe bildet einen weiteren, für die Erklärung unverzichtbaren Zweig.",
+  "sources": [
+   [
+    "Science Museum Group · Spinning Jenny",
+    "https://collection.sciencemuseumgroup.org.uk/objects/co44544"
+   ],
+   [
+    "Science Museum Group · Spinning Mule",
+    "https://collection.sciencemuseumgroup.org.uk/objects/co8647299/mule-spinning-frames-brackendale-spinning-co-thackley-bradford-silver-gelatin-print"
+   ]
+  ]
+ }
+]
