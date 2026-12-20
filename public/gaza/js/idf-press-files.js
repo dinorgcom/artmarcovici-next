@@ -6,6 +6,15 @@
     "idf.column.tip": ["Anzahl namentlicher IDF-Dossiereinträge mit diesem Nachnamen; keine Bewertung aller Familienmitglieder.", "Named IDF dossier entries with this surname; not a rating of all family members.", "عدد الأسماء في ملف الجيش المطابقة للقب؛ ليس تقييماً لجميع أفراد العائلة.", "מספר הרשומות השמיות בתיק צה״ל עם שם משפחה זה; לא דירוג של כלל בני המשפחה."],
     "idf.title": ["The Press Files: 170 Einzelprofile", "The Press Files: 170 individual profiles", "The Press Files: ملفات 170 شخصاً", "The Press Files: ‏170 פרופילים אישיים"],
     "idf.note": ["Quelle: IDF, „The Press Files“, geprüft am 02.10.2026. Die IDF behauptet militärische Verbindungen von Personen, die als Journalisten geführt wurden. Übernommen werden die Quellenaussagen, nicht eine unabhängige Bestätigung. „Material verlinkt“ bedeutet nur, dass das Profil Bilder oder Dokumente verlinkt; deren Echtheit wurde hier nicht unabhängig geprüft. Nachnamen-Zuordnung belegt weder Verwandtschaft noch die Identität mit einem Opferlisteneintrag. Abzeichen und Zähler beziehen sich auf Einzelpersonen, nicht auf die übrigen Namensträger. Keine Änderung der Opferzahlen oder Ableitung eines Terrorismus-Scores für Familien.", "Source: IDF, The Press Files, reviewed on 2 October 2026. The IDF alleges military affiliations of people listed as journalists. These are attributed source claims, not independent confirmation. ‘Linked material’ only means a profile links images or documents; their authenticity has not been independently assessed here. Surname matching proves neither kinship nor identity with a casualty-list entry. Badges and counts concern individuals, not other surname holders. No change to casualty totals and no family terrorism score.", "المصدر: الجيش الإسرائيلي، The Press Files، مراجعة 02.10.2026. ينسب الجيش ارتباطات عسكرية لأشخاص مدرجين كصحفيين. تُعرض أقوال المصدر لا تأكيداً مستقلاً. «مواد مرتبطة» تعني وجود روابط لصور أو وثائق فقط، دون تحقق مستقل من صحتها. تطابق اللقب لا يثبت القرابة أو الهوية مع سجل في قائمة القتلى. الشارات والأعداد تخص الأفراد لا بقية حاملي اللقب. لا تغيير لأعداد القتلى ولا تصنيف للعائلات على أساس الإرهاب.", "מקור: צה״ל, The Press Files, נבדק ב־02.10.2026. צה״ל טוען לזיקות צבאיות של אנשים שנרשמו כעיתונאים. מוצגות טענות המקור, לא אישור עצמאי. ‘חומר מקושר’ פירושו שהפרופיל מקשר לתמונות או למסמכים; אמיתותם לא נבדקה כאן באופן עצמאי. התאמת שם משפחה אינה מוכיחה קרבה או זהות לרשומה ברשימת ההרוגים. התגים והספירות מתייחסים ליחידים, לא לשאר נושאי השם. אין שינוי במספרי ההרוגים ואין ציון טרור למשפחות."],
+    "idf.update": [
+      "Am 20.12.2026 haben wir drei Profile ergänzt. Im Dezember hat das Committee to Protect Journalists (CPJ) zwei Personen wegen laut CPJ belegter Kampfbeteiligung aus seiner Liste gestrichen. Bei Hossam Shabat verlinken wir das nun erreichbare IDF-Profil und seine Stellungnahme gegenüber CPJ.",
+      "Three profiles updated on 20 December 2026. The Committee to Protect Journalists (CPJ) removed two people in December after finding evidence of combat participation. For Hossam Shabat we link the now accessible IDF profile and his response to CPJ.",
+      "حدّثنا ثلاثة ملفات في 20 ديسمبر 2026. حذفت لجنة حماية الصحفيين (CPJ) شخصين في ديسمبر بعدما قالت إنها أثبتت مشاركتهما في القتال. نورد رابط ملف حسام شبات المتاح الآن لدى الجيش وردّه للجنة.",
+      "שלושה פרופילים עודכנו ב־20 בדצמבר 2026. הוועד להגנה על עיתונאים (CPJ) הסיר בדצמבר שני אנשים לאחר שלדבריו מצא ראיות להשתתפות בלחימה. בפרופיל של חוסאם שבאת קישרנו לתיק צה״ל שנגיש כעת ולתגובתו לוועד."
+    ],
+    "idf.cpjFilter": ["CPJ · Streichungen Dezember 2026", "CPJ · December 2026 removals", "CPJ · حذف ديسمبر 2026", "CPJ · הסרות בדצמבר 2026"],
+    "idf.removed": ["Im Dezember 2026 wegen Kampfbeteiligung aus der CPJ-Liste gestrichen", "Removed by CPJ in December 2026 for participation in combat", "حذفته اللجنة في ديسمبر 2026 لمشاركته في القتال", "הוסר על ידי הוועד בדצמבר 2026 בשל השתתפות בלחימה"],
+    "idf.denial": ["Shabat bestritt gegenüber CPJ eine Hamas-Mitgliedschaft", "Shabat told CPJ he was not a Hamas member", "نفى شبات للجنة عضويته في حماس", "שבאת הכחיש בפני הוועד חברות בחמאס"],
     "idf.source": ["IDF-Originaldossier öffnen ↗", "Open the original IDF dossier ↗", "فتح ملف الجيش الأصلي ↗", "פתיחת תיק צה״ל המקורי ↗"],
     "idf.total": ["Personen im Dossier", "people in the dossier", "أشخاص في الملف", "אנשים בתיק"],
     "idf.matched": ["Personen → {0} Namensgruppen", "people → {0} surname groups", "أشخاص ← {0} مجموعات ألقاب", "אנשים ← {0} קבוצות שמות"],
@@ -55,19 +64,21 @@
   const state = { records: [], byFamily: new Map(), loaded: false };
   const evidenceLabel = r => t({ "linked-material": "idf.linked", "not-published": "idf.notpublished", "profile-unavailable": "idf.notretrieved" }[r.evidenceStatus]);
 
+  const removed = r => r.cpj?.status === "removed-combat" && r.cpj.period === "2026-12";
   function personHtml(r) {
     const outlet = !r.outlet || r.outlet === "Not specified" ? t("idf.unspecified") : r.outlet === "Freelance" ? t("idf.freelance") : r.outlet;
     return `<div class="idf-person"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a>
       <dl><dt>${t("idf.organization")}</dt><dd>${esc(r.organization || t("idf.unspecified"))}</dd>
       <dt>${t("idf.role")}</dt><dd lang="en" dir="ltr">${esc(r.role || t("idf.unspecified"))}</dd>
       <dt>${t("idf.outlet")}</dt><dd>${esc(outlet)}</dd>
-      <dt>${t("idf.evidence")}</dt><dd>${esc(evidenceLabel(r))}</dd></dl>
+      <dt>${t("idf.evidence")}</dt><dd>${esc(evidenceLabel(r))}</dd>
+      ${r.cpj ? `<dt><span class="cpj-badge">CPJ</span></dt><dd><a href="${esc(r.cpj.url)}" target="_blank" rel="noopener"><bdi>${esc(r.cpj.name)}</bdi> ↗</a> · ${t(removed(r) ? "idf.removed" : "idf.denial")}</dd>` : ""}</dl>
       ${r.oct7Claim ? `<p class="fine">${t("idf.oct7")}</p>` : ""}</div>`;
   }
 
   async function load() {
     try {
-      const response = await fetch("data/idf-press-files.json");
+      const response = await fetch("data/idf-press-files.json?v=20261220");
       if (!response.ok) throw new Error(`IDF dossier HTTP ${response.status}`);
       const dataset = await response.json();
       if (!Array.isArray(dataset.records) || !dataset.records.length) throw new Error("Empty IDF dossier");
@@ -97,18 +108,19 @@
       [records.filter(r => r.evidenceStatus === "profile-unavailable").length, t("idf.unavailable")],
     ];
     root.innerHTML = `<div class="statrow idf-stats">${stats.map(([n, label]) => `<div class="stat"><b>${nf.format(n)}</b><span>${label}</span></div>`).join("")}</div>
+      <p class="note">${t("idf.update")}</p>
       <details class="idf-roster"><summary>${t("idf.roster", nf.format(records.length))}</summary>
         <div class="idf-controls"><label class="idf-search-label">${t("idf.search")}<input id="idfSearch" type="search" autocomplete="off"></label>
-        <label>${t("idf.filter")}<select id="idfFilter">${[["all", "idf.all"], ["matched", "idf.assigned"], ["unmatched", "idf.notassigned"], ["linked-material", "idf.material"], ["not-published", "idf.unpublished"], ["profile-unavailable", "idf.unavailable"]].map(([value, key]) => `<option value="${value}">${t(key)}</option>`).join("")}</select></label></div>
+        <label>${t("idf.filter")}<select id="idfFilter">${[["all", "idf.all"], ["cpj", "idf.cpjFilter"], ["matched", "idf.assigned"], ["unmatched", "idf.notassigned"], ["linked-material", "idf.material"], ["not-published", "idf.unpublished"], ["profile-unavailable", "idf.unavailable"]].map(([value, key]) => `<option value="${value}">${t(key)}</option>`).join("")}</select></label></div>
         <p id="idfCount" class="note" aria-live="polite"></p><div id="idfRecords" class="idf-records"></div>
-      </details><p class="fine"><a href="data/idf-press-files.json">${t("idf.download")}</a></p>`;
+      </details><p class="fine"><a href="data/idf-press-files.json?v=20261220">${t("idf.download")}</a></p>`;
     const input = root.querySelector("#idfSearch"), filter = root.querySelector("#idfFilter");
     function update() {
       const q = norm(input.value).trim(), f = filter.value;
-      const visible = records.filter(r => (f === "all" || (f === "matched" ? r.family : f === "unmatched" ? !r.family : r.evidenceStatus === f))
-        && norm([r.name, r.family, r.organization, r.outlet, r.role].join(" ")).includes(q));
+      const visible = records.filter(r => (f === "all" || (f === "cpj" ? removed(r) : f === "matched" ? r.family : f === "unmatched" ? !r.family : r.evidenceStatus === f))
+        && norm([r.name, r.cpj?.name, r.family, r.organization, r.outlet, r.role].join(" ")).includes(q));
       root.querySelector("#idfCount").textContent = t("idf.count", nf.format(visible.length), nf.format(records.length));
-      root.querySelector("#idfRecords").innerHTML = visible.map(r => `<details class="idf-record"><summary><span dir="ltr">${esc(r.name)}</span><span class="fine">${esc(r.organization || "IDF")}</span></summary>
+      root.querySelector("#idfRecords").innerHTML = visible.map(r => `<details class="idf-record"><summary><span dir="ltr">${esc(r.name)}</span><span class="fine">${r.cpj ? '<span class="cpj-badge">CPJ</span> ' : ""}IDF${r.organization ? " · " + esc(r.organization) : ""}</span></summary>
         ${personHtml(r)}<p class="idf-assignment">${r.family ? `<button type="button" data-family="${esc(r.family)}">${t("idf.group", esc(cap(r.family)))}</button> <span class="fine">${t(r.matchType === "exact-surname" ? "idf.match.exact" : "idf.match.alias")}</span>` : `<span class="fine">${t("idf.unmatched")}</span>`}</p></details>`).join("");
     }
     input.addEventListener("input", update); filter.addEventListener("change", update);

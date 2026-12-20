@@ -2,7 +2,7 @@
 (async function families() {
   const get = async name => (await fetch("data/" + name)).json();
   const nf = new Intl.NumberFormat(window.NUMLOC || "de-DE");
-  const FAMS = await get("families.json");
+  const FAMS = await get("families.json?v=20261220");
   // Abgleich mit der Vorfassung der Liste (build_revision.py) — fehlt die Datei, entfallen Spalte und Kasten.
   const REV = await fetch("data/revision.json").then(r => r.ok ? r.json() : null).catch(() => null);
   const HAS_DELTA = !!REV && FAMS.some(f => f.a || f.r);
@@ -23,7 +23,8 @@
     FAMS.push({ k: key, n: 0, m: 0, f: 0, kids: 0, sib: 0, big: 0, js: 1 });
     FAM_INDEX.set(key, FAMS.length - 1);
   });
-  const LISTED = FAMS.filter(family => !family.js).length;
+  const listedFamilies = FAMS.filter(family => !family.js);
+  const LISTED = listedFamilies.length;
   const AVG_FAMILY_LOSSES = FAMS.reduce((sum, family) => sum + family.n, 0) / LISTED;
   const avgNf = new Intl.NumberFormat(window.NUMLOC || "de-DE", { maximumFractionDigits: 1 });
   const signedAvgNf = new Intl.NumberFormat(window.NUMLOC || "de-DE", {
@@ -188,6 +189,7 @@
     // Der Kasten entsteht erst nach dem Laden — einen Sprung auf #famNew deshalb hier nachholen.
     if (location.hash === "#famNew") box.scrollIntoView({ block: "start" });
   }
+  const comparison = window.createAgeComparison(listedFamilies, openFam);
   renderNew();
 
   function renderTop() {
@@ -198,7 +200,7 @@
       return d !== 0 ? d * sortDir : b.f.n - a.f.n;
     });
     document.getElementById("famTop").innerHTML =
-      `<div class="avg-note">${t("fam.avg.note", nf.format(LISTED), avgNf.format(AVG_FAMILY_LOSSES))} ${t("fam.ratio.note")}</div>` +
+      `<div class="avg-note">${t("fam.avg.note", nf.format(LISTED), avgNf.format(AVG_FAMILY_LOSSES))} ${comparison.medianNote} ${t("fam.ratio.note")}</div>` +
       `<table><thead><tr>` + COLS.map(c =>
         `<th data-k="${c.k}"${c.title ? ` title="${esc(c.title)}"` : ""}${sortK === c.k ? ' class="sorted"' : ""}>${c.t}` +
         `${sortK === c.k ? (sortDir < 0 ? " ▾" : " ▴") : ""}</th>`).join("") +
@@ -261,8 +263,8 @@
       : `<p class="desc">${t("fam.meta", nf.format(f.n), f.m, f.f, f.kids)} · ${t("col.sexratio")}: ${ratioText(f)} ${f.sib ? t("fam.sib", f.sib, f.big) : ""}</p>`;
     detail.hidden = false;
     detail.innerHTML = `<h3>${t("fam.family", cap(f.k))}${badgeHtml(f)}</h3>
-      ${metaLine}${notes}${clusters}${members}`;
-    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      ${metaLine}${f.js ? "" : comparison.detail(i)}${notes}${clusters}${members}`;
+    detail.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function run() {
@@ -277,7 +279,8 @@
     if (bios.length) html += `<h4 style="margin:12px 0 4px;color:var(--muted);font-size:13px">${t("fam.bio.head")}</h4>` +
       bios.map(({ family, index, person }) => `<div class="famrow" data-i="${index}"><b>${esc(personName(person))}</b>${personBadgeHtml(person)}
         <span class="meta">${t("fam.bio.family", cap(family))}</span></div>`).join("");
-    const dossierHits = (IDF?.state.records || []).filter(r => searchNorm(r.name).includes(query)).slice(0, 40);
+    const dossierHits = (IDF?.state.records || []).filter(r =>
+      searchNorm(r.name).includes(query) || (r.cpj && searchNorm(r.cpj.name).includes(query))).slice(0, 40);
     if (dossierHits.length) html += `<h4 class="idf-search-heading">${t("col.idf")}</h4>` + dossierHits.map(r => {
       const index = r.family ? FAM_INDEX.get(r.family) : null;
       return index != null ? `<div class="famrow" data-i="${index}"><b>${esc(r.name)}</b><span class="bdg b-idf">IDF</span><span class="meta">${t("idf.group", esc(cap(r.family)))}</span></div>`
@@ -294,6 +297,10 @@
     results.innerHTML = html || `<div class="loadhint">${t("fam.none", LIST ? t("fam.none.person") : "")}</div>`;
   }
 
+  const groupKey = new URLSearchParams(location.search).get("name");
+  if (["#vergleich", "#namen", "#idfPressFiles"].includes(location.hash)) {
+    document.getElementById(location.hash.slice(1)).scrollIntoView({block:"start"});
+  } else if (groupKey && FAM_INDEX.has(groupKey)) openFam(FAM_INDEX.get(groupKey));
   input.addEventListener("focus", loadList, { once: true });
   input.addEventListener("input", run);
   results.addEventListener("click", event => {

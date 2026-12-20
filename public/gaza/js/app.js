@@ -25,7 +25,9 @@
   // Was sich mit einer neuen Fassung der Liste aendert, steht im HTML und in den Uebersetzungen nur
   // als Platzhalter (<span data-n="…"> fuer Zahlen, <span data-d="…"> fuer Daten) und wird hier gefuellt.
   const IDF_CLAIM = META.idf_claim;                             // oeffentliche IDF-Angabe getoeteter Kaempfer
-  const NAT_CAP = Math.floor(NAT.list_60plus / 100) * 100;      // Altersstruktur-Deckel fuer natuerliche Tote
+  // Scenario only: assume the share aged 60+ also applies to the reported natural deaths.
+  const NAT_REFERENCE = Math.round(NAT.list_60plus / NAT.natural_60plus_share);
+  const NAT_PERCENT = NAT.natural_60plus_share * 100;
   // Lancet-Fortschreibung: Survey-Niveau (Gewalttote bis 5.1.2025) + seither gemeldete Tote. Die nachtraeglich
   // vom Justizkomitee anerkannten Faelle bleiben draussen — fruehere Todesfaelle, die das Survey-Niveau schon abdeckt.
   const SINCE_LANCET = META.killed_total - (NAT.lancet.moh_at_date || 45805);
@@ -35,7 +37,7 @@
     named: META.named, total: META.killed_total, idf: IDF_CLAIM,
     inf_expected: INF.expected_natural_infant_deaths_war_period, inf_listed: INF.listed_under1,
     inf_war: INF.warborn_under1, inf_pre: INF.prewar_born,
-    over60: NAT.list_60plus, nat_cap: NAT_CAP,
+    over60: NAT.list_60plus, nat_cap: NAT_REFERENCE, nat_pct: NAT_PERCENT,
     rubble: NAT.under_rubble, base_rubble: META.killed_total + NAT.under_rubble,
     daghmash: META.fam_daghmash, rev_removed: REV ? REV.removed : null,
     over60_pct: Math.round(NAT.list_60plus / META.named * 1000) / 10,
@@ -239,14 +241,11 @@
     document.getElementById("infantStats").innerHTML = [
       [I.listed_under1, t("inf.1")],
       [I.prewar_born, t("inf.2")],
-      [I.warborn_total, t("inf.3")],
+      [I.warborn_under1, t("inf.3")],
       [I.expected_natural_infant_deaths_war_period, t("inf.4")],
     ].map(([v, l]) => `<div class="stat"><b>${nf.format(v)}</b><span>${l}</span></div>`).join("");
     // --- Regler: Saeuglinge als natuerliche Tote abziehen -------------------
-    // Die Gegenrechnung zum Befund: Weil rechnerisch MEHR natuerliche Saeuglingstode
-    // zu erwarten waeren, als die Liste ueberhaupt Unter-1-Jaehrige enthaelt, laesst
-    // sich argumentieren, ein Teil davon sei natuerlich gestorben. Beide Richtungen
-    // stehen im Hinweistext — der Regler behauptet nichts, er legt offen.
+    // Scenario only. Birth month does not establish cause of death.
     const infS = document.getElementById("infSlider"), infO = document.getElementById("infOut"),
           infNote = document.getElementById("infDeductNote");
     infS.max = I.listed_under1;
@@ -260,13 +259,9 @@
       infO.textContent = nf.format(v);
       markInf();
       const pct = (v / I.listed_under1 * 100).toFixed(0);
-      let why = "";
-      if (v === I.warborn_under1) why = t("inf.note.why411");
-      else if (v === I.prewar_born) why = t("inf.note.why661");
       infNote.innerHTML = v === 0
         ? t("inf.note.none", nf.format(I.listed_under1))
-        : t("inf.note.some", nf.format(v), nf.format(I.listed_under1), pct,
-            nf.format(I.expected_natural_infant_deaths_war_period)) + why;
+        : t("inf.note.some", nf.format(v), nf.format(I.listed_under1), pct);
       document.dispatchEvent(new CustomEvent("infant-deduct", { detail: { n: v } }));
     }
     infS.addEventListener("input", infUpdate);
@@ -297,9 +292,33 @@
       svg.appendChild(hit);
     });
     table("#infantTable", [t("inf.col.month"), t("inf.col.n")], months.map((m, i) => [m, vals[i]]));
+    const counts = I.warborn_birthmonth;
+    const end = META.list_asof.slice(0, 7);
+    const last = Object.keys(counts).sort().at(-1);
+    const peak = Math.max(1, ...Object.values(counts));
+    const chart = document.getElementById("infantWar");
+    chart.innerHTML = `<h3>${t("inf.monthTitle", nf.format(I.warborn_under1))}</h3>
+      <p class="note">${t("inf.monthNote", longDate(META.list_asof))}</p>`;
+    for (let year = 2023; year <= +end.slice(0, 4); year++) {
+      let total = 0, cells = "";
+      for (let i = 1; i <= 12; i++) {
+        const month = String(i).padStart(2, "0"), key = year + "-" + month;
+        if (key < "2023-10" || key > end) { cells += "<span></span>"; continue; }
+        const value = counts[key];
+        total += value ?? 0;
+        const full = new Date(key + "-01").toLocaleDateString(DATELOC, {month:"long",year:"numeric",timeZone:"UTC"});
+        const text = value == null ? "–" : nf.format(value);
+        cells += `<span aria-label="${full} · ${value == null ? t("inf.empty") : text}" role="img">
+          <b>${text}</b><i style="height:${value ? Math.max(2, 60 * value / peak) : 0}px"></i><small>${month}</small></span>`;
+      }
+      chart.insertAdjacentHTML("beforeend", `<div class="birth-row"><strong>${year} · ${total ? nf.format(total) : t("inf.empty")}</strong>
+        <div class="birth-months" dir="ltr">${cells}</div></div>`);
+    }
+    if (last && last < end) chart.insertAdjacentHTML("beforeend", `<p class="note">${t("inf.gap",
+      new Date(last + "-01").toLocaleDateString(DATELOC, {month:"long",year:"numeric",timeZone:"UTC"}))}</p>`);
     document.getElementById("infantVerdict").innerHTML =
       t("inf.verdict", nf.format(I.expected_natural_infant_deaths_war_period), nf.format(I.assumptions.births_per_year),
-        I.assumptions.imr_per_1000, nf.format(I.listed_under1), nf.format(I.warborn_total), I.assumptions.war_months);
+        nf.format(I.assumptions.imr_per_1000), nf.format(I.listed_under1), nf.format(I.warborn_total), I.assumptions.war_months, nf.format(I.warborn_under1));
   })();
 
   // ---------- Geschlechterverhaeltnis ----------
@@ -416,11 +435,11 @@
       const adj = cum.map((v, i) => v - rate * years(i));
       adjPath.setAttribute("d", adj.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(Math.max(0, v)).toFixed(1)).join(" "));
       const totalRemoved = Math.round(rate * years(months.length - 1));
-      warn.hidden = totalRemoved <= NAT_CAP;
+      warn.hidden = totalRemoved <= NAT_REFERENCE;
       adjLabel.setAttribute("y", y(Math.max(0, adj[adj.length - 1])) + 18);
       adjLabel.textContent = rate ? t("scen.adj", nf.format(Math.round(adj[adj.length - 1]))) : "";
       verdict.innerHTML = t("scen.verdict", nf.format(rate), nf.format(totalRemoved), nf.format(cum[cum.length - 1]),
-        nf.format(cum[cum.length - 1] - totalRemoved), nf.format(NAT.list_60plus), nf.format(NAT.under_rubble), nf.format(NAT_CAP));
+        nf.format(cum[cum.length - 1] - totalRemoved), nf.format(NAT.list_60plus), nf.format(NAT_PERCENT), nf.format(NAT_REFERENCE));
     }
     const markNat = wireQuick("natQuick", slider, () => slider.dispatchEvent(new Event("input")));
     slider.addEventListener("input", () => { update(); markNat(); }); update(); markNat();
@@ -528,7 +547,9 @@
       const base = bases[baseKey];
       const rate = +el("natSlider").value;
       const nat = Math.round(rate * yearsTotal);
-      const infants = +el("infSlider").value;
+      // Treat the smaller scenario as a subset of the larger one.
+      const requestedInfants = +el("infSlider").value;
+      const infants = Math.max(0, requestedInfants - nat);
       const boys = Math.round(BOYS_SURPLUS * +el("boysSlider").value / 100);
       const own = +el("ownSlider").value;
       const warDead = Math.max(0, base - nat - infants);
@@ -544,9 +565,7 @@
       el("calcOwnN").textContent = nf.format(own);
       el("calcNaturalHint").innerHTML = (rate ? t("calc.natHint", nf.format(rate), dz(yearsTotal)) + " " : "")
         + `<a href="#check3">→ Check 3</a>`;
-      // Saeuglinge sind eine Teilmenge der natuerlichen Toten — beides zusammen
-      // zieht dieselben Menschen zweimal ab.
-      el("calcOverlap").hidden = !(nat > 0 && infants > 0);
+      el("calcOverlap").hidden = !(nat > 0 && requestedInfants > 0);
       el("calcResult").textContent = nf.format(result);
       window.__calcState = { result: nf.format(result), ratio: ratio != null ? dz(ratio) : null };
       el("calcBreakdown").innerHTML = t("calc.breakdown",

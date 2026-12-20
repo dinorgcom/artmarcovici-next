@@ -122,17 +122,17 @@
     "col.avgdiff": { de: "± zum Ø", en: "± vs avg.", ar: "± عن المتوسط", he: "± מהממוצע" },
     "col.avgdiff.tip": { de: "Abweichung vom Durchschnitt: {0} Tote je Familienname", en: "Difference from the average: {0} deaths per family name", ar: "الفرق عن المتوسط: {0} قتيلاً لكل اسم عائلة", he: "הפרש מהממוצע: {0} הרוגים לכל שם משפחה" },
     "col.avgdiff.cell": { de: "{0} Tote − Ø {1} = {2}; {3}× des Durchschnitts", en: "{0} deaths − avg. {1} = {2}; {3}× the average", ar: "{0} قتيلاً − المتوسط {1} = {2}؛ {3}× المتوسط", he: "{0} הרוגים − ממוצע {1} = {2}; פי {3} מהממוצע" },
-    "col.men":    { de: "Männer", en: "Men", ar: "رجال", he: "גברים" },
-    "col.women":  { de: "Frauen", en: "Women", ar: "نساء", he: "נשים" },
+    "col.men": { de: "Männlich", en: "Male", ar: "ذكور", he: "זכרים" },
+    "col.women": { de: "Weiblich", en: "Female", ar: "إناث", he: "נקבות" },
     "col.sexratio": { de: "M : F", en: "M : F", ar: "ذ : أ", he: "ג : נ" },
-    "col.sexratio.tip": { de: "Verhältnis Männer zu Frauen", en: "Ratio of men to women", ar: "نسبة الرجال إلى النساء", he: "יחס גברים לנשים" },
-    "col.sexratio.cell": { de: "{0} Männer zu {1} Frauen", en: "{0} men to {1} women", ar: "{0} رجال مقابل {1} نساء", he: "{0} גברים לעומת {1} נשים" },
+    "col.sexratio.tip": { de: "Männlich zu weiblich, alle Altersgruppen", en: "Male to female, all ages", ar: "الذكور إلى الإناث لكل الأعمار", he: "זכרים לנקבות בכל הגילים" },
+    "col.sexratio.cell": { de: "{0} männlich zu {1} weiblich", en: "{0} male to {1} female", ar: "{0} ذكور إلى {1} إناث", he: "{0} זכרים לעומת {1} נקבות" },
     "col.sib":    { de: "Geschwister-Gruppen", en: "Sibling groups", ar: "مجموعات الأشقاء", he: "קבוצות אחים" },
     "fam.avg.note": { de: "Ø aller {0} Familiennamen in der Liste: {1} Tote. „± zum Ø“ zeigt die absolute Abweichung.", en: "Average across all {0} family names in the list: {1} deaths. “± vs avg.” shows the absolute difference.", ar: "متوسط جميع أسماء العائلات البالغ عددها {0} في القائمة: {1} قتيلاً. يعرض عمود «± عن المتوسط» الفرق المطلق.", he: "הממוצע בכל {0} שמות המשפחה ברשימה: {1} הרוגים. העמודה „± מהממוצע” מציגה את ההפרש המוחלט." },
-    "fam.ratio.note": { de: "„M : F“ zeigt Männer je Frau.", en: "“M : F” shows men per woman.", ar: "يعرض «ذ : أ» عدد الرجال لكل امرأة.", he: "„ג : נ” מציג גברים לכל אישה." },
+    "fam.ratio.note": { de: "M : F umfasst alle Altersgruppen einschließlich der Minderjährigen.", en: "M : F includes all ages including minors.", ar: "تشمل النسبة كل الأعمار بما فيها القاصرون.", he: "היחס כולל את כל הגילים, גם קטינים." },
     // Familien-Zeile
-    "fam.meta": { de: "{0} Tote · {1} Männer · {2} Frauen · {3} Minderjährige", en: "{0} dead · {1} men · {2} women · {3} minors",
-                  ar: "{0} قتلى · {1} رجال · {2} نساء · {3} قاصرون", he: "{0} הרוגים · {1} גברים · {2} נשים · {3} קטינים" },
+    "fam.meta": { de: "{0} Tote · {1} männlich · {2} weiblich · davon insgesamt {3} unter 18", en: "{0} deaths · {1} male · {2} female · {3} under 18 in total",
+                  ar: "{0} قتلى · {1} ذكور · {2} إناث · منهم {3} دون 18", he: "{0} הרוגים · {1} זכרים · {2} נקבות · מתוכם {3} מתחת לגיל 18" },
     "fam.sib":  { de: "· {0} Geschwister-Gruppen (größte: {1})", en: "· {0} sibling groups (largest: {1})",
                   ar: "· {0} مجموعات أشقاء (الأكبر: {1})", he: "· {0} קבוצות אחים (הגדולה: {1})" },
     // Presse-Panel
@@ -148,7 +148,7 @@
     // Saeuglings-Kacheln
     "inf.1": { de: "Unter-1-Jährige in der Liste", en: "under-1-year-olds in the list", ar: "دون سنة واحدة في القائمة", he: "מתחת לגיל שנה ברשימה" },
     "inf.2": { de: "davon vor dem 7.10.23 geboren", en: "of them born before Oct 7, 2023", ar: "منهم وُلدوا قبل 7.10.23", he: "מתוכם נולדו לפני 7.10.23" },
-    "inf.3": { de: "im Krieg Geborene in der Liste", en: "born during the war, in the list", ar: "وُلدوا خلال الحرب وفي القائمة", he: "נולדו במלחמה ונמצאים ברשימה" },
+    "inf.3": { de: "davon ab 7.10.2023 geboren", en: "of them born from 7 Oct 2023", ar: "منهم مواليد من 7 أكتوبر 2023", he: "מהם נולדו מ־7.10.2023" },
     "inf.4": { de: "erwartete natürliche Säuglingstote im Zeitraum*", en: "expected natural infant deaths in the period*", ar: "وفيات الرضّع الطبيعية المتوقعة*", he: "תמותת תינוקות טבעית צפויה בתקופה*" },
   };
 

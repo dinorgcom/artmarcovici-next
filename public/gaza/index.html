@@ -23,8 +23,8 @@
 <script>/* Unter biest.com liegt die Seite auf /gaza (ohne Slash-Redirect) — base fixiert alle relativen Pfade. Lokal neutral. */
 if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">');</script>
 <link rel="stylesheet" href="/shared/biest-brand.css">
-<link rel="stylesheet" href="css/style.css?v=20261219">
-<script src="js/i18n.js?v=20261219"></script>
+<link rel="stylesheet" href="css/style.css?v=20261220">
+<script src="js/i18n.js?v=20261220"></script>
 </head>
 <body>
 
@@ -120,25 +120,21 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
 
 <section id="check1" class="mod check">
   <h2>Skeptiker-Check 1: Die Säuglinge</h2>
-  <p class="lede">Wären natürliche Todesfälle in der Liste, müssten die Säuglinge sie verraten —
-     denn natürliche Säuglingssterblichkeit ist messbar hoch.</p>
+  <p class="lede">Wie viele Kinder waren beim Tod jünger als ein Jahr? Die Grafiken ordnen sie nach Geburtsmonat. Der Todesmonat und die Todesursache lassen sich daraus nicht ablesen.</p>
   <div class="statrow" id="infantStats"></div>
 
 
 
   <h3>Geburtsmonate der vor dem Krieg geborenen Unter-1-Jährigen</h3>
-  <p class="note">Je später im Jahr vor Kriegsbeginn geboren, desto länger war ein Baby während der
-     schwersten Bombardierungsphase unter 1 Jahr alt — die Treppe folgt exakt dieser Expositionszeit,
-     nicht dem Muster natürlicher Neugeborenensterblichkeit (die sich in den ersten Lebenstagen konzentriert).</p>
+  <p class="note">Je später ein Kind vor Kriegsbeginn geboren wurde, desto länger konnte es nach dem 7. Oktober 2023 noch unter einem Jahr alt sein. Die Balken umfassen daher unterschiedlich lange Beobachtungszeiten.</p>
   <div id="infantRamp" class="viz"></div>
   <details class="tbl"><summary>Tabellenansicht</summary><div id="infantTable"></div></details>
+  <div id="infantWar"></div>
   <div class="verdict" id="infantVerdict"></div>
 
   <div class="deduct">
     <div class="deduct-h">Abzug für den Rechner · Säuglinge als natürliche Tote</div>
-    <p class="note">Die Gegenrechnung zum Befund unten: Weil <strong>mehr</strong> natürliche Säuglingstode zu erwarten
-       gewesen wären (<span data-n="inf_expected">1.870</span>), als die Liste überhaupt Unter-1-Jährige enthält (<span data-n="inf_listed">1.128</span>), lässt sich argumentieren,
-       ein Teil oder alle der gelisteten Säuglinge seien natürliche Todesfälle. Stell die Annahme selbst ein.</p>
+    <p class="note">Teste, wie sich das Ergebnis ändert, wenn ein Teil der gelisteten Säuglinge als natürliche Todesfälle gezählt wird. Der Regler legt eine Annahme fest. Im Rechner zählt jeder Abzug nur einmal.</p>
     <div class="sliderrow">
       <label for="infSlider">Gelistete Unter-1-Jährige als natürliche Tote abziehen:</label>
       <input type="range" id="infSlider" min="0" max="1128" step="1" value="0">
@@ -188,9 +184,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
 
 <section id="check3" class="mod check">
   <h2>Skeptiker-Check 3: Natürliche Tote</h2>
-  <p class="lede">Was wäre, wenn natürliche Todesfälle in der Liste steckten? Stell die Annahme selbst ein —
-     die Kurve zeigt die um diese Annahme bereinigte Zahl. Die Altersstruktur setzt der Annahme allerdings
-     einen harten Deckel.</p>
+  <p class="lede">Wie verändert sich die Kurve, wenn ein Teil der gemeldeten Todesfälle natürliche Ursachen hatte? Der Regler gibt eine jährliche Zahl vor. Die Altersverteilung der Namensliste liefert einen Vergleich für dieses Szenario.</p>
 
   <div id="scenario" class="viz"></div>
   <details class="tbl"><summary>Tabellenansicht</summary><div id="scenTable"></div></details>
@@ -201,9 +195,7 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
     <input type="range" id="natSlider" min="0" max="8000" step="1" value="0">
     <output id="natOut">0</output>
   </div>
-  <p class="warn" id="natWarn" hidden>⚠ <strong>Über dem Altersstruktur-Deckel:</strong> Die Liste enthält insgesamt nur
-     <span data-n="over60">5.438</span> Menschen über 60 — mehr als ~<span data-n="nat_cap">5.400</span> natürliche Tote lassen sich demografisch nicht in ihr verstecken,
-     da natürliche Sterblichkeit zu ~62% Menschen über 60 trifft.</p>
+  <p class="warn" id="natWarn" hidden>Der Abzug übersteigt den Modellwert von rund <span data-n="nat_cap">8.771</span>. Bei einem angenommenen Anteil von <span data-n="nat_pct">62</span> % ab 60 Jahren bräuchte man dafür mehr ältere Personen, als in der Namensliste stehen.</p>
   <div class="quickset" id="natQuick">
     <button data-v="0">keine (Lesart des Ministeriums)</button>
     <button data-v="5780">5.780 · nicht gewaltsame Tote 2025</button>
@@ -346,14 +338,13 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
         <span class="fine"><a href="#kombattanten">→ Kapitel „Kombattanten-Abzug“</a></span></div>
       <div class="calcline">− natürliche Tote: <b id="calcNatural">0</b>
         <span class="fine" id="calcNaturalHint"><a href="#check3">→ Check 3</a></span></div>
-      <div class="calcline">− Säuglinge als natürliche Tote: <b id="calcInfants">0</b>
+      <div class="calcline">− Zusätzlicher Abzug für Säuglinge <b id="calcInfants">0</b>
         <span class="fine"><a href="#check1">→ Check 1</a></span></div>
       <div class="calcline">− Jungen-Überhang 12–17: <b id="calcBoysN">0</b>
         <span class="fine"><a href="#check2">→ Check 2</a></span></div>
       <div class="calcline">− durch palästinensische Akteure getötet: <b id="calcOwnN">400</b>
         <span class="fine"><a href="#eigen">→ Kapitel „Eigene Seite“</a></span></div>
-      <p class="warn" id="calcOverlap" hidden>⚠ <strong>Doppelzählung:</strong> Säuglinge sind eine Teilmenge der
-        natürlichen Toten — beide Regler zusammen ziehen dieselben Menschen zweimal ab.</p>
+      <p class="note" id="calcOverlap" hidden>Das Modell nimmt die größtmögliche Überschneidung an. Insgesamt zählt der höhere der beiden Abzüge für natürliche Todesfälle und Säuglinge. Nur der darüber hinausgehende Teil des Säuglingsabzugs steht separat.</p>
     </fieldset>
   </div>
   <div class="calcresult">
@@ -419,9 +410,9 @@ if (location.pathname.startsWith("/gaza")) document.write('<base href="/gaza/">'
 
 <div id="tooltip" class="tooltip" hidden></div>
 <script src="js/events.js?v=20261219"></script>
-<script src="js/content.js?v=20261219"></script>
+<script src="js/content.js?v=20261220"></script>
 <script src="js/revision.js?v=20261219"></script>
-<script src="js/app.js?v=20261219"></script>
+<script src="js/app.js?v=20261220"></script>
 <script src="js/pyramid.js"></script>
 </body>
 </html>

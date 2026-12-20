@@ -395,6 +395,52 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 90px; }
 .famtop .delta { white-space: nowrap; }
 @media (max-width: 700px) { .famnew { padding: 14px 14px 16px; } .famnew-rows { grid-template-columns: 1fr; } }
 
+#vergleich, #vergleich table, #famDetail, #idfPressFiles, #namen, #infantWar { scroll-margin-block-start: 100px; }
+.age-jumps { display: flex; flex-wrap: wrap; column-gap: 18px; font-size: 14px; }
+#ageAbove { color: #87c3ff; font-weight: 600; }
+#infantWar .note { color: var(--ink-2); }
+#vergleich { margin: 32px 0; border-top: 1px solid var(--axis); font-size: 15px; }
+#vergleich h3 { font-size: clamp(20px,3vw,26px); }
+#vergleich p, .age-detail p { max-width: 78ch; margin: 10px 0; }
+#vergleich details { margin: 12px 0 20px; }
+#vergleich summary { cursor: pointer; color: var(--ink); }
+.age-overview, .age-controls, .age-line > div, .age-pages { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.age-overview { padding-block: 10px; max-width: 510px; flex-wrap: wrap; font-size: 22px; color: var(--ink); }
+#vergleich small, .age-detail small { display: block; font-size: 13px; font-weight: 400; color: #b7b6af; }
+.age-controls { flex-wrap: wrap; justify-content: flex-start; }
+.age-controls label { display: grid; gap: 4px; font-size: 13px; }
+#vergleich select, .age-pages button { font: inherit; font-size: 16px; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; padding: 8px; }
+#vergleich button { cursor: pointer; }
+#vergleich button:disabled { opacity: .48; cursor: default; }
+#ageBase { font-weight: 600; color: var(--ink); }
+#vergleich table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#vergleich :is(td,th) { border-bottom: 1px solid var(--grid); text-align: end; padding: 6px 5px; }
+#vergleich :is(td,th):first-child { text-align: start; }
+#vergleich table button { font: inherit; color: var(--ink); background: none; border: 0; padding: 6px 0; text-align: inherit; overflow-wrap: anywhere; }
+#vergleich table button:hover { text-decoration: underline; }
+#vergleich tr:hover { background: var(--surface); }
+#vergleich th { background: var(--surface); font-size: 14px; position: sticky; top: 54px; z-index: 1; }
+#vergleich th[aria-sort]:not([aria-sort="none"]) button, .diff { color: #87c3ff; font-weight: 650; }
+.age-pages { margin-block: 14px; }
+.age-detail { margin: 18px 0; font-size: 14px; color: var(--ink-2); }
+.age-line { border-top: 1px solid var(--axis); margin-top: 10px; padding-top: 8px; font-variant-numeric: tabular-nums; }
+.age-line > div + div { margin-block: 4px; flex-wrap: wrap; }
+.age-line span:last-child { text-align: end; }
+.age-detail p { font-size: 13px; }
+@media (max-width: 600px) {
+  #vergleich table { table-layout: fixed; font-size: clamp(11px,3.3vw,14px); }
+  #vergleich :is(td,th) { padding: 5px 2px; overflow-wrap: anywhere; }
+  #vergleich th { font-size: inherit; hyphens: auto; top: 0; position: static; }
+  #vergleich th:nth-child(1) { width: 25%; }
+  #vergleich th:nth-child(2) { width: 11%; }
+  #vergleich th:nth-child(3) { width: 20%; }
+  #vergleich th:nth-child(4) { width: 21%; }
+  #vergleich small, .age-detail small { font-size: 12px; }
+  .age-controls label { width: 100%; }
+  .age-overview { font-size: 19px; gap: 7px; }
+  .age-line > div { gap: 6px; }
+}
+
 /* MoH-Jahresbericht 2025 (Check 3) */
 .mohreport { margin-top: 30px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--ring); border-left: 3px solid var(--f); border-radius: 10px; }
 .mohreport h3 { margin-top: 0; }
@@ -419,3 +465,13 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 90px; }
 .mohupdate { margin: 0 0 16px; }
 .mohupdate .cmpbars { margin: 12px 0 14px; }
 .mohupdate a { color: var(--ink); }
+
+.cpj-badge { display: inline-block; border: 1px solid currentColor; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #97cafa; font-weight: 650; }
+#infantWar { margin-block: 32px 20px; font-variant-numeric: tabular-nums; }
+.birth-row { padding: 12px 0 15px; border-top: 1px solid var(--ring); }
+.birth-row strong { color: var(--ink); font-size: 16px; }
+.birth-months { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: clamp(2px,1vw,12px); margin-top: 5px; }
+.birth-months span { display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+.birth-months b { color: var(--ink); font-size: clamp(13px,3vw,16px); }
+.birth-months small { border-top: 1px solid var(--axis); padding-top: 3px; color: var(--ink-2); font-size: 12px; }
+.birth-months i { background: #64b7a3; border-radius: 2px 2px 0 0; width: 82%; max-width: 38px; margin-inline: auto; }

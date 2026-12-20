@@ -3,6 +3,7 @@
   "publisher": "Israel Defense Forces",
   "sourceUrl": "https://www.idf.il/en/mini-sites/the-press-files/",
   "reviewedAt": "2026-10-02",
+  "partialReview": { "date": "2026-12-20", "sourceIds": [24, 45, 106] },
   "classification": "Source-attributed IDF allegations; linked material not independently authenticated. Surname matches do not establish kinship or casualty-list identity.",
   "records": [
     {
@@ -307,6 +308,12 @@
     {
       "sourceId": 24,
       "name": "Asaad Abdel Nasser Asaad Shamlakh",
+      "cpj": {
+        "name": "Assaad Shamlakh",
+        "status": "removed-combat",
+        "period": "2026-12",
+        "url": "https://cpj.org/2023/10/journalist-casualties-in-the-israel-gaza-war/"
+      },
       "url": "https://www.idf.il/en/mini-sites/the-press-files/asaad-abdel-nasser-asaad-shamlakh/",
       "organization": "Palestinian Islamic Jihad",
       "role": "Field Operative in the Gaza Brigade",
@@ -580,6 +587,12 @@
     {
       "sourceId": 45,
       "name": "Ahmed Abdel Hai Abdullah Abu Mahadi",
+      "cpj": {
+        "name": "Ahmed Abu Mhadi",
+        "status": "removed-combat",
+        "period": "2026-12",
+        "url": "https://cpj.org/2023/10/journalist-casualties-in-the-israel-gaza-war/"
+      },
       "url": "https://www.idf.il/en/mini-sites/the-press-files/ahmed-abdel-hai-abdullah-abu-mahadi/",
       "organization": "Hamas",
       "role": "Squad Commander in the Engineering Platoon, Northern Gaza Brigade",
@@ -1373,12 +1386,17 @@
     {
       "sourceId": 106,
       "name": "Hossam Basel Abdel Karim Shabat",
+      "cpj": {
+        "name": "Hossam Shabat",
+        "status": "denial",
+        "url": "https://cpj.org/data/people/hossam-shabat/"
+      },
       "url": "https://www.idf.il/en/mini-sites/the-press-files/hossam-basel-abdel-karim-shabat/",
-      "organization": null,
-      "role": null,
-      "outlet": null,
-      "oct7Claim": null,
-      "evidenceStatus": "profile-unavailable",
+      "organization": "Hamas",
+      "role": "Anti-tank Operative in the Beit Hanoun Battalion, Northern Gaza Brigade",
+      "outlet": "Al Jazeera Mubasher",
+      "oct7Claim": false,
+      "evidenceStatus": "linked-material",
       "surname": "shabat",
       "family": "shbat",
       "matchType": "reviewed-transliteration"
