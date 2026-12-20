@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/erfinder/orte/karte.css?v=2">
   <link rel="preload" href="/erfinder/orte/index.bin?v=1" as="fetch" crossorigin>
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
-  <script type="module" src="/erfinder/orte/karte.js?v=3"></script>
+  <script type="module" src="/erfinder/orte/karte.js?v=4"></script>
 </head>
 <body class="atlas maps">
   <a href="#filter" class="skip-main">Zur Kartenauswahl</a>
@@ -241,7 +241,7 @@
         <ul>
           <li><b>Erfinder-ID.</b> Die <a href="https://zenodo.org/records/15783125">US-Daten von PatentsView</a> enthalten algorithmisch ermittelte Erfinderkennungen. Verschiedene Kennungen bleiben getrennt.</li>
           <li><b>EPA-Eintrag.</b> Die <a href="https://link.epo.org/web/Ontology_Spec_v1.01.pdf#page=49">VCard des Europäischen Patentamts</a> fasst den Namen und die Adressangaben zusammen. Wer umzieht oder seinen Namen anders schreibt, kann mehrere Einträge haben.</li>
-          <li><b>Teamabgleich.</b> Wir verbinden Datensätze mit gleicher vollständiger Namensschreibweise, wenn auch mindestens ein vollständiger Name im Team samt Land übereinstimmt. Bei widersprüchlichen Erfinderkennungen bleibt die Gruppe getrennt. Das Verfahren ist eine Schätzung.</li>
+          <li><b>Teamabgleich.</b> Wir verbinden Einträge mit gleichem vollständigem Namen, wenn mindestens ein weiterer vollständiger Name im Team samt Land übereinstimmt. Ab 1975 berücksichtigen wir auch abweichende Kommas, Punkte und die Position von Namenszusätzen wie „IV“. Fehlt allein der Anfangsbuchstabe eines zweiten Vornamens, müssen mindestens zwei weitere Namen im Team übereinstimmen. Wir verwerfen diese zusätzlichen Verbindungen, falls die Profile gemeinsam im selben Dokument erscheinen oder verschiedene US-Erfinderkennungen vorliegen. Das Verfahren ist eine Schätzung.</li>
           <li><b>Name und Ort.</b> Bei fehlender Kennung verwenden wir den vollständigen Namen mit demselben Ort. Bei bloßen Initialen oder ohne weiteren Beleg zählt nur das einzelne Dokument als <b>Einzelbeleg</b>.</li>
         </ul>
         <p>Wenn dieselbe Kennung in einem Patent bei mehreren Einträgen steht, trennen wir diese im gesamten Jahrgang nach vollständiger Namensschreibweise. Identische Einträge derselben Kennung zählen pro Dokument einmal.</p>

@@ -1,7 +1,7 @@
-import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv} from "./daten.js?v=3";
+import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv} from "./daten.js?v=4";
 import {Earth,ramp} from "./erde.js?v=2";
-import {Curves} from "./verlauf.js?v=3";
-import {Leaders} from "./personen.js?v=1";
+import {Curves} from "./verlauf.js?v=4";
+import {Leaders} from "./personen.js?v=2";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
   const node=document.createElement(tag);

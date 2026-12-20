@@ -1,9 +1,9 @@
-import {read,num,pct,csv} from "./daten.js?v=3";
+import {read,num,pct,csv} from "./daten.js?v=4";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg"];
 const explanations=["","Erfinderkennung von PatentsView","Namens- und Adresseintrag beim Europäischen Patentamt",
-  "Vollständiger Name und übereinstimmende Miterfinder","Vollständiger Name mit demselben Ort","Keine weitergehende Zusammenführung"];
+  "Übereinstimmender Name oder Schreibvariante mit gemeinsamen Miterfindern","Vollständiger Name mit demselben Ort","Keine weitergehende Zusammenführung"];
 function make(tag,text,cls){
   const node=document.createElement(tag);
   if(text!=null)node.textContent=text;
@@ -170,6 +170,8 @@ export class Leaders{
     else details.push("Alle "+num(profiles)+" Einträge mit zusammen "+num(eligible)+" Nennungen.");
     if(rows.length>1&&rows.at(-1).rank===1)details.push("Alle angezeigten Einträge teilen sich Rang 1.");
     if(tied)details.push("Weitere Einträge liegen mit dem letzten Platz gleichauf.");
+    const labels=new Set(rows.map(r=>r.cc+" "+r.name.normalize("NFC").toLowerCase().replace(/[.,\s]+/g,"")));
+    if(labels.size<rows.length)details.push("Ähnliche oder gleiche Namen bleiben hier getrennt, weil die Belege für eine Zusammenführung fehlen oder einander widersprechen.");
     if(count>eligible)details.push(count-eligible===1?"Eine weitere Nennung entfällt bei der Namensprüfung.":num(count-eligible)+" weitere Nennungen entfallen bei der Namensprüfung.");
     if(weighted)details.push("Die Karte zeigt Patentanteile. Hier zählen ganze Nennungen.");
     get("leaders-summary").textContent=details.join(" ");

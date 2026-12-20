@@ -3,7 +3,8 @@
 const base=new URL("./",import.meta.url);
 const inflight=new Map(), ready=new Map();
 export async function read(path,signal){
-  const res=await fetch(new URL(path+".bin?v=1",base),{signal});
+  const version=path.startsWith("top/")&&Number(path.slice(4))>=1975?2:1;
+  const res=await fetch(new URL(path+".bin?v="+version,base),{signal});
   if(!res.ok)throw new Error(`${path} · HTTP ${res.status}`);
   let b=await res.arrayBuffer();
   if(new Uint8Array(b)[0]===31){
