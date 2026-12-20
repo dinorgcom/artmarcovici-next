@@ -186,8 +186,6 @@
       const hit = event.target.closest("[data-i]");
       if (hit) { openFam(+hit.dataset.i); detail.scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
-    // Der Kasten entsteht erst nach dem Laden — einen Sprung auf #famNew deshalb hier nachholen.
-    if (location.hash === "#famNew") box.scrollIntoView({ block: "start" });
   }
   const comparison = window.createAgeComparison(listedFamilies, openFam);
   renderNew();
@@ -298,8 +296,12 @@
   }
 
   const groupKey = new URLSearchParams(location.search).get("name");
-  if (["#vergleich", "#namen", "#idfPressFiles"].includes(location.hash)) {
-    document.getElementById(location.hash.slice(1)).scrollIntoView({block:"start"});
+  const anchor = location.hash;
+  if (["#vergleich", "#namen", "#idfPressFiles", "#dossiervergleich", "#famNew"].includes(anchor)) {
+    // The aggregate chart is above the other sections and changes their position.
+    Promise.resolve(window.dossierComparisonReady).then(() => {
+      if (location.hash === anchor) document.getElementById(anchor.slice(1))?.scrollIntoView({block:"start"});
+    });
   } else if (groupKey && FAM_INDEX.has(groupKey)) openFam(FAM_INDEX.get(groupKey));
   input.addEventListener("focus", loadList, { once: true });
   input.addEventListener("input", run);

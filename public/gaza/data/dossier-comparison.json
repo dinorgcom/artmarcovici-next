@@ -1,0 +1,124 @@
+{
+  "asOf": "2026-11-25",
+  "min": 50,
+  "draws": 20000,
+  "profiles": 170,
+  "matched": 164,
+  "surnames": 142,
+  "included": {
+    "groups": 284,
+    "n": 26166,
+    "profiles": 64,
+    "attributed": 53,
+    "both": 10
+  },
+  "without": {
+    "yes": {
+      "profiles": 11,
+      "groups": 42,
+      "n": 4701,
+      "m": 3501,
+      "expected": 3515.0948995,
+      "observed": 74.4735163,
+      "reference": 74.773344,
+      "perPerson": -0.2998277,
+      "perGroup": -0.3574499,
+      "above": 19
+    },
+    "no": {
+      "profiles": 53,
+      "groups": 242,
+      "n": 21465,
+      "m": 15924,
+      "expected": 16024.523698,
+      "observed": 74.185884,
+      "reference": 74.6541985,
+      "perPerson": -0.4683145,
+      "perGroup": -0.5809022,
+      "above": 114
+    },
+    "difference": 0.2234523,
+    "interval": [
+      -1.6883107,
+      2.1422032
+    ]
+  },
+  "withFile": {
+    "yes": {
+      "profiles": 64,
+      "groups": 85,
+      "n": 8838,
+      "m": 6540,
+      "expected": 6605.0856365,
+      "observed": 73.9986422,
+      "reference": 74.7350717,
+      "perPerson": -0.7364295,
+      "perGroup": -0.710823,
+      "above": 39
+    },
+    "no": {
+      "profiles": 0,
+      "groups": 199,
+      "n": 17328,
+      "m": 12885,
+      "expected": 12934.5329609,
+      "observed": 74.3594183,
+      "reference": 74.6452733,
+      "perPerson": -0.285855,
+      "perGroup": -0.4782476,
+      "above": 94
+    },
+    "difference": -0.2325754,
+    "interval": [
+      -1.9286571,
+      1.407017
+    ]
+  },
+  "dossierAlone": {
+    "yes": {
+      "profiles": 64,
+      "groups": 53,
+      "n": 5389,
+      "m": 3947,
+      "expected": 4024.6214983,
+      "observed": 73.2417888,
+      "reference": 74.6821581,
+      "perPerson": -1.4403692,
+      "perGroup": -1.2266423,
+      "above": 23
+    },
+    "no": {
+      "profiles": 0,
+      "groups": 231,
+      "n": 20777,
+      "m": 15478,
+      "expected": 15514.9970991,
+      "observed": 74.4958367,
+      "reference": 74.6739043,
+      "perPerson": -0.1780676,
+      "perGroup": -0.3921177,
+      "above": 110
+    },
+    "difference": -0.8345246,
+    "interval": [
+      -2.8656294,
+      1.1811082
+    ]
+  },
+  "exact": {
+    "groups": 77,
+    "difference": -0.2250925,
+    "interval": [
+      -1.9879593,
+      1.4897065
+    ]
+  },
+  "material": {
+    "groups": 72,
+    "difference": 0.0241544,
+    "interval": [
+      -1.6540064,
+      1.6940146
+    ]
+  }
+}
