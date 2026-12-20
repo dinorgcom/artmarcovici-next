@@ -1,0 +1,435 @@
+import {$,$$,cat,categories,clamp,fmt,year,date,span,ord,yr,lo,hi,esc,icon,art,tag,place,point,count,caption,sets,wiki,norm,external,at,csv} from './shared.js'
+import {globe} from './map.js'
+import {timeControl} from './time.js'
+import {comparison} from './compare.js'
+import {method} from './method.js'
+
+for(const el of $$('[data-i]'))el.outerHTML=icon(el.dataset.i)
+const base='/kulturatlas/'
+const defaults=()=>({tab:'karte',a:lo,b:hi,q:'',region:'',source:'alle',topic:'',dating:'alle',linear:false,walk:'fenster',g:new Set(),scope:null,borders:false,list:false,sort:'asc',s:'kuppeln',id:'',subject:'',focus:'machu-picchu'})
+let trails=[],trip=0,stages=[]
+let state=defaults(),lookup=new Map(),entries=[],data=[],filtered=[],ordered=[],selected=null,chart,map,compare,years,modal=$('#detail'),loaded=false
+let cap=24,activeRows=null,renderKey='',toastId,previous
+const byId=id=>lookup.get(id)
+const option=(v,label)=>`<option value="${esc(v)}">${esc(label)}</option>`
+const subtitle=(x)=>x.set==='m'?'The Metropolitan Museum of Art · '+x.objectNo:x.set==='b'?'Datierung aus dem Baukatalog. Sie kann eine Gründung oder eine frühere Bauphase bezeichnen.':x.note
+function msg(t){clearTimeout(toastId);$('#toast').textContent=t;$('#toast').hidden=false;toastId=setTimeout(()=>$('#toast').hidden=true,3400)}
+function urlParams(){
+ const s=state,p=new URLSearchParams(),put=(k,v)=>{if(v!==''&&v!=null)p.set(k,v)}
+ if(s.tab!=='karte')put('ansicht',s.tab)
+ if(['karte','chronik'].includes(s.tab)){
+  if(s.a!==lo)put('von',yr(s.a));if(s.b!==hi)put('bis',yr(s.b))
+  if(s.q)put('suche',s.q)
+  if(s.g.size)put('kategorien',[...s.g].join(''))
+  if(s.source!=='alle')put('bestand',s.source)
+  if(s.dating!=='alle')put('zeitbezug',s.dating)
+  if(s.topic)put('reihe',s.topic)
+  if(s.region)put('ort',s.region)
+  if(s.walk==='bis')put('modus','bis')
+  if(s.linear)put('achse','linear')
+  if(s.sort!=='asc')put('folge',s.sort)
+  if(s.list)put('liste','ja')
+  if(s.borders)put('grenzen','ja')
+  if(s.focus&&s.focus!=='machu-picchu'&&s.tab==='karte')put('punkt',s.focus)
+  if(s.scope&&s.box)put('bereich',s.box)
+ }
+ if(s.tab==='vergleich')compare?.params(p)
+ put('objekt',s.id)
+ return p
+}
+function sync(push=false){
+ if(!loaded)return
+ const q=urlParams().toString()
+ const url=location.pathname+(q?'?'+q:'')
+ if(location.pathname+location.search!==url)history[push?'pushState':'replaceState']({},'',url)
+}
+function restore(){
+ const p=new URLSearchParams(location.search),readYear=(k,fallback)=>{
+  const v=Number(p.get(k));return v&&Number.isInteger(v)?clamp(ord(v),lo,hi):fallback
+ }
+ Object.assign(state,defaults())
+ let s=state
+ s.tab=['chronik','vergleich','quellen'].includes(p.get('ansicht'))?p.get('ansicht'):'karte'
+ s.a=readYear('von',lo);s.b=readYear('bis',hi);if(s.a>s.b)[s.a,s.b]=[s.b,s.a]
+ s.q=(p.get('suche')||'').slice(0,180)
+ if(trails.some(t=>t.code===p.get('reihe')))s.topic=p.get('reihe')
+ s.g=new Set([...(p.get('kategorien')||'')].filter(k=>categories.includes(k)))
+ s.walk=p.get('modus')==='bis'?'bis':'fenster';if(s.walk==='bis')s.a=lo
+ s.linear=p.get('achse')==='linear';s.list=p.get('liste')==='ja'
+ s.borders=p.get('grenzen')==='ja'
+ for(const [k,select,val]of [['region','where','ort'],['source','source','bestand'],['sort','sort','folge'],['dating','date-kind','zeitbezug']])if([...$('#'+select).options].some(o=>o.value===p.get(val)))s[k]=p.get(val)
+ if(byId(p.get('objekt')))s.id=p.get('objekt')
+ s.focus=byId(p.get('punkt'))?.id||s.id||'machu-picchu'
+ selected=byId(s.focus)
+ if(p.get('bereich')){
+  const nums=p.get('bereich').split('.').map(Number)
+  if(nums.length<=entries.length&&nums.every(i=>entries[i])){const set=new Set(nums.map(i=>entries[i]));s.scope=x=>set.has(x);s.box=p.get('bereich')}
+ }
+ compare.restore(p)
+ fields()
+}
+function fields(){
+ $('#query').value=state.q;$('#where').value=state.region;$('#source').value=state.source;$('#sort').value=state.sort
+ $('#border').setAttribute('aria-pressed',String(state.borders))
+ $('#date-kind').value=state.dating
+ $('#topic').value=state.topic
+}
+function initControls(){
+ const options=new Map()
+ for(const x of entries) {
+  if(!options.has(x.reg))options.set(x.reg,new Map())
+  options.get(x.reg).set(x.cc,x.country)
+ }
+ $('#where').innerHTML=option('','Alle Regionen')+[...options.keys()].sort().map(k=>`<optgroup label="${esc(k)}">${option(k,'Gesamt · '+k)}${[...options.get(k)].sort((a,b)=>a[1].localeCompare(b[1],'de')).map(([cc,title])=>option(cc,title)).join('')}</optgroup>`).join('')
+ $('#query').oninput=e=>{state.q=e.target.value;changed(true)}
+ $('#topic').innerHTML=option('','Alle Themen')+trails.map(t=>option(t.code,t.name)).join('')
+ $('#topic').onchange=e=>{state.topic=e.target.value;selected=null;changed();map.back()}
+ $('#asof').onclick=()=>{compare.until(yr(state.b));go('vergleich')}
+ $('#trail-play').onclick=()=>{if(trip)stopTrip();else startTrip()}
+ $('#where').onchange=e=>{state.region=e.target.value;state.scope=null;changed(true);if(!state.region)map.back()}
+ $('#source').onchange=e=>{state.source=e.target.value;changed()}
+ $('#date-kind').onchange=e=>{state.dating=e.target.value;changed()}
+ $('#sort').onchange=e=>{state.sort=e.target.value;cap=24;catalog();sync()}
+ $('#list-mode').onclick=()=>{state.list=!state.list;catalog();sync()}
+ $('#export').onclick=()=>csv(ordered)
+ $('#share').onclick=share
+ $('#clear').onclick=reset
+ $('#next-page').onclick=()=>{cap+=36;catalog(true)}
+ $('.legend').innerHTML=`<button data-cat="all">Alle</button>`+categories.map(g=>`<button data-cat="${g}" title="${cat[g].name}" style="--cat:${cat[g].color}"><span></span>${cat[g].label}</button>`).join('')
+ $('.legend').onclick=e=>{
+  const g=e.target.closest('button')?.dataset.cat
+  if(!g)return
+  if(g==='all')state.g.clear()
+  else if(state.g.has(g))state.g.delete(g)
+  else state.g.add(g)
+  if(state.g.size===categories.length)state.g.clear()
+  changed()
+ }
+}
+function filter(){
+ const s=state,terms=norm(s.q).split(' ').filter(Boolean)
+ const topic=trails.find(t=>t.code===s.topic)
+ $('#trail-bar').hidden=!topic
+ if(topic)$('#trail-title').textContent=topic.name
+ data=entries.filter(x=>
+  (!s.scope||s.scope(x))&&(!s.region||x.cc===s.region||x.reg===s.region)
+  &&(!topic||topic.ids.includes(x.id))
+  &&(!s.g.size||s.g.has(x.g))
+  &&(['alle','ereignis','ende'].includes(s.dating)||s.dating==='bau'&&x.time==='Bauzeit'&&'BSI'.includes(x.g)||s.dating==='jahr'&&(x.time==='Bauzeit'||x.start===x.end&&x.time!=='Näherung'&&x.set!=='b'))
+  &&(s.source==='alle'||x.set===s.source||s.source==='haupt'&&x.set!=='b'||s.source==='star'&&x.star||s.source==='mess'&&compare.has(x))
+  &&terms.every(v=>x.search.includes(v))
+ )
+ for(const b of $$('[data-cat]')){
+  const g=b.dataset.cat
+  b.setAttribute('aria-pressed',g==='all'?String(!s.g.size):String(s.g.has(g)))
+  b.classList.toggle('muted',!!s.g.size&&g!=='all'&&!s.g.has(g))
+ }
+}
+function reset(){
+ const tab=state.tab
+ Object.assign(state,defaults(),{tab:tab==='chronik'?tab:'karte'})
+ selected=byId(state.focus);fields();chart.reset();map.back();changed()
+}
+function stopTrip(){
+ if(trip)clearInterval(trip)
+ trip=0;$('#trail-play').innerHTML=icon('player-play-filled',16)+'Stationen zeigen'
+}
+function startTrip(){
+ chart.stop()
+ stages=filtered.slice().sort((a,b)=>a.to-b.to||a.from-b.from)
+ if(!stages.length)return
+ if(state.tab==='chronik')go('karte')
+ map.back()
+ let j=0
+ function next(){
+  const stage=stages[j++]
+  if(!stage){stopTrip();return}
+  pick(stage);$('#trail-play').innerHTML=icon('player-pause-filled',16)+'Anhalten · '+j+' / '+stages.length
+ }
+ next();trip=setInterval(next,3600)
+}
+function changed(fit=false){
+ stopTrip()
+ chart.stop();update(true,true)
+ if(fit&&filtered.length&&state.tab==='karte'){
+  if(state.q||state.region)map.frame(filtered)
+  else map.back()
+ }
+}
+function update(filters=false,commit=true){
+ const s=state
+ if(filters){filter();chart.invalidate()}
+ filtered=data.filter(x=>s.dating==='alle'?x.from<=s.b&&x.to>=s.a:s.dating==='ende'?x.to>=s.a&&x.to<=s.b:at(x)>=s.a&&at(x)<=s.b)
+ if(!filtered.includes(selected)){
+  selected=filtered.find(x=>x.star&&x.pic)||filtered.find(x=>x.pic)||filtered[0]||null
+ }
+ s.focus=selected?.id||''
+ $('.time-title').dataset.total=count(filtered.length)
+ $('#total').innerHTML=`<strong>${fmt(filtered.length)}</strong>${filtered.length===entries.length?' Einträge':' von '+fmt(entries.length)}`
+ $('#clear').hidden=!(s.q||s.region||s.g.size||s.source!=='alle'||s.a!==lo||s.b!==hi||s.scope||s.dating!=='alle'||s.topic)
+ $('#asof').title='Technikstand bis '+year(yr(s.b))
+ $('#trail-play').disabled=!filtered.length
+ chart.update(data)
+ if(s.tab==='karte'){map.update(filtered,selected);feature()}
+ $('#export').disabled=!filtered.length
+ if(!chart.active()||commit||s.tab==='chronik'){
+  cap=24;catalog()
+ }
+ if(commit)sync()
+}
+function pick(x,show=false){
+ if(!x)return
+ selected=x;state.focus=x.id;feature()
+ map.update(filtered,x);map.show(x)
+ if(show)detail(x)
+ else sync()
+}
+function feature(){
+ const el=$('#feature'),x=selected
+ if(!x){el.innerHTML=`<div class="no"><b>Dieser Ausschnitt ist leer.</b><p>Verschiebe die Zeitgrenzen oder löse einen Filter.</p><button class="under" data-reset>Alles zeigen</button></div>`;renderKey='';return}
+ if(renderKey===x.id&&el.querySelector('[data-open]')){
+  $('#where-in').textContent=fmt(filtered.indexOf(x)+1)+' / '+fmt(filtered.length)
+  for(const b of $$('[data-step]'))b.disabled=filtered.length<2
+  return
+ }
+ renderKey=x.id
+ el.innerHTML=`<button class="hero-photo" data-open="${x.id}" aria-label="${esc(x.title)} öffnen">${art(x,true)}
+ <span class="hero-caption">${icon('arrows-maximize',16)}</span></button>
+ <div class="feature-text">
+ <div class="intro">${tag(x)}<span>${date(x)}</span></div>
+ <h2 class="${x.title.length>35?'long':''}"><button data-open="${x.id}">${esc(x.title)}</button></h2>
+ ${place(x)}
+ <p>${esc(subtitle(x))}</p>
+ <div class="feature-foot"><button class="under" data-open="${x.id}">Details${icon('arrow-right',16)}</button>
+ <div class="pager"><span id="where-in">${fmt(filtered.indexOf(x)+1)} / ${fmt(filtered.length)}</span>
+ <button class="toolbtn" title="Vorheriger Eintrag" aria-label="Vorheriger Eintrag" data-step="-1" ${filtered.length<2?'disabled':''}>${icon('chevron-left',17)}</button>
+ <button class="toolbtn" title="Nächster Eintrag" aria-label="Nächster Eintrag" data-step="1" ${filtered.length<2?'disabled':''}>${icon('chevron-right',17)}</button></div></div></div>`
+}
+const asc=(a,b)=>(state.dating==='ende'?a.to-b.to:at(a)-at(b))||a.to-b.to||a.title.localeCompare(b.title,'de')
+function catalog(more=false){
+ const x=state,listMode=x.list
+ ordered=filtered.slice().sort(x.sort==='asc'?asc:x.sort==='desc'?(a,b)=>asc(b,a):(a,b)=>a.title.localeCompare(b.title,'de'))
+ const t=$('#catalog')
+ const isChron=x.tab==='chronik'
+ $('#listing-title').textContent=isChron?'Chronik':'Im Zeitfenster'
+ $('#listing-sub').textContent=count(ordered.length)+' · '+span(yr(x.a),yr(x.b))
+ $('#list-mode').innerHTML=icon(listMode?'layout-grid':'list')
+ $('#list-mode').setAttribute('aria-pressed',String(listMode))
+ $('#list-mode').title=listMode?'Als Bildraster anzeigen':'Als Liste anzeigen'
+ t.className=listMode?'rows':'tiles'
+ if(!ordered.length){
+  $('#next-page').hidden=true;t.innerHTML='<div class="no"><b>Keine Treffer in diesem Zeitraum</b><button class="under" data-reset>Alle Einträge anzeigen</button></div>';return
+ }
+ const rowHtml=ordered.slice(more?Math.max(0,cap-36):0,cap).map(o=>`<button class="tile" data-open="${o.id}">
+ <span class="thumb">${art(o)}</span>
+ <span class="tiletext"><span class="tiletime">${date(o)}</span><b>${esc(o.title)}</b>${place(o)}${tag(o)}</span></button>`).join('')
+ if(more)t.insertAdjacentHTML('beforeend',rowHtml)
+ else t.innerHTML=rowHtml
+ $('#next-page').hidden=cap>=ordered.length
+ $('#next-page').innerHTML='Weitere '+fmt(Math.min(36,Math.max(0,ordered.length-cap)))+' anzeigen'+icon('chevron-down')
+}
+function go(tab,push=true,scroll=true) {
+ stopTrip()
+ if(!['karte','chronik','vergleich','quellen'].includes(tab))return
+ chart.stop();state.tab=tab
+ if(modal.open)close(false)
+ document.body.dataset.tab=tab
+ for(const a of $$('nav [data-nav]')){
+  if(a.dataset.nav===tab)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ $('#atlas').hidden=!['chronik','karte'].includes(tab)
+ $('#compare').hidden=tab!=='vergleich';$('#sources').hidden=tab!=='quellen'
+ if(tab==='vergleich')compare.render()
+ if(!$('#atlas').hidden){
+  $('#explore').classList.remove('large-map');$('#big').setAttribute('aria-pressed','false');$('#big').innerHTML=icon('arrows-maximize')
+  update(true,false)
+  if(tab==='karte'){map.fit();if(selected)map.show(selected)}
+ }
+ sync(push)
+ if(scroll)window.scrollTo(0,0)
+}
+function sources(x){
+ const list=[]
+ if(x.ref)list.push(external(x.ref,x.heritage?'UNESCO · '+x.heritage:x.collection?'Museum · Originalkatalog':new URL(x.ref).hostname.replace(/^www\./,'')))
+ for(const [name,url] of x.links||[])list.push(external(url,name))
+ if(x.de)list.push(external(wiki(x.de,'de'),'Wikipedia · '+x.de))
+ if(x.wiki)list.push(external(wiki(x.wiki),'Wikipedia EN · '+x.wiki))
+ if(x.q)list.push(external('https://www.wikidata.org/wiki/'+x.q+(x.set==='b'?'#P571':''),'Wikidata · '+x.q+(x.set==='b'?' · Zeitangabe':'')))
+ return list.join('')
+}
+function detail(x,push=true){
+ if(!x)return
+ stopTrip()
+ chart.stop()
+ const isOpen=modal.open
+ if(!isOpen)previous=document.activeElement
+ state.id=x.id
+ const isArch=x.set==='b',met=x.set==='m'
+ const related=compare.summary(x)
+ const clickMap=x.where==='Standort'?'Standort':x.where
+ const attr=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`
+ const position=`${fmt(Math.abs(x.lat),3)}° ${x.lat<0?'S':'N'} · ${fmt(Math.abs(x.lon),3)}° ${x.lon<0?'W':'O'}`
+ const times=x.time==='Bauzeit'?'Bauzeit bis zur Vollendung':isArch?'Gründung oder frühe Bauphase':x.time==='Näherung'?'Ungefähre Datierung':x.start===x.end?'Jahr des Eintrags':'Datierungszeitraum'
+ const active=state.tab==='vergleich'?entries:ordered
+ activeRows=active.includes(x)?active:entries
+ const index=activeRows.indexOf(x)
+ modal.innerHTML=`<div class="detail-body">
+ <div class="detail-controls">
+ <button class="toolbtn" title="Link zum Eintrag kopieren" data-copy aria-label="Link zum Eintrag kopieren">${icon('link')}</button>
+ <button class="toolbtn" title="Schließen" aria-label="Schließen" data-close>${icon('x')}</button></div>
+ <figure>${art(x,true)}${caption(x)}</figure>
+ <div class="detail-info">
+  <div class="intro">${tag(x)}<span>${esc(sets[x.set])}</span></div>
+  <h2 id="detail-title">${esc(x.title)}</h2>
+  <div class="hero-date">${date(x)}</div>
+  ${met?'':`<p>${esc(subtitle(x))}</p>`}
+  <dl>${attr(clickMap,point(x))}${attr('Region',x.reg)}
+  ${attr(times,date(x))}${attr(isArch?'Architektur':'Beteiligte',x.by||'Keine gesicherte Angabe im Eintrag')}
+  ${met?attr('Originaltitel',x.origTitle)+attr('Katalogdatum',x.original)+attr('Material laut Museum',x.medium)+attr('Sammlung',x.collection+' · '+x.objectNo):''}
+  </dl>
+  <span class="coord">${icon('map-pin',15)}${position} · ${x.where==='Standort'?'Kartenpunkt':'Orientierungspunkt'}</span>
+  ${x.where==='Fundort'?'<small class="note">Der Fundort kann weit von der Werkstatt entfernt liegen.</small>':x.where==='Ungefähre Zuordnung'?'<small class="note">Der Punkt steht für eine mögliche Region. Der genaue Entstehungsort ist offen.</small>':x.where==='Bezugspunkt'?'<small class="note">Der Punkt bezeichnet einen Ort der Tätigkeit, Anwendung oder Überlieferung.</small>':''}
+  <div class="detail-buttons">
+   <button class="primary" data-locate="${x.id}">${icon('focus-2',17)}Auf der Karte</button>
+   <button class="secondary" data-around="${x.id}">${icon('timeline',17)}Zur selben Zeit</button>
+  </div>
+  ${related}
+  <button class="asof-detail" data-asof="${x.end}">${icon('timeline',17)}Technikstand bis ${year(x.end)}${icon('arrow-right',16)}</button>
+  <div class="source-list"><h3>Quellen &amp; Einordnung</h3>${sources(x)}${x.credit?`<small>${esc(x.credit)}</small>`:''}</div>
+  <div class="switcher"><button data-skip="-1">${icon('arrow-left',16)}Zurück</button><span>${fmt(index+1)} / ${fmt(activeRows.length)}</span><button data-skip="1">Weiter${icon('arrow-right',16)}</button></div>
+ </div></div>`
+ if(!isOpen)modal.showModal()
+ document.body.classList.add('modal')
+ modal.scrollTop=0;modal.querySelector('.detail-info').scrollTop=0
+ if(!isOpen)modal.querySelector('[data-close]').focus({preventScroll:true})
+ sync(push&&!isOpen)
+}
+function close(update=true){
+ modal.close();document.body.classList.remove('modal');state.id=''
+ if(update)sync()
+ if(previous?.isConnected)previous.focus({preventScroll:true})
+}
+modal.addEventListener('cancel',e=>{e.preventDefault();close()})
+for(const el of $$('dialog'))el.addEventListener('click',e=>{
+ if(e.target!==el)return
+ const b=el.getBoundingClientRect()
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)el===modal?close():el.close()
+})
+function advance(i){
+ const list=modal.open?activeRows:filtered
+ if(!list?.length)return
+ const current=modal.open?byId(state.id):selected
+ const x=list[(list.indexOf(current)+i+list.length)%list.length]
+ if(modal.open)detail(x,false);else pick(x)
+}
+async function share(){
+ sync()
+ const uri=location.href
+ try{await navigator.clipboard.writeText(uri);msg('Link kopiert')}catch{window.prompt('Link zur Ansicht',uri)}
+}
+function nearby(x){
+ const mid=x.time==='Bauzeit'?x.to:Math.round((x.from+x.to)/2)
+ const d=mid< -4000?500:mid< -500?100:mid<1200?50:25
+ return [Math.max(lo,mid-d),Math.min(hi,mid+d)]
+}
+function gotoMap(x,around=false){
+ if(!x)return
+ close(false);state.tab='karte'
+ Object.assign(state,{a:lo,b:hi,q:'',region:'',source:'alle',topic:'',dating:'alle',g:new Set(),scope:null,walk:'fenster',focus:x.id})
+ if(around)[state.a,state.b]=nearby(x)
+ selected=x;fields();chart.reset();go('karte')
+ if(around)map.back()
+ else map.frame([x])
+}
+function listeners(){
+ document.addEventListener('pointerdown',e=>{if(trip&&!e.target.closest('#trail-play'))stopTrip()})
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a[data-nav]')
+  if(!b||e.metaKey||e.ctrlKey||e.shiftKey)return
+  const p=b.dataset
+  if(p.nav){e.preventDefault();go(p.nav)}
+  if(p.open)detail(byId(p.open))
+  if(p.step)advance(+p.step)
+  if(p.skip)advance(+p.skip)
+  if('reset'in p)reset()
+  if('close'in p)b.closest('dialog')===modal?close():b.closest('dialog')?.close()
+  if('copy'in p)share()
+  if(p.locate||p.around)gotoMap(byId(p.locate||p.around),!!p.around)
+  if(p.measure){compare.choose(p.measure);go('vergleich')}
+  if(p.asof){compare.until(+p.asof);go('vergleich')}
+  if('trail'in p){
+   const route=trails[+p.trail]
+   Object.assign(state,{a:lo,b:ord(+p.until),topic:route.code,source:'alle',q:'',region:'',g:new Set(),scope:null,walk:'bis',dating:'ende'})
+   selected=route.ids.map(byId).filter(x=>x.to<=state.b).sort((a,b)=>b.to-a.to)[0]
+   chart.reset();fields();go('karte');map.back()
+  }
+  if(p.viewset){
+   Object.assign(state,{source:p.viewset,q:'',region:'',scope:null,a:lo,b:hi,g:new Set(),dating:'alle',topic:''})
+   fields();chart.reset();go('chronik')
+  }
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+  if(modal.open&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}
+  if(e.key==='/'&&!$('dialog[open]')){
+   e.preventDefault();if($('#atlas').hidden)go('karte')
+   $('#query').focus()
+  }
+ })
+ window.addEventListener('popstate',()=>{
+  if(modal.open)close(false)
+  chart.reset();restore();const id=state.id
+  go(state.tab,false,false)
+  if(id)detail(byId(id),false)
+ })
+}
+function aliases(x){
+ const t=x.title.toLowerCase(),words=[]
+ const keys=[
+  [/inca|inka|cusco|ollantaytambo|machu picchu|sacsayhuam|pisac/,'Inka Inca Anden'],
+  [/maya|chichén|kukulc|uxmal|palenque|tikal|codex dresdensis/,'Maya'],
+  [/mexica|tenochtitlan|templo mayor/,'Azteken Mexica'],
+  [/karaw|islam|moschee|minarett|madrasa/,'Islam islamisch'],
+  [/fernrohr|teleskop/,'Teleskop Fernrohr Optik'],[/uhr|zeitmesser|pendel/,'Uhren Zeitmessung Uhr'],
+  [/pyramide/,'Pyramiden'],[/druck|lettern|gutenberg|jikji|diamant-sutra/,'Buchdruck Druck'],
+  [/brücke|ponte|pont du gard|stari most/,'Brücken'],[/kuppel|pantheon|gol gumbaz|hagia sophia|selimiye/,'Kuppeln'],
+  [/amphora|krater|vase|gefäß|kanne|porzellan|keramik/,'Vasen Gefäße Keramik']
+ ]
+ for(const [p,s]of keys)if(p.test(t+' '+x.place.toLowerCase()+' '+(x.note||'').toLowerCase()))words.push(s)
+ if(x.cc==='GR'&&x.start<0)words.push('Griechen Griechenland griechisch')
+ if(x.cc==='IT'&&x.start>-700&&x.start<500)words.push('Römer römisch')
+ if(x.cc==='EG'&&x.start<0)words.push('Ägypten ägyptisch')
+ return words.join(' ')
+}
+async function start(){
+ const [db,geo,measures,topics]=await Promise.all(['werke','welt','messwerte','themen'].map(async name=>{
+  const res=await fetch(base+name+'.json');if(!res.ok)throw Error('Fehlende Datei '+name);return res.json()
+ }))
+ entries=db.entries
+ for(const x of entries){
+  x.from=ord(x.start);x.to=ord(x.end)
+  x.search=norm([x.title,x.wiki,x.de,x.place,x.country,x.reg,x.by,x.origTitle,x.note,cat[x.g].name,aliases(x)].filter(Boolean).join(' '))
+  lookup.set(x.id,x)
+ }
+ trails=topics.map(t=>({...t,code:norm(t.name).replaceAll(' ','-')}))
+ compare=comparison(entries,measures,byId,()=>sync(),trails)
+ method(entries,measures)
+ initControls();restore()
+ $('#status').hidden=true
+ $('#atlas').hidden=false
+ map=globe(geo,state,pick,limit=>{
+  state.scope=limit;state.box=limit?entries.flatMap((x,i)=>limit(x)?[i]:[]).join('.'):''
+  changed()
+ })
+ chart=timeControl(state,update)
+ listeners();loaded=true
+ const id=state.id
+ go(state.tab,false,false)
+ if(id)detail(byId(id),false)
+ if(state.tab==='karte'&&(state.q||state.region||state.scope)&&filtered.length)map.frame(filtered)
+}
+start().catch(e=>{
+ console.error(e);$('#status').hidden=false
+ $('#status').innerHTML='Der Atlas konnte nicht geladen werden. <a href="'+location.href.replace(/[<>"]/g,'')+'">Erneut versuchen</a>'
+})

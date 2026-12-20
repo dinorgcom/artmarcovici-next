@@ -1,0 +1,236 @@
+[
+ {
+  "key": "kuppeln",
+  "label": "Kuppeln",
+  "metric": "Innerer Durchmesser",
+  "default": "kuppel-von-santa-maria-del-fiore",
+  "info": "Verglichen wird die Weite des Innenraums. Grundriss, Material und Lastabtragung unterscheiden sich. Für Florenz gilt das vom Domwerk genannte Innenmaß des Achtecks. Die Hagia Sophia ist leicht unrund.",
+  "unit": "m",
+  "data": [
+   [
+    "pantheon",
+    125,
+    43.3,
+    "Pantheon",
+    "Rom",
+    "Die runde Betonschale verdünnt sich zum Scheitel hin. Ihre Last ruht auf einem massiven Mauerring.",
+    "https://direzionemuseiroma.cultura.gov.it/pantheon/",
+    "Museumsdirektion Rom",
+    "um 125"
+   ],
+   [
+    "hagia-sophia",
+    562,
+    31,
+    "Hagia Sophia",
+    "Istanbul",
+    "Eine Kuppel über vier großen Bögen öffnet den Raum zu den Seiten. Nach dem Einsturz von 558 wurde die Kuppel höher wiederaufgebaut. Der Wert ist gerundet.",
+    "https://www.getty.edu/research/tools/vocabularies/harpring_linking_presentation_version.pdf#page=19",
+    "Getty Research Institute",
+    "562 · Neubau der Kuppel"
+   ],
+   [
+    "kuppel-von-santa-maria-del-fiore",
+    1436,
+    45.5,
+    "Domkuppel",
+    "Florenz",
+    "Brunelleschi ließ zwei Schalen über einem Achteck mauern. Das schwierige Problem lag auch im Bauvorgang in großer Höhe ohne raumfüllendes Lehrgerüst.",
+    "https://duomo.firenze.it/en/discover/dome",
+    "Opera di Santa Maria del Fiore"
+   ],
+   [
+    "selimiye-moschee",
+    1575,
+    31.25,
+    "Selimiye-Moschee",
+    "Edirne",
+    "Sinan ordnete die Stützen als Achteck an. So konnte eine einzelne Kuppel den Gebetsraum überspannen. Die Quellen differieren im Zentimeterbereich.",
+    "https://www.edirne.gov.tr/muhtesem-selimiye-camii",
+    "Provinz Edirne"
+   ],
+   [
+    "kuppel-des-petersdoms",
+    1590,
+    41.5,
+    "Petersdom",
+    "Vatikan",
+    "Der Entwurf Michelangelos wurde unter Giacomo della Porta und Domenico Fontana verändert. Die Kuppelschalen waren vor der Laterne fertig.",
+    "https://www.vatican.va/content/vatican/en/ra/cupolone-lanterna.html",
+    "Vatikan"
+   ],
+   [
+    "gol-gumbaz",
+    1656,
+    37.9,
+    "Gol Gumbaz",
+    "Vijayapura",
+    "Sich kreuzende Bögen leiten die Kuppellast auf die Wände eines quadratischen Saals. Die umlaufende Galerie ist für ihren Nachhall bekannt.",
+    "https://imp-art.org/articles/gol-gumbaz-bijapur/",
+    "Impart Encyclopedia of Art",
+    "um 1656"
+   ]
+  ]
+ },
+ {
+  "key": "bruecken",
+  "label": "Steinbrücken",
+  "metric": "Größte freie Bogenweite",
+  "default": "brucke-von-trezzo-sulladda",
+  "info": "Die größte lichte Öffnung eines einzelnen gemauerten Bogens. Flussbau, Traglast und der Zweck einer Brücke stellen eigene Anforderungen. Auch verlorene historische Spannweiten bleiben berücksichtigt.",
+  "unit": "m",
+  "data": [
+   [
+    "pont-du-gard",
+    50,
+    24.52,
+    "Pont du Gard",
+    "Gard",
+    "Der weiteste Bogen der unteren Reihe lässt Raum für den Fluss. Darüber läuft die Wasserleitung des römischen Aquädukts.",
+    "https://whc.unesco.org/en/list/344/",
+    "UNESCO",
+    "um 50"
+   ],
+   [
+    "brucke-von-alcantara",
+    106,
+    28.8,
+    "Alcántara",
+    "Extremadura",
+    "Die römische Straße quert den Tajo auf sechs Bögen. Verglichen wird nur die größte Öffnung.",
+    "https://upcommons.upc.edu/server/api/core/bitstreams/42189847-fb4d-4b0e-abc0-b188c2a19161/content#page=21",
+    "Universitat Politècnica de Catalunya",
+    "um 106"
+   ],
+   [
+    "anji-brucke-von-zhaozhou",
+    605,
+    37,
+    "Anji-Brücke",
+    "Zhaozhou",
+    "Die flache Bogenform und die vier kleineren Öffnungen verringern das Gewicht der Brücke und lassen Hochwasser durch.",
+    "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge",
+    "American Society of Civil Engineers",
+    "um 605"
+   ],
+   [
+    "ponte-di-castelvecchio",
+    1356,
+    48.69,
+    "Castelvecchio",
+    "Verona",
+    "Der Hauptbogen überquert die kräftige Strömung der Etsch. Das Bauwerk wurde nach seiner Zerstörung wiederaufgebaut.",
+    "https://dati.cultura.gov.it/lodview-arco/resource/PhotographicHeritage/0500693260.html",
+    "Italienisches Kulturministerium",
+    "um 1356"
+   ],
+   [
+    "brucke-von-trezzo-sulladda",
+    1377,
+    72.25,
+    "Trezzo sull’Adda",
+    "Lombardei",
+    "Ein außergewöhnlich weiter Bogen schloss an die Burg an. Die Brücke wurde 1416 zerstört. Das überlieferte Maß ist eine historische Rekonstruktion.",
+    "https://www.cerema.fr/system/files/documents/2018/01/1%20Journ%C3%A9e%20Cotita%20Angers%202015%20OA%20MA%20HISTORIQUE_0.pdf#page=49",
+    "Cerema"
+   ],
+   [
+    "stari-most",
+    1566,
+    28.7,
+    "Stari Most",
+    "Mostar",
+    "Der Bogen über die Neretva nutzt hoch anstehende Felsufer. Der Wiederaufbau folgte dem historischen Brückenprofil.",
+    "https://whc.unesco.org/uploads/nominations/946rev.pdf#page=95",
+    "UNESCO · Nominierungsdossier"
+   ],
+   [
+    "rialtobrucke",
+    1591,
+    28.8,
+    "Rialtobrücke",
+    "Venedig",
+    "Der einzelne Bogen lässt den Canal Grande für den Schiffsverkehr frei. Baugrund und die Last der Läden erweiterten die Aufgabe.",
+    "https://www.academia.edu/40058896/Arch_bridge_design_in_eighteenth_century_France_The_rule_of_Perronet",
+    "Fachbeitrag zur Bogenform"
+   ]
+  ]
+ },
+ {
+  "key": "pyramiden",
+  "label": "Pyramiden",
+  "metric": "Bauhöhe",
+  "default": "sonnenpyramide-von-teotihuacan",
+  "unit": "m",
+  "info": "Die fünf ägyptischen Werte beziehen sich auf die rekonstruierte ursprüngliche Höhe. Für Teotihuacán nennt das INAH 65 m am erhaltenen Bau. Dieser Wert wird gesondert angezeigt. Form und religiöse Nutzung variieren.",
+  "data": [
+   [
+    "stufenpyramide-des-djoser",
+    -2650,
+    62,
+    "Stufenpyramide",
+    "Sakkara",
+    "Mehrfach erweiterte Steinlagen bilden einen gestuften Grabbau. Die Höhe ist gerundet.",
+    "https://www.worldhistory.org/article/862/the-step-pyramid-of-djoser-at-saqqara/",
+    "World History Encyclopedia",
+    "um 2650 v. Chr."
+   ],
+   [
+    "rote-pyramide",
+    -2590,
+    105,
+    "Rote Pyramide",
+    "Dahschur",
+    "Die gleichmäßig geneigten Flanken bilden eine durchgehende Außenfläche.",
+    "https://gizamedia.rc.fas.harvard.edu/documents/stadelmann_treasures_112-137.pdf#page=13",
+    "Rainer Stadelmann · Harvard Giza",
+    "um 2590 v. Chr."
+   ],
+   [
+    "cheops-pyramide",
+    -2560,
+    146.5,
+    "Cheops",
+    "Gizeh",
+    "Die berechnete Höhe des vollständigen Baukörpers schließt die heute fehlende Spitze ein.",
+    "https://egymonuments.gov.eg/en/monuments/the-great-pyramid",
+    "Ägyptische Antikenverwaltung",
+    "um 2560 v. Chr."
+   ],
+   [
+    "chephren-pyramide",
+    -2530,
+    143.5,
+    "Chephren",
+    "Gizeh",
+    "Der Untergrund liegt höher. Die scheinbare Höhe in der Landschaft täuscht beim Vergleich mit Cheops.",
+    "https://egymonuments.gov.eg/monuments/pyramid-complex-of-khafre-khefren/",
+    "Ägyptische Antikenverwaltung",
+    "um 2530 v. Chr."
+   ],
+   [
+    "mykerinos-pyramide",
+    -2490,
+    65,
+    "Mykerinos",
+    "Gizeh",
+    "Die kleinere Pyramide erhielt an ihrem Fuß eine Verkleidung aus Granit. Größe und Aufwand für die Bearbeitung des Materials sind getrennte Größen.",
+    "https://egymonuments.gov.eg/en/monuments/pyramid-complex-of-menkaure",
+    "Ägyptische Antikenverwaltung",
+    "um 2490 v. Chr."
+   ],
+   [
+    "sonnenpyramide-von-teotihuacan",
+    125,
+    65,
+    "Sonnenpyramide",
+    "Teotihuacán",
+    "Die breit gelagerte Plattform diente einer anderen Aufgabe als die Grabpyramiden von Gizeh. Das publizierte Maß des heutigen Baukörpers fließt nicht in die historische Vergleichslinie ein.",
+    "https://lugares.inah.gob.mx/en/node/4528",
+    "INAH Mexiko",
+    "100–150 · Bestand",
+    "bestand"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>Kulturatlas · 20.000 v. Chr. bis 1800 · BIEST.COM</title>
+  <meta name="description" content="Bauwerke, Kunst, Wissen und Erfindungen auf einer Weltkarte. Orte erkunden, Zeitfenster verschieben und technische Leistungen ihrer Epoche gegenüberstellen.">
+  <link rel="canonical" href="https://biest.com/kulturatlas">
+  <link rel="icon" href="/kulturatlas/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/kulturatlas/static/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/kulturatlas/static/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kulturatlas/atlas.css">
+  <script defer src="/kulturatlas/static/d3.min.js"></script>
+  <script type="module" src="/kulturatlas/app.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Zum Inhalt</a>
+<header class="mast">
+ <div class="wrap mast-inner">
+  <a class="wordmark" href="/kulturatlas" title="Kulturatlas zurücksetzen">
+   <img width="48" height="48" src="/kulturatlas/mark.svg" alt="">
+   <span>Kulturatlas</span>
+  </a>
+  <nav aria-label="Ansichten">
+   <a data-nav="karte" href="/kulturatlas" aria-current="page"><i data-i="world"></i>Karte</a>
+   <a data-nav="chronik" href="?ansicht=chronik"><i data-i="timeline"></i>Chronik</a>
+   <a data-nav="vergleich" href="?ansicht=vergleich"><i data-i="scale"></i>Technikvergleich</a>
+   <a data-nav="quellen" href="?ansicht=quellen"><i data-i="book-2"></i>Quellen</a>
+  </nav>
+  <a href="/" class="publisher">BIEST.COM<i data-i="arrow-up-right"></i></a>
+ </div>
+</header>
+<main id="main" class="wrap">
+ <h1 class="sr">Kulturatlas von 20.000 vor Christus bis 1800</h1>
+ <div id="status" role="status">Die Sammlung wird geladen …</div>
+ <noscript>Für die interaktive Karte bitte JavaScript einschalten. Die <a href="/kulturatlas/werke.json">Einträge als JSON-Datei</a> sind auch ohne JavaScript zugänglich.</noscript>
+ <div id="atlas" hidden>
+  <section class="toolbar" aria-label="Sammlung filtern">
+   <label class="find"><i data-i="search"></i><input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Werk, Ort, Kultur oder Name suchen" placeholder="Werk, Ort oder Name suchen"><kbd>/</kbd></label>
+   <div class="field"><i data-i="map-pin"></i><select id="where" aria-label="Region oder heutiges Land auswählen"></select><i data-i="chevron-down"></i></div>
+   <div class="field topic"><i data-i="route"></i><select id="topic" aria-label="Themenreihe auswählen"></select><i data-i="chevron-down"></i></div>
+   <div class="field"><i data-i="stack-2"></i><select id="source" aria-label="Datenbestand"><option value="alle">Alle Bestände</option><option value="haupt">Grundauswahl &amp; Museum</option><option value="a">Grundauswahl</option><option value="m">Museumsobjekte</option><option value="b">Baukatalog</option><option value="star">Höhepunkte</option><option value="mess">Technikbeispiele</option></select><i data-i="chevron-down"></i></div>
+   <button type="button" class="clear quiet" id="clear" title="Alle Filter zurücksetzen" hidden><i data-i="x"></i>Zurücksetzen</button>
+   <div class="total" id="total" aria-live="polite"></div>
+   <button class="toolbtn" id="share" type="button" title="Ansicht verlinken" aria-label="Link zur Ansicht kopieren"><i data-i="link"></i></button>
+  </section>
+  <div id="trail-bar" hidden>
+   <div><b id="trail-title"></b><span>Die Abfolge zeigt Belege. Ein Wissenstransfer muss gesondert nachgewiesen sein.</span></div>
+   <button id="trail-play" class="under">Stationen zeigen</button>
+  </div>
+  <div id="explore">
+   <div class="map-col">
+    <section id="map" aria-label="Interaktive Weltkarte">
+     <canvas id="earth" tabindex="0" aria-label="Weltkarte. Mit Pfeiltasten verschieben, mit Plus und Minus zoomen, mit Pos1 zurücksetzen. Die Einträge sind auch in der Chronik zugänglich."></canvas>
+     <div id="tiptile" hidden></div>
+     <div class="map-buttons">
+      <button id="plus" class="toolbtn" title="Vergrößern" aria-label="Vergrößern"><i data-i="plus"></i></button>
+      <button id="minus" class="toolbtn" title="Verkleinern" aria-label="Verkleinern"><i data-i="minus"></i></button>
+      <button id="home-map" class="toolbtn" title="Ganze Welt zeigen" aria-label="Ganze Welt zeigen"><i data-i="world"></i></button>
+      <button id="big" class="toolbtn" title="Karte vergrößern" aria-label="Großansicht umschalten" aria-pressed="false"><i data-i="arrows-maximize"></i></button>
+     </div>
+     <button id="border" aria-pressed="false" title="Heutige Landesgrenzen zur Orientierung einblenden"><i data-i="map-2"></i>Heutige Grenzen</button>
+     <button id="inview" hidden><i data-i="focus-2"></i>Im Ausschnitt</button>
+     <div id="map-empty" hidden><strong>Keine Treffer</strong><button class="under" data-reset>Filter zurücksetzen</button></div>
+     <aside id="cluster" hidden aria-label="Orte und Werke an diesem Punkt"></aside>
+    </section>
+   </div>
+   <aside id="feature" aria-label="Ausgewählter Eintrag"></aside>
+   <div class="legend" id="legend" role="group" aria-label="Kategorien ein- oder ausblenden"></div>
+   <section id="timeline" class="timeline" aria-label="Interaktiver Zeitstrahl">
+    <div class="time-head">
+     <div class="time-title">
+      <button type="button" id="play" class="play" aria-label="Zeitreise starten" title="Zeitreise starten"><i data-i="player-play-filled"></i></button>
+      <button id="year-open" aria-label="Jahresgrenzen eintippen"><span id="year-label"></span><i data-i="chevron-down"></i></button>
+     </div>
+     <div class="time-tools">
+      <div class="field small"><select id="preset" aria-label="Zeitfenster wählen">
+       <option value="custom" hidden>Eigener Zeitraum</option><option value="all">Gesamte Zeit</option><option value="early">Vor 3000 v. Chr.</option><option value="bronze">3000–1000 v. Chr.</option><option value="ancient">1000–1 v. Chr.</option><option value="roman">1–500</option><option value="med">501–1000</option><option value="hi">1001–1400</option><option value="late">1401–1500</option><option value="earlynew">1501–1800</option>
+      </select><i data-i="chevron-down"></i></div>
+      <div class="field small"><select id="walk" aria-label="Wiedergabemodus"><option value="fenster">Zeitfenster</option><option value="bis">Bis zum Jahr</option></select><i data-i="chevron-down"></i></div>
+      <button id="scale" class="quiet" title="Zwischen gedehnter und linearer Zeitachse wechseln"><i data-i="arrows-horizontal"></i><span>Gedehnt</span></button>
+      <button id="zoom-time" class="toolbtn" title="Zeitraum auf der Achse vergrößern" aria-label="Zeitraum auf der Achse vergrößern" aria-pressed="false"><i data-i="zoom-in"></i></button>
+     </div>
+    </div>
+    <div class="chart-pad">
+     <div id="brush">
+      <canvas id="bars" aria-hidden="true"></canvas>
+      <div id="ticks"></div>
+      <div id="sel-time">
+       <div role="slider" aria-label="Erstes Jahr" tabindex="0" data-grip="start"></div>
+       <div role="slider" aria-label="Letztes Jahr" tabindex="0" data-grip="end"></div>
+      </div>
+      <span class="time-tip" id="time-tip" hidden></span>
+     </div>
+    </div>
+    <div class="time-help">
+     <label class="date-mode"><i data-i="calendar"></i><select id="date-kind" title="Wie soll das Zeitfenster die Einträge auswählen?" aria-label="Zeitbezug der Treffer">
+      <option value="alle">Auch Zeitspannen</option>
+      <option value="jahr">Nur Jahresangaben</option>
+      <option value="bau">Nur Bauabschlüsse</option>
+      <option value="ereignis">Beginn oder Vollendung</option>
+      <option value="ende">Ende der Datierung</option>
+     </select><i data-i="chevron-down"></i></label>
+     <span id="axes"></span><span id="bar-info"></span><button class="under" id="asof">Technikstand <i data-i="arrow-right"></i></button></div>
+   </section>
+  </div>
+  <section id="results" aria-labelledby="listing-title">
+   <div class="result-head">
+    <div><p class="kicker" id="listing-sub"></p><h2 id="listing-title">Im Zeitfenster</h2></div>
+    <div class="result-actions">
+     <div class="field"><select id="sort" aria-label="Sortierung"><option value="asc">Älteste zuerst</option><option value="desc">Neueste zuerst</option><option value="alpha">A bis Z</option></select><i data-i="chevron-down"></i></div>
+     <button class="toolbtn" title="Als Liste darstellen" aria-label="Liste oder Bilder anzeigen" aria-pressed="false" id="list-mode"><i data-i="list"></i></button>
+     <button class="toolbtn" title="Treffer als CSV-Datei speichern" aria-label="Treffer als CSV-Datei speichern" id="export"><i data-i="download"></i></button>
+    </div>
+   </div>
+   <div id="catalog"></div>
+   <button id="next-page" class="more" hidden>Weitere Einträge anzeigen<i data-i="chevron-down"></i></button>
+  </section>
+ </div>
+ <section id="compare" hidden></section>
+ <section id="sources" hidden></section>
+ <footer><span>BIEST.COM &nbsp; / &nbsp; Kulturatlas</span><a href="?ansicht=quellen" data-nav="quellen">Zur Auswahl und den Bildnachweisen<i data-i="arrow-up-right"></i></a></footer>
+</main>
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+<dialog id="year-dialog" aria-labelledby="years-title">
+ <form id="years">
+  <div class="modal-head"><h2 id="years-title">Zeitraum festlegen</h2><button class="toolbtn" type="button" data-close title="Schließen" aria-label="Schließen"><i data-i="x"></i></button></div>
+  <p>Für Jahre vor Christus ein Minus voranstellen, etwa −450. Das Jahr null entfällt.</p>
+  <div class="from-to"><label>Von<input type="number" id="y1" min="-20000" max="1800" required></label><label>Bis<input type="number" id="y2" min="-20000" max="1800" required></label></div>
+  <div id="year-error" role="alert"></div>
+  <button class="primary" type="submit">Anzeigen<i data-i="arrow-right"></i></button>
+ </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
