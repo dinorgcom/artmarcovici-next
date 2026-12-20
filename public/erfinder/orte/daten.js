@@ -55,7 +55,14 @@ const pcFmt=new Intl.NumberFormat("de-DE",{style:"percent",maximumFractionDigits
 const shortFmt=new Intl.NumberFormat("de-DE",{notation:"compact",maximumFractionDigits:1});
 export const num=n=>n>0&&n<.005?"< 0,01":Math.abs(n-Math.round(n))<1e-5?intFmt.format(n):fracFmt.format(n);
 export const short=n=>n<1000?num(n):n<1e6?fracFmt.format(Math.round(n/100)/10)+" Tsd.":shortFmt.format(n);
-export const pct=(n,total)=>total<=0?"–":n/total>0&&n/total<.0001?"< 0,01 %":pcFmt.format(n/total);
+export function pct(n,total){
+  if(!(total>0))return "–";
+  const v=n/total;
+  if(v>0&&v<.0001)return "< 0,01 %";
+  // A rounded 100% should never hide the last unlocated record.
+  if(v>.9999&&v<1-1e-10)return "> 99,99 %";
+  return pcFmt.format(v);
+}
 export const zero=()=>new Float64Array(256);
 export const regions=[
   ["europa","Europa","eu","Europäisch European"],
