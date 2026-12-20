@@ -26,9 +26,6 @@ body{font-variant-numeric:tabular-nums}
  .rg-compare small:last-child{grid-column:1/-1}
  .rg-compare strong{font-size:1rem}
 }
-.atlas-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:46px 0}
-.atlas-intro h1{font-size:clamp(3.8rem,7.3vw,6.8rem)}
-.atlas-intro>div:last-child>p:first-child{margin:0 0 22px;max-width:51ch;font-size:1.1rem}
 #lookup{display:flex;align-items:end;gap:8px}
 #lookup label{flex:1}
 #message:empty{display:none}
@@ -39,7 +36,6 @@ button{color:inherit;border:0;cursor:pointer;background:transparent}
 .switch button:hover,.gold:hover{box-shadow:inset 0 0 0 1px var(--gold)}
 .flat{color:var(--gold);padding:10px 0;font-size:.87rem}
 button:disabled{opacity:.42;cursor:default}
-#zeit{background:var(--panel);border:1px solid var(--line);padding:22px 28px}
 .head,.section-title,.filters,.pager,.downloads{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
 .head{padding-bottom:18px;border-bottom:1px solid var(--line)}
 .head label:last-child{flex-basis:225px;margin-left:auto}
@@ -68,17 +64,11 @@ svg text{font:11px var(--sans);fill:#baae9b}
 .section-title,.pager{justify-content:space-between;align-items:center}
 .section-title h2,#daten h2{font-size:clamp(2rem,4vw,3.1rem)}
 #level{min-width:170px}
-.group{display:grid;grid-template-columns:minmax(210px,1.3fr) 2fr 115px 80px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.9rem}
-button.group{width:100%;text-align:left;padding-inline:0}
-button.group:hover{background:var(--panel)}
-button.group span:first-child,.group-detail button span:nth-child(2){color:var(--gold)}
+.group-detail button span:nth-child(2){color:var(--gold)}
 .group-detail>*{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 22% 20%;gap:6px;border-top:1px solid var(--line);padding:8px 0;text-align:right;font-size:.85rem}
 .group-detail span:nth-child(-n+2){text-align:left}
 .group-detail button:hover{background:var(--bg)}
 
-.group div{height:9px;background:#302a23}
-.group i{height:100%;display:block;background:#7fc4b7}
-.group :nth-child(n+3){text-align:right}
 .filters{margin:20px 0}
 .filters label{flex:1 1 190px}
 .result{display:grid;width:100%;grid-template-columns:62px minmax(160px,2fr) 1fr 1fr 1.15fr .85fr;align-items:center;text-align:right;padding:10px;gap:14px;font-size:.92rem;border-bottom:1px solid var(--line)}
@@ -100,26 +90,18 @@ button.result:hover{background:var(--panel)}
 #body dd{margin:0;text-align:right}
 .annual-values{margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:4px}
 @media(max-width:900px){
- .atlas-intro{gap:28px}.group{grid-template-columns:1.5fr 1fr 90px 70px}
- #zeit{padding:19px}
  .head label:last-child{flex-basis:185px}
  .result{grid-template-columns:43px 1.5fr 1fr 1fr 1fr .85fr;gap:8px;padding:9px 2px;font-size:.81rem}
  .figures{grid-template-columns:1fr 1fr}
 }
 @media(max-width:710px){
- .atlas-intro,.notes{grid-template-columns:1fr}
- .atlas-intro{padding:32px 0;gap:20px}
- .atlas-intro h1{font-size:clamp(3rem,13vw,4.2rem)}
- .atlas-intro>div:last-child>p:first-child{font-size:1rem;margin-bottom:12px}
+ .notes{grid-template-columns:1fr}
  .switch button{font-size:.8rem;padding:6px 11px}
  .head label:last-child{flex:1 0 100%}
  .head{gap:8px}
  #yearbox{flex:1 1 70px}
- #zeit{padding:15px}
  .figures{gap:13px 10px}
  .figures span,.figures small{font-size:.73rem}
- .group{grid-template-columns:1fr 74px 64px;gap:6px;font-size:.81rem}
- .group div{grid-column:1/-1;grid-row:2;height:5px}
  .result.labels{display:none}
  .result{grid-template-columns:repeat(3,1fr);text-align:left;gap:5px 9px;padding:12px 3px}
  .result span:nth-child(2){grid-column:2/4}

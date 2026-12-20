@@ -6,48 +6,130 @@
   <title>Namensatlas der Erfinder · BIEST.COM</title>
   <meta name="description" content="Der Namensatlas der Erfinder zeigt Anteile und absolute Zahlen nach Weltregionen für 228 Jahrgänge von 1617 bis 2025, mit Ranglisten und Quellen.">
   <link rel="canonical" href="https://biest.com/erfinder/namensatlas">
+  <meta name="theme-color" content="#0e151b">
   <link rel="stylesheet" href="/erfinder/atlas.css">
-  <link rel="stylesheet" href="/erfinder/namensatlas.css?v=3">
-  <link rel="stylesheet" href="/erfinder/namensatlas/weltregionen.css?v=3">
+  <link rel="stylesheet" href="/erfinder/namensatlas.css?v=5">
+  <link rel="stylesheet" href="/erfinder/namensatlas/weltregionen.css?v=5">
   <link rel="stylesheet" href="/erfinder/bereinigung.css?v=1">
-  <link rel="stylesheet" href="/erfinder/namensatlas/lesarten.css?v=4">
-  <script type="module" src="/erfinder/namensatlas.js?v=15"></script>
+  <link rel="stylesheet" href="/erfinder/namensatlas/lesarten.css?v=6">
+  <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
+  <script type="module" src="/erfinder/namensatlas.js?v=16"></script>
 </head>
-<body>
-  <header class="top"><div class="wrap nav"><a href="/" class="brand">BIEST.COM</a><nav><a href="/erfinder/herkunft?basis=names#verlauf">Herkunft</a><a href="/erfinder/berufsvergleich">Berufe</a><a href="#daten">Daten ↓</a></nav></div></header>
+<body class="atlas">
+  <a href="#atlas-nav" class="skip-main">Zu den Ansichten</a>
+  <header class="top">
+    <div class="wrap nav">
+      <div class="brandline"><a href="/" class="brand">BIEST.COM</a><span aria-hidden="true">/</span><a href="/erfinder">Erfinder</a></div>
+      <nav aria-label="Weitere Auswertungen">
+        <a href="/erfinder/zeitreise?blick=worlds&amp;stufe=breit#zeit" id="world-3d">3D-Zeitreise ↗</a>
+        <a href="/erfinder/berufsvergleich">Berufe</a>
+        <a href="#daten">Daten &amp; Methode</a>
+      </nav>
+    </div>
+  </header>
   <main class="wrap">
-    <section class="atlas-intro">
-      <div><p class="eyebrow">Patentbestände · 1617–2025</p><h1>Namensatlas<br>der Erfinder</h1></div>
-      <div><p>Welche Namensräume prägen die Patentgeschichte? Vergleiche <a href="#regionen">alle Jahrgänge</a> mit einzelnen Jahren oder öffne die <a href="#rang">Rangliste der Nachnamen</a>.</p>
-        <form id="lookup"><label>Nachname aus den Top 500.000<input type="search" id="term" placeholder="z. B. Meyer, Koyama oder Silverbrook" required maxlength="80"></label><button class="gold">Suchen</button></form>
-        <p id="message" role="status"></p>
+    <div class="masthead">
+      <h1>Namensatlas <em>der Erfinder</em></h1>
+      <div class="mast-stamp"><span id="corpus-count">Patentnennungen</span><span>1617–2025</span></div>
+    </div>
+    <div class="atlas-nav" id="atlas-nav">
+      <div role="tablist" aria-label="Ansicht wählen" id="atlas-tabs">
+        <button id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="overview" data-tab="uebersicht">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19M4.6 6.4q7 3.2 14.8 0M4.6 17.6q7-3.2 14.8 0"/></svg>Gesamtübersicht
+        </button>
+        <button id="tab-time" type="button" role="tab" aria-selected="false" aria-controls="world-over-time" data-tab="zeitreihe" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3v17h20M5.5 14.5l5-6 4 3.5L22 4"/></svg>Zeitreihe
+        </button>
+        <button id="tab-names" type="button" role="tab" aria-selected="false" aria-controls="rang" data-tab="familien" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="3"/><path d="M12 9v3M5 15v-3h14v3"/><circle cx="5" cy="18.5" r="3"/><circle cx="19" cy="18.5" r="3"/></svg>Familien
+        </button>
       </div>
-    </section>
-    <section id="zeit" aria-label="Regionen und Datenabdeckung">
-      <section id="regionen" aria-labelledby="world-title">
-        <div class="head">
-          <div class="world-heading">
-            <p class="eyebrow" id="world-years">1617–2025 · 228 Jahrgänge</p>
-            <h2 id="world-title">Weltregionen</h2>
-          </div>
-          <div class="world-period">
-            <div class="switch" role="group" aria-label="Zeitraum im Namensatlas"><button id="total" type="button" aria-pressed="true">Alle Jahre</button><button id="annual" type="button" aria-pressed="false">Einzeljahr</button></div>
-            <label id="yearbox" hidden>Jahr<input type="number" step="1" id="year" min="1837" max="2025" value="2000"></label>
-          </div>
-          <label>Regionale Zuordnung<select id="world-rule" aria-label="Belegstufe der Weltregionen"></select></label>
-          <label>Feste Gesamtliste<select id="limit"><option value="alle">Alle Schreibweisen</option><option value="500000">Top 500.000</option><option value="50000">Top 50.000</option><option value="1000">Top 1.000</option></select></label>
-        </div>
-        <div id="world-loading" role="status">Die Verteilung wird berechnet …</div>
+      <div id="atlas-setup">
+        <label><span class="sr">Regionale Zuordnung</span><select id="world-rule" aria-label="Regionale Zuordnung"></select></label>
+        <label hidden><span class="sr">Englischer Sprachraum</span><select id="space-rule" aria-label="Englischer Sprachraum"></select></label>
+        <label><span class="sr">Feste Gesamtliste</span><select id="limit" aria-label="Feste Gesamtliste"><option value="alle">Alle Namen</option><option value="500000">Top 500.000</option><option value="50000">Top 50.000</option><option value="1000">Top 1.000</option></select></label>
+      </div>
+    </div>
+    <div id="world-loading" role="status">Die Verteilung wird berechnet …</div>
+    <noscript>Für die interaktiven Diagramme wird JavaScript benötigt. Die Tabellen stehen <a href="#daten">als Download</a> bereit.</noscript>
+    <section id="zeit" aria-label="Regionen und Zeitverlauf" hidden>
+      <div id="regionen">
         <div id="world-view" hidden>
-          <div class="world-layout">
-            <div class="world-visual">
-              <div id="world-wheel" aria-hidden="true">
-                <svg viewBox="0 0 240 240" id="world-ring" focusable="false"></svg>
-                <div id="world-center"><span></span><strong></strong><small></small></div>
+          <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
+            <div class="orbits">
+              <div id="world-wheel">
+                <svg id="world-ticks" viewBox="0 0 480 480" aria-hidden="true" focusable="false"></svg>
+                <svg id="world-ring" viewBox="0 0 240 240" aria-hidden="true" focusable="false"></svg>
+                <canvas width="680" height="680" id="planet" aria-label="Globus drehen" tabindex="0" role="slider" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="57"></canvas>
               </div>
-              <p id="world-scope" class="muted" aria-live="polite"></p>
             </div>
-            <div class="world-list">
+            <div class="division">
+              <div class="overview-head">
+                <h2 id="world-title">Weltregionen</h2><p id="world-years">1617–2025</p>
+              </div>
+              <div id="region-cards" aria-label="Anteile und Nennungen nach Namensraum"></div>
+              <div class="overview-tail"><p id="world-scope"></p><button id="world-graph" type="button">Zeitreihe ansehen <span aria-hidden="true">→</span></button></div>
+            </div>
+          </section>
+          <section id="world-over-time" role="tabpanel" aria-labelledby="tab-time" hidden>
+            <div class="timeline-head">
+              <div class="time-picks">
+                <label><span class="sr">Vergleich wählen</span><select id="world-series" aria-label="Vergleich wählen"></select></label>
+                <label><span class="sr">Zeitraum</span><select id="time-range" aria-label="Zeitraum der Zeitreihe"><option value="1837">Ab 1837</option><option value="1900">Ab 1900</option><option value="1950">Ab 1950</option><option value="1990">Ab 1990</option><option value="2000">Ab 2000</option></select></label>
+              </div>
+              <div class="switch" role="group" aria-label="Maßstab der Kurven"><button type="button" id="world-share" aria-pressed="true">Anteil</button><button type="button" id="world-number" aria-pressed="false">Anzahl</button></div>
+            </div>
+            <div class="time-readings">
+              <div id="time-stamp"><button type="button" id="world-prev" aria-label="Vorheriges Jahr">‹</button><label><span class="sr">Jahr eintippen</span><input id="world-date" type="number" step="1" min="1837" max="2025" aria-label="Jahr eintippen"></label><button type="button" id="world-next" aria-label="Nächstes Jahr">›</button><small id="date-notice" hidden>lückenhaft</small></div>
+              <div id="world-legend" aria-live="polite" aria-atomic="true"></div>
+            </div>
+            <div id="world-plot" class="plot"></div>
+            <div class="playbar">
+              <button id="playback" type="button" aria-label="Zeitreihe abspielen" title="Abspielen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg></button>
+              <label id="world-scrub"><span class="sr">Jahr wählen</span><input type="range" min="1837" max="2025" step="1" id="world-slider" value="2022" aria-label="Jahr im Regionalvergleich auswählen"></label>
+            </div>
+            <div class="chart-caption"><span id="world-method"></span><button type="button" id="world-all" class="text-btn">Gesamtübersicht ↑</button><span>Ab 2023 lückenhaft</span></div>
+            <p class="muted" id="world-empty" hidden>Für diese Auswahl gibt es keine Nennungen im angezeigten Zeitraum.</p>
+            <p id="audit-graph-note" class="basis-note" hidden>Die blaue Linie zeigt fehlende Nachnamen. Sie sind in beiden Kurven enthalten.</p>
+          </section>
+          <div class="footline"><div><p class="basis-note" id="world-base"></p><p class="basis-note" id="world-bias"></p></div>
+            <button type="button" class="basis-switch" id="world-show" aria-controls="world-table world-ring world-plot groupbars" aria-pressed="false">Offene Fälle einblenden</button>
+          </div>
+        </div>
+      </div>
+      <section id="gruppen" aria-labelledby="country-title">
+        <div class="section-title country-title">
+          <h2 id="country-title">Länder und Namensräume</h2>
+          <label class="text-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input id="area-search" type="search" aria-label="Land oder Namensraum suchen" placeholder="Deutschland, Japan, Polen …"></label>
+        </div>
+        <div id="leaders" aria-label="Spitzenreiter nach Jahr bis 2022">
+          <div class="leaders-info"><strong>Rang 1 im Zeitverlauf</strong><button class="text-btn" type="button" id="leaders-chart">Kurven vergleichen ↗</button></div>
+          <div id="eras" role="group" aria-label="Zeitraum in der Kurve auswählen"></div>
+        </div>
+        <div class="group-sub"><div id="area-list" role="group" aria-label="Namensräume filtern">
+          <button type="button" data-space="all" aria-pressed="true">Alle</button>
+          <button type="button" data-space="eu" aria-pressed="false">Europa</button>
+          <button type="button" data-space="asia" aria-pressed="false">Asien</button>
+          <button type="button" data-space="other" aria-pressed="false">Weitere</button>
+        </div><span id="group-period"></span></div>
+        <div id="group-clock" hidden>
+          <button id="group-play" type="button" aria-label="Zeitreihe abspielen">▶</button>
+          <output id="group-year" for="group-slider">2022</output>
+          <input type="range" min="1837" max="2025" id="group-slider" aria-label="Jahr für die Namensräume">
+          <button class="text-btn" type="button" id="group-top">Zur Kurve ↑</button>
+        </div>
+        <p id="scope" class="muted"></p>
+        <div id="ranking-head" class="bar-head"><span>Rang</span><span>Namensraum</span><span></span><span>Nennungen</span><span>Anteil*</span><span>1837–2022</span></div>
+        <div id="groupbars"></div>
+        <button id="allgroups" type="button" class="flat">Alle Gruppen anzeigen ↓</button>
+        <div class="footline"><p class="basis-note" id="group-base"></p>
+          <button type="button" class="basis-switch" id="group-show" aria-controls="groupbars world-ring world-table world-plot" aria-pressed="false">Offene Fälle einblenden</button>
+        </div>
+        <a class="text-btn" id="detail-chart" href="/erfinder/zeitreise?blick=vergleich#zeit">Namensräume in 3D vergleichen ↗</a>
+      </section>
+      <details class="fold" id="regional-details">
+        <summary>Alle Regionen und ihre häufigsten Nachnamen</summary>
+        <div class="world-list">
               <table id="world-table" aria-label="Regionale Verteilung der Erfindernennungen" aria-describedby="world-base">
                 <thead><tr><th scope="col">Namensraum</th><th scope="col">Nennungen</th><th scope="col" id="world-all-col" hidden>Anteil an allen<br>Nennungen</th><th scope="col">Anteil an den<br>zugeordneten*</th></tr></thead>
                 <tbody id="world-areas"></tbody>
@@ -55,39 +137,47 @@
                 <tbody id="world-rest" hidden></tbody>
                 <tfoot id="world-foot"></tfoot>
               </table>
-              <p id="world-base" class="basis-note"></p>
-              <button type="button" class="basis-switch" id="world-show" aria-controls="world-table world-ring world-plot groupbars" aria-pressed="false">Offene Fälle einblenden</button>
-            </div>
-          </div>
-          <div class="world-note">
-            <p>Die Regionen beschreiben die sprachlichen Wurzeln der <strong>Nachnamen</strong>. Eine Person kann in mehreren Patenten vorkommen. Wohnort und Abstammung lassen sich daraus nicht ablesen. <a href="#daten">Zur Methode</a></p>
-            <p id="world-caveat"></p>
-          </div>
-          <div class="world-tools">
-            <button type="button" id="world-graph" aria-expanded="false" aria-controls="world-over-time">Jahresverlauf anzeigen</button>
-            <a href="/erfinder/vornamen" id="world-given">Vornamen vergleichen · Lee und Park ↗</a>
-            <a href="/erfinder/zeitreise?blick=worlds#zeit" id="world-3d">3D-Zeitreise ↗</a>
-            <button type="button" id="world-download">228 Jahrgänge · CSV ↓</button>
-          </div>
-          <div id="world-over-time" hidden>
-            <div class="world-plot-head">
-              <div><h3>Verlauf seit 1837</h3><div id="world-method" class="muted"></div></div>
-              <label>Namensraum<select id="world-series"></select></label>
-              <div class="switch" role="group" aria-label="Maßstab der Regionenkurven"><button type="button" id="world-share" aria-pressed="true">Anteil</button><button type="button" id="world-number" aria-pressed="false">Anzahl</button></div>
-            </div>
-            <div id="world-legend" aria-live="polite" aria-atomic="true"></div>
-            <div id="world-plot"></div>
-            <label id="world-scrub"><input type="range" min="1837" max="2025" step="1" id="world-slider" value="2000" aria-label="Jahr im Regionalvergleich auswählen"></label>
-            <div class="world-yearline">
-              <button type="button" id="world-prev" aria-label="Vorheriges Jahr">←</button><strong id="world-date"></strong><button type="button" id="world-next" aria-label="Nächstes Jahr">→</button>
-              <button type="button" class="flat" id="world-all">Alle Jahre zusammen</button>
-            </div>
-            <p class="muted" id="world-empty" hidden>Für diese Auswahl gibt es in den dargestellten Jahrgängen keine Nennungen. Wähle eine andere Gruppe oder eine größere Namensliste.</p>
-            <p class="basis-note" id="world-year-base"></p>
-            <p id="audit-graph-note" hidden>Die blaue Linie zeigt die Nennungen ohne auswertbaren Nachnamen. Diese Fälle sind in beiden Kurven enthalten. 1969 fehlen besonders viele Nachnamen.</p>
-            <p class="muted" id="world-context">Ein Klick in die Grafik oder der Regler wählt ein Jahr für den gesamten Atlas. Die Kurven zeigen 189 Jahrgänge mit mindestens 100 Dokumenten. Die übrigen 39 sind im Gesamtwert und im CSV enthalten. Die gestrichelten Abschnitte ab 2023 sind lückenhaft.</p>
-          </div>
-          <details id="namenspruefung" hidden>
+        </div>
+        <div class="world-tools"><button type="button" class="text-btn" id="world-download">228 Jahrgänge · CSV ↓</button><span>Die Tabelle enthält die Anteile an den zugeordneten Nennungen und am Gesamtbestand.</span></div>
+        <button id="world-details-back" type="button" class="text-btn">Zum Diagramm ↑</button>
+      </details>
+      <details class="fold" id="group-options">
+        <summary>Sprachregeln und Belege vergleichen</summary>
+        <div class="section-title"><label id="rg-label" hidden>Regionalprüfung<select id="rg" aria-label="Regionale Zuordnung"><option value="extended">Erweiterte Belege</option><option value="old">Bisherige Einteilung</option><option value="dest">Inkl. Schreibmuster</option><option value="breit">Breite Schätzung</option></select></label><label id="eng-label">Sprachregel<select id="eng" aria-label="Zuordnung zum englischen Sprachraum"><option value="weit">Englisch · weit</option><option value="eng">Englisch · eng</option><option value="test">Weit + Thomas (Test)</option></select></label><label>Gliederung<select id="level"><option value="spaces">Namensräume</option><option value="worlds">Weltregionen</option></select></label></div>
+      <p class="muted" id="data-changes" hidden></p>
+      <details class="checks" id="gains" hidden>
+        <summary id="gain-title">Neu lesbare Nachnamen</summary>
+        <p id="gain-info"></p>
+        <div id="gain-bar" aria-hidden="true"></div>
+        <div id="gain-list"></div>
+        <p id="gain-note"></p>
+        <a href="/erfinder/namensatlas/detail/zugewinn.csv" download>Alle Jahre und Belegstufen als CSV ↓</a>
+      </details>
+      <p class="muted"><a href="/erfinder/namensatlas/detail/tausend.csv" download>1.000 Einzelprüfungen ↓ CSV</a> · <a href="/erfinder/namensatlas/detail/gruppenpruefung.csv" download>501 Gruppenprüfungen ↓ CSV</a> · <a href="/erfinder/namensatlas/detail/belege.zip" download>Weitere Belege und Nachkontrollen ↓ ZIP</a></p>
+      <p class="muted" id="eng-result" aria-live="polite"></p>
+      <details class="checks" id="eng-notes"><summary>Welche Namen wechseln die Gruppe?</summary>
+        <p>Die weite Ansicht zählt 181 zusätzliche Schreibweisen im bereinigten Bestand und 175 im Ausgangsstand zum englischen Sprachraum. Dazu gehören auch walisische und schottische Formen. Für jede gibt es eine passende Herleitung und einen Platz unter den <a href="https://surnames.fpgenealogy.co.uk/tables/gbr">500 häufigsten Nachnamen in Großbritannien 1881</a>. Die Auswahl umfasst 145 bereits geprüfte Formen, 30 weitere Wörterbuchprüfungen und sechs neue Fälle aus dem Gruppenvergleich. Die britische Häufigkeit allein entscheidet die Zuordnung nicht.</p>
+        <p>Thomas ist in Wales und Cornwall häufig. Im Deutschen und Französischen gibt es eigenständige Linien. „Weit + Thomas“ zeigt die Folgen einer probeweisen Zuordnung. In der engen und der weiten Ansicht zählt Thomas zu „Mehrere Namensräume“.</p>
+        <p><button id="review-names" type="button" class="flat">Zusätzliche Namen dieser Auswahl ansehen ↗</button> · <a href="/erfinder/namensatlas/pruefung-1905.csv" download>100 geprüfte Fälle aus 1905 ↓ CSV</a></p>
+      </details>
+      <div id="rg-info" hidden>
+        <div class="rg-compare" id="rg-compare" aria-live="polite"></div>
+        <p id="rg-shift"></p>
+        <details class="checks"><summary>Wie werden Regionen geprüft?</summary>
+          <p>Der ursprüngliche Bestand enthält 1.508.009 Schreibweisen, der bereinigte 1.605.251. Die beiden bereinigten Ansichten enthalten zusätzliche Quellen und Einzelprüfungen. Die Gruppen beziehen sich auf die Sprachgeschichte der Namensform. Eine spanische Form kann etwa in Südamerika verbreitet sein. Die Zahlen messen weder die Kultur noch die Abstammung der Erfinder.</p>
+          <p>Für die Gruppensuche wurden 501 häufige oder auffällige Schreibweisen nochmals einzeln geprüft. So sind zu Duncan sowohl schottische als auch irische Herleitungen belegt. Beide werden in der 3D-Suche unter „Weitere Lesarten“ sichtbar. Die Ausgangsdaten bleiben separat wählbar.</p>
+          <p><b>Bisherige Einteilung</b> bündelt bereits verschiedene Sprachen derselben Region. <b>Erweiterte Belege</b> ergänzt Wörterbuchtreffer, Herleitungen und Umschriften. Auch eine konkrete regionale Lesart neben einer geografisch offenen Alternative zählt hier. Bei gleichwertigen Lesarten aus verschiedenen Regionen bleibt der Fall mehrdeutig. Steht eine gut belegte Hauptform im Vordergrund, gilt ihre Region als Arbeitshypothese. Auch andere Lesarten können zutreffen. Die englische Sprachregel ist hiervon unabhängig.</p>
+          <p><b>Inkl. Schreibmuster</b> ergänzt versuchsweise Sprachgebrauch, Zeichenvarianten, Namensbestandteile, Umschriften und typische Anfänge und Endungen. Ein Muster musste in der Trainingsauswahl mindestens zwölfmal vorkommen und dort zu mindestens 97 % derselben Region angehören. Das ist keine Trefferwahrscheinlichkeit für unbekannte Namen. Europäische Formen profitieren besonders von den verfügbaren Quellen. Bei slawischen Endungen und einem Treffer in der russischen Liste wird Europa als Möglichkeit gezählt. Der Wohnort bleibt unberücksichtigt.</p>
+          <p><b>Breite Schätzung</b> ergänzt die erweiterten Belege um Einzelprüfungen, Varianten und ein statistisches Modell für Buchstabenfolgen. Die <a href="#namenspruefung">Prüfliste</a> zeigt die wichtigsten Änderungen und die Grenzen des Vergleichs.</p>
+          <p>„Mehrere Regionen“ bezeichnet konkurrierende Lesarten. Bei „Gebietsübergreifend“ fehlt eine geografische Eingrenzung des Sprachhinweises. „Ohne regionalen Hinweis“ enthält auch mögliche Lesefehler. Nennungen ohne auswertbaren Nachnamen zählen in der Gesamtzahl mit. Oben bei den <a href="#regionen">Weltregionen</a> kannst du die offenen Fälle einblenden und aufschlüsseln.</p>
+          <p>Zusätzliche Quellen sind <a href="https://en.geneanet.org/surnames/">Geneanet</a>, <a href="https://www.familysearch.org/en/surname?surname=saxena">FamilySearch</a>, <a href="https://kaikki.org/dictionary/rawdata.html">Wiktionary über Kaikki und Wiktextract</a> (Wiktionary-Mitwirkende, Tatu Ylönen, LREC 2022), <a href="https://huggingface.co/datasets/rustemgareev/russian-surnames">rustemgareev</a> (jeweils <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://www.naamkunde.net/?page_id=294">Gerrit Bloothooft, Naamkunde</a> (CC BY-SA 3.0 NL), <a href="https://www.insee.fr/fr/statistiques/3536630">INSEE</a> (Licence Ouverte), <a href="https://archive.org/details/adictionaryengl00goog">Bardsley</a> und <a href="https://www.cjk.org/data/japanese/proper/database-japanese-personal-name-variants/">CJKI</a>. Die Zuordnungen sind eigene Auswertungen. In der CSV stehen old, extended und dest für bisherige Einteilung, erweiterte Belege und die Variante mit Schreibmustern.</p>
+        </details>
+        <p class="muted"><a id="rg-time" href="/erfinder/zeitreise?blick=worlds#zeit">Regionen im Zeitverlauf ↗</a> · <a href="/erfinder/namensatlas/regionen.csv" download>Ursprüngliche Regionalwerte ↓ CSV</a></p>
+      </div>
+      <p id="link-1905" class="muted" hidden><a href="/erfinder/pruefung-1905.html">Einzelprüfung 1905 · Die 100 häufigsten offenen Formen mit 891 Fundstellen ↗</a> · Ursprüngliche Auswahl aus „Inkl. Schreibmuster“, alle Schreibweisen</p>
+        <p class="muted">Die Regionalprüfung gilt für die Weltregionen. Eine Namensform belegt weder das Herkunftsland einer Person noch eine Verwandtschaft. <a href="#daten">Was zählt als Hinweis?</a></p>
+      </details>
+          <details class="fold" id="namenspruefung" hidden>
             <summary>Offene Fälle und Einzelprüfung der 1.000 häufigsten Namen</summary>
             <div class="audit-intro">
               <div>
@@ -205,9 +295,60 @@
               </p>
             </details>
           </details>
+    </section>
+    <section id="rang" role="tabpanel" aria-labelledby="tab-names" hidden>
+      <div class="family-heading">
+        <div><h2>Familiennamen</h2><p class="muted">Ein Name kann zu mehreren Familien gehören. Jede Patentnennung zählt einzeln.</p></div>
+        <form id="lookup">
+          <label>Nachname aus der Gesamt- oder Jahresliste<input type="search" id="term" title="Top 500.000 insgesamt und Top 1.000 je Jahr" aria-label="Nachname suchen" placeholder="z. B. Müller, Lee oder Smith" maxlength="80" autocomplete="off" required list="suggestions"></label>
+          <datalist id="suggestions"></datalist>
+          <button class="gold" type="submit">Anzeigen</button>
+        </form>
+      </div>
+      <p id="message" role="status"></p>
+      <div id="family-picks" aria-label="Häufige Familiennamen"></div>
+      <section id="family-focus" aria-label="Zeitverlauf eines Nachnamens">
+        <div class="profile-heading">
+          <div class="name-focus"><h3 id="family-name"></h3><button class="text-btn" type="button" id="family-profile">Profil und Quellen ↗</button></div>
+          <dl id="family-stats"></dl>
         </div>
+        <div class="family-tools"><div id="family-point" aria-live="polite"></div><div class="switch" role="group" aria-label="Maßstab der Namenskurve">
+          <button type="button" id="family-abs" aria-pressed="true">Anzahl</button><button type="button" id="family-norm" aria-pressed="false">Je 100.000</button>
+        </div></div>
+        <div id="family-line" class="plot"></div>
+        <input type="range" id="family-slider" aria-label="Einzeljahr für den Familiennamen" min="1837" max="2025" step="1">
+        <div class="chart-caption"><span id="family-window"></span><span>Ab 2023 lückenhaft</span></div>
       </section>
-      <h3 class="world-coverage">Abdeckung und Datenqualität</h3>
+      <div id="rank-start">
+        <div class="section-title">
+          <h2 id="rank-title">Die häufigsten Namen</h2>
+          <div class="world-period">
+            <div class="switch" role="group" aria-label="Zeitraum der Rangliste"><button id="total" type="button" aria-pressed="true">Alle Jahre</button><button id="annual" type="button" aria-pressed="false">Einzeljahr</button></div>
+            <label id="yearbox" hidden><span class="sr">Jahr</span><input type="number" step="1" id="year" min="1837" max="2025" value="2022"></label>
+          </div>
+        </div>
+      <div class="filters">
+        <label>In der Rangliste suchen<input type="search" id="filter" placeholder="Teil eines Nachnamens"></label>
+        <label>Reihenfolge<select id="sort"><option value="rank">Häufigste zuerst</option><option value="peak">Ein Vollname dominiert</option><option value="support">Wenig gestützte Fälle</option><option value="people">US-Erfinderkennungen</option><option value="factor">US-Faktor · ab 100 Kennungen</option></select></label>
+        <label>Zuordnung<select id="evidence"><option value="all">Alle Zuordnungen</option><option value="single">Ein Namensraum</option><option value="moved">Englisch nur bei weiter Zählung</option><option value="multi">Mehrere Namensräume</option><option value="none">Ohne Sprachhinweis</option></select></label>
+      </div>
+      <div class="ranking-tools"><p id="rank-scope" class="muted"></p><button id="rank-more" type="button" class="text-btn" aria-controls="rows" aria-pressed="false">Weitere Kennzahlen +</button></div>
+      <div id="rows" aria-live="polite"></div><div class="pager"><button class="flat" id="back">← Zurück</button><span id="position"></span><button class="flat" id="next">Weiter →</button></div>
+      </div>
+      <div class="family-links"><a href="/erfinder/zeitreise#profile">225 auffällige Namen im Detail ↗</a><a href="/erfinder/zeitreise?blick=names#zeit">Rangwechsel in 3D ↗</a><a href="/erfinder/namensatlas/top-1000.csv" download>Ursprüngliche 1.000 Profile ↓ CSV</a></div>
+      <p id="rank-text" class="muted"></p>
+      <details class="checks">
+        <summary>Welche Namen fallen bei Erfindern und in der Wissenschaft auf?</summary>
+        <p>Wir haben die 1.000 Gesamtprofile mit drei Bevölkerungslisten verglichen. Müller und Muller fallen in der normalisierten Schreibweise zusammen. Von 999 Schlüsseln erfüllen 604 die gewählten Mindestzahlen. Bei 225 liegt der Anteil in allen neun Vergleichen über dem Anteil in der US-Bevölkerung.</p>
+        <p>Verglichen werden US-Erfinderkennungen, weltweit viel zitierte Forschungsprofile und deren Teilmenge mit US-Institution. Jede Auswahl wird mit den US-Volkszählungen 2000, 2010 und 2020 verglichen. Pro Name sind mindestens 100 Kennungen und je zehn Profile in den beiden Forschungsgruppen sowie alle drei Zensuswerte erforderlich.</p>
+        <p>Das ist eine Kontrolle der gewählten Referenzjahre. Die Forschungsgruppen überlappen sich und die Namen sind nach Patentnennungen vorausgewählt. Die Häufung allein belegt weder statistische Signifikanz noch Verwandtschaft.</p>
+        <a href="/erfinder/namensatlas/referenzvergleich.csv" download>Alle neun Vergleiche, CEOs und Literatur als CSV ↓</a>
+      </details>
+    </section>
+    <details class="fold" id="quality">
+      <summary>Abdeckung und Datenqualität</summary>
+      <p class="muted" id="world-caveat"></p>
+      <p class="muted">Im Jahresverlauf erscheinen 189 Jahrgänge mit mindestens 100 Dokumenten. Die übrigen 39 sind im Gesamtwert und im CSV enthalten. Für die Verteilung zählen wir jede Nennung gleich. Einzelne Personen können in mehreren Patenten erscheinen.</p>
       <div id="repair" aria-label="Datenstand und Bereinigung">
         <div class="r-inner">
           <label>Datenstand<select id="stand"><option value="clean">Bereinigt</option><option value="test">Strenger Rollentest</option><option value="roh">Ursprünglich</option></select></label>
@@ -237,73 +378,20 @@
       <label id="scrub" aria-label="Jahresregler"><input type="range" min="1837" max="2025" value="2000" step="1" id="slider" aria-label="Einzeljahr auswählen"></label>
       <p class="muted" id="comparison"></p>
       <details class="checks"><summary>Wie viel bringt eine größere Liste?</summary>
-        <p>Alle Anteile beziehen sich auf sämtliche Nennungen der Auswahl. Die feste Liste verwendet den Gesamtrang. Im ursprünglichen Datenstand sind zusätzlich die je Jahr neu bestimmten Listen verfügbar. Die jährliche Rangliste weiter unten wird für jeden Datenstand neu berechnet.</p>
+        <p>Alle Anteile beziehen sich auf sämtliche Nennungen der Auswahl. Die feste Liste verwendet den Gesamtrang. Im ursprünglichen Datenstand sind zusätzlich die je Jahr neu bestimmten Listen verfügbar. Die Rangliste unter „Familien“ wird für jeden Datenstand neu berechnet.</p>
         <div id="breakdown"></div>
         <p id="old"></p>
         <a href="/erfinder/herkunft?basis=names&amp;jahr=2000&amp;fenster=1#audit-info" id="older">Bisherige Zuordnung und Prüfung der Patentämter ↗</a>
       </details>
-    </section>
-    <section id="gruppen">
-      <div class="section-title"><h2>Sprachliche Hinweise</h2><div class="section-title"><label id="rg-label" hidden>Regionalprüfung<select id="rg" aria-label="Regionale Zuordnung"><option value="extended">Erweiterte Belege</option><option value="old">Bisherige Einteilung</option><option value="dest">Inkl. Schreibmuster</option><option value="breit">Breite Schätzung</option></select></label><label id="eng-label">Sprachregel<select id="eng" aria-label="Zuordnung zum englischen Sprachraum"><option value="weit">Englisch · weit</option><option value="eng">Englisch · eng</option><option value="test">Weit + Thomas (Test)</option></select></label><label>Gliederung<select id="level"><option value="spaces">Namensräume</option><option value="worlds">Weltregionen</option></select></label></div></div>
-      <p class="muted" id="data-changes" hidden></p>
-      <details class="checks" id="gains" hidden>
-        <summary id="gain-title">Neu lesbare Nachnamen</summary>
-        <p id="gain-info"></p>
-        <div id="gain-bar" aria-hidden="true"></div>
-        <div id="gain-list"></div>
-        <p id="gain-note"></p>
-        <a href="/erfinder/namensatlas/detail/zugewinn.csv" download>Alle Jahre und Belegstufen als CSV ↓</a>
-      </details>
-      <p class="muted"><a id="detail-chart" href="/erfinder/zeitreise?blick=vergleich#zeit">In 3D nach Gruppen und Regionen suchen ↗</a> · <a href="/erfinder/namensatlas/detail/tausend.csv" download>1.000 Einzelprüfungen ↓ CSV</a> · <a href="/erfinder/namensatlas/detail/gruppenpruefung.csv" download>501 Gruppenprüfungen ↓ CSV</a> · <a href="/erfinder/namensatlas/detail/belege.zip" download>Weitere Belege und Nachkontrollen ↓ ZIP</a></p>
-      <p class="muted" id="eng-result" aria-live="polite"></p>
-      <details class="checks" id="eng-notes"><summary>Welche Namen wechseln die Gruppe?</summary>
-        <p>Die weite Ansicht zählt 181 zusätzliche Schreibweisen im bereinigten Bestand und 175 im Ausgangsstand zum englischen Sprachraum. Dazu gehören auch walisische und schottische Formen. Für jede gibt es eine passende Herleitung und einen Platz unter den <a href="https://surnames.fpgenealogy.co.uk/tables/gbr">500 häufigsten Nachnamen in Großbritannien 1881</a>. Die Auswahl umfasst 145 bereits geprüfte Formen, 30 weitere Wörterbuchprüfungen und sechs neue Fälle aus dem Gruppenvergleich. Die britische Häufigkeit allein entscheidet die Zuordnung nicht.</p>
-        <p>Thomas ist in Wales und Cornwall häufig. Im Deutschen und Französischen gibt es eigenständige Linien. „Weit + Thomas“ zeigt die Folgen einer probeweisen Zuordnung. In der engen und der weiten Ansicht zählt Thomas zu „Mehrere Namensräume“.</p>
-        <p><button id="review-names" type="button" class="flat">Zusätzliche Namen dieser Auswahl ansehen ↗</button> · <a href="/erfinder/namensatlas/pruefung-1905.csv" download>100 geprüfte Fälle aus 1905 ↓ CSV</a></p>
-      </details>
-      <div id="rg-info" hidden>
-        <div class="rg-compare" id="rg-compare" aria-live="polite"></div>
-        <p id="rg-shift"></p>
-        <details class="checks"><summary>Wie werden Regionen geprüft?</summary>
-          <p>Der ursprüngliche Bestand enthält 1.508.009 Schreibweisen, der bereinigte 1.605.251. Die beiden bereinigten Ansichten enthalten zusätzliche Quellen und Einzelprüfungen. Die Gruppen beziehen sich auf die Sprachgeschichte der Namensform. Eine spanische Form kann etwa in Südamerika verbreitet sein. Die Zahlen messen weder die Kultur noch die Abstammung der Erfinder.</p>
-          <p>Für die Gruppensuche wurden 501 häufige oder auffällige Schreibweisen nochmals einzeln geprüft. So sind zu Duncan sowohl schottische als auch irische Herleitungen belegt. Beide werden in der 3D-Suche unter „Weitere Lesarten“ sichtbar. Die Ausgangsdaten bleiben separat wählbar.</p>
-          <p><b>Bisherige Einteilung</b> bündelt bereits verschiedene Sprachen derselben Region. <b>Erweiterte Belege</b> ergänzt Wörterbuchtreffer, Herleitungen und Umschriften. Auch eine konkrete regionale Lesart neben einer geografisch offenen Alternative zählt hier. Bei gleichwertigen Lesarten aus verschiedenen Regionen bleibt der Fall mehrdeutig. Steht eine gut belegte Hauptform im Vordergrund, gilt ihre Region als Arbeitshypothese. Auch andere Lesarten können zutreffen. Die englische Sprachregel ist hiervon unabhängig.</p>
-          <p><b>Inkl. Schreibmuster</b> ergänzt versuchsweise Sprachgebrauch, Zeichenvarianten, Namensbestandteile, Umschriften und typische Anfänge und Endungen. Ein Muster musste in der Trainingsauswahl mindestens zwölfmal vorkommen und dort zu mindestens 97 % derselben Region angehören. Das ist keine Trefferwahrscheinlichkeit für unbekannte Namen. Europäische Formen profitieren besonders von den verfügbaren Quellen. Bei slawischen Endungen und einem Treffer in der russischen Liste wird Europa als Möglichkeit gezählt. Der Wohnort bleibt unberücksichtigt.</p>
-          <p><b>Breite Schätzung</b> ergänzt die erweiterten Belege um Einzelprüfungen, Varianten und ein statistisches Modell für Buchstabenfolgen. Die <a href="#namenspruefung">Prüfliste</a> zeigt die wichtigsten Änderungen und die Grenzen des Vergleichs.</p>
-          <p>„Mehrere Regionen“ bezeichnet konkurrierende Lesarten. Bei „Gebietsübergreifend“ fehlt eine geografische Eingrenzung des Sprachhinweises. „Ohne regionalen Hinweis“ enthält auch mögliche Lesefehler. Nennungen ohne auswertbaren Nachnamen zählen in der Gesamtzahl mit. Oben bei den <a href="#regionen">Weltregionen</a> kannst du die offenen Fälle einblenden und aufschlüsseln.</p>
-          <p>Zusätzliche Quellen sind <a href="https://en.geneanet.org/surnames/">Geneanet</a>, <a href="https://www.familysearch.org/en/surname?surname=saxena">FamilySearch</a>, <a href="https://kaikki.org/dictionary/rawdata.html">Wiktionary über Kaikki und Wiktextract</a> (Wiktionary-Mitwirkende, Tatu Ylönen, LREC 2022), <a href="https://huggingface.co/datasets/rustemgareev/russian-surnames">rustemgareev</a> (jeweils <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://www.naamkunde.net/?page_id=294">Gerrit Bloothooft, Naamkunde</a> (CC BY-SA 3.0 NL), <a href="https://www.insee.fr/fr/statistiques/3536630">INSEE</a> (Licence Ouverte), <a href="https://archive.org/details/adictionaryengl00goog">Bardsley</a> und <a href="https://www.cjk.org/data/japanese/proper/database-japanese-personal-name-variants/">CJKI</a>. Die Zuordnungen sind eigene Auswertungen. In der CSV stehen old, extended und dest für bisherige Einteilung, erweiterte Belege und die Variante mit Schreibmustern.</p>
-        </details>
-        <p class="muted"><a id="rg-time" href="/erfinder/zeitreise?blick=worlds#zeit">Regionen im Zeitverlauf ↗</a> · <a href="/erfinder/namensatlas/regionen.csv" download>Ursprüngliche Regionalwerte ↓ CSV</a></p>
-      </div>
-      <p id="link-1905" class="muted" hidden><a href="/erfinder/pruefung-1905.html">Einzelprüfung 1905 · Die 100 häufigsten offenen Formen mit 891 Fundstellen ↗</a> · Ursprüngliche Auswahl aus „Inkl. Schreibmuster“, alle Schreibweisen</p>
-      <p id="scope" class="muted"></p><div id="groupbars"></div>
-      <button id="allgroups" class="flat">Alle Gruppen anzeigen ↓</button>
-      <p class="basis-note" id="group-base"></p>
-      <button type="button" class="basis-switch" id="group-show" aria-controls="groupbars world-ring world-table world-plot" aria-pressed="false">Offene Fälle einblenden</button>
-      <p class="muted">Die Regionalprüfung gilt für die Weltregionen. Die Rangliste unten zeigt weiterhin die einzelnen Namensräume. Die Quellen sind sprachlich ungleich verteilt. Eine Namensform belegt weder das Herkunftsland einer Person noch eine Verwandtschaft. <a href="#daten">Was zählt als Hinweis?</a></p>
-    </section>
-    <section id="rang">
-      <div class="section-title"><h2 id="rank-title">Die häufigsten Namen</h2><a href="/erfinder/namensatlas/top-1000.csv" download>Ursprüngliche 1.000 Profile ↓ CSV</a></div>
-<p><a href="/erfinder/zeitreise#profile">225 auffällige Namen im Detail ↗</a> · <a href="/erfinder/zeitreise?blick=names">Rangwechsel seit 1837 in 3D ↗</a></p>
-
-      <p id="rank-text" class="muted"></p>
-      <details class="checks">
-        <summary>Welche Namen fallen bei Erfindern und in der Wissenschaft auf?</summary>
-        <p>Wir haben die 1.000 Gesamtprofile mit drei Bevölkerungslisten verglichen. Müller und Muller fallen in der normalisierten Schreibweise zusammen. Von 999 Schlüsseln erfüllen 604 die gewählten Mindestzahlen. Bei 225 liegt der Anteil in allen neun Vergleichen über dem Anteil in der US-Bevölkerung.</p>
-        <p>Verglichen werden US-Erfinderkennungen, weltweit viel zitierte Forschungsprofile und deren Teilmenge mit US-Institution. Jede Auswahl wird mit den US-Volkszählungen 2000, 2010 und 2020 verglichen. Pro Name sind mindestens 100 Kennungen und je zehn Profile in den beiden Forschungsgruppen sowie alle drei Zensuswerte erforderlich.</p>
-        <p>Das ist eine Kontrolle der gewählten Referenzjahre. Die Forschungsgruppen überlappen sich und die Namen sind nach Patentnennungen vorausgewählt. Die Häufung allein belegt weder statistische Signifikanz noch Verwandtschaft.</p>
-        <a href="/erfinder/namensatlas/referenzvergleich.csv" download>Alle neun Vergleiche, CEOs und Literatur als CSV ↓</a>
-      </details>
-      <div class="filters">
-        <label>In der Rangliste suchen<input type="search" id="filter" placeholder="Teil eines Nachnamens"></label>
-        <label>Reihenfolge<select id="sort"><option value="rank">Häufigste zuerst</option><option value="peak">Ein Vollname dominiert</option><option value="support">Wenig gestützte Fälle</option><option value="people">US-Erfinderkennungen</option><option value="factor">US-Faktor · ab 100 Kennungen</option></select></label>
-        <label>Zuordnung<select id="evidence"><option value="all">Alle Zuordnungen</option><option value="single">Ein Namensraum</option><option value="moved">Englisch nur bei weiter Zählung</option><option value="multi">Mehrere Namensräume</option><option value="none">Ohne Sprachhinweis</option></select></label>
-      </div>
-      <div id="rows" aria-live="polite"></div><div class="pager"><button class="flat" id="back">← Zurück</button><span id="position"></span><button class="flat" id="next">Weiter →</button></div>
-    </section>
-    <section id="daten">
-      <p class="eyebrow">Bestand und Methode</p><h2>Daten zum Nachprüfen</h2>
-      <p><a href="/erfinder/namensatlas/weltregionen.csv" download>Weltregionen · Gesamtzeit und 228 Jahrgänge ↓ CSV</a> · Bereinigte Nennungen mit erweiterten Belegen für alle Schreibweisen. Der Download oben bei den <a href="#regionen">Weltregionen</a> berücksichtigt die gewählten Filter.</p>
+    </details>
+    <details class="fold" id="daten">
+      <summary>Daten, Quellen und Methode</summary>
+      <p>Die Anteile nach Weltregion und Sprachraum beschreiben die Einordnung der Familiennamen. Ein Land in der Suche führt zu passenden Namensräumen. Ein Nachname belegt weder die Herkunft noch den Wohnort einer Person.</p>
+      <p>Für die Weltregionen verwenden wir zunächst die breite Schätzung. Das Zeichenmodell ergänzt nur Europa und Asien und begünstigt vor allem europäische Formen. Die Tabelle der Namensräume darunter verwendet engere Sprachbelege. Deshalb können die beiden Ansichten unterschiedlich viele Nennungen abdecken.</p>
+      <p>Jeder Balken zeigt einen Namensraum. Die kleinen Diagramme zeigen die jährlichen Nennungen bis 2022, jeweils im eigenen Maßstab. Ein Klick öffnet die vollständige Zeitreihe. Sprachliche Untergruppen sind in ihrer Hauptgruppe enthalten. Der angezeigte Anteil bezieht sich auf alle in dieser Ansicht zugeordneten Nennungen, auch wenn nur ein Teil der Gruppen sichtbar ist. Die Option „Offene Fälle einblenden“ stellt auf alle Nennungen um.</p>
+      <p>Die Leiste „Rang 1 im Zeitverlauf“ fasst Jahre mit demselben Spitzenreiter zusammen. Sie vergleicht die Nennungen der zugeordneten Namensräume pro Jahr von 1837 bis 2022. Ein Klick zeigt das erste Jahr des gewählten Abschnitts. Die Bildpunkte auf dem Globus zeichnen Landflächen nach. Die Verteilung der Nennungen zeigt der Ring.</p>
+      <p>Die Gesamtansicht umfasst alle 228 erfassten Jahrgänge von 1617 bis 2025. Die Zeitreihe beginnt 1837, weil wir nur Jahre mit mindestens 100 Dokumenten zeigen. Sie startet mit 2022 als letztem Jahrgang vor den größeren Lücken. Ein Wechsel des Jahres aktualisiert die Namensräume und die Fußnoten. Im Familienvergleich misst die Kurve je 100.000 den Anteil an allen Patentnennungen eines Jahres.</p>
+      <p><a href="/erfinder/namensatlas/weltregionen.csv" download>Weltregionen · Gesamtzeit und 228 Jahrgänge ↓ CSV</a> · Bereinigte Nennungen mit erweiterten Belegen für alle Schreibweisen. Der Download unter <a href="#regional-details">Alle Regionen</a> berücksichtigt die gewählten Filter.</p>
       <p><a href="#tausend">1.000 Namen im Einzelcheck ↑</a> · <a href="#namenspruefung">Ungeklärte Nachnamen prüfen ↑</a> · <a href="/erfinder/namensatlas/lesarten/jahresvergleich.csv" download>Erweiterte Belege und breite Schätzung ↓ CSV</a> · <a href="/erfinder/namensatlas/lesarten/einzelpruefung.csv" download>Einzelprüfung mit Quellen ↓ CSV</a></p>
       <p><a href="/erfinder/namensatlas/bereinigt/jahresvergleich.csv" download>Jahresvergleich mit allen drei Datenständen und Regionen ↓ CSV</a> · <a href="/erfinder/namensatlas/bereinigt/rollenprobe.csv" download>Einzelprüfungen der Rollen ↓ CSV</a></p>
       <p class="muted">Die folgenden Downloads enthalten die ursprünglichen Vergleichslisten.</p>
@@ -322,7 +410,7 @@
         <ul id="registers"></ul>
         <p><a href="https://doi.org/10.5281/zenodo.15783125">PatentsView v2</a>, <a href="https://zenodo.org/records/17725939">Gentry, Harrison, Quigley und Boivie</a> sowie <a href="https://data.post45.org/posts/nyt_hardcover_fiction_bestsellers/index.html">Jordan Pruett · Post45</a> unter CC BY 4.0. Zitationsauswahl nach <a href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/9">J. P. A. Ioannidis, Elsevier v9</a>, CC BY-NC 3.0.</p>
       </details>
-    </section>
+    </details>
   </main>
   <dialog id="detail" aria-labelledby="name-title"><form method="dialog"><button class="close" aria-label="Schließen">×</button></form><h2 id="name-title"></h2><div id="body"></div></dialog>
   <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><a href="/erfinder/herkunft?basis=names#verlauf">Zur bisherigen Zeitleiste ↗</a></footer>

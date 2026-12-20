@@ -1,6 +1,8 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2";
-import {installWorlds,basisNote} from "./namensatlas/weltregionen.js?v=5";
-import {installAudit,attachEstimates,givenUrl} from "./namensatlas/lesarten.js?v=6";
+import {installWorlds} from "./namensatlas/weltregionen.js?v=6";
+import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=7";
+import {installCatalog} from "./namensatlas/namensraeume.js?v=1";
+import {installFamilies} from "./namensatlas/familien.js?v=1";
 let showRepair,profileCache,rare,original,revisions,worlds,inspection;
 const get=id=>document.getElementById(id);
 const query=new URL(location.href);
@@ -33,7 +35,7 @@ const file=async name=>{
   }
   return r.json();
 };
-let data,people,years,year,whole,items=[],filtered=[],page=0,expanded=false,token=0,req=0,lastPart;
+let data,people,years,year,whole,items=[],filtered=[],page=0,token=0,req=0,lastPart;
 const limit=()=>get("limit").value;
 const slot=()=>data.years[whole?0:year];
 const title=()=>whole?"1617–2025":String(year);
@@ -270,15 +272,22 @@ async function updatedRows(y) {
 }
 function sync(){
   query.searchParams.set("jahr",whole?"alle":year);
-  get("world-given").href=givenUrl("lee",whole?0:year,"park");
   query.searchParams.set("liste",limit());
   if(get("level").value==="worlds")query.searchParams.set("region","1");
   else query.searchParams.delete("region");
   if(rule()==="weit")query.searchParams.delete("einteilung");
   else query.searchParams.set("einteilung",rule());
-  if(rg()==="extended")query.searchParams.delete("stufe");
-  else query.searchParams.set("stufe",rg());
+  query.searchParams.set("stufe",rg());
   query.hash=location.hash;
+  if(query.href===location.href){clearTimeout(sync.timer);sync.timer=null;return}
+  // A continuous scrub can generate more history changes than mobile browsers permit.
+  if(get("playback").getAttribute("aria-pressed")==="true"||document.querySelector(".plot:active,input[type=range]:active")){
+    clearTimeout(sync.timer);
+    sync.timer=setTimeout(sync,350);
+    return;
+  }
+  clearTimeout(sync.timer);
+  sync.timer=null;
   history.replaceState(null,"",query);
 }
 function plot(parent,lines,max=1,selected=0){
@@ -310,7 +319,9 @@ function draw(){
 }
 function figures(){
   showRepair(whole?0:year);
-  const selection={whole,year,limit:limit(),stage:rg(),full};
+  const selection={whole,year,limit:limit(),stage:rg(),full,tab:view};
+  catalog.prepare(selection);
+  families.update(selection);
   if(full)query.searchParams.set("offen","1");
   else query.searchParams.delete("offen");
   for(const id of ["world-show","group-show"]){
@@ -346,32 +357,7 @@ function figures(){
   const tag=get("level").value;
   explainRule(tag);
   get("link-1905").hidden=whole||year!==1905;
-  const pairs=Object.entries(counts(tag)).filter(([,n])=>n>0);
-  const knownPairs=pairs.filter(([k])=>!["multi","open","transregional"].includes(k));
-  const assigned=knownPairs.reduce((sum,[,n])=>sum+n,0);
-  const denominator=full?v.n:assigned;
-  const entries=(full?pairs:knownPairs).sort((a,b)=>b[1]-a[1]);
-  const forms=omitted?.[whole?0:year]?.[limit()]?.[tag==="worlds"?rg():rule()];
-  get("scope").textContent=`${title()} · ${listName(limit())} · ${full?"Anteil an allen":"Anteil an den zugeordneten"} ${num(denominator)} Nennungen*.`+" Ein Klick öffnet die häufigsten Schreibweisen.";
-  get("group-base").textContent=basisNote({all:v.n,assigned,missing:v.n-v.s,outside:v.s-c,forms},full);
-  if(full&&tag==="worlds"&&counts(tag).open){
-    const uncertain=counts(tag).open-(regional.openSupported[whole?0:year][limit()][rg()]||0);
-    if(uncertain>0)get("group-base").textContent+=" Bei "+num(uncertain)+" Nennungen ohne regionalen Hinweis ist die Erfassung des Nachnamens unsicher.";
-  }
-  get("groupbars").replaceChildren(...entries.slice(0,expanded?entries.length:7).map(([k,n])=>{
-    const row=el("button",undefined,"group");
-    row.setAttribute("aria-haspopup","dialog");
-    row.onclick=()=>openGroup(tag,k);
-    const rail=el("div"),fill=el("i");
-    fill.style.width=(100*n/entries[0][1])+"%";
-    if(["multi","open","transregional"].includes(k))fill.style.backgroundColor="#9b9589";
-    rail.append(fill);
-    row.append(el("span",(tag==="spaces"?nameLabel(k):data.labels[tag][k]||k)+" ↗"),rail,el("span",num(n)),el("strong",pct(n,denominator)));
-    return row;
-  }));
-  if(!entries.length)get("groupbars").append(el("p","Für diese Auswahl gibt es keine zugeordneten Nennungen.","muted"));
-  get("allgroups").hidden=entries.length<=7;
-  get("allgroups").textContent=expanded?"Weniger anzeigen ↑":"Alle "+entries.length+" Gruppen anzeigen ↓";
+  if(view!=="familien")catalog.render();
   draw();
   sync();
 }
@@ -399,15 +385,6 @@ async function openGroup(tag,k){
       jump.onclick=()=>{dialog.close();inspection.openRound(k)};
       body.append(jump);
     }
-    if(tag==="worlds"&&k==="multi"){
-      const opt=broad?"mehrere":"erweitert";
-      const go=link("Vornamen vergleichen · Alle mehrdeutigen Nachnamen und Lee ↗",givenUrl(opt,y,"lee"));
-      go.className="inspect-group";
-      go.id="compare-given";
-      body.append(go);
-      if(stand!=="clean"||limit()!=="alle"||!["breit","extended"].includes(rg()))
-        body.append(el("p","Der Vergleich bezieht sich auf den bereinigten Gesamtbestand mit "+(broad?"breiter Schätzung.":"erweiterten Belegen."),"muted"));
-    }
     if(tag==="worlds"&&k==="open"){
       if(y===1905)body.append(link("Ursprüngliche Prüfliste 1905 · Die 100 häufigsten offenen Formen aus „Inkl. Schreibmuster“ ↗","/erfinder/pruefung-1905.html"));
       const supported=regional.openSupported[y][limit()][rg()]||0;
@@ -427,23 +404,37 @@ async function openGroup(tag,k){
 
 function renderRows(){
   const start=page*size;
-  const box=get("rows");
+  const box=get("rows"),toggle=get("rank-more");
+  const detailed=toggle.getAttribute("aria-pressed")==="true";
+  toggle.textContent=detailed?"Zur kompakten Rangliste −":"Weitere Kennzahlen +";
+  box.classList.toggle("compact",!detailed);
+  get("rank-scope").textContent=detailed?"Ein Klick auf einen Nachnamen öffnet die Jahreskurve.":"Anteil an allen "+num(slot().n)+" Patentnennungen"+(whole?" von 1617 bis 2025.":" im Jahr "+year+".");
+  const scale=Math.max(1,...items.map(r=>r.n));
   box.replaceChildren();
   const head=el("div",undefined,"result labels");
-  for(const text of ["Rang","Nachname","Nennungen",whole?"US-Kennungen":adjusted?"Ausgangsrang":"Gesamtrang","Stärkster Vollname",whole?"US-Faktor":"Gestützt"])head.append(el("span",text));
+  const columns=detailed?["Rang","Nachname","Nennungen",whole?"US-Kennungen":adjusted?"Ausgangsrang":"Gesamtrang","Stärkster Vollname",whole?"US-Faktor":"Gestützt"]:["Rang","Nachname","","Nennungen","Anteil"];
+  for(const text of columns)head.append(el("span",text));
   box.append(head);
   for(const r of filtered.slice(start,start+size)){
-    const b=el("button",undefined,"result");b.type="button";b.setAttribute("aria-haspopup","dialog");
+    const b=el("button",undefined,"result");b.type="button";b.setAttribute("aria-controls","family-focus");
     const label=el("span",cap(r.name));
     label.append(el("small",r.stage==="flag"?"Prüffall":nameLabel(chosen(r.name,r.g))));
-    const parts=[num(r.rank),label,num(r.n),whole?num(r.us):r.r>2000000?"neu":num(r.r),pct(r.peak,r.n),whole?(r.factor!==null?dec.format(r.factor)+"×":"–"):pct(r.s,r.n)];
+    const bar=el("span",null,"rail");
+    if(!detailed){
+      const fill=el("i");
+      fill.style.transform="scaleX("+(r.n/scale)+")";
+      bar.setAttribute("aria-hidden","true");
+      bar.append(fill);
+      b.setAttribute("aria-label","Rang "+num(r.rank)+", "+cap(r.name)+", "+num(r.n)+" Nennungen, "+pct(r.n,slot().n)+". Jahreskurve anzeigen");
+    }
+    const parts=detailed?[num(r.rank),label,num(r.n),whole?num(r.us):r.r>2000000?"neu":num(r.r),pct(r.peak,r.n),whole?(r.factor!==null?dec.format(r.factor)+"×":"–"):pct(r.s,r.n)]:[num(r.rank),label,bar,num(r.n),pct(r.n,slot().n)];
     parts.forEach((v,i)=>{
       const cell=typeof v==="string"?el("span",v):v;
       cell.dataset.title=head.children[i].textContent;
-      if(i===4&&r.peak/r.n>=.25)cell.className="alert";
+      if(detailed&&i===4&&r.peak/r.n>=.25)cell.className="alert";
       b.append(cell);
     });
-    b.onclick=()=>openName(r.name);
+    b.onclick=()=>families.choose(r.name,true);
     box.append(b);
   }
   get("back").disabled=!page;
@@ -453,6 +444,7 @@ function renderRows(){
 function filter(){
   page=0;
   const term=key(get("filter").value),sort=get("sort").value,ev=get("evidence").value;
+  if(["factor","people","support","peak"].includes(sort))get("rank-more").setAttribute("aria-pressed","true");
   filtered=items.filter(r=>{
     const g=chosen(r.name,r.g);
     const matches=ev==="all"||ev==="none"&&!g||ev==="multi"&&g==="multi"||ev==="single"&&g&&g!=="multi"||ev==="moved"&&r.g==="multi"&&included(r.name);
@@ -474,7 +466,9 @@ async function setPeriod(aggregate,y){
   if(!whole&&get("sort").selectedOptions[0].disabled)get("sort").value="rank";
   figures();
   const curr=++token;
-  get("rank-title").textContent=whole?"1.000 Nachnamen im Detail":"Die Top 1.000 von "+year;
+  if(view!=="familien")return;
+  get("rank-title").textContent=whole?"Die 1.000 häufigsten Nachnamen":"Die Top 1.000 von "+year;
+  get("rows").setAttribute("aria-busy","true");
   get("rank-text").textContent=(whole?"Feste Auswahl der ursprünglichen Gesamtprofile ohne markierte Prüffälle, nach Nennungen im gewählten Datenstand sortiert. US-Kennungen zählen die genaue Schreibweise. Der Faktor vergleicht die normalisierte Schreibweise mit dem US-Zensus 2020.":"Ränge innerhalb dieses Jahres, unabhängig von der oben gewählten Gesamtliste. Gestützt ist ein Nachname aus einem eigenen Feld, einer kuratierten Angabe oder einer Aufteilung am Komma. Bei der Bereinigung kommen Registerabgleich und Einzelprüfung hinzu.")+" Der stärkste Vollname zeigt, welcher Anteil auf dieselbe Namensform entfällt. Eine Zeile öffnet das Profil.";
   try{
     if(adjusted&&!whole){
@@ -489,8 +483,10 @@ async function setPeriod(aggregate,y){
       if(curr!==token)return;
       items=part[year].map(([name,n,s,r,g,stage,forms,peak],i)=>({name,n,s,r,g,stage,forms,peak,rank:i+1}));
     }
+    if(!whole&&(year>=2023||items.length<1000))get("rank-title").textContent=num(items.length)+" Nachnamen · "+year+(year>=2023?" (lückenhaft)":"");
     filter();
   }catch(e){if(token===curr)get("rows").textContent="Die Rangliste ist gerade nicht verfügbar. Bitte lade die Seite erneut.";console.error(e)}
+  finally{if(token===curr)get("rows").removeAttribute("aria-busy")}
 }
 function appendValues(body,pairs){
   const dl=el("dl");
@@ -525,6 +521,16 @@ function profile(k,row){
   for(let i=0;i<sequence.length;i+=2){t+=sequence[i];values.set(t,sequence[i+1])}
   const [best,amount]=[...values].sort((a,b)=>b[1]-a[1])[0];
   body.replaceChildren(el("p",(rank?(adjusted?"Ausgangsrang ":"Gesamtrang ")+num(rank):"Neue Jahresliste")+" · "+num(n)+" Nennungen · "+num(values.size)+" Jahre","eyebrow"));
+  if(view!=="familien"){
+    const see=el("button","Im Reiter Familien ansehen →","inspect-group");
+    see.type="button";
+    see.onclick=()=>{
+      get("detail").close();
+      families.choose(k);
+      activate("familien",true);
+    };
+    body.append(see);
+  }
   body.append(el("h3",nameLabel(chosen(k,g))),el("p",grade(stage)+(region?" · Weltregion der engen Ansicht · "+data.labels.worlds[region]:"")+". Die Zuordnung gilt für die Schreibweise."));
   if(inspection){
     const result=el("section",undefined,"profile-inspection");
@@ -571,70 +577,125 @@ function profile(k,row){
   citations(body,k,source,regs);
   body.append(el("p","Ein gemeinsamer Nachname belegt keine Verwandtschaft. Die Kurve zeigt Nennungen für Jahrgänge ab 100 Dokumenten.","muted"));
 }
+async function readProfile(k){
+  const i=data.bounds.findIndex(([lo,hi])=>lo<=k&&k<=hi);
+  if(i!==-1&&lastPart?.i!==i){
+    const records=await file("n"+i+".bin");
+    lastPart={i,records};
+  }
+  let row=i===-1?null:lastPart.records[k];
+  if(adjusted&&(!row||!Object.hasOwn(lastPart?.records||{},k))){
+    rare??=await file(root+"neu.bin");
+    row=Object.hasOwn(rare,k)?rare[k]:null;
+  }
+  if(!Array.isArray(row))return null;
+  if(adjusted&&row[0]){
+    const part=Math.min(20,Math.floor((row[0]-1)/25000));
+    if(profileCache?.part!==part){
+      const [records,sources]=await Promise.all([file(root+"e"+part+".bin"),file("detail/q"+part+".bin")]);
+      profileCache={part,records,sources};
+    }
+    const assignment=profileCache.sources[row[0]];
+    if(assignment){
+      row=[...row];
+      row[15]=assignment;
+      if(!row[4]&&!assignment[0]&&assignment[1]!=="open")row[3]="reginfo";
+      if(assignment[0]&&(!row[4]||assignment[5].some(v=>v[0]==='recheck'))){
+        row[4]=assignment[0];
+        row[3]=assignment[5].some(v=>v[0]==="manual"||v[0]==="qa"||v[0]==="recheck")?"hand":"detail";
+      }
+    }
+    const update=profileCache.records[row[0]];
+    if(update){
+      if(!update[0])return [];
+      row=[...row];
+      [row[1],row[2],row[12]]=update;
+    }
+  }
+  return row;
+}
 async function openName(input){
-  const k=key(input),i=data.bounds.findIndex(([lo,hi])=>lo<=k&&k<=hi),id=++req;
+  const k=key(input),id=++req;
   const dialog=get("detail");
   get("name-title").textContent=cap(k);
   get("body").textContent="Profil wird geladen …";
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
   try{
-    if(i!==-1&&lastPart?.i!==i){
-      const records=await file("n"+i+".bin");
-      if(id!==req)return;
-      lastPart={i,records};
-    }
-    let row=i===-1?null:lastPart.records[k];
-    if(adjusted&&(!row||!Object.hasOwn(lastPart?.records||{},k))){
-      rare??=await file(root+"neu.bin");
-      if(id!==req)return;
-      row=Object.hasOwn(rare,k)?rare[k]:null;
-    }
-    if(!row||!Array.isArray(row)){
-      get("body").textContent="Kein exakter Treffer in den Top 500.000 oder den jährlichen Top 1.000. Akzente und Leerzeichen zählen mit. Seltenere Schreibweisen können im Vollbestand vorkommen.";
+    const row=await readProfile(k);
+    if(id!==req)return;
+    if(!row||!row[1]){
+      get("body").textContent=row?"Für diese Schreibweise verbleibt im gewählten Datenstand keine Nennung.":"Kein exakter Treffer in den Top 500.000 oder den jährlichen Top 1.000. Akzente und Leerzeichen zählen mit.";
       return;
-    }
-    if(adjusted&&row[0]){
-      const part=Math.min(20,Math.floor((row[0]-1)/25000));
-      if(profileCache?.part!==part){
-        const [records,sources]=await Promise.all([file(root+"e"+part+".bin"),file("detail/q"+part+".bin")]);
-        if(id!==req)return;
-        profileCache={part,records,sources};
-      }
-      const assignment=profileCache.sources[row[0]];
-      if(assignment){
-        row=[...row];
-        row[15]=assignment;
-        if(!row[4]&&!assignment[0]&&assignment[1]!=="open")row[3]="reginfo";
-        if(assignment[0]&&(!row[4]||assignment[5].some(v=>v[0]==='recheck'))){
-          row[4]=assignment[0];
-          row[3]=assignment[5].some(v=>v[0]==="manual"||v[0]==="qa"||v[0]==="recheck")?"hand":"detail";
-        }
-      }
-      const update=profileCache.records[row[0]];
-      if(update){
-        if(!update[0]){
-          get("body").textContent="Für diese Schreibweise verbleibt im gewählten Datenstand keine Nennung.";
-          return;
-        }
-        row=[...row];
-        [row[1],row[2],row[12]]=update;
-      }
     }
     profile(k,row);
     query.searchParams.set("name",k);sync();
   }catch(e){get("body").textContent="Profil konnte nicht geladen werden. Bitte erneut versuchen.";console.error(e)}
 }
+let view,catalog,families;
+const tabs=[...get("atlas-tabs").querySelectorAll("[role=tab]")];
+function firstTab(){
+  const requested=query.searchParams.get("ansicht");
+  if(location.hash==="#rang")return "familien";
+  if(location.hash==="#world-over-time")return "zeitreihe";
+  if(tabs.some(t=>t.dataset.tab===requested))return requested;
+  if(query.searchParams.has("familie"))return "familien";
+  return query.searchParams.has("verlauf")||Number(query.searchParams.get("jahr"))?"zeitreihe":"uebersicht";
+}
+function activate(next,scroll=false,initial=false,jump){
+  worlds.graph.stop();
+  view=next;
+  get("zeit").hidden=get("atlas-setup").hidden=view==="familien";
+  get("overview").hidden=view!=="uebersicht";
+  get("world-over-time").hidden=view!=="zeitreihe";
+  get("rang").hidden=view!=="familien";
+  document.body.dataset.view=view;
+  for(const tab of tabs){
+    const active=tab.dataset.tab===view;
+    tab.setAttribute("aria-selected",String(active));
+    tab.tabIndex=active?0:-1;
+  }
+  query.searchParams.set("ansicht",view);
+  if(!initial&&location.hash)history.replaceState(null,"",location.pathname+location.search);
+  const during=initial?query.searchParams.get("jahr"):null;
+  const all=view==="uebersicht"||view==="familien"&&(initial?!Number(during):whole);
+  const result=setPeriod(all,initial?Number(during)||2022:jump??year);
+  if(scroll)get("atlas-nav").scrollIntoView({block:"start"});
+  return result;
+}
+function bindTabs(){
+  for(const [i,t] of tabs.entries()){
+    t.onclick=()=>activate(t.dataset.tab);
+    t.onkeydown=e=>{
+      const to={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[e.key];
+      if(to===undefined)return;
+      e.preventDefault();
+      const node=tabs[(to+tabs.length)%tabs.length];
+      node.focus({preventScroll:true});
+      node.click();
+    };
+  }
+}
+function followAnchor(){
+  const target=get(location.hash.slice(1));
+  if(!target||target.closest("dialog"))return;
+  if(target.closest("#rang")&&view!=="familien")activate("familien",false,true);
+  else if(target.closest("#zeit")&&view==="familien")activate("uebersicht",false,true);
+  for(let node=target;node;node=node.parentElement)if(node.tagName==="DETAILS")node.open=true;
+  const tab=["zeit","regionen","world-over-time","rang"].includes(target.id);
+  (tab?get("atlas-nav"):target).scrollIntoView({block:"start",behavior:"instant"});
+}
 try{
-  let updates,steps,estimates;
-  [data,people,review,regional,updates,steps,revisions,estimates,omitted]=await Promise.all([
+  let updates,steps,estimates,details;
+  [data,people,review,regional,updates,steps,revisions,estimates,omitted,details]=await Promise.all([
     file("uebersicht.json"),file(adjusted?root+"liste.json":"profile.json"),file("englisch.json"),
     adjusted?null:Promise.all([file("regionen.json"),file("regionen/fruehe-jahre.json")]).then(([raw,early])=>{
       Object.assign(raw.years,early);
       return raw;
     }),adjusted?file(root+"daten.bin"):null,file("bereinigt/schritte.json"),adjusted?file(root+"neuaufteilung.json"):null,
     file("lesarten/"+stand+".bin").catch(e=>{console.warn("Breite Schätzung ist nicht verfügbar.",e);return null}),
-    file("auslassungen.bin").then(d=>d[stand]).catch(e=>{console.warn("Zahl verschiedener Schreibweisen fehlt.",e);return null})
+    file("auslassungen.bin").then(d=>d[stand]).catch(e=>{console.warn("Zahl verschiedener Schreibweisen fehlt.",e);return null}),
+    file("blick/"+stand+".bin").catch(e=>{console.warn("Feinere Namensräume fehlen.",e);return null})
   ]);
   if(adjusted){
     original=data.years;
@@ -655,44 +716,62 @@ try{
     get("namenspruefung").textContent="Die breite Schätzung ist derzeit nicht verfügbar. Bitte die Seite erneut laden.";
   }
   const stage=query.searchParams.get("stufe");
-  if(stage&&Array.from(get("rg").options).some(o=>o.value===stage))get("rg").value=stage;
+  get("rg").value=Array.from(get("rg").options).some(o=>o.value===stage)?stage:estimates?"breit":"extended";
   if(["test","eng"].includes(query.searchParams.get("einteilung")))get("eng").value=query.searchParams.get("einteilung");
   years=Object.keys(data.years).map(Number).filter(y=>y&&data.years[y].d>=100);
-  const from=query.searchParams.get("jahr"),k=query.searchParams.get("liste");
+  get("corpus-count").textContent=num(data.years[0].n)+" Patentnennungen";
+  const k=query.searchParams.get("liste");
   if(["1000","50000","500000","alle"].includes(k))get("limit").value=k;
   if(query.searchParams.get("region")==="1")get("level").value="worlds";
   const choice=query.searchParams.get("name");
+  catalog=installCatalog({
+    data,review,regional,omitted,years,stand,details,file,query,onGroup:openGroup,onName:openName,
+    onSeries:(k,world)=>worlds.graph.open(k,world,true),onLeaders:y=>worlds.graph.open("sprachen",true,false,y),onHistory:sync
+  });
+  families=installFamilies({data,people,years,query,readProfile,openName,onHistory:sync,onPeriod:setPeriod,key,cap});
   worlds=installWorlds({
-    annual:data.years,regions:regional.years,years,stand,groups,omitted,
-    onPeriod:setPeriod,onGroup:k=>openGroup("worlds",k),query,onHistory:sync,
+    catalog,onTab:activate,file,
+    annual:data.years,regions:regional.years,years,stand,groups,omitted,onHistory:sync,
+    onPeriod:setPeriod,onGroup:k=>openGroup("worlds",k),query,
     onRule:value=>{get("rg").value=value;figures()}
   });
   if(estimates)inspection=installAudit({
     annual:data.years,regional,totals:estimates,stand,file,query,onName:openName,onHistory:sync,
     onRule:value=>{get("rg").value=value;figures()}
   });
-  await setPeriod(!from||from==="alle",Number(from)||2000);
+  bindTabs();
+  document.addEventListener("pointerup",()=>{if(sync.timer)setTimeout(sync,0)});
+  if(choice&&firstTab()==="familien"&&!query.searchParams.has("familie"))query.searchParams.set("familie",choice);
+  await activate(firstTab(),false,true);
   get("total").onclick=()=>setPeriod(true,year);
-  get("annual").onclick=()=>setPeriod(false,year);
-  get("slider").oninput=e=>setPeriod(false,Number(e.target.value));
+  get("annual").onclick=()=>setPeriod(false,families.cursor()??year);
+  get("slider").oninput=e=>{
+    year=Number(e.target.value);
+    if(view==="uebersicht")activate("zeitreihe");
+    else setPeriod(false,year);
+  };
   get("year").onchange=e=>setPeriod(false,Number(e.target.value)||year);
   get("world-show").onclick=get("group-show").onclick=()=>{full=!full;figures()};
   get("limit").onchange=figures;
   get("rg").onchange=get("level").onchange=figures;
-  get("eng").onchange=()=>{figures();filter()};
+  get("eng").onchange=()=>{figures();if(view==="familien")filter()};
   get("review-names").onclick=()=>openGroup("spaces","audit");
-  get("allgroups").onclick=()=>{expanded=!expanded;figures()};
+  get("rank-more").onclick=e=>{
+    const control=e.currentTarget;
+    control.setAttribute("aria-pressed",String(control.getAttribute("aria-pressed")!=="true"));
+    renderRows();
+  };
   get("filter").oninput=filter;
   get("evidence").onchange=get("sort").onchange=filter;
-  for(const [key,delta] of [["next",1],["back",-1]])get(key).onclick=()=>{page+=delta;renderRows();get("rang").scrollIntoView()};
-  get("lookup").onsubmit=e=>{e.preventDefault();openName(get("term").value)};
+  for(const [key,delta] of [["next",1],["back",-1]])get(key).onclick=()=>{page+=delta;renderRows();get("rank-start").scrollIntoView()};
   get("detail").onclose=()=>{if(get("detail").open)return;req++;query.searchParams.delete("name");sync()};
   for(const r of Object.values(data.registers)){
     const li=el("li");li.append(link(r.name,r.url)," · "+r.licence);get("registers").append(li);
   }
   new ResizeObserver(draw).observe(get("trend"));
+  window.addEventListener("hashchange",followAnchor);
   if(choice)openName(choice);
-  else if(["#zeit","#regionen","#gruppen","#rang","#daten","#repair","#world-over-time","#namenspruefung","#tausend","#round-compare"].includes(location.hash))get(location.hash.slice(1)).scrollIntoView({behavior:"instant"});
+  else if(location.hash)followAnchor();
 }catch(e){
   const message="Die Auswertung konnte nicht geladen werden. Bitte erneut versuchen.";
   get("figures").textContent=message;
