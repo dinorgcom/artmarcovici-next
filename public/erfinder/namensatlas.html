@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="/erfinder/bereinigung.css?v=1">
   <link rel="stylesheet" href="/erfinder/namensatlas/lesarten.css?v=6">
   <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
-  <script type="module" src="/erfinder/namensatlas.js?v=16"></script>
+  <link rel="stylesheet" href="/erfinder/namensatlas/wege.css?v=1">
+  <script type="module" src="/erfinder/namensatlas.js?v=17"></script>
 </head>
 <body class="atlas">
   <a href="#atlas-nav" class="skip-main">Zu den Ansichten</a>
@@ -33,9 +34,10 @@
       <div class="mast-stamp"><span id="corpus-count">Patentnennungen</span><span>1617–2025</span></div>
     </div>
     <div class="atlas-nav" id="atlas-nav">
+      <div class="atlas-links">
       <div role="tablist" aria-label="Ansicht wählen" id="atlas-tabs">
         <button id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="overview" data-tab="uebersicht">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19M4.6 6.4q7 3.2 14.8 0M4.6 17.6q7-3.2 14.8 0"/></svg>Gesamtübersicht
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19M4.6 6.4q7 3.2 14.8 0M4.6 17.6q7-3.2 14.8 0"/></svg><span class="long-tab">Gesamtübersicht</span><span class="short-tab">Übersicht</span>
         </button>
         <button id="tab-time" type="button" role="tab" aria-selected="false" aria-controls="world-over-time" data-tab="zeitreihe" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3v17h20M5.5 14.5l5-6 4 3.5L22 4"/></svg>Zeitreihe
@@ -43,6 +45,8 @@
         <button id="tab-names" type="button" role="tab" aria-selected="false" aria-controls="rang" data-tab="familien" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="3"/><path d="M12 9v3M5 15v-3h14v3"/><circle cx="5" cy="18.5" r="3"/><circle cx="19" cy="18.5" r="3"/></svg>Familien
         </button>
+      </div>
+      <a class="to-map" id="to-map" href="/erfinder/weltkarte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Weltkarte</a>
       </div>
       <div id="atlas-setup">
         <label><span class="sr">Regionale Zuordnung</span><select id="world-rule" aria-label="Regionale Zuordnung"></select></label>

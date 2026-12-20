@@ -49,6 +49,10 @@ const nextConfig: NextConfig = {
           destination: "/erfinder/zeitreise.html",
         },
         {
+          source: "/erfinder/weltkarte",
+          destination: "/erfinder/weltkarte.html",
+        },
+        {
           source: "/erfinder/namensatlas",
           destination: "/erfinder/namensatlas.html",
         },

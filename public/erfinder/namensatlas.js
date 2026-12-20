@@ -271,6 +271,7 @@ async function updatedRows(y) {
   return (await yearCache.get(part))[y]||[];
 }
 function sync(){
+  get("to-map").href="/erfinder/weltkarte"+(whole?"":"?jahr="+year);
   query.searchParams.set("jahr",whole?"alle":year);
   query.searchParams.set("liste",limit());
   if(get("level").value==="worlds")query.searchParams.set("region","1");

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weltkarte der Erfinder · BIEST.COM</title>
+  <meta name="description" content="Wo lebten die in Patenten genannten Erfinder? Eine Weltkarte mit 228 Jahrgängen von 1617 bis 2025, Stadtpunkten, Fachgebieten und sprachlicher Herkunft der Familiennamen.">
+  <link rel="canonical" href="https://biest.com/erfinder/weltkarte">
+  <meta name="theme-color" content="#0e151b">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
+  <link rel="stylesheet" href="/erfinder/namensatlas/wege.css?v=1">
+  <link rel="stylesheet" href="/erfinder/orte/karte.css?v=1">
+  <script type="module" src="/erfinder/orte/karte.js?v=1"></script>
+</head>
+<body class="atlas maps">
+  <a href="#filter" class="skip-main">Zur Kartenauswahl</a>
+  <header class="top">
+    <div class="wrap nav">
+      <div class="brandline"><a href="/" class="brand">BIEST.COM</a><span aria-hidden="true">/</span><a href="/erfinder">Erfinder</a></div>
+      <nav aria-label="Weitere Auswertungen">
+        <a href="/erfinder/zeitreise?blick=worlds&amp;stufe=breit#zeit">3D-Zeitreise ↗</a>
+        <a href="/erfinder/berufsvergleich">Berufe</a>
+        <a href="#daten">Daten &amp; Methode</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="masthead">
+      <h1>Weltkarte <em>der Erfinder</em></h1>
+      <div class="mast-stamp"><span>50.235.333 Patentnennungen</span><span>1617–2025</span></div>
+    </div>
+    <div class="atlas-nav" id="atlas-nav">
+      <nav class="atlas-links" aria-label="Ansichten des Erfinderatlas" id="atlas-tabs">
+        <a data-back="uebersicht" href="/erfinder/namensatlas?ansicht=uebersicht"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19M4.6 6.4q7 3.2 14.8 0M4.6 17.6q7-3.2 14.8 0"/></svg><span class="long-tab">Gesamtübersicht</span><span class="short-tab">Übersicht</span></a>
+        <a data-back="zeitreihe" href="/erfinder/namensatlas?ansicht=zeitreihe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3v17h20M5.5 14.5l5-6 4 3.5L22 4"/></svg>Zeitreihe</a>
+        <a data-back="familien" href="/erfinder/namensatlas?ansicht=familien"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="3"/><path d="M12 9v3M5 15v-3h14v3"/><circle cx="5" cy="18.5" r="3"/><circle cx="19" cy="18.5" r="3"/></svg>Familien</a>
+        <a href="/erfinder/weltkarte" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Weltkarte</a>
+      </nav>
+      <div id="actions">
+        <button type="button" aria-label="Link zur Auswahl kopieren" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M11 6l1-1a5 5 0 0 1 7 7l-3 3M13 18l-1 1a5 5 0 0 1-7-7l3-3"/></svg><span>Link kopieren</span></button>
+        <a href="#export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Daten</a>
+      </div>
+    </div>
+    <div id="load-status" role="status">Die Weltkarte wird geladen …</div>
+    <noscript>Die Karte und die Filter benötigen JavaScript. <a href="#daten">Datenquellen ansehen</a></noscript>
+    <section id="explorer" hidden aria-label="Patentorte erkunden">
+      <div class="fields" id="filter">
+        <button type="button" class="picker" id="topic" aria-controls="choices" aria-expanded="false"><span>Fachgebiet</span><b id="topic-label">Alle Fachgebiete</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="picker" id="origin" aria-controls="choices" aria-expanded="false"><span>Namensherkunft</span><b id="origin-label">Alle Namen</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="picker" id="focus" aria-controls="choices" aria-expanded="false"><span>Land oder Gebiet</span><b id="focus-label">Ganze Welt</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="unit"><span>Zählweise <a href="#zaehlung" aria-label="Zählweise erklärt">?</a></span>
+          <div class="toggle" id="counts" role="group" aria-label="Zählweise">
+            <button type="button" data-value="n" aria-pressed="true">Nennungen</button>
+            <button type="button" data-value="w" aria-pressed="false">Patentanteile</button>
+          </div>
+        </div>
+        <div id="choices" hidden>
+          <div class="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="Auswahl durchsuchen"><button id="shut" type="button" aria-label="Auswahl schließen">×</button></div>
+          <div id="matches"></div>
+        </div>
+      </div>
+      <div id="notice" hidden role="alert"></div>
+      <div class="layout" id="stage">
+        <div class="maparea">
+          <div class="viewport" id="viewport">
+            <canvas id="earth" tabindex="0" role="img" aria-label="Karte der in den Patenten angegebenen Erfinderorte. Plus und Minus zoomen, Pfeiltasten verschieben. Die Ranglisten enthalten die Werte."></canvas>
+            <div class="stamp">
+              <label class="yearpick"><output id="year-text" aria-hidden="true"></output><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="year" aria-label="Jahr auswählen"></select></label>
+              <span id="vintage"></span>
+            </div>
+            <div id="tools">
+              <button type="button" id="in" title="Vergrößern" aria-label="Vergrößern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+              <button type="button" id="out" title="Verkleinern" aria-label="Verkleinern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+              <button type="button" id="home" title="Zur Weltansicht" aria-label="Zur Weltansicht"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+              <button type="button" id="expand" title="Karte vergrößern" aria-label="Karte vergrößern" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+            </div>
+            <button type="button" id="unfocus" hidden aria-label="Länderfokus aufheben"></button>
+            <div id="empty-map" class="midnote" hidden></div>
+            <div id="hint" hidden></div>
+            <div id="town-load" hidden></div>
+          </div>
+          <div class="map-key">
+            <div id="color-key"><span>Anteil je Land</span><div class="ramp"><span>0,01 %</span><span>1 %</span><span>50 %</span></div><span class="without">Ohne Daten</span></div>
+            <button type="button" class="dots-toggle" id="dots" aria-pressed="true" title="Stadtpunkte ein- oder ausblenden"><span class="circles" aria-hidden="true"><i></i><i></i><i></i></span><span id="dot-label">Stadtpunkte</span><i class="track"></i></button>
+          </div>
+        </div>
+        <aside class="ledger" id="ledger" aria-label="Rangliste der Orte">
+          <div class="totals">
+            <div id="total-label"></div><strong id="total"></strong>
+            <span id="total-note"></span>
+          </div>
+          <div class="rank-head">
+            <div id="ranking" role="group" aria-label="Rangliste">
+              <button type="button" data-value="countries" aria-pressed="true">Länder</button>
+              <button type="button" data-value="cities" aria-pressed="false">Städte</button>
+            </div>
+            <button id="find" aria-label="In der Rangliste suchen" type="button" title="In der Rangliste suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+          </div>
+          <input type="search" id="rank-search" hidden autocomplete="off" placeholder="Ort suchen …" aria-label="Rangliste durchsuchen">
+          <div class="ranklist" id="ranks" tabindex="0"></div>
+          <div class="rank-foot"><span id="rank-note"></span><button type="button" id="more" hidden>Mehr laden</button></div>
+        </aside>
+        <div id="timeline">
+          <div class="buttons">
+            <button id="play" type="button" aria-label="Zeitreihe abspielen" title="Zeitreihe abspielen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></button>
+            <button id="prev" type="button" aria-label="Voriger Jahrgang" title="Voriger Jahrgang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button id="next" type="button" aria-label="Nächster Jahrgang" title="Nächster Jahrgang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+          <div id="scrub">
+            <canvas id="spark" aria-hidden="true"></canvas>
+            <input id="slider" type="range" min="0" max="227" step="1" value="0" aria-label="Jahrgang" aria-describedby="track-note">
+            <div id="ticks"></div>
+          </div>
+          <div class="tempo"><select id="speed" aria-label="Abspielgeschwindigkeit" title="Abspielgeschwindigkeit"><option value="1400">0,5×</option><option value="700" selected>1×</option><option value="350">2×</option><option value="175">4×</option></select></div>
+        </div>
+        <div class="coverage">
+          <p id="coverage"></p>
+          <p id="track-note">Ort laut Patent. Der tatsächliche Entstehungsort kann abweichen. Die Namensherkunft beschreibt die Schreibweise, keine persönliche Abstammung.</p>
+          <p id="reliability"></p>
+          <div id="warning" hidden></div>
+        </div>
+      </div>
+      <div class="research">
+        <section id="change" aria-labelledby="change-title">
+          <div class="headline"><h2 id="change-title">Länder im Zeitverlauf</h2>
+            <div id="curve-unit" class="toggle" role="group" aria-label="Länderkurven">
+              <button type="button" data-value="percent" aria-pressed="true">Anteil</button>
+              <button type="button" data-value="count" aria-pressed="false">Zahl</button>
+            </div>
+          </div>
+          <p class="context" id="change-text"></p>
+          <div id="history"><canvas id="plot" role="img" aria-label="Ländervergleich nach Jahr. Werte auch als CSV verfügbar."></canvas><div id="plot-note" hidden></div></div>
+          <div id="legends"></div>
+          <p id="change-note"></p>
+        </section>
+        <section id="roots" aria-labelledby="roots-title">
+          <div class="headline"><h2 id="roots-title">Namensherkunft</h2>
+            <div id="root-mode" class="toggle" role="group" aria-label="Namensauswertung">
+              <button type="button" data-value="region" aria-pressed="true">Region</button>
+              <button type="button" data-value="lang" aria-pressed="false">Sprache</button>
+            </div>
+          </div>
+          <p class="context" id="root-place"></p>
+          <div id="root-list"></div>
+          <p id="root-note"></p>
+        </section>
+      </div>
+      <section id="export" aria-label="Datentabellen">
+        <div><h2>Datentabellen</h2><p id="download-caption"></p></div>
+        <div class="downloads"><button id="csv-history" type="button">Länder · alle Jahre ↓</button><button id="csv-cities" type="button">Städte · dieses Jahr ↓</button><button id="csv-qa" type="button">Quellen je Jahr ↓</button><button id="share-mobile" type="button">Link kopieren</button></div>
+      </section>
+      <div class="sr" id="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="daten" class="methods" aria-labelledby="method-title">
+      <h2 id="method-title">Daten und Methode</h2>
+      <p class="intro-note">Der Atlas enthält 50.235.333 bereinigte Erfindernennungen. 47.107.405 lassen sich einem Land oder Gebiet zuordnen, 25.652.421 auch einer Stadt oder einem Ort. Welche Patentämter und Jahrgänge erfasst sind, beeinflusst die Verteilung erheblich.</p>
+      <details id="completeness">
+        <summary>Abdeckung nach Land und Jahr</summary>
+        <p>Die Tabelle zeigt, welcher Teil des Jahrgangs vor dem Filtern nach Fachgebiet oder Nachnamen auswertbar ist. Die Prozentwerte beziehen sich auf alle Nennungen des jeweiligen Gebiets. Bei kleinen Anteilen können Entwicklungen durch fehlende Daten verzerrt sein.</p>
+        <div id="coverage-table" tabindex="0"></div>
+        <div class="downloads"><button id="csv-coverage" type="button">Abdeckung · alle Jahre ↓</button><a href="#filter">Zur Karte ↑</a></div>
+      </details>
+      <details id="sources"><summary>Quellen und Abdeckung im gewählten Jahr</summary>
+        <div id="source-table"></div>
+        <p>Der Quellenvergleich bezieht sich auf den kompletten Jahrgang vor allen Filtern. Lücken bedeuten, dass der Atlas keine passenden Daten enthält. Sie schließen Erfindertätigkeit an diesem Ort nicht aus. Die Jahre ab 2023 sind besonders unvollständig.</p>
+        <ul>
+          <li><a href="https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents">300 Years of British Patents</a>. Die frühen Akten sind einzelne Beispiele. Ortsangaben aus den Texten wurden von Hand geprüft. <a href="/erfinder/orte/gb.json">Zuordnungen mit Zeilennummern der Quelle</a>.</li>
+          <li><a href="https://doi.org/10.7910/DVN/PG6THV">PatentCity</a>. Historische Patenttexte mit maschinell erkannten Orten. Lesefehler, fehlerhafte Rollen und Ortszuordnungen sind möglich.</li>
+          <li><a href="https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/canadian-intellectual-property-statistics/patent-data-bibliographic-and-full-text-csv-and-txt">Kanadisches Patentamt</a>, <a href="https://doi.org/10.5281/zenodo.15783125">PatentsView</a> für US-Patente und <a href="https://data.epo.org/linked-data/download">Europäisches Patentamt</a>. Die hier verwendeten europäischen Daten enthalten nur Länder.</li>
+        </ul>
+        <p>Die Karte zeigt den Ausschnitt, den diese Quellen gemeinsam abdecken. Länder mit vielen Anmeldungen im eigenen, hier fehlenden Patentregister können stark unterrepräsentiert sein. Zur <a href="/erfinder/bestand">Bestandsübersicht</a>.</p>
+      </details>
+      <details id="zaehlung"><summary>Was zählen die Punkte, Flächen und Jahreswerte?</summary>
+        <p><b>Nennungen.</b> Jede bereinigte Personennennung je Patentdokument und Jahr zählt einmal. Wer auf mehreren Patenten steht, zählt entsprechend öfter.</p>
+        <p><b>Patentanteile.</b> Jedes Dokument mit mindestens einer verbliebenen Nennung zählt pro Jahr einmal. Bei vier Nennungen erhält jede ein Viertel. Dieser Anteil bleibt nach dem Filtern gleich. Dokumente derselben Erfindung in mehreren Ämtern können mehrfach vorkommen. Der Bestand umfasst 22.638.698 solche Dokumente und Jahrgänge.</p>
+        <p><b>Jahre.</b> Wir übernehmen das Jahr aus dem <a href="/erfinder/namensatlas#daten">bereinigten Namensatlas</a>. Je nach Quelle ist das der Zeitpunkt der Priorität, Anmeldung, Veröffentlichung oder Erteilung. Der genaue Tag der Erfindung ist meist unbekannt. Die 228 Jahrgänge haben gleich viel Platz auf dem Schieber. Die Balken zeigen die Zahl der verorteten Nennungen oder Patentanteile in der jeweiligen Auswahl auf einer logarithmischen Skala. Vor 1837 gibt es große Zeitlücken.</p>
+        <p><b>Karte.</b> Die Farbintensität zeigt den Anteil an allen Ländern und Gebieten mit bekannter Adresse in der Auswahl. Die Skala bleibt über die Jahre gleich. Der Kreisradius wächst logarithmisch mit der Zahl der Nennungen oder Patentanteile am Ort. Länderwerte enthalten auch die Nennungen ohne Stadt. Stadtanteile beziehen sich nur auf die Werte mit Stadtpunkt im gewählten Ausschnitt. Bei eng benachbarten Punkten bleibt in der Übersicht der größere sichtbar. Zoomen zeigt weitere Orte. Die Ortsliste enthält auch die verdeckten Werte.</p>
+      </details>
+      <details><summary>Ortsangaben und heutige Grenzen</summary>
+        <p>Grundlage sind die Angaben zu den Erfindern in den Patenten, in frühen Akten auch ein ausdrücklich genannter Betrieb. Ein Wohnort kann vom Forschungsort abweichen. Wir verwenden weder den Firmensitz noch das zuständige Patentamt als Ersatz für eine fehlende Erfinderadresse.</p>
+        <p>Bei den US-Patenten vergleichen wir die ursprünglichen Ortsnamen mit den standardisierten Ortsdaten. Für die Karte gleichen wir Orte mit dem Land, soweit verfügbar der Region und vorhandenen Koordinaten ab. Unsichere Stadtangaben bleiben auf Länderebene. Die Punkte stehen für Orte oder Stadtteile, teils auch für Ballungsräume. Eine automatische Zuordnung kann im Einzelfall falsch sein.</p>
+        <p>Grenzen dienen der Orientierung. Angaben zur DDR und zur Bundesrepublik sind unter Deutschland zusammengefasst. Historische Gebiete wie die Sowjetunion werden in der Rangliste separat ausgewiesen. Für sie und einzelne Kleinstgebiete gibt es keine eigene Fläche.</p>
+        <p>Ortsverzeichnis und Ländercodes nach <a href="https://www.geonames.org/export/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>), mit bearbeiteten Ortsbezeichnungen und gerundeten Koordinaten. Kartenumrisse nach <a href="https://www.naturalearthdata.com/">Natural Earth</a>, 1:50 Mio.</p>
+      </details>
+      <details><summary>Fachgebiete und 35 Technikfelder</summary>
+        <p>Die Fachfilter bündeln die 35 Technikfelder der <a href="https://www.wipo.int/en/web/ip-statistics/">Weltorganisation für geistiges Eigentum</a>. Grundlage ist die <a href="https://www.wipo.int/documents/2948119/3215563/ipc_technology.xlsx">IPC-Zuordnungstabelle</a> vom März 2026. Biologie umfasst hier die Biotechnologie und die Analyse biologischer Stoffe.</p>
+        <p>Wir verwenden die IPC-Klassen der Dokumente und ergänzend die Felder von PatentsView. Bei historischen Dokumenten aus PatentCity und bei einzelnen europäischen Patenten nähern wir das Fach über gemeinsame Klassencodes von CPC und IPC an. Bei 68 frühen britischen Akten dient die Beschreibung als Anhaltspunkt. Diese Einordnungen sind Schätzungen.</p>
+        <p>Ein Patent kann mehrere Fachgebiete betreffen. Innerhalb eines gewählten Filters zählt jede Nennung einmal. Summen verschiedener Filter können sich überschneiden. US-Designpatente und Dokumente ohne Fachzuordnung sind in der Gesamtansicht enthalten und separat wählbar.</p>
+        <div id="topic-table"></div>
+      </details>
+      <details><summary>Was bedeutet die Herkunft eines Namens?</summary>
+        <p>Die Zuordnung beschreibt die sprachliche oder regionale Geschichte einer Schreibweise. Daraus lassen sich weder der Geburtsort noch die Staatsangehörigkeit, Familiengeschichte oder Religion einer Person bestimmen. Auch gleichlautende Familiennamen können unabhängig voneinander entstanden sein.</p>
+        <p>Die Karte verwendet alle Namen der bereinigten Fassung des <a href="/erfinder/namensatlas">Namensatlas</a> mit breiter regionaler Schätzung und weit gefasstem englischen Sprachraum. Vornamen spielen keine Rolle. Die breite Schätzung stützt sich teilweise auf Buchstabenmuster. Sie deckt Europa und Asien besser ab als andere Regionen.</p>
+        <p>Eine regionale Zuordnung ist oft auch dann möglich, wenn die Sprache offenbleibt. Umgekehrt können Sprachräume mehrere Regionen umfassen. Deshalb haben die beiden Auswertungen unterschiedliche Bezugsgrößen. „Alle Namen“ schließt ungeklärte Fälle ein. Die Anteilswerte der Namensübersicht berücksichtigen nur die jeweils zuordenbaren Fälle.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">BIEST.COM</a><a href="/erfinder/namensatlas">Zum Namensatlas ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* The map is a separate document. Keep it alongside the three in-page tabs. */
+.atlas-links{display:flex;align-items:stretch;align-self:stretch;gap:clamp(24px,3vw,48px)}
+.atlas-links .short-tab{display:none}
+.atlas-links a{
+  display:flex;align-items:center;justify-content:center;position:relative;
+  gap:9px;min-height:57px;font-size:clamp(.9rem,1.1vw,1.03rem);
+  font-weight:560;letter-spacing:-.014em;text-decoration:none;color:var(--muted)
+}
+.atlas-links a:hover{color:var(--head)}
+.atlas-links a[aria-current]{color:var(--gold)}
+.atlas-links a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px 0;height:3px;background:var(--gold)}
+.atlas-links .to-map svg,.atlas-links a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+@media(max-width:1150px){
+  .atlas-links,.atlas-links #atlas-tabs{gap:20px}
+  .atlas-links a,.atlas-links #atlas-tabs button{font-size:.9rem;gap:6px}
+}
+@media(max-width:1060px){
+  .atlas-nav:has(#atlas-setup){align-items:stretch;flex-direction:column;gap:0;min-height:0}
+  .atlas-links #atlas-tabs,.atlas-links{gap:28px}
+  .atlas-links a,.atlas-links #atlas-tabs button{min-height:48px}
+  .atlas-nav #atlas-setup{justify-content:flex-end;gap:10px;padding-block:2px;border-top:1px solid var(--line)}
+}
+@media(max-width:755px){
+  .atlas-links{justify-content:space-between;align-items:center;gap:0}
+  .atlas-links #atlas-tabs,.atlas-links#atlas-tabs{display:contents}
+  nav.atlas-links#atlas-tabs{display:flex;width:100%;gap:0;justify-content:space-between}
+  .atlas-links a,.atlas-links #atlas-tabs button{min-height:44px;font-size:clamp(.78rem,2.7vw,.92rem);gap:5px}
+  .atlas-links a[aria-current]::after{height:2px}
+  .atlas-links .to-map svg,.atlas-links a svg{width:16px;height:16px}
+}
+@media(max-width:620px){
+  .atlas-nav #atlas-setup{justify-content:space-between;padding:0;gap:6px}
+  .atlas-links .long-tab{display:none}
+  .atlas-links .short-tab{display:inline}
+  .atlas-links a,.atlas-links #atlas-tabs button{font-size:clamp(.77rem,3.2vw,.93rem)}
+}
+@media(max-width:442px){
+  .atlas-links #atlas-tabs svg,.atlas-links .to-map svg,.atlas-links a svg{display:none}
+}
+@media(max-width:362px){
+  .atlas-links a,.atlas-links #atlas-tabs button{font-size:.713rem}
+}
