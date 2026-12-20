@@ -1,0 +1,747 @@
+[
+ {
+  "key": "odai",
+  "kind": "beleg",
+  "id": "keramik-von-odai-yamamoto",
+  "other": "fruhe-keramik-von-xianrendong",
+  "short": "Gebrannter Ton",
+  "headline": "Keramik gab es schon vor dem Ackerbau.",
+  "previous": "In der chinesischen Höhle Xianrendong lagen Scherben in Schichten, die rund 19.000 bis 20.000 Jahre alt sind. Dort lebten Menschen vom Jagen und Sammeln.",
+  "contribution": "In Ōdai Yamamoto in Nordjapan blieben verkohlte Reste an Gefäßscherben haften. An ihnen lässt sich die frühe Nutzung von Keramik in dieser Region datieren.",
+  "limit": "Die publizierten Altersangaben weichen voneinander ab. Der Abstand der Fundzeiten belegt keinen Weg der Technik von China nach Japan.",
+  "fact": "Rückstände am Gefäß",
+  "sources": [
+   [
+    "Wu u. a. · Science",
+    "https://pubmed.ncbi.nlm.nih.gov/22745428/"
+   ],
+   [
+    "Jōmon-Welterbe",
+    "https://jomon-japan.jp/en/learn/jomon-sites/odai-yamamoto"
+   ],
+   [
+    "Ono u. a. · Radiocarbon",
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0033822200031854#page=7"
+   ]
+  ]
+ },
+ {
+  "key": "merer",
+  "kind": "beleg",
+  "id": "tagebuch-des-merer",
+  "other": "unbeschriebene-papyrusrolle-aus-sakkara",
+  "short": "Papyrus im Einsatz",
+  "headline": "Ein Tagebuch macht die Logistik des Pyramidenbaus sichtbar.",
+  "previous": "Aus dem Grab des Beamten Hemaka in Sakkara stammt eine unbeschriebene Papyrusrolle, datiert um 2900 v. Chr. Damit ist das Material lange vor der Zeit des Cheops nachweisbar.",
+  "contribution": "Merers Mannschaft notierte abschnittsweise, an welchen Tagen sie Kalkstein in Tura aufnahm und wie der Transport nach Gizeh verlief. Das Dokument macht die Organisation der Baustelle greifbar.",
+  "limit": "Der Fundort am Roten Meer ist vom berichteten Fahrtweg zu unterscheiden. Die Rolle aus Sakkara und das Tagebuch liefern keine Jahreszahl für die Erfindung des Papyrus.",
+  "fact": "Tagesprotokoll des Transports",
+  "sources": [
+   [
+    "The Met · Papyrus",
+    "https://www.metmuseum.org/essays/papyrus-in-ancient-egypt"
+   ],
+   [
+    "Harvard · Wadi al-Dscharf",
+    "https://dash.harvard.edu/server/api/core/bitstreams/eba7e861-5d30-4066-a10e-ded776896fc6/content#page=82"
+   ],
+   [
+    "P. Tallet · Papyrus B",
+    "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/RedSea/WadiJarf-Tallet2017.pdf#page=6"
+   ]
+  ]
+ },
+ {
+  "key": "pektoral",
+  "kind": "handwerk",
+  "id": "met-544232",
+  "other": "kopfschmuck-der-puabi",
+  "short": "Steine in Gold",
+  "headline": "Die Präzision steckt im Zuschnitt der Einlagen.",
+  "previous": "In Ur schmückten bereits Goldblätter sowie Ketten aus Karneol und Lapislazuli den Kopf der Puabi. Die Verbindung von Gold und farbigen Steinen hatte eine lange Geschichte.",
+  "contribution": "Für das ägyptische Bruststück schnitten die Goldschmiede 372 Steine passend zu einzelnen Feldern zu. Die Einlagen formen unter anderem zwei Falken und den Königsnamen.",
+  "limit": "Eine Perlenkette stellt andere Anforderungen als eine flächige Einlegearbeit. Die Zahl der Teile beschreibt den Aufwand an diesem Stück. Sie ergibt keine Rangfolge der Werkstätten.",
+  "fact": "372 Einlagen",
+  "sources": [
+   [
+    "Penn Museum · Ur",
+    "https://collections.penn.museum/collections/highlights/neareast/puabi.php"
+   ],
+   [
+    "The Met · El-Lahun",
+    "https://www.metmuseum.org/art/collection/search/544232"
+   ]
+  ]
+ },
+ {
+  "key": "athen",
+  "kind": "schritt",
+  "id": "rotfigurige-vasenmalerei",
+  "other": "francoisvase",
+  "short": "Pinsel statt Ritzung",
+  "headline": "Die Maler kehrten das Verhältnis von Figur und Grund um.",
+  "previous": "Auf der Françoisvase malte Kleitias dunkle Figuren auf den helleren Ton. In der schwarzfigurigen Technik ritzten Maler viele Einzelheiten in den aufgetragenen Tonschlicker.",
+  "contribution": "Um 530 v. Chr. ließen attische Werkstätten die Figuren in der Farbe des Tons stehen. Die feinen Binnenlinien konnten sie mit dem Pinsel ziehen, etwa an Händen oder in Gewandfalten.",
+  "limit": "Das Brennen in drei Phasen blieb beiden Techniken gemeinsam. Beide Verfahren liefen noch lange nebeneinander.",
+  "fact": "Binnenzeichnung mit dem Pinsel",
+  "sources": [
+   [
+    "Smarthistory · Françoisvase",
+    "https://smarthistory.org/francois-vase/"
+   ],
+   [
+    "The Met · Verfahren",
+    "https://www.metmuseum.org/essays/athenian-vase-painting-black-and-red-figure-techniques"
+   ]
+  ]
+ },
+ {
+  "key": "parthenon",
+  "kind": "kombination",
+  "id": "parthenon",
+  "other": "tempel-der-athena-in-paestum",
+  "short": "Säulen und Proportion",
+  "headline": "Die Feinheit liegt in den Abweichungen vom rechten Winkel.",
+  "previous": "In Paestum verband der Athenatempel schon um 500 v. Chr. dorische Außensäulen mit ionischen Kapitellen an der Vorhalle. Sechs Säulen standen an jeder Stirnseite, dreizehn an jeder Längsseite.",
+  "contribution": "Am Parthenon wählten die Architekten acht und siebzehn Säulen. Der Unterbau wölbt sich leicht nach oben, die Säulenschäfte haben eine feine Schwellung und die Abstände an den Ecken sind kleiner. Ein ionischer Fries umläuft den Kernbau.",
+  "limit": "Die Weihung 438 v. Chr. und der Abschluss des Giebelschmucks 432 v. Chr. sind verschiedene Bauetappen. Die Zahl der Säulen allein erfasst die Präzision der Ausführung kaum.",
+  "fact": "8 Stirnsäulen · 17 Längssäulen",
+  "sources": [
+   [
+    "Archäologischer Park Paestum",
+    "https://parchipaestumvelia.cultura.gov.it/en/scopri-i-parchi/archeological-area-of-paestum/"
+   ],
+   [
+    "Akropolis · Baudenkmalpflege",
+    "https://www.ysma.gr/en/monuments/parthenon/"
+   ]
+  ]
+ },
+ {
+  "key": "rom",
+  "kind": "kombination",
+  "id": "kolosseum",
+  "other": "amphitheater-von-pompeji",
+  "short": "Zugänge zum Amphitheater",
+  "headline": "76 nummerierte Bögen verteilten die Besucher.",
+  "previous": "In Pompeji lag schon im 1. Jahrhundert v. Chr. eine Arena inmitten umlaufender Zuschauerränge. Die Grundform des Amphitheaters war etabliert.",
+  "contribution": "In Rom trugen 76 der 80 ebenerdigen Bögen Nummern. Markierungen an inneren Bögen wiesen den Weg zu den jeweils zugeteilten Bereichen. Sitzordnung und Zugänge griffen ineinander.",
+  "limit": "Viele Eingänge belegen ein geplantes Leitsystem. Wie schnell sich das gesamte Gebäude füllte oder leerte, lässt sich an der Zahl der Bögen allein nicht ablesen.",
+  "fact": "76 nummerierte Eingänge",
+  "sources": [
+   [
+    "Archäologischer Park Pompeji",
+    "https://pompeiisites.org/wp-content/uploads/A-Guide-to-the-Pompeii-Excavations-2.pdf#page=34"
+   ],
+   [
+    "Parco archeologico del Colosseo",
+    "https://colosseo.it/en/marvels/the-cavea-of-the-colosseum-and-the-belvedere-terrace/"
+   ],
+   [
+    "Smarthistory",
+    "https://smarthistory.org/the-colosseum-rome"
+   ]
+  ]
+ },
+ {
+  "key": "papier",
+  "kind": "beleg",
+  "id": "bericht-zur-papierherstellung",
+  "other": "fruhes-hanf-papier-von-baqiao",
+  "short": "Papier und Schriftquellen",
+  "headline": "Das Jahr 105 datiert einen Bericht über Papier.",
+  "previous": "Aus der westlichen Han-Zeit stammen ältere Papierfunde. Beim Faserfund von Baqiao gehen die Deutungen auseinander. Eine Faseranalyse fand dort keine Spuren des Stampfens zu Papierbrei.",
+  "contribution": "Die Überlieferung schreibt Cai Lun einen Bericht an den Kaiser zu. Er beschreibt die Nutzung von Baumrinde, Hanfresten, Lumpen und alten Fischernetzen zur Papierherstellung.",
+  "limit": "Wer die ersten Papierbögen schöpfte, bleibt offen. Der frühere Fund aus Baqiao allein kann diese Frage ebenfalls nicht klären.",
+  "fact": "105 n. Chr. · Bericht",
+  "sources": [
+   [
+    "Oxford Companion to the Book · S. 3",
+    "https://commons.princeton.edu/rbwg/wp-content/uploads/sites/141/2019/09/History-of-the-Book-in-China.pdf#page=3"
+   ],
+   [
+    "Georgia Tech · Papiergeschichte",
+    "https://paper.gatech.edu/early-papermaking"
+   ],
+   [
+    "Smithsonian · Faseranalyse",
+    "https://mci.si.edu/node/1184995"
+   ]
+  ]
+ },
+ {
+  "key": "lykurg",
+  "kind": "kombination",
+  "id": "lykurgbecher",
+  "other": "portlandvase",
+  "short": "Licht und Glas",
+  "headline": "Je nach Beleuchtung erscheint das Glas grün oder rot.",
+  "previous": "An der römischen Portlandvase schnitten Handwerker ein weißes Relief aus einer Glasschicht über einem dunkelblauen Gefäß. Mehrfarbiger Glasschnitt war längst möglich.",
+  "contribution": "Beim Lykurgbecher stehen Figuren an feinen Glasstegen vor der Wand. Der Becher erscheint im Auflicht grün und im Durchlicht rot. Winzige Partikel aus Gold und Silber bewirken den Wechsel.",
+  "limit": "Materialanalysen erklären den Effekt. Ob die Werkstatt genau diesen Farbwechsel verlässlich wiederholen konnte, lässt sich an dem erhaltenen Becher allein nicht entscheiden.",
+  "fact": "Auflicht grün · Durchlicht rot",
+  "sources": [
+   [
+    "British Museum · Portlandvase",
+    "https://artsandculture.google.com/asset/the-portland-vase/6AGrmtGvhf0I2A?hl=en"
+   ],
+   [
+    "British Museum · Lykurgbecher",
+    "https://artsandculture.google.com/asset/the-lycurgus-cup/aQG7BXUoa7xwug"
+   ],
+   [
+    "I. Freestone · Glasanalyse",
+    "https://discovery.ucl.ac.uk/1543113/1/Freestone%20Glass%20production%20in%20the%20first%20millennium%20CE.pdf#page=6"
+   ]
+  ]
+ },
+ {
+  "key": "silla",
+  "kind": "handwerk",
+  "id": "goldkrone-aus-dem-nordhugel-von-hwangnam",
+  "other": "kopfschmuck-der-puabi",
+  "short": "Konstruktion der Krone",
+  "headline": "Goldnieten tragen die hohen Aufsätze der Krone.",
+  "previous": "Schon in Ur wurde Gold zu feinen Zierelementen für den Kopf verarbeitet. Der Kopfschmuck der Puabi besteht aus Blättern, Perlenketten und einem Kamm.",
+  "contribution": "Bei der Silla-Krone aus dem Nordhügel von Hwangnam sind verzweigte Aufsätze von innen an den Reif genietet. Bewegliche Anhänger aus Jade verteilen sich auf Reif und Aufsätze.",
+  "limit": "Das Grab zeigt, wie die Krone montiert war. Für eine Verbindung mit der Goldschmiedekunst von Ur fehlt hier ein Nachweis.",
+  "fact": "Goldnieten und Jade",
+  "sources": [
+   [
+    "Penn Museum",
+    "https://collections.penn.museum/collections/highlights/neareast/puabi.php"
+   ],
+   [
+    "Nationalmuseum Korea",
+    "https://www.museum.go.kr/ENG/contents/E0201030800.do?relicId=85&schM=view&showHallId=760"
+   ],
+   [
+    "Schmuck der Silla-Zeit",
+    "https://www.museum.go.kr/ENG/contents/E0401000000.do?relicRecommendId=519701&schM=view"
+   ]
+  ]
+ },
+ {
+  "key": "sutton",
+  "kind": "kombination",
+  "id": "schulterspangen-aus-dem-grab-von-sutton-hoo",
+  "other": "met-544232",
+  "short": "Gelenk und Einlagen",
+  "headline": "Die Einlegearbeit folgte der Rundung des Verschlusses.",
+  "previous": "Stege aus Gold, in deren Zwischenräume genau zugeschnittene Steine passen, sind schon an einem ägyptischen Brustschmuck aus dem zweiten Jahrtausend v. Chr. belegt.",
+  "contribution": "In Sutton Hoo verband jede Spange zwei gebogene Hälften durch ein Gelenk mit kräftigem Stift. Granate und gemustertes Glas füllen winzige Felder auf der gekrümmten Oberfläche.",
+  "limit": "Der Schließmechanismus ist erhalten. An welchem Kleidungsstück die Spangen saßen, lässt sich nur aus den Ösen und dem Gewicht erschließen.",
+  "fact": "Je zwei Gelenkhälften",
+  "sources": [
+   [
+    "The Met · Brustschmuck",
+    "https://www.metmuseum.org/art/collection/search/544232"
+   ],
+   [
+    "British Museum · Sutton Hoo",
+    "https://artsandculture.google.com/asset/shoulder-clasps-from-the-ship-burial-at-sutton-hoo/SgEYH6jIJDt3cg"
+   ]
+  ]
+ },
+ {
+  "key": "sican",
+  "kind": "handwerk",
+  "id": "met-309959",
+  "other": "goldmaske-aus-schachtgrab-v",
+  "short": "Masken aus Goldblech",
+  "headline": "Auf der goldenen Maske lag roter Zinnober.",
+  "previous": "Aus Mykene sind ältere Gesichtsmasken aus dünn gehämmertem Goldblech erhalten. Treiben und Formen von Metall waren damit lange vor den Sicán belegt.",
+  "contribution": "An der Küste Perus formten Handwerker ein Blech aus einer Goldlegierung zum Gesicht. Auf Stirn und Wangen trugen sie roten Zinnober auf. Dort sollte ursprünglich Farbe zu sehen sein.",
+  "limit": "Der Metallanteil erklärt weder die Farbwirkung noch die Funktion der Maske. Auch eine Verbindung zwischen den Werkstätten ist aus der ähnlichen Grundform nicht abzuleiten.",
+  "fact": "Goldlegierung und Zinnober",
+  "sources": [
+   [
+    "Smarthistory · Mykene",
+    "https://smarthistory.org/mask-of-agamemnon/"
+   ],
+   [
+    "The Met · Sicán",
+    "https://www.metmuseum.org/art/collection/search/309959"
+   ]
+  ]
+ },
+ {
+  "key": "david",
+  "kind": "beleg",
+  "id": "david-vasen",
+  "other": "met-39649",
+  "short": "Datiertes Porzellan",
+  "headline": "Die Inschrift macht die Vasen zum Zeitzeugen.",
+  "previous": "In der Tang-Zeit bemalten chinesische Töpfer bereits helle Keramik mit Kobaltblau. Die Seladonschale aus den Yue-Öfen zeigt eine andere ältere Technik. Die Töpfer ritzten Drachen in den Ton und glasierten die Schale danach.",
+  "contribution": "Zhang Wenjin stiftete die beiden in Jingdezhen gefertigten Vasen für einen daoistischen Tempel. Die Inschriften datieren die Stiftung präzise auf 1351. Die blau-weiße Porzellanmalerei war vor Ort bereits etabliert.",
+  "limit": "Das Datum liefert einen sicheren Bezugspunkt. Es verrät weder die erste Verwendung von Kobalt noch den Beginn der Porzellanherstellung.",
+  "fact": "1351 · datierte Stiftung",
+  "sources": [
+   [
+    "Smithsonian · Kobaltmalerei",
+    "https://asia.si.edu/wp-content/uploads/2023/06/shipwrecked-15-krahl.pdf#page=4"
+   ],
+   [
+    "The Met · Seladon",
+    "https://www.metmuseum.org/art/collection/search/39649"
+   ],
+   [
+    "British Museum · David-Vasen",
+    "https://artsandculture.google.com/asset/the-david-vases/dgEjTbxKC2D5mA?hl=en"
+   ]
+  ]
+ },
+ {
+  "key": "jikji",
+  "kind": "beleg",
+  "id": "jikji",
+  "other": "bewegliche-lettern-aus-ton",
+  "short": "Druck mit Metalllettern",
+  "headline": "Das älteste erhaltene Buch kann jünger sein als das Verfahren.",
+  "previous": "Für Bi Sheng sind im 11. Jahrhundert bewegliche Zeichen aus gebranntem Ton überliefert. Auch für Korea gibt es schriftliche Hinweise auf Metalldrucke vor 1377.",
+  "contribution": "In Cheongju entstand 1377 der erhaltene zweite Band des Jikji. Er ist der älteste erhaltene Buchdruck mit beweglichen Metalllettern. Ein Original erlaubt es, einzelne Druckspuren zu vergleichen.",
+  "limit": "Die Inschrift datiert diesen Druck. Für die allererste Herstellung und Verwendung solcher Lettern fehlt ein ebenso sicherer Zeitpunkt.",
+  "fact": "1377 · erhaltener Band",
+  "sources": [
+   [
+    "Library of Congress · Asien",
+    "https://blogs.loc.gov/international-collections/2021/06/the-history-of-printing-in-asia-according-to-library-of-congress-asian-collections-part-1/"
+   ],
+   [
+    "UNESCO · Jikji",
+    "https://media.unesco.org/sites/default/files/webform/mow001/korea_buljo_jikj_simch_yo_jeol.pdf#page=1"
+   ],
+   [
+    "Library of Congress · Druckspuren",
+    "https://blogs.loc.gov/preservation/2023/05/jikji-gutenberg/"
+   ]
+  ]
+ },
+ {
+  "key": "null",
+  "kind": "parallel",
+  "id": "codex-dresdensis",
+  "other": "brahmasphutasiddhanta",
+  "short": "Die Null",
+  "headline": "Die Null löste zwei verschiedene Aufgaben.",
+  "previous": "Brahmagupta schrieb im Jahr 628 in Indien Regeln für das Rechnen mit der Null nieder. Diese Regeln sind ein Beispiel für ihren Gebrauch als Zahl.",
+  "contribution": "Im Dresdner Maya-Codex hält ein muschelförmiges Zeichen eine leere Stelle in einer Zahl frei. Das ist bei Rechnungen mit Kalendertagen wichtig.",
+  "limit": "Die Datierung des erhaltenen Codex ist viel jünger als die Entwicklung der Maya-Zahlenschrift. Auf einen Ursprung in Indien lässt sich daraus nicht schließen.",
+  "fact": "Rechenzahl und Platzhalter",
+  "sources": [
+   [
+    "Maya Exploration Center · Catepillán und Méndez",
+    "https://www.mayaexploration.org/pdf/ZeroInPreColumbianAmericas_CatepillanMendez_Sept2017.pdf#page=1"
+   ],
+   [
+    "SLUB Dresden · Der Maya-Codex",
+    "https://www.slub-dresden.de/fileadmin/groups/slubsite/Sammlungen/PDF_Sammlungen/SLUB-Maya-Codex_EN_20241101_RZ.pdf#page=2"
+   ]
+  ],
+  "way": "null"
+ },
+ {
+  "key": "florenz",
+  "kind": "kombination",
+  "id": "kuppel-von-santa-maria-del-fiore",
+  "other": "oldscheitu-mausoleum",
+  "short": "Bau einer Kuppel",
+  "headline": "Die Ausführung in großer Höhe war die Herausforderung.",
+  "previous": "In Soltanije saß bereits Anfang des 14. Jahrhunderts eine zweischalige Ziegelkuppel auf einem Achteck. Auch große Weiten waren bekannt. Das Pantheon in Rom hat innen 43,3 Meter Durchmesser.",
+  "contribution": "In Florenz überdeckten zwei gemauerte Schalen eine Öffnung von 45,5 Metern. Brunelleschi gelang die Ausführung hoch über dem Kirchenboden ohne ein Gerüst, das die ganze Kuppel von unten tragen musste.",
+  "limit": "Die Gemeinsamkeiten mit Soltanije zeigen, welche Bautechnik schon möglich war. Ob Brunelleschi den persischen Bau kannte, bleibt offen.",
+  "fact": "45,5 m Innenmaß",
+  "sources": [
+   [
+    "UNESCO · Soltanije",
+    "https://whc.unesco.org/en/list/1188/"
+   ],
+   [
+    "Museumsdirektion Rom",
+    "https://direzionemuseiroma.cultura.gov.it/pantheon/"
+   ],
+   [
+    "Domwerk Florenz",
+    "https://duomo.firenze.it/en/discover/dome"
+   ]
+  ],
+  "way": "kuppeln"
+ },
+ {
+  "key": "machu",
+  "kind": "handwerk",
+  "id": "wasserversorgung-von-machu-picchu",
+  "other": "acequia-real-der-alhambra",
+  "short": "Wasser am Berghang",
+  "headline": "Das Gefälle entschied, ob alle Brunnen Wasser bekamen.",
+  "previous": "Mit leichtem Gefälle führten Wasserbauer im 13. Jahrhundert einen Kanal vom Darro zur Alhambra. Das Prinzip einer offenen Zuleitung am Hang war in anderen Erdteilen bekannt.",
+  "contribution": "Die Inka fassten oberhalb von Machu Picchu eine Quelle. Ihr rund 749 Meter langer Kanal speiste eine Folge von 16 Brunnen. Entwässerung und Terrassen sicherten die Nutzung des steilen Geländes.",
+  "limit": "Eine längere Leitung ist bei einer nahen Quelle kein Vorteil. Für einen fairen Vergleich bräuchte man auch den Bedarf, die Abflussmenge und den Höhenunterschied vor Ort.",
+  "fact": "16 Brunnen in Folge",
+  "sources": [
+   [
+    "Verwaltung der Alhambra",
+    "https://www.alhambra-patronato.es/en/elemento-del-mes/the-royal-canal"
+   ],
+   [
+    "ASCE · Inka-Anlage",
+    "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/machu-picchu"
+   ],
+   [
+    "Wright u. a. · Hydraulik",
+    "https://ascelibrary.org/doi/abs/10.1061/%28ASCE%290733-9429%281997%29123%3A10%28838%29"
+   ]
+  ]
+ },
+ {
+  "key": "mainz",
+  "kind": "regional",
+  "id": "gutenberg-bibel",
+  "other": "jikji",
+  "short": "Buchdruck in Europa",
+  "headline": "Die Mainzer Bibel markiert einen Durchbruch in Europa.",
+  "previous": "Den Druck mit beweglichen Metalllettern belegt der erhaltene Band des koreanischen Jikji von 1377. Das Grundprinzip war also bekannt, als in Mainz die Arbeit an der Bibel begann.",
+  "contribution": "Die Mainzer Werkstatt setzte und druckte ein umfangreiches lateinisches Werk mit weitgehend einheitlichem Satzbild. Die meist 42 Zeilen pro Spalte gaben der Bibel ihren Namen.",
+  "limit": "Den regionalen Fortschritt kann man am gedruckten Buch ablesen. Ein Weg der Technik von Korea nach Mainz ist bisher nicht belegt.",
+  "fact": "42 Zeilen pro Spalte",
+  "sources": [
+   [
+    "Library of Congress · Bibel",
+    "https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html"
+   ],
+   [
+    "Library of Congress · Jikji",
+    "https://blogs.loc.gov/preservation/2023/05/jikji-gutenberg/"
+   ],
+   [
+    "UNESCO",
+    "https://media.unesco.org/sites/default/files/webform/mow001/korea_buljo_jikj_simch_yo_jeol.pdf#page=1"
+   ]
+  ],
+  "way": "lettern"
+ },
+ {
+  "key": "vilcashuaman",
+  "kind": "handwerk",
+  "id": "ushnu-von-vilcashuaman",
+  "other": "caral",
+  "short": "Stufenbauten der Anden",
+  "headline": "Die Stufenform war in den Anden längst bekannt.",
+  "previous": "In Caral an der Küste Perus standen schon Jahrtausende früher monumentale Plattformbauten. Für das Bauwerk E1 sind an der Nordseite 29,88 Meter und an der Südseite 19,27 Meter Höhe angegeben.",
+  "contribution": "Die Inka fügten im 15. Jahrhundert Steinblöcke zu einer gestuften Plattform am Hauptplatz. Eine Treppe mit 36 Stufen führt zum Doppelsitz für Zeremonien. Zwei Fachquellen nennen dieselbe Basis von 26 × 24 Metern.",
+  "limit": "Für die Höhe nennt Santillana 7,92 Meter, Matos 10 Meter. Der Atlas zeigt deshalb beide Angaben und lässt das Bauwerk in der Höhenrangfolge aus. Eine direkte Übernahme aus Caral ist nicht belegt.",
+  "fact": "26 × 24 m Grundfläche",
+  "sources": [
+   [
+    "UNESCO · Caral",
+    "https://whc.unesco.org/en/list/1269/"
+   ],
+   [
+    "Caral · E1, S. 44",
+    "https://zonacaral.gob.pe/wp-content/uploads/2025/12/Urban_centers_of_Caral_Civilization_21_years_recovering_history_on_the_Social_System.pdf#page=44"
+   ],
+   [
+    "MINCETUR · Vilcashuamán",
+    "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=1137"
+   ],
+   [
+    "Chacaltana · S. 232, Anm. 17",
+    "https://qhapaqnan.cultura.pe/sites/default/files/mi/archivo/Nuevas%20tendencias.pdf#page=231"
+   ]
+  ],
+  "print": "R. Matos, Los Inka de la Sierra Central del Perú, Revista de Arqueología Americana 8 (1995), S. 183."
+ },
+ {
+  "key": "mexiko",
+  "kind": "regional",
+  "id": "druckwerkstatt-von-juan-pablos",
+  "other": "suma-de-geographia",
+  "short": "Druck in Neuspanien",
+  "headline": "Die Werkstatt überquerte den Atlantik.",
+  "previous": "Jacobo Cromberger druckte 1519 in Sevilla ein Handbuch der Seefahrt. Das Werk steht hier für die Druckerei seiner Familie.",
+  "contribution": "Im Auftrag von Juan Cromberger reiste der Drucker Juan Pablos mit einer Werkstattausrüstung nach Mexiko-Stadt. Dort baute er 1539 die erste dauerhaft dokumentierte Buchdruckerei Amerikas auf.",
+  "limit": "Hier lässt sich die Verlagerung eines Verfahrens nachweisen. Die Datierung betrifft den Buchdruck mit einer Presse. In Amerika gab es bereits lange zuvor eigene Schrift- und Buchtraditionen.",
+  "fact": "1539 · neue Werkstatt",
+  "sources": [
+   [
+    "Library of Congress · Frühe Drucke Amerikas",
+    "https://blogs.loc.gov/loc/2018/10/hispanic-heritage-month-early-titles-by-the-americas-first-printing-press/"
+   ],
+   [
+    "Provinzarchiv Sevilla · Die Familie Cromberger",
+    "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/archivos/archivos-consejeria/archivo-historico-provincial-sevilla/ahps-recomienda/paginas/documento-ahps-oct-2018.html"
+   ],
+   [
+    "Universität Salamanca",
+    "https://gredos.usal.es/handle/10366/122892?locale-attribute=de&show=full"
+   ]
+  ],
+  "way": "mexiko"
+ },
+ {
+  "key": "anden",
+  "kind": "handwerk",
+  "id": "tunika-aus-toqapu-feldern",
+  "other": "textilien-von-paracas",
+  "short": "Feinheit des Gewebes",
+  "headline": "An dieser Tunika lässt sich die Fadendichte untersuchen.",
+  "previous": "Aus Paracas sind aufwendig bestickte Gewebe erhalten. Die Stickerei erzeugt ihre Muster auf einem bereits gewebten Grund.",
+  "contribution": "Bei der Inka-Tunika sind die quadratischen Muster in den Stoff gewebt. In einer Beschreibung werden rund 100 Fäden pro Zentimeter angegeben. Die Halsöffnung entstand bereits beim Weben der Bahn.",
+  "limit": "Die Fadendichte einer Bahn und die Feinheit einer aufgesetzten Stickerei messen verschiedene Dinge. Für einen Zahlenvergleich müsste man dieselbe Richtung und dieselbe Zählweise wählen.",
+  "fact": "Rund 100 Fäden je cm",
+  "sources": [
+   [
+    "Smarthistory · Paracas",
+    "https://smarthistory.org/paracas-textiles-introduction/"
+   ],
+   [
+    "Smarthistory · Inka-Tunika",
+    "https://smarthistory.org/all-toqapu-tunic/"
+   ]
+  ]
+ },
+ {
+  "key": "benin",
+  "kind": "handwerk",
+  "id": "met-312290",
+  "other": "messingkopfe-von-ife",
+  "short": "Dünnwandiger Metallguss",
+  "headline": "Wenig Metall konnte viel Können erfordern.",
+  "previous": "Aus Ife sind gegossene Köpfe aus Kupferlegierungen erhalten. Ihre Datierung reicht bis ins 15. Jahrhundert und überschneidet sich mit der möglichen Entstehungszeit des Kopfes aus Benin.",
+  "contribution": "Die Messinggießer am Hof des Oba in Benin-Stadt formten einen dünnwandigen Gedenkkopf. In die runde Öffnung oben ließ sich ein beschnitzter Elefantenzahn einsetzen.",
+  "limit": "Ein schwereres Exemplar kann schlicht mehr Material enthalten. Die Datierung der beiden Stücke allein belegt auch keine genaue Abfolge der Werkstätten.",
+  "fact": "Dünnwandiger Messingguss",
+  "sources": [
+   [
+    "Smarthistory · Ife",
+    "https://smarthistory.org/ife-head-ruler/"
+   ],
+   [
+    "The Met · Benin",
+    "https://www.metmuseum.org/art/collection/search/312290"
+   ]
+  ]
+ },
+ {
+  "key": "rudolf",
+  "kind": "kombination",
+  "id": "krone-rudolfs-ii",
+  "other": "reichskrone-des-heiligen-romischen-reichs",
+  "short": "Krone in drei Teilen",
+  "headline": "Der hohe Bügel greift die Reichskrone auf.",
+  "previous": "Die Reichskrone mit ihren acht Platten entstand über mehrere Bauphasen. Ihr hoher Bügel wurde für die spätere Krone Rudolfs II. zum Vorbild.",
+  "contribution": "Jan Vermeyen verband 1602 einen Reif aus Lilien, den hohen Bügel und eine goldene Mitra. Auf deren vier Feldern schildern Reliefs die Herrscherwürden Rudolfs. Feine Emailarbeiten gliedern die Oberfläche.",
+  "limit": "Die Anlehnung ist dokumentiert. Das Stück zeigt vor allem, wie sich mehrere Herrschaftszeichen zu einer persönlichen Krone verbinden ließen. Ein neues Schmelzverfahren ist damit nicht belegt.",
+  "fact": "Reif, Bügel und Mitra",
+  "sources": [
+   [
+    "Reichskrone",
+    "https://www.habsburger.net/de/medien/die-krone-des-heiligen-romischen-reiches"
+   ],
+   [
+    "Kunsthistorisches Museum",
+    "https://www.khm.at/kunstwerke/die-krone-kaiser-rudolfs-ii-spaeter-krone-des-kaisertums-oesterreichs-100360"
+   ],
+   [
+    "Die Welt der Habsburger",
+    "https://www.habsburger.net/de/kapitel/zeichen-der-kaiserlichen-majestaet-die-rudolfinische-hauskrone"
+   ]
+  ]
+ },
+ {
+  "key": "newton",
+  "kind": "schritt",
+  "id": "spiegelteleskop-newtons",
+  "other": "galileis-fernrohre",
+  "short": "Abbildung durch Spiegel",
+  "headline": "Ein geschliffener Spiegel ersetzte die Objektivlinse.",
+  "previous": "Galileis Fernrohre sammelten das Licht mit einer Linse. Weil sie Farben unterschiedlich stark bricht, entstehen Farbsäume. James Gregory beschrieb 1663 einen Entwurf mit Spiegeln.",
+  "contribution": "Newton baute 1668 ein funktionierendes Spiegelfernrohr. Ein gekrümmter Spiegel bündelte das Licht ohne den Farbfehler einer einfachen Objektivlinse.",
+  "limit": "Idee, Bau und öffentliche Vorführung hatten verschiedene Daten. Das erhaltene Instrument der Royal Society ist ein zweites Modell, das 1671 vorgestellt wurde.",
+  "fact": "1668 · erstes Modell Newtons",
+  "sources": [
+   [
+    "Museo Galileo",
+    "https://catalogue.museogalileo.it/multimedia/TelescopeBis.html"
+   ],
+   [
+    "Royal Society · Gregory",
+    "https://royalsociety.org/blog/2020/05/object-lessons/"
+   ],
+   [
+    "Royal Society · Instrument",
+    "https://pictures.royalsociety.org/image-rs-8462"
+   ]
+  ]
+ },
+ {
+  "key": "meissen",
+  "kind": "regional",
+  "id": "konigliche-porzellanmanufaktur-meissen",
+  "other": "david-vasen",
+  "short": "Hartporzellan",
+  "headline": "In Sachsen gelang die Herstellung von Hartporzellan.",
+  "previous": "Die David-Vasen dokumentieren 1351 bereits eine ausgereifte Porzellanproduktion in Jingdezhen. Chinesisches Porzellan war später in Europa begehrt.",
+  "contribution": "In Sachsen gelangen 1708 nach Versuchen mit Rohstoffen und Brennöfen erste Brände von Hartporzellan. 1710 wurde die Manufaktur Meißen gegründet. Die Produktion markiert einen technischen Durchbruch für Europa.",
+  "limit": "Die chinesischen Vorbilder waren bekannt. Ein fertiges Gefäß verrät aber nur wenig über die genaue Zusammensetzung der Masse und die Führung des Brandes.",
+  "fact": "1708 · Brand, 1710 · Gründung",
+  "sources": [
+   [
+    "British Museum · Jingdezhen",
+    "https://artsandculture.google.com/asset/the-david-vases/dgEjTbxKC2D5mA?hl=en"
+   ],
+   [
+    "The Met · Hartporzellan",
+    "https://www.metmuseum.org/art/collection/search/205883"
+   ],
+   [
+    "Manufaktur Meißen",
+    "https://www.meissen.com/net/geschichte"
+   ]
+  ]
+ },
+ {
+  "key": "tasse",
+  "kind": "handwerk",
+  "id": "met-199185",
+  "other": "kakiemon-porzellan",
+  "short": "Vorbild und Nachbildung",
+  "headline": "Am Dekor erkennt man den Weg eines Stils.",
+  "previous": "Japanische Kakiemon-Werkstätten setzten kleine farbige Motive in große weiße Flächen. Beispiele gelangten in europäische Sammlungen.",
+  "contribution": "Die Meißener Tasse von etwa 1730 folgt japanischen Vorbildern. Laut Museum besaß August der Starke sowohl die Vorlagen als auch die sächsische Arbeit. Die Maler mussten den Dekor auf das eigene Porzellan übertragen.",
+  "limit": "Die Herkunft der Bildmotive lässt sich hier gut belegen. Daraus geht nicht hervor, woher die Rezeptur des Porzellans stammte.",
+  "fact": "Um 1730 · Meißener Malerei",
+  "sources": [
+   [
+    "The Met · Meißener Tasse",
+    "https://www.metmuseum.org/art/collection/search/199185"
+   ],
+   [
+    "Victoria and Albert Museum",
+    "https://www.vam.ac.uk/articles/japans-encounter-with-europe-1573-1853"
+   ]
+  ],
+  "way": "meissen"
+ },
+ {
+  "key": "oktant",
+  "kind": "parallel",
+  "id": "oktant-fur-die-navigation",
+  "other": "godfreys-spiegelquadrant",
+  "short": "Winkel auf See",
+  "headline": "Zwei Werkstätten fanden fast gleichzeitig eine Lösung.",
+  "previous": "Thomas Godfrey entwickelte in Philadelphia um 1730 ein Instrument für die Winkelmessung auf See. Seine Spiegel brachten zwei Blickrichtungen in ein gemeinsames Bild.",
+  "contribution": "John Hadley zeigte 1731 in England ebenfalls ein Instrument mit doppelter Reflexion. So konnte ein Beobachter das Bild eines Gestirns mit der Linie des Horizonts zur Deckung bringen.",
+  "limit": "Die Berichte beschreiben unabhängige Entwicklungen. Das Datum der Vorstellung eines Geräts ist nicht automatisch das Datum des ersten Einfalls.",
+  "fact": "Zwei Reflexionen",
+  "sources": [
+   [
+    "U.S. Naval Institute · The Evolution of the Sextant",
+    "https://www.usni.org/magazines/proceedings/1936/november/evolution-sextant"
+   ],
+   [
+    "Royal Museums Greenwich",
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-14205"
+   ]
+  ],
+  "way": "oktant"
+ },
+ {
+  "key": "sevres",
+  "kind": "handwerk",
+  "id": "met-202192",
+  "other": "konigliche-porzellanmanufaktur-meissen",
+  "short": "Durchbrüche im Porzellan",
+  "headline": "Durch die feinen Öffnungen strömte der Duft.",
+  "previous": "Die sächsische Manufaktur war auf Hartporzellan spezialisiert. Das französische Stück aus Sèvres besteht aus Weichporzellan. Beide Materialien tragen die Bezeichnung Porzellan.",
+  "contribution": "Die Werkstatt in Sèvres versah Deckel und Schulter einer gondelförmigen Vase mit vielen Durchbrüchen. So konnten Düfte des eingefüllten Potpourris austreten. Feine Stege blieben dabei stehen.",
+  "limit": "Die Feinheit des Musters sieht man am Objekt. Wie viel Ausschuss beim Brand entstand, ist hier nicht angegeben. Die Materialnamen liefern keine Qualitätsreihenfolge.",
+  "fact": "1757 · Weichporzellan",
+  "sources": [
+   [
+    "The Met · Meißen",
+    "https://www.metmuseum.org/art/collection/search/205883"
+   ],
+   [
+    "The Met · Sèvres",
+    "https://www.metmuseum.org/art/collection/search/202192"
+   ]
+  ]
+ },
+ {
+  "key": "harrison",
+  "kind": "schritt",
+  "id": "marinezeitmesser-h4",
+  "other": "schiffsuhr-h1",
+  "short": "Ganggenauigkeit auf See",
+  "headline": "Eine kleine Uhr bestand den Test auf dem Atlantik.",
+  "previous": "Schon Harrisons erste Schiffsuhr H1 sollte auf einem bewegten Schiff eine Referenzzeit bewahren. Mit ihr konnte man die Ortszeit vergleichen und so die geographische Länge bestimmen.",
+  "contribution": "Bei der H4 setzte Harrison auf eine kleine, schnell schwingende Unruh. Die Uhr war 1759 fertig. Für die spätere Fahrt nach Jamaika nennt das Seiko Museum 5,1 Sekunden Zeitverlust in 81 Tagen.",
+  "limit": "Die Abweichung am Ende der Fahrt sagt nichts über den größten Fehler an einem einzelnen Tag aus. Für einen direkten Vergleich bräuchte man beide Uhren unter denselben Bedingungen.",
+  "fact": "5,1 s Verlust in 81 Tagen",
+  "sources": [
+   [
+    "Greenwich · H1",
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-79139"
+   ],
+   [
+    "Greenwich · H4",
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-79142"
+   ],
+   [
+    "Seiko Museum · Testfahrt",
+    "https://museum.seiko.co.jp/en/knowledge/inventors_02/"
+   ]
+  ]
+ },
+ {
+  "key": "watt",
+  "kind": "schritt",
+  "id": "getrennter-kondensator",
+  "other": "atmospharische-dampfmaschine",
+  "short": "Wärme in der Dampfmaschine",
+  "headline": "Watt trennte zwei entgegengesetzte Aufgaben.",
+  "previous": "Bei der Newcomen-Maschine kühlte der Arbeitszylinder während der Kondensation des Dampfs ab. Für den nächsten Takt musste er wieder aufgeheizt werden.",
+  "contribution": "James Watt ließ den Dampf in einem zweiten Gefäß kondensieren. Der Arbeitszylinder konnte heiß bleiben. Damit entfiel ein Teil der wiederkehrenden Wärmeverluste.",
+  "limit": "Das Modell von 1765 zeigt die Änderung des Verfahrens. Für eine belastbare Angabe zur Brennstoffersparnis müsste man Maschinen bei gleicher Pumparbeit vergleichen.",
+  "fact": "Zwei getrennte Gefäße",
+  "sources": [
+   [
+    "Science Museum Group · Modell",
+    "https://collection.sciencemuseumgroup.org.uk/objects/co50928/watts-second-separate-condenser-1765"
+   ],
+   [
+    "Science Museum · James Watt",
+    "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/"
+   ]
+  ],
+  "way": "watt"
+ },
+ {
+  "key": "mule",
+  "kind": "kombination",
+  "id": "spinning-mule",
+  "other": "spinning-jenny",
+  "short": "Mechanisches Spinnen",
+  "headline": "Walzen und Spinnwagen arbeiteten zusammen.",
+  "previous": "Die Spinning Jenny ließ mehrere Spindeln von einer Person antreiben. In der Waterframe zogen Walzen das Fasermaterial auseinander, bevor daraus ein Faden entstand.",
+  "contribution": "Samuel Crompton kombinierte 1779 die Streckwalzen mit dem beweglichen Wagen einer Spinnmaschine. Damit ließ sich sehr feines Garn herstellen.",
+  "limit": "Die Zahl der Spindeln ist nur eine Größe. Für einen Vergleich der Leistung müsste man auch die Garnfeinheit und die erzeugte Menge je Arbeitsstunde kennen.",
+  "fact": "1779 · Spinning Mule",
+  "sources": [
+   [
+    "ASME · Textiltechnik",
+    "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/who%20we%20are/engineering%20history/landmarks/251-19th-century-textile-tools.pdf#page=3"
+   ],
+   [
+    "Historic England · Chronik",
+    "https://historicengland.org.uk/images-books/publications/iha-textile-mills/heag320-textile-mills/#page=25"
+   ],
+   [
+    "Science Museum Group · Spinning Jenny",
+    "https://collection.sciencemuseumgroup.org.uk/objects/co44544"
+   ]
+  ],
+  "way": "garn"
+ }
+]

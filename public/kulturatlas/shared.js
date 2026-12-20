@@ -43,9 +43,9 @@ export const download=(file,values)=>{
  const a=Object.assign(document.createElement('a'),{href:url,download:file})
  a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)
 }
-export function csv(rows){
+export function csv(rows,review){
  download('Kulturatlas.csv',[
-  ['Titel','Von','Bis','Zeitangabe','Kategorie','Ort','Ortsbezug','Heutiges Gebiet','Region','Breitengrad','Längengrad','Beteiligte','Bestand','Hinweis','Nachweis','Weitere Quelle','Bildnachweis','Bildautor','Lizenz','Eintrag','Messgröße','Messwert','Einheit','Bezugsjahr','Datierung der Messung','Quelle des Messwerts','Themengrafik','Quellen der Grafik'],
-  ...rows.map(x=>[x.title,x.start,x.end,x.time,cat[x.g].name,x.place,x.where,x.country,x.reg,x.lat,x.lon,x.by,sets[x.set],x.note,x.ref||(x.set==='b'?'https://www.wikidata.org/wiki/'+x.q+'#P571':wiki(x.wiki)),x.de?wiki(x.de,'de'):'',x.pic?.url,x.pic?.author,x.pic?.license,'https://biest.com/kulturatlas?objekt='+x.id,x.ms?.metric,x.ms?.num,x.ms?.unit,x.ms?.y,x.ms?.label,x.ms?.url,x.schema?'https://biest.com/kulturatlas/schema/'+x.schema.src:'',x.schema?.url])
+  ['Titel','Von','Bis','Zeitangabe','Kategorie','Ort','Ortsbezug','Heutiges Gebiet','Region','Breitengrad','Längengrad','Beteiligte','Bestand','Hinweis','Nachweis','Weitere Quelle','Bildnachweis','Bildautor','Lizenz','Eintrag','Messgröße','Messwert','Einheit','Bezugsjahr','Datierung der Messung','Quelle des Messwerts','Themengrafik','Quellen der Grafik','Weitere Nachweise','Art des Beitrags','Technische Einordnung','Link zum Vergleich'],
+  ...rows.map(x=>[x.title,x.start,x.end,x.time,cat[x.g].name,x.place,x.where,x.country,x.reg,x.lat,x.lon,x.by,sets[x.set],x.note,x.ref||(x.set==='b'?'https://www.wikidata.org/wiki/'+x.q+'#P571':wiki(x.wiki)),x.de?wiki(x.de,'de'):'',x.pic?.url,x.pic?.author,x.pic?.license,'https://biest.com/kulturatlas?objekt='+x.id,x.ms?.metric,x.ms?.num,x.ms?.unit,x.ms?.y,x.ms?.label,x.ms?.url,x.schema?'https://biest.com/kulturatlas/schema/'+x.schema.src:'',x.schema?.url,(x.links||[]).map(t=>t[1]).join(' | '),review.label(x),review.get(x)?.headline,review.get(x)?'https://biest.com/kulturatlas?ansicht=vergleich&thema=neu&werk='+review.get(x).key:''])
  ])
 }

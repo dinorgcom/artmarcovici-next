@@ -96,7 +96,7 @@ function initControls(){
  $('#date-kind').onchange=e=>{state.dating=e.target.value;changed()}
  $('#sort').onchange=e=>{state.sort=e.target.value;cap=24;catalog();sync()}
  $('#list-mode').onclick=()=>{state.list=!state.list;catalog();sync()}
- $('#export').onclick=()=>csv(ordered)
+ $('#export').onclick=()=>csv(ordered,compare.review)
  $('#share').onclick=share
  $('#clear').onclick=reset
  $('#next-page').onclick=()=>{cap+=36;catalog(true)}
@@ -132,7 +132,7 @@ function filter(){
   &&(!topic||topic.ids.includes(x.id))
   &&(!s.g.size||s.g.has(x.g))
   &&(['alle','ereignis','ende'].includes(s.dating)||s.dating==='bau'&&x.time==='Bauzeit'&&'BSI'.includes(x.g)||s.dating==='jahr'&&(x.time==='Bauzeit'||x.start===x.end&&x.time!=='Näherung'&&x.set!=='b'))
-  &&(s.source==='alle'||x.set===s.source||s.source==='haupt'&&x.set!=='b'||s.source==='star'&&x.star||s.source==='mess'&&compare.has(x))
+  &&(s.source==='alle'||x.set===s.source||s.source==='haupt'&&x.set!=='b'||s.source==='star'&&x.star||s.source==='mess'&&compare.has(x)||compare.review.match(x,s.source))
   &&terms.every(v=>x.search.includes(v))
  )
  if(route){
@@ -210,7 +210,8 @@ function feature(){
  const el=$('#feature'),x=selected
  if(series())$('#trail-measure').dataset.measure=x?.id||series().default
  if(!x){el.innerHTML=`<div class="no"><b>Dieser Ausschnitt ist leer.</b><p>Verschiebe die Zeitgrenzen oder löse einen Filter.</p><button class="under" data-reset>Alles zeigen</button></div>`;renderKey='';return}
- const key=x.id+'|'+(x.ms?.text||'')+'|'+state.reference
+ const review=!x.ms&&state.source.startsWith('profil')?compare.review.get(x):null
+ const key=x.id+'|'+(x.ms?.text||'')+'|'+state.reference+'|'+(review?.key||'')
  if(renderKey===key&&el.querySelector('[data-open]')){
   $('#where-in').textContent=fmt(filtered.indexOf(x)+1)+' / '+fmt(filtered.length)
   for(const b of $$('[data-step]'))b.disabled=filtered.length<2
@@ -223,8 +224,8 @@ function feature(){
  <div class="intro">${x.ms?'<button class="map-read" data-years="'+state.reference+'" data-measure="'+x.id+'">'+esc(x.ms.text)+icon('arrow-up-right',15)+'</button>':tag(x)}<span>${date(x)}</span></div>
  <h2 class="${x.title.length>35?'long':''}"><button data-open="${x.id}">${esc(x.title)}</button></h2>
  ${place(x)}
- <p>${x.ms?'<b>'+esc(x.ms.status)+'</b> · '+esc(x.ms.info):esc(subtitle(x))}</p>
- <div class="feature-foot"><button class="under" data-open="${x.id}">Details${icon('arrow-right',16)}</button>
+ <p>${x.ms?'<b>'+esc(x.ms.status)+'</b> · '+esc(x.ms.info):esc(review?.headline||subtitle(x))}</p>
+ <div class="feature-foot">${review?`<button class="under" data-profile="${review.key}">Was war neu?${icon('arrow-right',16)}</button>`:`<button class="under" data-open="${x.id}">Details${icon('arrow-right',16)}</button>`}
  <div class="pager"><span id="where-in">${fmt(filtered.indexOf(x)+1)} / ${fmt(filtered.length)}</span>
  <button class="toolbtn" title="Vorheriger Eintrag" aria-label="Vorheriger Eintrag" data-step="-1" ${filtered.length<2?'disabled':''}>${icon('chevron-left',17)}</button>
  <button class="toolbtn" title="Nächster Eintrag" aria-label="Nächster Eintrag" data-step="1" ${filtered.length<2?'disabled':''}>${icon('chevron-right',17)}</button></div></div></div>`
@@ -330,6 +331,7 @@ function detail(x,push=true){
    <button class="primary" data-locate="${x.id}">${icon('focus-2',17)}Auf der Karte</button>
    <button class="secondary" data-around="${x.id}">${icon('timeline',17)}Zur selben Zeit</button>
   </div>
+  ${compare.review.link(x)}
   ${related}
   <button class="asof-detail" data-asof="${x.end}">${icon('timeline',17)}Technikstand bis ${year(x.end)}${icon('arrow-right',16)}</button>
   ${compare.related(x)}
@@ -397,6 +399,15 @@ function listeners(){
   if(p.locate||p.around)gotoMap(byId(p.locate||p.around),!!p.around)
   if(p.measure){compare.choose(p.measure,+p.years||0);go('vergleich')}
   if(p.pair){compare.openPair(p.pair);go('vergleich')}
+  if(p.profile){
+   const f=state.tab==='karte'&&state.source.startsWith('profil-')?state.source.slice(7):''
+   compare.openProfile(p.profile,f);go('vergleich')
+  }
+  if('studyMap'in p){
+   const q=compare.review.mapState()
+   Object.assign(state,defaults(),{source:q.source,focus:q.work.id})
+   selected=q.work;fields();chart.reset();go('karte');map.back()
+  }
   if(p.asof){compare.until(+p.asof);go('vergleich')}
   if(p.series){
    const route=routes.find(t=>t.key===p.series)
@@ -437,7 +448,8 @@ function listeners(){
 function aliases(x){
  const t=x.title.toLowerCase(),words=[]
  const keys=[
-  [/inca|inka|cusco|ollantaytambo|machu picchu|sacsayhuam|pisac/,'Inka Inca Anden'],
+  [/inca|inka|cusco|ollantaytambo|machu picchu|sacsayhuam|pisac|ushnu/,'Inka Inca Anden'],
+  [/ushnu/,'Stufenpyramide Steinpyramide Pyramiden Pyramide Inka-Pyramide Usnu Plattformen Vilcas Huamán'],
   [/maya|chichén|kukulc|uxmal|palenque|tikal|codex dresdensis/,'Maya'],
   [/mexica|tenochtitlan|templo mayor/,'Azteken Mexica'],
   [/karaw|islam|moschee|minarett|madrasa/,'Islam islamisch'],
@@ -453,7 +465,7 @@ function aliases(x){
  return words.join(' ')
 }
 async function start(){
- const [db,geo,measures,topics,links]=await Promise.all(['werke','welt','messwerte','themen','wege'].map(async name=>{
+ const [db,geo,measures,topics,links,profiles]=await Promise.all(['werke','welt','messwerte','themen','wege','einordnung'].map(async name=>{
   const res=await fetch(base+name+'.json');if(!res.ok)throw Error('Fehlende Datei '+name);return res.json()
  }))
  entries=db.entries
@@ -463,7 +475,12 @@ async function start(){
   lookup.set(x.id,x)
  }
  trails=topics.map(t=>({...t,code:norm(t.name).replaceAll(' ','-')}))
- compare=comparison(entries,measures,byId,()=>sync(),trails,links,geo)
+ compare=comparison(entries,measures,byId,()=>sync(),trails,links,geo,profiles)
+ $('#source').insertAdjacentHTML('beforeend',compare.review.sourceOptions())
+ for(const p of profiles){
+  const x=byId(p.id)
+  x.search+=' '+norm([p.short,p.fact,compare.review.label(x)].join(' '))
+ }
  routes=measures.map(d=>{
   function points(n){
    const byId=new Map()
@@ -476,7 +493,7 @@ async function start(){
   }
   return {key:d.key,code:'messung-'+d.key,name:d.label,metric:d.metric,ids:d.rows.map(x=>x.id),points,default:d.default}
  })
- method(entries,measures)
+ method(entries,measures,profiles)
  initControls();restore()
  $('#status').hidden=true
  $('#atlas').hidden=false
