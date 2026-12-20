@@ -652,3 +652,30 @@ dd{font-weight:555}
  .time-tools{flex:auto;justify-content:end}
 }
 @media(max-width:365px){.time-title:after{display:block;font-size:10px;overflow-wrap:anywhere;max-width:47px}.time-title{gap:5px}.time-title #year-open{font-size:clamp(14px,4.2vw,16px)}}
+/* Zeitgenössische Bezugsgrößen */
+.measurement .metric-card{scroll-margin:20px}
+@media(min-height:870px)and (min-width:781px){.metric-card{position:sticky;top:18px}}
+.metric-card .reading{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;width:100%;margin:12px 0;padding-top:12px;border-top:1px solid var(--thin)}
+.metric-card .reading strong{font:500 clamp(26px,2.1vw,38px)/1.07 var(--serif);letter-spacing:-.03em;color:var(--red)}
+.metric-card .reading h3{margin:0;flex:1;min-width:155px;line-height:1.26;font-size:14px}
+.references{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:7px;width:100%;margin-bottom:14px}
+.precedent,.no-ref{border-radius:5px;padding:10px 11px;background:#edf1eb;min-width:0}
+.precedent small,.no-ref{font-size:11px;line-height:1.28;color:var(--sub)}
+.no-ref{display:flex;align-items:center;background:transparent;border:1px dashed var(--line)}
+.precedent{display:flex;flex-direction:column;justify-content:space-between}
+.precedent button{display:flex;gap:9px;min-width:0;align-items:center;text-align:left;width:100%;margin:9px 0;font-size:13px;font-weight:550;line-height:1.2}
+.precedent button img{width:37px;height:40px;border-radius:4px;object-fit:cover}
+.precedent button:hover b{color:var(--red)}
+.precedent button span{flex:auto;min-width:0;hyphens:auto}
+.precedent button small{display:block;margin-top:3px;font-size:11px;font-weight:425}
+.precedent>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 8px;padding-top:6px;border-top:1px solid #d5ded3;color:var(--sub);font-variant-numeric:tabular-nums;font-size:11px}
+.precedent>div b{font-size:13px;color:var(--sage)}
+.story[data-for="godfreys-spiegelquadrant"] .story-img img{object-fit:contain;background:white;padding:13px}
+@media(max-width:1150px)and (min-width:781px){.references{grid-template-columns:minmax(0,1fr)}.metric-card .story-img{height:142px}.precedent button{margin:6px 0}.precedent{padding-block:7px}}
+@media(max-width:410px){.references{grid-template-columns:minmax(0,1fr)}.precedent button{margin:6px 0}}
+.detail-trails{margin-top:20px;border-top:1px solid var(--thin);padding-top:16px}
+.detail-trails h3{margin:0 0 5px;font:540 18px var(--serif)}
+.detail-trails button{width:100%;text-align:left;padding-block:9px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--sage)}
+.detail-trails button:hover{color:var(--red)}
+.detail-trails small{display:block;color:var(--sub);margin-top:4px;font-size:12px}
+#detail #toast{position:fixed;top:14px;bottom:auto;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none}

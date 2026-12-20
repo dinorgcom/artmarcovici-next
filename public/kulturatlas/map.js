@@ -1,4 +1,13 @@
 import {$,cat,icon,esc,fmt,clamp,art,point,date,count} from './shared.js'
+// Store shared viewports in projection coordinates independent of screen size and catalogue order.
+export function area(box){
+ const [x0,y0,x1,y1]=box
+ const proj=d3.geoEqualEarth().rotate([-8,0]).scale(1).translate([0,0])
+ return row=>{
+  const [x,y]=proj([row.lon,row.lat])
+  return x>=x0&&x<=x1&&y>=y0&&y<=y1
+ }
+}
 export function globe(geo,state,pick,restrict) {
  const box=$('#map'),canvas=$('#earth'),ctx=canvas.getContext('2d',{alpha:false})
  const layer=document.createElement('canvas'),pencil=layer.getContext('2d',{alpha:false})
@@ -97,6 +106,7 @@ export function globe(geo,state,pick,restrict) {
   // Aggregate in screen coordinates. A zoom splits groups into the underlying objects.
   const d=w<580?18:22,clusters=[],cells=new Map()
   for(const p of points.sort((a,b)=>a.x-b.x||a.y-b.y)){
+   if(p.row===focus)continue
    const a=Math.floor(p.x/d),b=Math.floor(p.y/d)
    let found=null,dist=d*d
    for(let i=a-1;i<=a+1;i++)for(let j=b-1;j<=b+1;j++){
@@ -110,7 +120,6 @@ export function globe(geo,state,pick,restrict) {
     cells.set(a+'-'+b,found);clusters.push(found)
    }
    found.values.push(p.row);found.x+=p.x;found.y+=p.y
-   if(p.row===focus)found.selected=true
   }
   const radius=n=>n===1?(w<580?4.1:4.7):Math.min(w<580?14:17,6.6+Math.log2(n)*1.35)
   for(const c of clusters){c.x/=c.values.length;c.y/=c.values.length}
@@ -136,7 +145,26 @@ export function globe(geo,state,pick,restrict) {
    c.key=c.values[0].id
    c.hot=c.selected?focus:c.values.find(r=>r.star&&r.pic)||c.values.find(r=>r.pic)||c.values[0]
   }
-  return clusters.sort((a,b)=>Number(!!a.selected)-Number(!!b.selected)||a.r-b.r)
+  const target=points.find(p=>p.row===focus)
+  if(target){
+   const {x,y,row}=target
+   const groups=clusters.filter(c=>Math.hypot(x-c.x,y-c.y)<c.r+14)
+   for(const c of groups){
+    const angle=Math.atan2(c.y-y,c.x-x)
+    let best=Infinity,rhythm
+    for(let i=0;i<24;i++){
+     const a=angle+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/12
+     const px=x+Math.cos(a)*(c.r+15),py=y+Math.sin(a)*(c.r+15)
+     const score=clusters.reduce((n,z)=>n+(c===z?0:Math.max(0,c.r+z.r+3-Math.hypot(px-z.x,py-z.y))),0)
+         +(px<c.r+3||px>w-c.r-3||py<c.r+3||py>h-c.r-3?80:0)
+     if(score<best){rhythm=[px,py];best=score}
+     if(!score)break
+    }
+    ;[c.x,c.y]=rhythm
+   }
+   clusters.push({x,y,values:[row],r:w<580?5:6,selected:true,key:row.id,hot:row})
+  }
+  return clusters
  }
  function disc(x,y,r,fill,line,width=1){
   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()
@@ -154,20 +182,41 @@ export function globe(geo,state,pick,restrict) {
    disc(x,y,r,cat[c.hot.g].color,'#fffdf4',1.3)
   }
   if(c.selected){
-   disc(x,y,r+3,'transparent','#a44229',1.65)
-   if(w>540||trans.k>1.5){
-    const label=focus.title.length>32?focus.title.slice(0,30)+'…':focus.title
-    ctx.font='600 12px AtlasSans'
-    const len=ctx.measureText(label).width+18
-    const left=clamp(x-len/2,6,w-len-6),above=y>r+44
-    const top=above?y-r-41:y+r+16
-    ctx.fillStyle='#883724';ctx.shadowColor='rgba(36,43,29,.19)';ctx.shadowBlur=6;ctx.shadowOffsetY=2
-    ctx.beginPath();ctx.roundRect(left,top,len,25,4);ctx.fill()
-    ctx.shadowColor='transparent'
-    ctx.beginPath();ctx.moveTo(x-5,top+(above?24:1));ctx.lineTo(x,top+(above?30:-5));ctx.lineTo(x+5,top+(above?24:1));ctx.fill()
-    ctx.font='600 12px AtlasSans';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#fff'
-    ctx.fillText(label,left+9,top+13);c.label=[left,top,len,25]
+   disc(x,y,r+3,'transparent','#a44229',1.8)
+   disc(x,y,2.4,'#fffdf4')
+   const small=w<540
+   const words=small&&focus.title.length>18?focus.place:focus.title
+   const label=words.length>(small?18:32)?words.slice(0,small?16:30)+'…':words
+   ctx.font=(small?'650 10.5px':'600 12px')+' AtlasSans'
+   const len=ctx.measureText(label).width+16,lh=small?21:25
+   const margins=small?4:8
+   // Keep the selected point anchored to its own coordinates at every zoom level.
+   const seen=[...box.querySelectorAll('button:not([hidden])')].filter(k=>k.offsetWidth)
+   const busy=seen.map(k=>[k.offsetLeft,k.offsetTop,k.offsetWidth,k.offsetHeight])
+   const opts=[[-.5,-1],[-.5,1],[0,0],[-1,0],[.1,1],[-1.1,1],[.1,-1],[-1.1,-1],[.32,1],[.32,-1],[.36,0],[-1.42,0],[.2,2],[.2,-2],[-.16,2],[-.16,-2],[-.5,2],[-.5,-2],[-.05,3],[-.05,-3],[.42,2],[.42,-2],[-1.4,2],[-1.4,-2]]
+   let best=Infinity,chosen
+   for(const [f,v]of opts){
+    const l=clamp(x+f*len+(v===0?(f>=0?16:-16):0),margins,w-len-margins)
+    const t=clamp(y+(v===0?-lh/2:v<0?-17-lh+(v+1)*20:17+(v-1)*20),margins,h-lh-margins)
+    const cost=places.reduce((sum,z)=>{
+     const r=z.r+(z.selected?10:4)
+     return sum+(z.x>=l-r&&z.x<l+len+r&&z.y>=t-r&&z.y<t+lh+r?(z.selected?200:z.values.length>1?6:3):0)
+    },0)+busy.reduce((n,[p,q,a,b])=>n+(l<p+a&&l+len>p&&t<q+b&&t+lh>q?80:0),0)
+    if(cost<best){best=cost;chosen=[l,t,len,lh]}
+    if(!cost)break
    }
+   const [left,top]=chosen
+   ctx.save()
+   const u=clamp(x,left+5,left+len-5),v=clamp(y,top+3,top+lh-3)
+   const d=Math.hypot(u-x,v-y)||1
+   ctx.beginPath();ctx.moveTo(x+(u-x)/d*(r+3),y+(v-y)/d*(r+3));ctx.lineTo(u,v)
+   ctx.lineWidth=1.5;ctx.strokeStyle='#923c23';ctx.stroke()
+   ctx.fillStyle='#883724';ctx.shadowColor='rgba(36,43,29,.19)';ctx.shadowBlur=6;ctx.shadowOffsetY=2
+   ctx.beginPath();ctx.roundRect(left,top,len,lh,4);ctx.fill()
+   ctx.shadowColor='transparent'
+   ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#fff'
+   ctx.fillText(label,left+8,top+lh/2+.5);c.label=chosen
+   ctx.restore()
   }
  }
  function render(){
@@ -197,7 +246,7 @@ export function globe(geo,state,pick,restrict) {
  }
  function hit(e){
   const [x,y]=d3.pointer(e,canvas)
-  return places.slice().reverse().find(c=>Math.hypot(x-c.x,y-c.y)<c.r+(e.pointerType==='touch'?6:3)||(c.label&&x>=c.label[0]&&x<c.label[0]+c.label[2]&&y>=c.label[1]&&y<=c.label[1]+25))
+  return places.slice().reverse().find(c=>Math.hypot(x-c.x,y-c.y)<c.r+(e.pointerType==='touch'?6:3)||(c.label&&x>=c.label[0]&&x<c.label[0]+c.label[2]&&y>=c.label[1]&&y<=c.label[1]+c.label[3]))
  }
  function hideTray(){tray.hidden=true}
  function showTray(c){
@@ -225,7 +274,7 @@ export function globe(geo,state,pick,restrict) {
   if(e.defaultPrevented)return
   const c=hit(e);hint(null);hideTray()
   if(!c)return
-  if(c.values.length===1){pick(c.hot);return}
+  if(c.values.length===1){pick(c.hot,!!c.selected);return}
   showTray(c)
  })
  const time=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:450
@@ -258,11 +307,9 @@ export function globe(geo,state,pick,restrict) {
  }
  inview.onclick=()=>{
   if(state.scope){restrict(null);return}
-  const t=trans,dim=[w,h],pr=project.copy?.()||d3.geoEqualEarth().scale(project.scale()).translate(project.translate()).rotate(project.rotate())
-  restrict(x=>{
-   const [a,b]=t.apply(pr([x.lon,x.lat]))
-   return a>=0&&b>=0&&a<=dim[0]&&b<=dim[1]
-  })
+  const pixelToUnit=p=>trans.invert(p).map((u,i)=>(u-project.translate()[i])/project.scale())
+  const box=[...pixelToUnit([0,0]),...pixelToUnit([w,h])].map(v=>+v.toFixed(7))
+  restrict(area(box),box.join(','))
  }
  canvas.onkeydown=e=>{
   const d={ArrowLeft:[75,0],ArrowRight:[-75,0],ArrowUp:[0,75],ArrowDown:[0,-75]}[e.key]

@@ -1,5 +1,5 @@
 import {$,$$,cat,categories,clamp,fmt,year,date,span,ord,yr,lo,hi,esc,icon,art,tag,place,point,count,caption,sets,wiki,norm,external,at,csv} from './shared.js'
-import {globe} from './map.js'
+import {area,globe} from './map.js'
 import {timeControl} from './time.js'
 import {comparison} from './compare.js'
 import {method} from './method.js'
@@ -13,7 +13,7 @@ let cap=24,activeRows=null,renderKey='',toastId,previous
 const byId=id=>lookup.get(id)
 const option=(v,label)=>`<option value="${esc(v)}">${esc(label)}</option>`
 const subtitle=(x)=>x.set==='m'?'The Metropolitan Museum of Art · '+x.objectNo:x.set==='b'?'Datierung aus dem Baukatalog. Sie kann eine Gründung oder eine frühere Bauphase bezeichnen.':x.note
-function msg(t){clearTimeout(toastId);$('#toast').textContent=t;$('#toast').hidden=false;toastId=setTimeout(()=>$('#toast').hidden=true,3400)}
+function msg(t){clearTimeout(toastId);(modal.open?modal:document.body).append($('#toast'));$('#toast').textContent=t;$('#toast').hidden=false;toastId=setTimeout(()=>$('#toast').hidden=true,3400)}
 function urlParams(){
  const s=state,p=new URLSearchParams(),put=(k,v)=>{if(v!==''&&v!=null)p.set(k,v)}
  if(s.tab!=='karte')put('ansicht',s.tab)
@@ -31,7 +31,7 @@ function urlParams(){
   if(s.list)put('liste','ja')
   if(s.borders)put('grenzen','ja')
   if(s.focus&&s.focus!=='machu-picchu'&&s.tab==='karte')put('punkt',s.focus)
-  if(s.scope&&s.box)put('bereich',s.box)
+  if(s.scope&&s.box)put(s.box.includes(',')?'ausschnitt':'bereich',s.box)
  }
  if(s.tab==='vergleich')compare?.params(p)
  put('objekt',s.id)
@@ -61,7 +61,12 @@ function restore(){
  if(byId(p.get('objekt')))s.id=p.get('objekt')
  s.focus=byId(p.get('punkt'))?.id||s.id||'machu-picchu'
  selected=byId(s.focus)
- if(p.get('bereich')){
+ if(p.get('ausschnitt')){
+  const bounds=p.get('ausschnitt').split(',').map(Number)
+  if(bounds.length===4&&bounds.every(Number.isFinite)&&bounds[0]<bounds[2]&&bounds[1]<bounds[3]){
+   s.scope=area(bounds);s.box=bounds.join(',')
+  }
+ }else if(p.get('bereich')){
   const nums=p.get('bereich').split('.').map(Number)
   if(nums.length<=entries.length&&nums.every(i=>entries[i])){const set=new Set(nums.map(i=>entries[i]));s.scope=x=>set.has(x);s.box=p.get('bereich')}
  }
@@ -258,12 +263,24 @@ function sources(x){
  if(x.q)list.push(external('https://www.wikidata.org/wiki/'+x.q+(x.set==='b'?'#P571':''),'Wikidata · '+x.q+(x.set==='b'?' · Zeitangabe':'')))
  return list.join('')
 }
+function topicLinks(x){
+ const rows=trails.map((t,i)=>({t,i})).filter(({t})=>t.ids.includes(x.id))
+ if(!rows.length)return ''
+ return '<div class="detail-trails"><h3>In der Themenreihe erkunden</h3>'+rows.map(({t,i})=>{
+  const stages=t.ids.map(byId)
+  const before=stages.filter(y=>y.to<x.from).length
+  const timeline=before===0?'Keine früher datierte Station':before===1?'1 früher datierte Station':before+' früher datierte Stationen'
+  return `<button data-trail="${i}" data-until="1800" data-at="${x.id}">
+    <span><b>${esc(t.name)}</b><small>${timeline} · ${fmt(t.ids.length)} insgesamt</small></span>${icon('arrow-right',16)}</button>`
+ }).join('')+'</div>'
+}
 function detail(x,push=true){
  if(!x)return
  stopTrip()
  chart.stop()
  const isOpen=modal.open
  if(!isOpen)previous=document.activeElement
+ if(modal.contains($('#toast')))document.body.append($('#toast'))
  state.id=x.id
  const isArch=x.set==='b',met=x.set==='m'
  const related=compare.summary(x)
@@ -296,6 +313,7 @@ function detail(x,push=true){
   </div>
   ${related}
   <button class="asof-detail" data-asof="${x.end}">${icon('timeline',17)}Technikstand bis ${year(x.end)}${icon('arrow-right',16)}</button>
+  ${topicLinks(x)}
   <div class="source-list"><h3>Quellen &amp; Einordnung</h3>${sources(x)}${x.credit?`<small>${esc(x.credit)}</small>`:''}</div>
   <div class="switcher"><button data-skip="-1">${icon('arrow-left',16)}Zurück</button><span>${fmt(index+1)} / ${fmt(activeRows.length)}</span><button data-skip="1">Weiter${icon('arrow-right',16)}</button></div>
  </div></div>`
@@ -306,6 +324,7 @@ function detail(x,push=true){
  sync(push&&!isOpen)
 }
 function close(update=true){
+ if(modal.contains($('#toast'))){$('#toast').hidden=true;document.body.append($('#toast'))}
  modal.close();document.body.classList.remove('modal');state.id=''
  if(update)sync()
  if(previous?.isConnected)previous.focus({preventScroll:true})
@@ -361,7 +380,7 @@ function listeners(){
   if('trail'in p){
    const route=trails[+p.trail]
    Object.assign(state,{a:lo,b:ord(+p.until),topic:route.code,source:'alle',q:'',region:'',g:new Set(),scope:null,walk:'bis',dating:'ende'})
-   selected=route.ids.map(byId).filter(x=>x.to<=state.b).sort((a,b)=>b.to-a.to)[0]
+   selected=byId(p.at)||route.ids.map(byId).filter(x=>x.to<=state.b).sort((a,b)=>b.to-a.to)[0]
    chart.reset();fields();go('karte');map.back()
   }
   if(p.viewset){
@@ -418,8 +437,8 @@ async function start(){
  initControls();restore()
  $('#status').hidden=true
  $('#atlas').hidden=false
- map=globe(geo,state,pick,limit=>{
-  state.scope=limit;state.box=limit?entries.flatMap((x,i)=>limit(x)?[i]:[]).join('.'):''
+ map=globe(geo,state,pick,(limit,box)=>{
+  state.scope=limit;state.box=limit?box:''
   changed()
  })
  chart=timeControl(state,update)

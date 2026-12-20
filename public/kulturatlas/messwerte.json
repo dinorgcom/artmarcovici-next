@@ -40,6 +40,16 @@
     "Opera di Santa Maria del Fiore"
    ],
    [
+    "suleymaniye-moschee",
+    1557,
+    26.5,
+    "Süleymaniye",
+    "Istanbul",
+    "Sinan verband den überkuppelten Zentralraum mit Halbkuppeln und seitlichen Galerien. Die Spannweite der Hauptkuppel allein erfasst die Wirkung des zusammenhängenden Innenraums nur zum Teil.",
+    "https://mcid.mcah.columbia.edu/work/w0000524",
+    "Columbia University · MCID"
+   ],
+   [
     "selimiye-moschee",
     1575,
     31.25,
@@ -160,9 +170,9 @@
   "key": "pyramiden",
   "label": "Pyramiden",
   "metric": "Bauhöhe",
-  "default": "sonnenpyramide-von-teotihuacan",
+  "default": "tempel-iv-von-tikal",
   "unit": "m",
-  "info": "Die fünf ägyptischen Werte beziehen sich auf die rekonstruierte ursprüngliche Höhe. Für Teotihuacán nennt das INAH 65 m am erhaltenen Bau. Dieser Wert wird gesondert angezeigt. Form und religiöse Nutzung variieren.",
+  "info": "Verglichen wird die Höhe des eigentlichen Pyramidenkörpers, ohne aufgesetzten Tempel. Ein Maß für die Geometrie, unabhängig von Material, Innenräumen und Zweck. Schraffierte Werte mit abweichender Messgrundlage bleiben außerhalb der Rechnung.",
   "data": [
    [
     "stufenpyramide-des-djoser",
@@ -220,6 +230,39 @@
     "um 2490 v. Chr."
    ],
    [
+    "pyramide-von-el-lahun",
+    -1800,
+    48,
+    "El-Lahun",
+    "Fayyum",
+    "Über einem Felskern trugen Ziegel und Stein die Verkleidung. Die ursprüngliche Höhe ist näherungsweise rekonstruiert. Als Zeitmarke gilt das Ende des Datierungsintervalls.",
+    "https://www.academia.edu/165015691/Wolfram_Grajetzki_Tomb_Treasures_of_the_Late_Middle_Kingdom_The_Archaeology_of_Female_Burials_Philadelphia_PA_University_of_Pennsylvania_Press_2014",
+    "W. Grajetzki · University of Pennsylvania Press",
+    "2000–1800 v. Chr."
+   ],
+   [
+    "grosse-pyramide-von-la-venta",
+    -400,
+    30,
+    "La Venta",
+    "Tabasco",
+    "Die Olmeken bauten mit verdichteter Erde. Das mexikanische Institut INAH nennt rund 30 m für den Pyramidenkörper. Der Materialtransport stellte hier andere Anforderungen als in Gizeh.",
+    "https://lugares.inah.gob.mx/es/node/5524",
+    "INAH Mexiko",
+    "um 400 v. Chr."
+   ],
+   [
+    "cestius-pyramide",
+    -8,
+    36.4,
+    "Cestius",
+    "Rom",
+    "Der spitze Bau mit einem Kern aus römischem Beton war eine Grabstätte. Seine Basis misst je Seite nur 29,5 m. Die Proportionen unterscheiden sich stark von Gizeh.",
+    "https://cultura.gov.it/luogo/piramide-di-caio-cestio",
+    "Italienisches Kulturministerium",
+    "12–8 v. Chr."
+   ],
+   [
     "sonnenpyramide-von-teotihuacan",
     125,
     65,
@@ -229,6 +272,41 @@
     "https://lugares.inah.gob.mx/en/node/4528",
     "INAH Mexiko",
     "100–150 · Bestand",
+    "bestand"
+   ],
+   [
+    "tempel-iv-von-tikal",
+    741,
+    37.5,
+    "Tempel IV",
+    "Tikal",
+    "Die sieben Stufen des Pyramidenkörpers messen zusammen 37,5 m. Vom tragenden Unterbau bis über den Tempel steigt der Gesamtbau auf 70 m. Für den Vergleich zählt nur der Pyramidenkörper.",
+    "https://www.mesoweb.com/Simposio/pdf/24/Ponciano.2011.pdf#page=4",
+    "E. Ponciano · Archäologischer Bericht",
+    "um 741"
+   ],
+   [
+    "grosse-pyramide-von-cholula",
+    800,
+    65,
+    "Cholula",
+    "Puebla",
+    "Das INAH nennt für die große, mehrfach überbaute Stufe eine mittlere Höhe von knapp 65 m ohne den oberen Tempel. Das Datum markiert das Ende der Blütezeit und bleibt ungenau.",
+    "https://lugares.inah.gob.mx/es/node/4336",
+    "INAH Mexiko",
+    "bis ca. 800 · Mittel",
+    "mittel"
+   ],
+   [
+    "pyramide-des-kukulcan",
+    1100,
+    24,
+    "Kukulcán",
+    "Chichén Itzá",
+    "Der veröffentlichte Aufriss unterscheidet 24 m für die neun gestuften Körper und 6 m für den Tempel. Zusammen erreicht der erhaltene Bau 30 m.",
+    "https://revistas.inah.gob.mx/index.php/arqueologia/article/download/13161/14281/26315#page=3",
+    "Arqueología · INAH Mexiko",
+    "um 1100 · Bestand",
     "bestand"
    ]
   ]

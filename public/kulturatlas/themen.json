@@ -50,7 +50,13 @@
    "jikji",
    "hunminjeongeum",
    "gutenberg-bibel",
-   "fruhe-lithografie"
+   "fruhe-lithografie",
+   "garima-evangeliarien",
+   "tursturz-24-von-yaxchilan",
+   "hieroglyphentreppe-von-copan",
+   "stelen-von-quirigua",
+   "kupferinschrift-von-laguna",
+   "singapur-stein"
   ]
  },
  {
@@ -83,7 +89,16 @@
    "wasserversorgung-von-machu-picchu",
    "khaju-brucke",
    "canal-du-midi",
-   "aquadukt-der-aguas-livres"
+   "aquadukt-der-aguas-livres",
+   "aalfanganlagen-von-budj-bim",
+   "steinterrassen-von-konso",
+   "wassergarten-von-tipon",
+   "aquadukt-des-padre-tembleque",
+   "stadtanlagen-der-pyu",
+   "subak-bewasserung-auf-bali",
+   "westlicher-baray-von-angkor",
+   "kanale-am-salt-river",
+   "schleusenkanal-von-coteau-du-lac"
   ]
  },
  {
@@ -106,7 +121,8 @@
    "rechenuhr-von-schickard",
    "la-geometrie",
    "pascaline",
-   "staffelwalzenrechner"
+   "staffelwalzenrechner",
+   "knotenschnure-von-chulpaca"
   ]
  },
  {
@@ -143,7 +159,10 @@
    "sternwarte-jantar-mantar-in-jaipur",
    "beobachtung-des-venusdurchgangs-auf-tahiti",
    "entdeckung-des-uranus",
-   "vierzig-fuss-teleskop"
+   "vierzig-fuss-teleskop",
+   "oktant-fur-die-navigation",
+   "godfreys-spiegelquadrant",
+   "achteck-von-newark"
   ]
  },
  {
@@ -210,7 +229,9 @@
    "kakiemon-porzellan",
    "konigliche-porzellanmanufaktur-meissen",
    "schwanenservice",
-   "met-202192"
+   "met-202192",
+   "lapita-gefasse-von-teouma",
+   "grabgefass-von-manunggul"
   ]
  },
  {
@@ -236,7 +257,10 @@
    "si-o-se-pol",
    "khaju-brucke",
    "canal-du-midi",
-   "iron-bridge"
+   "iron-bridge",
+   "plattformen-und-strassen-im-upano-tal",
+   "siedlungsnetz-der-casarabe-kultur",
+   "schleusenkanal-von-coteau-du-lac"
   ]
  },
  {
@@ -267,7 +291,142 @@
    "federkopfschmuck-aus-mexiko",
    "saliera",
    "hofstaat-zu-delhi",
-   "grosse-kaiserkrone-russlands"
+   "grosse-kaiserkrone-russlands",
+   "halsschmuck-aus-moaknochen",
+   "doppelkopfige-turkis-schlange"
+  ]
+ },
+ {
+  "name": "Schifffahrt und Navigation",
+  "ids": [
+   "einbaum-von-pesse",
+   "fruhe-einbaume-vom-newnans-lake",
+   "boote-von-abydos",
+   "sonnenbarke-des-cheops",
+   "hafenbecken-von-lothal",
+   "wrack-von-uluburun",
+   "met-544214",
+   "leuchtturm-von-alexandria",
+   "aksumitische-hafenstadt-adulis",
+   "schiff-aus-dem-grab-von-oseberg",
+   "lanse-aux-meadows",
+   "hafenstadt-kilwa-kisiwani",
+   "plankenboote-von-butuan",
+   "karavellen-der-portugiesischen-kustenfahrten",
+   "mercators-weltkarte",
+   "schildkrotenschiffe-der-joseon-flotte",
+   "kriegsschiff-vasa",
+   "oktant-fur-die-navigation",
+   "schiffsuhr-h1",
+   "marinezeitmesser-h4",
+   "eddystone-leuchtturm-von-smeaton",
+   "hochseekanu-von-anaweka",
+   "godfreys-spiegelquadrant",
+   "hafenstadt-hoi-an",
+   "baskische-galeone-von-red-bay"
+  ]
+ },
+ {
+  "name": "Metallbearbeitung",
+  "ids": [
+   "goldschmuck-von-warna",
+   "kupferbeil-des-mannes-vom-tisenjoch",
+   "bronzekessel-houmuwu-ding",
+   "bronzemasken-von-sanxingdui",
+   "bronzegefass-he-zun",
+   "goldschatz-von-villena",
+   "goldschatz-von-el-carambolo",
+   "fruhe-elektronmunzen-lydiens",
+   "bronzetrommeln-der-ong-son-kultur",
+   "bronze-vom-kap-artemision",
+   "bronzeglocken-des-markgrafen-yi",
+   "goldschatz-vom-oxus",
+   "reiterstandbild-des-marc-aurel",
+   "tara-brosche",
+   "rituelle-bronzen-von-igbo-ukwu",
+   "messingkopfe-von-ife",
+   "baldachin-im-petersdom",
+   "iron-bridge",
+   "fruhe-eisenverhuttung-von-douroula",
+   "kupferinschrift-von-laguna",
+   "met-312290"
+  ]
+ },
+ {
+  "name": "Textilien und Webtechnik",
+  "ids": [
+   "textilien-von-paracas",
+   "seidenmanuskripte-von-mawangdui",
+   "teppich-von-bayeux",
+   "fliegendes-weberschiffchen",
+   "spinning-jenny",
+   "spinning-mule",
+   "mechanischer-webstuhl-von-cartwright",
+   "egreniermaschine-fur-baumwolle",
+   "tunika-aus-toqapu-feldern",
+   "met-317736",
+   "met-447510",
+   "met-446642",
+   "met-447509",
+   "met-446999"
+  ]
+ },
+ {
+  "name": "Pyramiden und Plattformen",
+  "ids": [
+   "stufenpyramide-des-djoser",
+   "pyramide-von-meidum",
+   "knickpyramide",
+   "rote-pyramide",
+   "cheops-pyramide",
+   "chephren-pyramide",
+   "mykerinos-pyramide",
+   "plattformbauten-von-aspero",
+   "zikkurat-von-ur",
+   "pyramide-von-el-lahun",
+   "pyramiden-von-nuri",
+   "plattformen-von-monte-alban",
+   "pyramiden-von-meroe",
+   "cestius-pyramide",
+   "sonnenpyramide-von-teotihuacan",
+   "tempel-i-von-tikal",
+   "pyramide-des-zauberers",
+   "pyramide-des-kukulcan",
+   "steinplattform-von-pulemelei",
+   "plattformen-und-strassen-im-upano-tal",
+   "grosse-pyramide-von-la-venta",
+   "grosse-pyramide-von-cholula",
+   "sonnenpyramide-der-moche",
+   "huaca-pucllana",
+   "tempel-iv-von-tikal",
+   "nischenpyramide-von-el-tajin",
+   "stufenpyramide-von-koh-ker",
+   "zeremonialzentrum-moundville"
+  ]
+ },
+ {
+  "name": "Kuppeln und Gewölbe",
+  "ids": [
+   "pantheon",
+   "mausoleum-der-galla-placidia",
+   "hagia-sophia",
+   "felsendom",
+   "samaniden-mausoleum",
+   "grosse-moschee-von-isfahan-kuppelsale",
+   "kuppeln-der-kathedrale-von-angouleme",
+   "oldscheitu-mausoleum",
+   "gur-emir-mausoleum",
+   "kuppel-von-santa-maria-del-fiore",
+   "humayuns-grabmal",
+   "selimiye-moschee",
+   "kuppel-des-petersdoms",
+   "taj-mahal-mausoleum",
+   "gol-gumbaz",
+   "grosse-moschee-von-kilwa-kisiwani",
+   "wd-q1568660",
+   "wd-q4273784",
+   "wd-q46069",
+   "suleymaniye-moschee"
   ]
  }
 ]
