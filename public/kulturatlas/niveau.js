@@ -9,7 +9,7 @@ export const honours={
 }
 const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip bereits belegt',v:'Variante oder Anpassung',s:'Entwicklungsschritt',g:'Gestaltung oder Gedanke',d:'Überlieferung oder Fortführung',o:'Einordnung offen'}
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
-const kindName=x=>(x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
+const kindName=x=>(x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
 const peakName=x=>honours[x.level.peak]?.[0]||''
 const criterionName=k=>honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Alle Spitzenkriterien')
 export const earlier=x=>x.level.relation==='gleich'
@@ -111,7 +111,7 @@ export function assessment(entries,find,review,links){
   return [x.id,kindName(x),e.peak?'Ja':assessed(x)?'Nicht ausgewählt':'Offen',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | ')]
  }
  function postscript(x){
-  const e=x.level,p=review.get(x),y=find(e.other)
+  const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
   const paths=outgoing(x)
   const head=limitedReview(x)?'Teilurteil':e.peak?'Spitze der Zeit':e.type==='o'?'Urteil offen':'Zeitvergleich'
   const connect=y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis · unbestätigt':e.method==='typ'?'Älterer Typvergleich':earlier(x)?'Merkmal früher belegt':e.gap[0]>0?'Früheres Vergleichswerk':'Zeitlich überlappender Vergleich':''
@@ -122,6 +122,11 @@ export function assessment(entries,find,review,links){
    <div class="study-verdict">${badge(x,true)}${e.peak&&e.type!=='g'?'<span> · '+kindName(x)+'</span>':!e.peak&&assessed(x)?'<span> · Außerhalb der Spitzenauswahl</span>':''}</div>
    ${x.note&&x.note===rationale(x,p)?'':'<p>'+esc(rationale(x,p))+'</p>'}
    ${e.scope26?`<small class="review-method">${esc(processName(x))}${limitedReview(x)?' · Kein Rangurteil über das Gesamtwerk.':''}</small>`:e.method?`<small class="review-method">${e.recheck?'KI-Einzelbewertung nach den Museumskatalogen · Luna, gegengeprüft mit Astra 6.3.'+(e.featureType==='m'?' Der automatische Vergleich unten betrifft nur den Werkstoff.':''):x.addition==='sammlung23'?'Einzelbewertung nach dem verlinkten Museums- oder Ausstellungsbeleg.':x.addition?'Einzelbewertung anhand der verlinkten Fachliteratur und Fundberichte.':'Einzelprüfung anhand der Museumsangaben'}</small>`:''}
+   ${peer?`<div class="preceding visual-twin"><strong>Direkter Bildvergleich</strong><p>${esc(e.pairText28)}</p>
+    <div><button data-related="${peer.id}">${art(peer)}<span><b>${esc(peer.title)}</b><small>${date(peer)} · ${esc(point(peer))}</small></span></button>
+    <button class="match-btn" data-duo="${x.id}" data-with="${peer.id}" title="Beide Bilder nebeneinander" aria-label="Mit ${esc(peer.title)} vergleichen">${icon('scale',18)}<span>Vergleichen</span></button></div></div>`:''}
+   ${e.previous28?`<details class="visual-prior"><summary>Was war vor der Bildprüfung offen?</summary><p>${esc(e.previous28)}</p></details>`:''}
+   ${e.group28?`<small class="review-method">Kategorie nach Bildprüfung · ${esc(cat[e.group28].name)} → ${esc(cat[x.g].name)}</small>`:''}
    ${e.group27?`<small class="review-method">Katalogzuordnung korrigiert · ${esc(cat[e.group27].name)} → ${esc(cat[x.g].name)}</small>`:''}
    ${e.cohort26?`<div class="geo-evidence"><strong>Vergleichsgruppe · ${esc(e.cohort26[0])}</strong><p>${fmt(e.cohort26[1])} weitere Katalogeinträge derselben Sparte im Prüflos mit gleicher Bezeichnung. Davon ${fmt(e.cohort26[2])} sicher früher und ${fmt(e.cohort26[3])} mit überlappender Datierung. Die Bezeichnung kann sehr weit gefasst sein.</p></div>`:''}
    ${y?`<div class="preceding">
@@ -130,7 +135,7 @@ export function assessment(entries,find,review,links){
     <button class="match-btn" data-duo="${x.id}" data-with="${y.id}" title="Beide Werke nebeneinander" aria-label="Mit ${esc(y.title)} vergleichen">${icon('scale',18)}<span>Vergleichen</span></button></div>
     <small>${gapText(e,x.time==='Näherung'||y.time==='Näherung')}${earlier(x)&&!e.path?'. Der Abstand allein belegt keine Übernahme.':''}</small>
     ${pathwayButton(e)}
-   </div>`:x.model||x.wave?'':'<small>Für diese Frage fehlt ein passender Vergleich im Atlas.</small>'}
+   </div>`:x.model||x.wave||e.scope28?'':'<small>Für diese Frage fehlt ein passender Vergleich im Atlas.</small>'}
    <div class="study-effect"><strong>Spätere Wirkung</strong>
     ${e.effect||p||!paths.length?'<p>'+esc(act(x,p))+'</p>':''}
     ${paths.map(r=>`<button class="under" data-pair="${r.key}">${esc(r.title)}${icon('arrow-right',15)}</button>`).join('')}

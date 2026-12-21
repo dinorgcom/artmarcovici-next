@@ -874,3 +874,13 @@ body[data-tab=chronik] #regions{display:none}
  #time-brief button:nth-child(2){grid-column:span 3}
  .coverage-key{white-space:normal}
 }
+.hero-photo .visual-proof{position:absolute;bottom:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:5px 8px;border-radius:4px;background:rgba(13,47,51,.93);color:#fff;font-size:11px;line-height:1.15;font-weight:600;pointer-events:none}
+.visual-prior{color:var(--sub);margin:10px 0 12px;font-size:13px;line-height:1.5}
+.visual-prior summary{cursor:pointer;color:var(--sage);font-weight:550}
+.visual-prior summary:hover{color:var(--red)}
+.visual-prior p{font-size:13px;margin:6px 0 0}
+@media(max-width:600px){.hero-photo .visual-proof{display:none}}
+.duo-visual{margin:16px 0;padding:16px 20px;background:#e7eeeb;color:#123e40;border-radius:6px;grid-column:1/-1}
+.duo-visual b{font-size:12px;letter-spacing:.045em;text-transform:uppercase}
+.duo-visual p,.study .visual-twin p{margin:5px 0 0;font-size:15px;line-height:1.55}
+.study .visual-twin p{margin:6px 0 11px;font-size:14px}

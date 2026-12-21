@@ -101,7 +101,7 @@ export function juxtapose(entries,find,review,save,matches){
   block=Number.isInteger(n)&&n>=0&&n<9?n:1
  }
  function render(){
-  const m=defined(),calc=numeric()
+  const m=defined(),calc=numeric(),visual=pair.find((x,i)=>x.level.peer28===pair[1-i].id)?.level.pairText28
   return `<section id="duo">
     <div class="comparison-title">
      <div><p class="kicker">Direkter Vergleich</p><h2>Zwei Werke nebeneinander</h2></div>
@@ -116,6 +116,7 @@ export function juxtapose(entries,find,review,save,matches){
      <div class="duo-choose">${pair.map((x,i)=>chooser(i,x.title)).join('')}</div>
      <div class="duo-faces">${pair.map(face).join('')}</div>
      <div class="duo-photos">${pair.map(picture).join('')}</div>
+     ${visual?'<div class="duo-visual"><b>Bildvergleich</b><p>'+esc(visual)+'</p></div>':''}
      ${calc?trial(pair,block):''}
      <div class="duo-notes">${pair.map(x=>textCard(x,review)).join('')}</div>
     </div>
