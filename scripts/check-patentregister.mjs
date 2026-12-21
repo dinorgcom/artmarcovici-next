@@ -7,13 +7,14 @@ import { gunzipSync } from "node:zlib";
 const root = new URL("../public/erfinder/", import.meta.url);
 const file = async name => readFile(new URL(name, root));
 const decode = async name => JSON.parse(gunzipSync(await file(name+".bin")));
-// Run with --1900 for the 1900–1919 supplement.
-const modern=process.argv.includes("--1900");
-const read = name => decode((modern?"patentregister-1900/":"patentregister/")+name);
+// Use --1900 or --1920 to select a twentieth-century supplement.
+const latest=process.argv.includes("--1920");
+const modern=latest||process.argv.includes("--1900");
+const read = name => decode((latest?"patentregister-1920/":modern?"patentregister-1900/":"patentregister/")+name);
 const [m, [names,flat], atlas, places] = await Promise.all([
   read("daten"), read("namen"), decode("orte/index"), decode("orte/staedte")
 ]);
-const sources = modern?["gp20","gp20r","it20","jp20"]:["fr19","gp19","gp19r","br19"];
+const sources = latest?["gp21","gp21r","it21","jp21","na21","jm21"]:modern?["gp20","gp20r","it20","jp20"]:["fr19","gp19","gp19r","br19"];
 assert.equal(m.years.length,modern?20:50);
 assert.equal(m.stats[0],names.length);
 assert.deepEqual(m.names,atlas.names);
@@ -37,7 +38,7 @@ for (let start=0;start<names.length;start+=1000) {
 }
 let prior=0,baseDocs=0,count=0,located=0,cities=0,rankable=0,regional=0,open=0;
 for (const [i,summary] of m.years.entries()) {
-  const y=(modern?1900:1850)+i;
+  const y=(latest?1920:modern?1900:1850)+i;
   const [docs,rows,whys]=await read("jahre/"+y);
   const [,n,w]=atlas.annual.find(z=>z[0]===y);
   prior+=n-rows.length;
@@ -53,7 +54,17 @@ for (const [i,summary] of m.years.entries()) {
       if(role<2)assert.match(ref,/^patents-publications-[0-9]{12}\.parquet · Zeile [1-9]\d*$/);
       else {
         assert.equal(new URL(ref).protocol,"https:");
-        assert.equal(c,role===2?"IT":"JP");
+        assert.equal(c,role===2||role===4?"IT":"JP");
+        if(latest){
+          const host=new URL(ref).hostname;
+          if(role===2)assert.equal(host,"dgagaeta.cultura.gov.it");
+          if(role===4)assert.equal(host,"www.giulionatta.it");
+          if(role===5){
+            assert.equal(host,"dl.ndl.go.jp");
+            assert.equal(cc,"JP");
+            assert.match(full,/\p{Script=Han}/u);
+          }
+        }
       }
       // Both Spanish filings on Jan 1 have a separate publication date of Jan 31.
       if(date==="1900-01-01"){
@@ -100,7 +111,7 @@ for (const [i,summary] of m.years.entries()) {
   count+=rows.length;located+=l;cities+=t;
 }
 for(const [cc,,,docs,n,l,t] of m.offices)assert.deepEqual(byOffice.get(cc),[docs,n,l,t]);
-assert.deepEqual([prior,baseDocs],modern?[1320780,1060770]:[1149645,899847]);
+assert.deepEqual([prior,baseDocs],latest?[1629797,1349965]:modern?[1320780,1060770]:[1149645,899847]);
 if(modern){
   assert.deepEqual(m.focus.map(row=>row[0]),["DE","AT","JP","IT"]);
   for(const [cc,prior,extra,n] of m.focus){

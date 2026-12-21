@@ -1,4 +1,4 @@
-import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=15";
+import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=16";
 const $=id=>document.getElementById(id);
 const create=(tag,txt,cls)=>{
   const el=document.createElement(tag);
@@ -14,11 +14,12 @@ function link(text,url){
   const a=create("a",text+" ↗");
   a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
 }
-const modern=document.querySelector('[data-section="patentregister-1900"]')!==null;
+const latest=document.querySelector('[data-section="patentregister-1920"]')!==null;
+const modern=latest||document.querySelector('[data-section="patentregister-1900"]')!==null;
 const fileCache=new Map();
 async function load(path) {
   if(fileCache.has(path))return fileCache.get(path);
-  const bytes=await fetchBytes(new URL((modern?"../patentregister-1900/":"")+path+".bin?v=1",import.meta.url));
+  const bytes=await fetchBytes(new URL((latest?"../patentregister-1920/":modern?"../patentregister-1900/":"")+path+".bin?v=1",import.meta.url));
   const data=new Uint8Array(bytes);
   const result=data[0]===31
     ?await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
@@ -37,10 +38,10 @@ const weak=new Set(["form","variant","register","historical","component","end"])
 const selectors=["jahr","amt","rolle","land","gebiet","fach"];
 const params=new URLSearchParams(location.search);
 const normalize=s=>plain(s).replace(/[’' .-]+/g,"");
-const [startYear,endYear]=modern?[1900,1919]:[1850,1899];
+const [startYear,endYear]=latest?[1920,1939]:modern?[1900,1919]:[1850,1899];
 const baseYears=Array.from({length:endYear-startYear+1},(_,i)=>startYear+i);
 const sum=arr=>arr.reduce((s,n)=>s+n,0);
-const sources={IT:"Italien",JP:"Japan",NL:"Niederlande",AU:"Australien",FR:"Frankreich",CH:"Schweiz",DK:"Dänemark",ES:"Spanien",BR:"Brasilien",DE:"Deutschland",AT:"Österreich",FI:"Finnland"};
+const sources={SU:"Sowjetunion",GR:"Griechenland",US:"USA",IE:"Irland",BE:"Belgien",IS:"Island",CY:"Zypern",SE:"Schweden",GB:"Großbritannien",IT:"Italien",JP:"Japan",NL:"Niederlande",AU:"Australien",FR:"Frankreich",CH:"Schweiz",DK:"Dänemark",ES:"Spanien",BR:"Brasilien",DE:"Deutschland",AT:"Österreich",FI:"Finnland"};
 const officeName=c=>sources[c]||c;
 function sourceURL(pub,ref){
   if(modern&&/^(IT|JP)\d+$/.test(pub)&&ref.startsWith("https://"))return ref;
@@ -146,7 +147,11 @@ async function init(){
       const note=$("hinweis");
       const sample=office==="IT"||office==="JP";
       note.hidden=!sample;
-      if(sample)note.textContent=office==="JP"
+      if(latest&&sample){
+        const docs=m.offices.find(o=>o[0]===office)[3];
+        const description=office==="JP"?"überwiegend aus der Präfektur Miyagi":"überwiegend aus den Archiven Natta und D’Ascanio";
+        note.textContent=officeName(office)+" · Stichprobe mit "+num(docs)+" Akten, "+description+". Für Einträge aus allen Ämtern oben „Ortsland“ wählen.";
+      }else if(sample)note.textContent=office==="JP"
         ?"Japanisches Amt · 14 Einzelbelege ohne eigenes Ortsland. Für Nennungen mit Ort in Japan oben „Ortsland“ wählen."
         :"Italienisches Amt · 30 Urkunden von 1900 bis 1907. Für Nennungen mit Ort in Italien oben „Ortsland“ wählen.";
     }
@@ -166,7 +171,8 @@ async function init(){
     }
     list=[];
     for(let i=0;i<counts.length;i++)if(counts[i])list.push(i);
-    list.sort((a,b)=>counts[b]-counts[a]||a-b);
+    // Show exact family names before partial matches such as Yagi in Miyagi.
+    list.sort((a,b)=>(search && Number(nameKeys[b]===search)-Number(nameKeys[a]===search))||counts[b]-counts[a]||a-b);
     const highest=Math.max(1,...years);
     bars.forEach((bar,i)=>{
       const title=baseYears[i]+" · "+num(years[i])+" Nennungen";
