@@ -1,4 +1,4 @@
-import {$,$$,fmt,lo,hi,year,span,clamp,yr,ord,cat,categories,icon,at,count} from './shared.js'
+import {$,$$,fmt,lo,hi,year,span,clamp,yr,ord,cat,categories,icon,at,count,assessed} from './shared.js'
 export const ranges={all:[lo,hi],early:[lo,-3000],bronze:[-2999,-999],ancient:[-999,0],roman:[1,500],med:[501,1000],um1000:[950,1049],hi:[1001,1400],late:[1401,1500],earlynew:[1501,1800],bis1800:[lo,1800],neunzehn:[1801,1900],zwanzig:[1901,2000]}
 const axis=[lo,-9999,-4999,-2999,-1999,-999,-499,1,500,1000,1250,1500,1600,1700,1800,1900,2000]
 const density=[0,.08,.157,.226,.277,.342,.397,.475,.55,.65,.709,.764,.811,.86,.906,.952,1]
@@ -12,7 +12,7 @@ export function makeScale(start=lo,end=hi,linear=false) {
 export function timeControl(state,refresh) {
  const brush=$('#brush'),bars=$('#bars'),ticks=$('#ticks'),sel=$('#sel-time'),hud=$('#time-tip')
  const grip=$$('[data-grip]'),button=$('#play'),mode=$('#walk'),sc=$('#scale'),zoom=$('#zoom-time'),preset=$('#preset')
- let domain=[lo,hi],scale,locked,run=0,memo='',occupancy=[],bounds=[],shape=0,items=[],frame=0,lastPaint=0
+ let domain=[lo,hi],scale,locked,run=0,memo='',occupancy=[],bounds=[],shape=0,items=[],context=[],frame=0,lastPaint=0
  const toYear=p=>Math.round(scale.invert(clamp(p,0,1)))
  const pixel=e=>clamp((e.clientX-brush.getBoundingClientRect().left)/brush.clientWidth,0,1)
  function resetScale(){
@@ -20,12 +20,12 @@ export function timeControl(state,refresh) {
   if(state.a<domain[0]||state.b>domain[1])domain=[lo,hi]
   scale=makeScale(...domain,state.linear)
  }
- function update(data){
-  items=data
+ function update(data,pool=context){
+  items=data;context=pool
   resetScale()
   const w=brush.clientWidth
   if(!w)return
-  const hash=[domain,state.linear,w,shape,data.length].join('/')
+  const hash=[domain,state.linear,w,shape,data.length,state.peak,context.length].join('/')
   if(memo!==hash){memo=hash;paint(data,w)}
   let [from,to]=[scale(state.a),scale(state.b)]
   sel.style.left=(100*from)+'%'
@@ -65,18 +65,27 @@ export function timeControl(state,refresh) {
   const dpr=Math.min(window.devicePixelRatio||1,2.5),h=bars.clientHeight
   const ctx=bars.getContext('2d')
   bars.width=Math.ceil(w*dpr);bars.height=Math.ceil(h*dpr);ctx.scale(dpr,dpr)
-  occupancy=Array.from({length:n},()=>({total:0}));bounds=[]
-  for(const x of data){
+  occupancy=Array.from({length:n},()=>({total:0,all:0,reviewed:0}));bounds=[]
+  const shown=state.peak?new Set(data):null
+  for(const x of context){
    if(x.timeOpen)continue
    const y=state.dating==='ende'?x.to:at(x)
    if(y<domain[0]||y>domain[1])continue
    const j=Math.min(n-1,Math.floor(scale(y)*n)),col=occupancy[j]
+   col.all++
+   if(assessed(x))col.reviewed++
+   if(shown&&!shown.has(x))continue
    col.total++;col[x.g]=(col[x.g]||0)+1
   }
   const max=Math.max(1,...occupancy.map(v=>v.total))
   for(let i=0;i<n;i++){
-   let bin=occupancy[i],y=h-1
-   const unit=(h-5)/max
+   let bin=occupancy[i],y=h-5
+   const unit=(h-8)/max
+   if(bin.all){
+    const left=i*w/n+.6,width=w/n-1.2
+    ctx.fillStyle='#ccc7bd';ctx.fillRect(left,h-3,width,3)
+    ctx.fillStyle='#22756b';ctx.fillRect(left,h-3,width*bin.reviewed/bin.all,3)
+   }
    for(const g of categories){
     const val=bin[g]||0
     if(!val)continue
@@ -89,7 +98,8 @@ export function timeControl(state,refresh) {
    bounds.push([a,Math.max(a,b)])
   }
   paintTicks(w)
-  $('#bar-info').textContent=(state.topic.startsWith('messung-')?'Balken nach Bezugsjahr':state.dating==='ende'?'Balken nach Datierungsende':state.dating==='bau'?'Balken nach Bauabschluss':'Balken nach Beginn bzw. Vollendung')+' · bis '+count(max)+' je Abschnitt'
+  $('#bar-info').textContent=(state.topic.startsWith('messung-')?'Balken nach Bezugsjahr':state.dating==='ende'?'Balken nach Datierungsende':state.dating==='bau'?'Balken nach Bauabschluss':'Balken nach Beginn bzw. Vollendung')+(data.length?' · bis '+count(max)+' je Abschnitt':'')
+  $('#bar-info').insertAdjacentHTML('beforeend','<span class="coverage-key" title="Anteil mit Einzelurteil pro Abschnitt">Unterkante <i></i>bewertet <i></i>offen</span>')
  }
  function paintTicks(w) {
   const formatT=y=>year(yr(y),y===1)
@@ -120,7 +130,7 @@ export function timeControl(state,refresh) {
   if(!locked){
    if(e.pointerType==='touch'||!bounds.length)return
    const i=Math.min(bounds.length-1,Math.floor(p*bounds.length)),[a,b]=bounds[i]
-   hint(p,span(yr(a),yr(b))+' · '+count(occupancy[i].total))
+   hint(p,span(yr(a),yr(b))+' · '+count(occupancy[i].total)+' · '+fmt(occupancy[i].reviewed)+' von '+fmt(occupancy[i].all)+' bewertet')
    return
   }
   if(locked.type==='move'){

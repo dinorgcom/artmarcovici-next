@@ -379,7 +379,7 @@ export function globe(geo,state,pick,restrict) {
  new ResizeObserver(fit).observe(box)
  document.fonts.ready.then(()=>{dirty=true;render()})
  fit()
- return {update(r,f){
+ return {update(r,f,empty=null){
   if(rows!==r||f!==focus||mode!==state.areas){hint(null);hideTray()}
   rows=r.filter(x=>!x.unplaced);focus=f?.unplaced?null:f;highlightRegion=null
   if(mode!==state.areas){
@@ -398,7 +398,16 @@ export function globe(geo,state,pick,restrict) {
    if(!legend.hidden)legend.innerHTML='<i></i>Direkt im Vergleich <i></i>Weitere Punkte'
   }
   $('#map-empty').hidden=mode?!!distribution.length:!!rows.length
-  $('#map-empty strong').textContent=r.length?'Kein zuordenbarer Ort':'Keine Treffer'
+  if(!$('#map-empty').hidden){
+   $('#map-empty strong').textContent=empty?.title||(r.length?(mode?'Keine regionale Zuordnung':'Kein zuordenbarer Ort'):'Keine Treffer')
+   $('#empty-note').textContent=empty?.note||''
+   $('#empty-note').hidden=!empty
+   $('#empty-all').hidden=!empty
+   $('#empty-all').textContent=empty?.button||''
+   $('#empty-filter').hidden=!!empty||!!r.length
+   $('#empty-places').hidden=!r.length
+   $('#empty-places').dataset.overview=state.peak?'peaks':'all'
+  }
   inview.setAttribute('aria-pressed',String(!!state.scope));inview.innerHTML=icon(state.scope?'x':'focus-2',15)+(state.scope?'Ausschnitt lösen':'Im Ausschnitt')
   inview.hidden=(state.areas||trans.k<1.01)&&!state.scope
   render()

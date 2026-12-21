@@ -52,6 +52,7 @@ export const caption=x=>x.schema?`<figcaption><b>Grafik · Kulturatlas</b> · ${
 export const at=x=>x.ms?ord(x.ms.y):ord(x.time==='Bauzeit'?x.end:(x.start??x.end))
 export const count=n=>fmt(n)+(n===1?' Eintrag':' Einträge')
 export const categories=Object.keys(cat)
+export const assessed=x=>!x.wave&&x.level.type!=='o'&&x.level.method!=='regel'
 export const download=(file,values)=>{
  const clean=value=>{
   let txt=String(value??'').replace(/[\n\r]+/g,' ')

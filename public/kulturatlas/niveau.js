@@ -1,4 +1,4 @@
-import {$,fmt,esc,at,lo,hi,year,span,yr,cat,categories,icon,art,point,place,date,external,download,count} from './shared.js'
+import {$,fmt,esc,at,lo,hi,year,span,yr,cat,categories,icon,art,point,place,date,external,download,count,assessed} from './shared.js'
 
 // A work has one editorial decision. Changing the visible pool must never promote a local maximum.
 export const honours={
@@ -108,7 +108,7 @@ export function assessment(entries,find,review,links){
  function columns(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const prior=e.gap?.[0]>0
-  return [x.id,kindName(x),e.peak?'Ja':x.wave||e.type==='o'||e.method==='regel'?'Offen':'Nicht ausgewählt',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | ')]
+  return [x.id,kindName(x),e.peak?'Ja':assessed(x)?'Nicht ausgewählt':'Offen',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | ')]
  }
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other)
@@ -147,7 +147,7 @@ export function standards(rows){
  const peaks=rows.filter(x=>x.level.peak)
  const total=fmt(rows.length),n=fmt(peaks.length)
  const analogue=fmt(rows.filter(millennial).length)
- return `<p>Der Atlas enthält ${total} Einträge. Die ${fmt(rows.filter(x=>x.wave).length)} neuen Katalog- und Werkbelege sind noch nicht für die Spitzenauswahl bewertet. Bei ${fmt(rows.filter(x=>x.level.type==='o').length)} bleibt das Urteil offen. ${fmt(rows.filter(x=>x.level.other).length)} sind direkt mit einem Vergleichswerk verknüpft. „Spitze der Zeit“ ist unsere redaktionelle Auswahl von ${n} Werken mit einer besonderen Leistung im damaligen Vergleich. Gezählt werden Einträge. Gebäude und eigenständig untersuchte Teile einer Anlage können in verschiedenen Bereichen vorkommen. Wie gut ein Urteil abgesichert ist, hängt von den erhaltenen Vergleichsstücken, Messungen und Quellen ab.</p>
+ return `<p>Der Atlas enthält ${total} Einträge. Für ${fmt(rows.filter(assessed).length)} liegt ein Einzelurteil vor. Bei ${fmt(rows.filter(x=>!assessed(x)).length)} steht es noch aus. Dazu zählen ${fmt(rows.filter(x=>x.wave).length)} neue Katalog- und Werkbelege, ${fmt(rows.filter(x=>x.level.method==='regel').length)} vorläufige Vergleiche und ${fmt(rows.filter(x=>x.level.type==='o').length)} weitere offene Fälle. ${fmt(rows.filter(x=>x.level.other).length)} sind direkt mit einem Vergleichswerk verknüpft. „Spitze der Zeit“ ist unsere redaktionelle Auswahl von ${n} Werken mit einer besonderen Leistung im damaligen Vergleich. Gezählt werden Einträge. Gebäude und eigenständig untersuchte Teile einer Anlage können in verschiedenen Bereichen vorkommen. Wie gut ein Urteil abgesichert ist, hängt von den erhaltenen Vergleichsstücken, Messungen und Quellen ab.</p>
  <div class="standards-grid">${Object.entries(honours).map(([k,[name,why]])=>`<div data-merit="${k}"><strong>${name} <span>${fmt(peaks.filter(x=>x.level.peak===k).length)}</span></strong><p>${why}</p></div>`).join('')}</div>
  <p>Bei den 3.300 Museumsobjekten der Erweiterung unterscheiden wir Einzelprüfungen und automatische Vergleiche der Katalogangaben. Für 1.389 zuvor offene Werke wurde eine KI-Einzelbewertung mit einem zweiten Modell überprüft. Nur einzeln geprüfte Werke können in die Spitzenauswahl kommen. Die Prüfung ist noch ungleich verteilt. Aus der Anzahl der Spitzenwerke lässt sich deshalb keine Rangfolge der Kulturen ableiten.</p>
  <p>Wir vergleichen die konkrete Aufgabe mit Werken aus derselben oder einer früheren Zeit. Eine Stufenplattform kann auf einer alten Bauform beruhen, während ihre Wasserführung eine eigene technische Prüfung verdient. Ein bekanntes Prinzip schließt eine Spitzenleistung bei der Ausführung also nicht aus. Ein großer Aufwand allein genügt dafür ebenso wenig wie ein späterer Ruhm.</p>
@@ -251,7 +251,7 @@ export function timeSlices(s){
  return slots.map(t=>({...s,...t}))
 }
 function evolution(source,s){
- const spans=timeSlices(s),base=source.filter(x=>eligible(x,s)&&(!s.peak||!x.wave))
+ const spans=timeSlices(s),base=source.filter(x=>eligible(x,s)&&(!s.peak||assessed(x)))
  const slots=spans.map(t=>{
   const pool=base.filter(x=>dated(x,t))
   const scope=s.loose?pool:pool.filter(x=>within(x,t))
@@ -276,7 +276,7 @@ function evolution(source,s){
  return {groups,slots}
 }
 function exportPeriods(grid,s){
- const header=['Von','Bis','Auswahl','Zeitspannen','Region','Bereiche','Regionale Werke im Bestand','Davon in der Auswahl','Höchste Anzahl','Gleichstand','Werk-IDs','Raumbezug','Davon ergänzt','Datierungsfilter','Davon mit „um“ datiert']
+ const header=['Von','Bis','Auswahl','Zeitspannen','Region','Bereiche',s.peak?'Regionale Werke mit Einzelurteil':'Regionale Werke im Bestand','Davon in der Auswahl','Höchste Anzahl','Gleichstand','Werk-IDs','Raumbezug','Davon ergänzt','Datierungsfilter','Davon mit „um“ datiert']
  const lines=grid.slots.flatMap(({t,high},i)=>grid.groups.map(({reg,cells})=>{
   const cell=cells[i]
   return [yr(t.a),yr(t.b),s.peak?criterionName(s.criterion):'Alle Werke',s.loose?'Auch Überlappungen':'Ganz im Zeitfenster',reg,titleFor(s),cell.count,cell.works.length,high.includes(reg)?'Ja':'',high.includes(reg)&&high.length>1?'Ja':'',cell.works.map(x=>x.id).join(' | '),s.direct?'Eng':'Mit Ergänzungen',cell.works.filter(extended).length,dateCaption(s),cell.works.filter(approximate).length]
@@ -382,7 +382,7 @@ function drawPeriods(grid,s,register,table,legend,reading){
  $('#land-period').textContent=span(yr(start.a),yr(last.b))+' · '+(s.peak?criterionName(s.criterion):'Alle Werke')+' · '+titleFor(s)
  $('#land-save').disabled=!groups.length
  reading.innerHTML=`<strong>${slots.length} Abschnitte</strong> mit ${words}${partial?' (zuletzt '+fmt(last.b-last.a+1)+' Jahre)':''}. ${n?'In '+n+' davon gibt es passende Belege'+(haveTies?', in '+haveTies+' einen Gleichstand an der Spitze':'')+'.':'Für diesen Zeitraum gibt es keine passenden Belege.'} ${s.loose?'Überlappende Datierungen können in mehreren Spalten vorkommen.':'Die gesamte Datierung muss in einen Abschnitt passen.'}`
- $('#land-note').textContent='Jede Spalte vergleicht Regionen im selben Zeitabschnitt. Die Summen unter der Tabelle zählen '+summary+' pro Abschnitt. '+(s.peak?'Die Zeile „Bestand“ gibt alle regional und zeitlich passenden Werke an. ':'')+'Im Verlauf sind '+fmt(distinct)+' verschiedene Werke in der Auswahl. Die Überlieferung ist regional ungleich.'+(s.dating==='alle'||s.dating==='innen'?'':' Der gewählte Zeitbezug gilt auch hier.')
+ $('#land-note').textContent='Jede Spalte vergleicht Regionen im selben Zeitabschnitt. Die Summen unter der Tabelle zählen '+summary+' pro Abschnitt. '+(s.peak?'Die Zeile „Bestand“ zählt die regional und zeitlich passenden Werke mit Einzelurteil. ':'')+'Im Verlauf sind '+fmt(distinct)+' verschiedene Werke in der Auswahl. Die Überlieferung ist regional ungleich.'+(s.dating==='alle'||s.dating==='innen'?'':' Der gewählte Zeitbezug gilt auch hier.')
  legend.innerHTML=`<span><i class="lead-block"></i> Höchste Zahl im Abschnitt</span>${s.peak?'<span>· &nbsp; Keine Spitze im Bestand</span>':''}<span>– &nbsp; Kein Werk im Bestand</span><span>Höchstwerte ab zwei Regionen im Bestand</span><span>Jahre öffnen die Karte, Zahlen die Werke</span>`
  table.setAttribute('aria-label','Anzahl der Werke nach Region und Zeitabschnitt')
  table.classList.remove('all-comparison')
@@ -459,7 +459,7 @@ export function geographyPanel(s,entries,review,ops){
  const limited=()=>s.geoKind==='regional'&&(bounded(s)||measure())
  function changeMode(yes){
   s.peak=yes
-  if(!yes){s.criterion='alle';if(!s.areas){s.loose=false;s.direct=false}}
+  if(!yes&&!s.areas){s.loose=false;s.direct=false}
   ops.changed()
  }
  $('#areas-mode').onclick=()=>{ops.stop();s.areas=true;ops.update()}
@@ -569,8 +569,8 @@ export function geographyPanel(s,entries,review,ops){
   strict.setAttribute('aria-label',strict.title)
   document.body.classList.toggle('atlas-peaks',s.peak)
   marked($('#areas-mode'),s.areas);marked($('#points-mode'),!s.areas)
-  scope.hidden=!s.peak&&!s.areas;card.hidden=!scope.hidden
-  land.hidden=scope.hidden||s.tab!=='karte'
+  scope.hidden=!s.areas;card.hidden=s.areas
+  land.hidden=(!s.areas&&!s.peak)||s.tab!=='karte'
   $('#r-name').textContent=s.peak?'Spitze nach Region':'Werke nach Region'
  }
  function refresh(pool,shortlist,skipTable,source){
@@ -579,7 +579,7 @@ export function geographyPanel(s,entries,review,ops){
   if(land.hidden){dictionary.clear();return}
   // When the comparison is visible the active window and the grid must agree, even during playback.
   if(skipTable&&land.getBoundingClientRect().top<innerHeight)skipTable=false
-  const allRegion=pool.filter(x=>eligible(x,s)&&(!s.peak||!x.wave)),local=picked.filter(x=>eligible(x,s)),core=local.filter(x=>within(x,s))
+  const allRegion=pool.filter(x=>eligible(x,s)&&(!s.peak||assessed(x))),local=picked.filter(x=>eligible(x,s)),core=local.filter(x=>within(x,s))
   const extra=local.filter(x=>!within(x,s)),context=picked.filter(x=>!eligible(x))
   const supplemental=picked.filter(extended)
   const partial=extra.length
@@ -603,7 +603,7 @@ export function geographyPanel(s,entries,review,ops){
    return `<button type="button" data-area="${esc(reg)}" ${register('r'+i,reg,works)} title="${esc(label)}" aria-label="${esc(label)}" class="r-line${n===chosen&&n>0?' highest':''}">
      <span>${esc(displayReg(reg))}</span><span class="r-track"><i style="width:${100*main/high}%"></i>${plus?`<i class="extension" style="width:${100*plus/high}%"></i>`:''}</span>
      <span class="r-fig">${s.loose?fmt(works.length):main?fmt(main):''}${plus&&!s.loose?'<small>+'+fmt(plus)+'</small>':''}</span></button>`
-  }).join('')||`<div class="r-empty">${picked.length?'Für die sichtbaren Werke fehlen zuordenbare Entstehungsorte oder Wirkungsräume.':s.peak?'Keine Spitzenwerke in dieser Auswahl.':'Keine Werke in dieser Auswahl.'}</div>`
+  }).join('')||`<div class="r-empty">${picked.length?'Für die sichtbaren Werke fehlen zuordenbare Entstehungsorte oder Wirkungsräume.':s.peak&&pool.length&&!pool.some(assessed)?'Für diese Werke steht die Bewertung noch aus.':s.peak?'Keine Spitzenwerke in dieser Auswahl.':'Keine Werke in dieser Auswahl.'}</div>`
   bars.style.setProperty('--rows',Math.max(1,placeRows.length))
   scope.classList.toggle('many-bars',placeRows.length>8)
   message.innerHTML=`${partial?`<button data-widen aria-pressed="${s.loose}">${s.loose?'Nur ganz im Fenster':'Überlappungen mitzählen'}</button>`:''}
@@ -644,8 +644,8 @@ export function geographyPanel(s,entries,review,ops){
   $('#land-period').textContent=showPeriod(s)+' · '+(s.peak?criterionName(s.criterion):'Alle Werke')+(s.g.size?' · '+titleFor(s):'')
   $('#land-save').disabled=!summary.length
   const inPeriod=s.loose?'einschließlich überlappender Zeitspannen':'mit vollständig im Fenster liegender Datierung'
-  const head=s.peak?`<strong>${fmt(counted.length)} von ${fmt(allCounted.length)}</strong> ${allCounted.length===1?'regional zuordenbarem Werk':'regional zuordenbaren Werken'} ${inPeriod} ${counted.length===1?'gehört':'gehören'} zur Spitzenauswahl.`:`<strong>${count(counted.length)}</strong> mit regionalem Bezug ${inPeriod}.`
-  reading.innerHTML=allCounted.length?head:'Für diese Eingrenzung sind keine Werke regional und zeitlich zuordenbar.'
+  const head=s.peak?`<strong>${fmt(counted.length)} von ${fmt(allCounted.length)}</strong> ${allCounted.length===1?'bewertetem Werk mit Ortsbezug':'bewerteten Werken mit Ortsbezug'} ${inPeriod} ${counted.length===1?'gehört':'gehören'} zur Spitzenauswahl.`:`<strong>${count(counted.length)}</strong> mit regionalem Bezug ${inPeriod}.`
+  reading.innerHTML=allCounted.length?head:s.peak&&pool.length&&!pool.some(assessed)?'Für diese Werke steht die Bewertung noch aus.':'Für diese Eingrenzung sind keine Werke regional und zeitlich zuordenbar.'
   if(chosen&&summary.length>1){
    const top=summary.filter(r=>r.n===chosen)
    if(top.length<=3){
@@ -655,7 +655,7 @@ export function geographyPanel(s,entries,review,ops){
    }else reading.innerHTML+=' An der Spitze liegen '+fmt(top.length)+' Regionen gleichauf.'
   }
   if(!measure()&&['alle','ohne','innen','innen-ohne'].includes(s.dating))reading.innerHTML+=sensitivity(allRegion,local,s,register)
-  $('#land-note').textContent=s.peak?'Jeder Eintrag zählt einmal. „Bestand“ umfasst alle regional und zeitlich passenden Werke vor Anwendung des Spitzenkriteriums. Unterschiedliche Sammlungsschwerpunkte und große Datierungsspannen beeinflussen die Zahlen. Eine Lücke bedeutet, dass hier ein Beleg fehlt.':'Jeder Eintrag zählt einmal, in seinem Hauptbereich. Leere Felder verweisen auf eine Lücke in der Auswahl. Die Überlieferung ist regional ungleich.'
+  $('#land-note').textContent=s.peak?'Jeder Eintrag zählt einmal. „Bestand“ zählt die regional und zeitlich passenden Werke mit Einzelurteil vor Anwendung des Spitzenkriteriums. Unterschiedliche Sammlungsschwerpunkte und große Datierungsspannen beeinflussen die Zahlen. Eine Lücke bedeutet, dass hier ein Beleg fehlt.':'Jeder Eintrag zählt einmal, in seinem Hauptbereich. Leere Felder verweisen auf eine Lücke in der Auswahl. Die Überlieferung ist regional ungleich.'
   if(!summary.length){
    table.innerHTML='';legend.innerHTML='';return
   }
@@ -682,7 +682,7 @@ export function geographyPanel(s,entries,review,ops){
   }
   table.classList.toggle('all-comparison',!s.peak)
   table.setAttribute('aria-label',s.peak?'Anzahl der ausgewählten Spitzenwerke nach Bereich und Region':'Anzahl der Werke nach Bereich und Region')
-  table.innerHTML=`<table><thead><tr><th scope="col">Region</th><th scope="col" title="Alle Werke im Vergleich">Bestand</th><th scope="col">${s.peak?'Spitze':'Werke'}</th>
+  table.innerHTML=`<table><thead><tr><th scope="col">Region</th><th scope="col" title="${s.peak?'Werke mit Einzelurteil':'Alle Werke im Vergleich'}">Bestand</th><th scope="col">${s.peak?'Spitze':'Werke'}</th>
     ${groups.map(k=>`<th scope="col" class="col" ${sorted===k?'aria-sort="descending"':''}><button data-column="${k}" title="Nach ${esc(cat[k].label)} sortieren" aria-label="Nach ${esc(cat[k].label)} sortieren" style="--cat:${cat[k].color}">${icon(cat[k].icon,16)}<span>${shortCat(k)}</span></button></th>`).join('')}</tr></thead>
    <tbody>${summary.map((r,i)=>`<tr><th scope="row">${esc(r.reg)}</th><td>${fmt(r.cover.length)}</td><td>${chooseRows('t'+i,r.reg,r.core)}</td>${r.cells.map((c,j)=>cell(r,i,c,j)).join('')}</tr>`).join('')}</tbody>
    <tfoot><tr><th scope="row">Gesamt</th><td>${fmt(allCounted.length)}</td><td>${chooseRows('sum','Alle Regionen',counted)}</td>${totalRows.map((rows,i)=>`<td>${chooseRows('all-'+i,cat[groups[i]].label,rows)}</td>`).join('')}</tr></tfoot></table>`

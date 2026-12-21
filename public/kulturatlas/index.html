@@ -47,7 +47,7 @@
    <div class="total" id="total" aria-live="polite"></div>
    <button class="toolbtn" id="share" type="button" title="Ansicht verlinken" aria-label="Link zur Ansicht kopieren"><i data-i="link"></i></button>
   </section>
-  <div id="expedition" aria-label="Sammlung erkunden"></div>
+  <div id="exp-top"><div id="expedition" aria-label="Sammlung erkunden"></div></div>
   <div id="exp-hint" hidden></div>
   <section id="selection" aria-label="Werke nach zeitgenössischer Leistung auswählen">
    <div class="scope-tabs" role="group" aria-label="Werkauswahl">
@@ -89,7 +89,7 @@
      </div>
      <button id="border" aria-pressed="false" title="Heutige Landesgrenzen zur Orientierung einblenden"><i data-i="map-2"></i>Heutige Grenzen</button>
      <button id="inview" hidden><i data-i="focus-2"></i>Im Ausschnitt</button>
-     <div id="map-empty" hidden><strong>Keine Treffer</strong><button class="under" data-reset>Filter zurücksetzen</button></div>
+     <div id="map-empty" hidden><strong>Keine Treffer</strong><span id="empty-note" hidden></span><button class="under" id="empty-all" hidden></button><button class="under" id="empty-places" data-overview="all" hidden>Werke ansehen</button><button class="under" id="empty-filter" data-reset>Filter zurücksetzen</button></div>
      <aside id="cluster" hidden aria-label="Orte und Werke an diesem Punkt"></aside>
     </section>
    </div>
@@ -105,6 +105,7 @@
    </aside>
    <div class="legend" id="legend" role="group" aria-label="Kategorien ein- oder ausblenden"></div>
    <section id="timeline" class="timeline" aria-label="Interaktiver Zeitstrahl">
+    <div id="time-brief" aria-label="Informationen zum Zeitfenster" role="group"></div>
     <div class="time-head">
      <div class="time-title">
       <button type="button" id="play" class="play" aria-label="Zeitreise starten" title="Zeitreise starten"><i data-i="player-play-filled"></i></button>
@@ -114,6 +115,7 @@
       <button class="toolbtn" id="earlier" aria-label="Ein Zeitfenster früher" title="Ein Zeitfenster früher"><i data-i="chevron-left"></i></button>
       <button class="toolbtn" id="later" aria-label="Ein Zeitfenster später" title="Ein Zeitfenster später"><i data-i="chevron-right"></i></button>
      </div>
+     <button id="range-proof" data-overview="visible" aria-haspopup="dialog"><span></span><small></small><i data-i="chevron-right"></i></button>
      <div class="time-tools">
       <div class="field small"><select id="preset" aria-label="Zeitfenster wählen">
        <option value="custom" hidden>Eigener Zeitraum</option><option value="all">Gesamte Zeit</option><option value="early">Vor 3000 v. Chr.</option><option value="bronze">3000–1000 v. Chr.</option><option value="ancient">1000–1 v. Chr.</option><option value="roman">1–500</option><option value="med">501–1000</option><option value="um1000">Um 1000</option><option value="hi">1001–1400</option><option value="late">1401–1500</option><option value="earlynew">1501–1800</option><option value="neunzehn">1801–1900</option><option value="zwanzig">1901–2000</option><option value="bis1800">Alles bis 1800</option>
@@ -164,6 +166,7 @@
      <span id="axes"></span><span id="bar-info"></span><button class="under" id="asof">Stichtag <i data-i="arrow-right"></i></button></div>
    </section>
   </div>
+  <div id="exp-bottom"></div>
   <section id="landscape" hidden aria-labelledby="land-title">
    <div class="land-head">
     <div><p class="kicker" id="land-period"></p><h2 id="land-title" tabindex="-1">Regionen und Bereiche</h2></div>
@@ -229,6 +232,13 @@
  <footer><span>BIEST.COM &nbsp; / &nbsp; Kulturatlas</span><a href="?ansicht=quellen" data-nav="quellen">Zur Auswahl und den Bildnachweisen<i data-i="arrow-up-right"></i></a></footer>
 </main>
 <dialog id="standards" aria-labelledby="standards-title"></dialog>
+<dialog id="window-read" aria-labelledby="window-title">
+ <div class="read-head"><div><p class="kicker" id="window-mode"></p><h2 id="window-title"></h2></div><button class="toolbtn" data-close title="Schließen" aria-label="Schließen" autofocus><i data-i="x"></i></button></div>
+ <div class="read-tools"><select id="window-group" aria-label="Gruppe im Zeitfenster"></select><select id="window-country" aria-label="Gebiet im Zeitfenster"></select><label id="window-lag"><input id="window-millennium" type="checkbox">Ab 1.000 Jahren</label></div>
+ <p id="window-note"></p>
+ <div id="window-list"></div>
+ <div class="read-pager"><button class="toolbtn" id="window-save" title="Diese Werke als CSV speichern" aria-label="Diese Werke als CSV speichern"><i data-i="download"></i></button><span id="window-position" aria-live="polite"></span><button class="toolbtn" id="window-prev" aria-label="Vorige Seite"><i data-i="chevron-left"></i></button><button class="toolbtn" id="window-next" aria-label="Nächste Seite"><i data-i="chevron-right"></i></button></div>
+</dialog>
 <dialog id="members" aria-labelledby="members-title"></dialog>
 <dialog id="detail" aria-labelledby="detail-title"></dialog>
 <dialog id="lightbox" aria-label="Bild in Großansicht"></dialog>
