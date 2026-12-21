@@ -17,7 +17,7 @@ export const millennial=x=>earlier(x)&&x.level.gap[0]>=1000
 export const areaOf=x=>x.level.region||x.reg
 export const extended=x=>x.level.geo==='erweitert'
 export const eligible=(x,s)=>x.level.geo!=='bezug'&&!(s?.direct&&extended(x))
-export const within=(x,s)=>x.from>=s.a&&x.to<=s.b
+export const within=(x,s)=>!x.timeOpen&&x.from>=s.a&&x.to<=s.b
 export const qualifies=(x,s)=>!!x.level.peak&&(s.criterion==='alle'||(s.criterion==='technik'?x.level.peak!=='G':s.criterion==='kern'?['R','T'].includes(x.level.peak):x.level.peak===s.criterion))
 export const geoMatch=(x,filter,s)=>filter==='regional'?eligible(x,s):filter==='erweitert'?extended(x):filter==='eindeutig'?x.level.geo==='ort':filter==='indirekt'&&!eligible(x)
 export const seesEffect=(x,review)=>!!(x.level.out?.length||x.level.effect||review.get(x)&&review.get(x).impact!=='offen')
@@ -107,7 +107,7 @@ export function assessment(entries,find,review,links){
  function columns(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const prior=e.gap?.[0]>0
-  return [x.id,kindName(x),e.peak?'Ja':e.type==='o'?'Offen':'Nicht ausgewählt',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | ')]
+  return [x.id,kindName(x),e.peak?'Ja':e.type==='o'||e.method==='regel'?'Offen':'Nicht ausgewählt',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | ')]
  }
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other)
@@ -118,8 +118,9 @@ export function assessment(entries,find,review,links){
   const note=e.sources||[]
   return `<section class="study" tabindex="-1" aria-label="Einordnung zur eigenen Zeit">
    <div class="study-head"><h3>${head}</h3><button data-criteria class="quiet" title="Wie die Einordnung zustande kommt">${icon('info-circle',16)}Maßstäbe</button></div>
-   <div class="study-verdict">${badge(x,true)}${e.peak&&e.peak==='G'&&e.type==='g'?'':e.peak?'<span> · '+kindName(x)+'</span>':e.type==='o'?'':'<span> · Außerhalb der Spitzenauswahl</span>'}</div>
+   <div class="study-verdict">${badge(x,true)}${e.peak&&e.peak==='G'&&e.type==='g'?'':e.peak?'<span> · '+kindName(x)+'</span>':e.type==='o'?'':e.method==='regel'?'<span> · Vorläufig</span>':'<span> · Außerhalb der Spitzenauswahl</span>'}</div>
    <p>${esc(rationale(x,p))}</p>
+   ${e.method?`<small class="review-method">${e.method==='einzeln'?'Einzelprüfung am Museumsobjekt und seinen Katalogbelegen':'Automatischer Katalogvergleich · Vorläufige Einordnung. Für die Spitzenauswahl ist eine Einzelprüfung erforderlich.'}</small>`:''}
    ${y?`<div class="preceding">
     <strong>${connect}</strong>${e.feature?`<span class="common-feature">${esc(e.feature)}</span>`:''}
     <div><button data-related="${y.id}">${art(y)}<span><b>${esc(y.title)}</b><small>${date(y)} · ${esc(y.place)}</small></span></button>
@@ -147,6 +148,7 @@ export function standards(rows){
  const analogue=fmt(rows.filter(millennial).length)
  return `<p>Für alle ${total} Einträge gibt es eine Einschätzung. Bei ${fmt(rows.filter(x=>x.level.type==='o').length)} bleibt das Urteil offen. ${fmt(rows.filter(x=>x.level.other).length)} sind direkt mit einem Vergleichswerk verknüpft. „Spitze der Zeit“ ist unsere redaktionelle Auswahl von ${n} Werken mit einer besonderen Leistung im damaligen Vergleich. Gezählt werden Einträge. Gebäude und eigenständig untersuchte Teile einer Anlage können in verschiedenen Bereichen vorkommen. Wie gut ein Urteil abgesichert ist, hängt von den erhaltenen Vergleichsstücken, Messungen und Quellen ab.</p>
  <div class="standards-grid">${Object.entries(honours).map(([k,[name,why]])=>`<div data-merit="${k}"><strong>${name} <span>${fmt(peaks.filter(x=>x.level.peak===k).length)}</span></strong><p>${why}</p></div>`).join('')}</div>
+ <p>Für die 3.300 neuen Museumsobjekte unterscheiden wir Einzelprüfungen und automatische Vergleiche der Katalogangaben. Nur einzeln geprüfte Werke können in die Spitzenauswahl kommen. Die Prüfung ist noch ungleich verteilt. Aus der Anzahl der Spitzenwerke lässt sich deshalb keine Rangfolge der Kulturen ableiten.</p>
  <p>Wir vergleichen die konkrete Aufgabe mit Werken aus derselben oder einer früheren Zeit. Eine Stufenplattform kann auf einer alten Bauform beruhen, während ihre Wasserführung eine eigene technische Prüfung verdient. Ein bekanntes Prinzip schließt eine Spitzenleistung bei der Ausführung also nicht aus. Ein großer Aufwand allein genügt dafür ebenso wenig wie ein späterer Ruhm.</p>
  <p>„Technik und Wissen“ verbindet die ersten drei Kriterien. Die engere Auswahl „Messwerte und neue Ansätze“ umfasst die ersten beiden. Keine der Gruppen verlangt, dass das Werk das allererste seiner Art war. Unter „Alle Bestände“ zeigt „Mind. 1.000 Jahre früher“ ${analogue} Fälle, in denen ein vergleichbares Merkmal schon mindestens ein Jahrtausend früher belegt ist. Dafür vergleichen wir das Ende der älteren Datierung mit dem Anfang der jüngeren. Bei Angaben mit „um“ gilt der eingetragene Näherungswert. Ähnlichkeit beweist keinen Wissenstransfer. Bei ${fmt(rows.filter(x=>earlier(x)&&x.level.path).length)} der insgesamt ${fmt(rows.filter(earlier).length)} älteren Parallelen untersuchen wir zusätzlich, wie die Werke miteinander verbunden sind. Mit „Bezug belegt“ findest du gezielt die dokumentierten Verbindungen.</p>
  <h4>Was die Karte zählt</h4>
@@ -223,6 +225,7 @@ function sensitivity(baseline,selected,s,register){
 }
 
 export function dated(x,s){
+ if(x.timeOpen)return s.a===lo&&s.b===hi&&s.dating==='alle'
  if(s.dating==='alle'||s.dating==='ohne')return x.from<=s.b&&x.to>=s.a
  if(bounded(s))return within(x,s)
  const date=s.dating==='ende'?x.to:at(x)

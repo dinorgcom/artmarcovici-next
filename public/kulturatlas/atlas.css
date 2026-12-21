@@ -1160,6 +1160,10 @@ img.diagram{object-fit:contain;background:#ede7d6}
 .work-shortcuts button:hover{text-decoration:underline;text-underline-offset:3px;color:var(--red)}
 .work-shortcuts+p{margin-top:9px}
 .detail-info dl>div{hyphens:auto}
+@media(max-width:520px){
+ .detail-info dl>div{grid-template-columns:1fr;gap:3px;padding:8px 0}
+ .detail-info dt{font-size:12px}
+}
 .detail-info .related,.detail-info .source-list{scroll-margin-top:12px}
 @media(min-width:701px){
  .detail-info{margin-top:53px;padding-top:1px;min-height:0}

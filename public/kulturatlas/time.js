@@ -67,6 +67,7 @@ export function timeControl(state,refresh) {
   bars.width=Math.ceil(w*dpr);bars.height=Math.ceil(h*dpr);ctx.scale(dpr,dpr)
   occupancy=Array.from({length:n},()=>({total:0}));bounds=[]
   for(const x of data){
+   if(x.timeOpen)continue
    const y=state.dating==='ende'?x.to:at(x)
    if(y<domain[0]||y>domain[1])continue
    const j=Math.min(n-1,Math.floor(scale(y)*n)),col=occupancy[j]
