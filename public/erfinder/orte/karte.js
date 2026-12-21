@@ -1,8 +1,8 @@
-import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl} from "./daten.js?v=9";
-import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=4";
+import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl} from "./daten.js?v=10";
+import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=5";
 import {Earth,ramp} from "./erde.js?v=2";
-import {Curves} from "./verlauf.js?v=6";
-import {Leaders} from "./personen.js?v=7";
+import {Curves} from "./verlauf.js?v=7";
+import {Leaders} from "./personen.js?v=8";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
   const node=document.createElement(tag);
@@ -16,7 +16,7 @@ function button(label,fn){
 const nearest=(rows,y)=>rows.reduce((best,row,k)=>Math.abs(y-row[0])<Math.abs(y-rows[best][0])?k:best,0);
 const url=new URL(location.href),query=url.searchParams;
 const color=["#ffc371","#58decf","#b4a1f7","#89bfff","#ff9477"];
-const scopeNames={usnara:"USA · Nationalarchiv",usscan:"USA · Historische Patentblätter",frinpi:"Frankreich · Archives INPI",usregular:"USA · nummerierte Patente",usdigest:"USA · Digest und Burke",gpfrueh:"Finnland und Frankreich · Google Patents",brpriv:"Brasilien · Urhebervermerke",holland:"Staten van Holland",gbarchiv:"Großbritannien · Archiv",usindex:"USA · IP Mall",congress:"USA · Kongresslisten",tuwien:"TU Wien · Privilegien",brasil:"Brasilien · NUPEP",ort1:"Erstanmeldung",ort2:"Direktes Äquivalent",ort3:"Weitere Folgeanmeldung","historische-gb-patente":"Britische Einzelakten",patentcity:"PatentCity",epo:"Europäisches Patentamt",cipo:"Kanadisches Patentamt",patentsview:"US-Patente · PatentsView"};
+const scopeNames={privilege:"Europa · frühe Privilegien",gbroll:"England · Privilegien und Lizenzen",espriv:"Spanien · Privilegien",usnara:"USA · Nationalarchiv",usscan:"USA · Historische Patentblätter",frinpi:"Frankreich · Archives INPI",usregular:"USA · nummerierte Patente",usdigest:"USA · Digest und Burke",gpfrueh:"Finnland und Frankreich · Google Patents",brpriv:"Brasilien · Urhebervermerke",holland:"Staten van Holland",gbarchiv:"Großbritannien · Archiv",usindex:"USA · IP Mall",congress:"USA · Kongresslisten",tuwien:"TU Wien · Privilegien",brasil:"Brasilien · NUPEP",ort1:"Erstanmeldung",ort2:"Direktes Äquivalent",ort3:"Weitere Folgeanmeldung","historische-gb-patente":"Britische Einzelakten",patentcity:"PatentCity",epo:"Europäisches Patentamt",cipo:"Kanadisches Patentamt",patentsview:"US-Patente · PatentsView"};
 const sourceNames={wipoIn:"WIPO · PATSTAT",ipc:"IPC",wipo:"PatentsView / WIPO",cpc:"CPC · angenähert",historisch:"Beschreibung · geschätzt",design:"US-Designpatent",offen:"Ohne Fachzuordnung"};
 function grouped(id,key){
   for(const b of get(id).querySelectorAll("[data-value]"))b.setAttribute("aria-pressed",String(key===b.dataset.value));
@@ -271,7 +271,7 @@ function init(m,geometry,firstData,firstTopic){
     const empty=get("empty-map");
     let msg="";
     if(!frame.total)msg="Für diese Auswahl gibt es "+year()+" keine Einträge.";
-    else if(!frame.located)msg="Für "+year()+" ist in dieser Auswahl kein Erfinderort belegt.";
+    else if(!frame.located)msg=year()<1616?"Für "+year()+" ist hier kein Wohnort belegt. Die Namen findest du im Frühregister.":"Für "+year()+" ist in dieser Auswahl kein Erfinderort belegt.";
     else if(cid()!==-1&&!frame.by[cid()])msg=area().label+" hat "+year()+" keine Einträge in dieser Auswahl.";
     else if(cid()!==-1&&!map.land.has(state.focus))msg="Für dieses Gebiet gibt es keine eigene heutige Kartenfläche. Der Wert steht in der Rangliste.";
     empty.textContent=msg;empty.hidden=!msg;
@@ -358,6 +358,7 @@ function init(m,geometry,firstData,firstTopic){
     const message=intl?
       (state.focus==="US"?"Für die USA sind hier nur Länderwerte verfügbar. Die Ortsspalte enthält häufig das County. ":"")+
       "China ist stark untererfasst."+(v>=2012?" Ab 2012 fehlen viele japanische Adressen. Ein Rückgang kann an der Datenlage liegen.":" Die Anteile beziehen sich auf die ausgewertete Stichprobe."):
+      v<1616?"Historische Einzelbelege. Wohnorte sind vor 1616 nur für 1469 und 1594 belegt.":
       v<1900?"Historische Auswahl mit Patent- und Privilegieninhabern."+(v<1837?" Die Abstände sind unregelmäßig.":"")+(v>=1830&&v<=1836?" Frühe US-Listen sind lückenhaft.":""):
       v>=2023?"Unvollständiger Jahrgang. Rückgänge am Ende der Reihe können durch fehlende Patentdaten entstehen.":"";
     warning.hidden=!message;warning.textContent=message;

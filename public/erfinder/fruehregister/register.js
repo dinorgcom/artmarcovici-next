@@ -1,4 +1,4 @@
-import {fetchBytes,csv} from "../orte/daten.js?v=8";
+import {fetchBytes,csv} from "../orte/daten.js?v=10";
 
 const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat("de-DE");
@@ -64,6 +64,7 @@ function start(data){
   });
   const calendar=Array.from({length:last-first+1},(_,i)=>i+first);
   const covered=new Set(rows.map(r=>r.y));
+  const firstPlace=rows.find(r=>r.cc!=="ZZ").y;
   const groups=[...new Set(names.map(x=>x.group))].sort(german.compare);
   const typeNames=new Map(topics.map(([k,,ar])=>[k,new Set(ar)]));
   const groupCode=g=>"g:"+g;
@@ -113,7 +114,7 @@ function start(data){
     const text=fold($("suche").value),other=alias($("suche").value),lang=$("raum").value,role=$("rolle").value;
     const src=$("quelle").value,cc=$("land").value,tech=$("fach").value,set=typeNames.get(tech);
     strict=$("streng").checked;
-    universe=rows.filter(r=>(!cc||r.cc===cc)&&(!src||(src==="google"?!!r.google:r.src===src))&&
+    universe=rows.filter(r=>(!cc||r.cc===cc)&&(!src||(src==="google"?!!r.google:src==="vor1616"?r.y<1616:r.src===src))&&
       (!tech||(tech==="offen"?!r.tech.length:r.tech.some(t=>set.has(t))))&&
       (!role||(role==="nachname"?r.surnameOnly:role==="mitvorname"?!r.surnameOnly:isAuthor(r)===(role==="urheber")))&&fit(r.f,lang)&&(exact?r.f.s.toLowerCase()===exact.toLowerCase():!text||r.search.includes(text)||r.search.includes(other)));
     annual=new Uint32Array(calendar.length);
@@ -121,7 +122,8 @@ function start(data){
     drawChart();render();
   }
   function updateURL(){
-    const args=new URLSearchParams(),map=new URLSearchParams({jahr:year||first});
+    const mapYear=year&&covered.has(year)?year:universe.find(r=>r.cc!=="ZZ")?.y||firstPlace;
+    const args=new URLSearchParams(),map=new URLSearchParams({jahr:mapYear});
     if(year)args.set("jahr",year);
     for(const id of controls){
       const v=$(id).value;
@@ -139,9 +141,9 @@ function start(data){
     if(leaf)args.set("blatt",leaf+1);
     const href=location.pathname+(args.size?"?"+args:"")+location.hash;
     if(location.pathname+location.search+location.hash!==href)history.replaceState(null,"",href);
-    const available=!year||covered.has(year);
-    $("karte").href=$("jahrkarte").href="/erfinder/weltkarte?"+(available?map:"jahr="+first);
-    $("jahrkarte").textContent=year&&available?"Karte "+year+" ↗":"Karte ab "+first+" ↗";
+    const available=year&&covered.has(year);
+    $("karte").href=$("jahrkarte").href="/erfinder/weltkarte?"+map;
+    $("jahrkarte").textContent=available?"Karte "+year+" ↗":"Karte ab "+mapYear+" ↗";
     $("jahrkarte").title="Öffnet das Kartenjahr mit Ortsland und Fachgebiet. Weitere Registerfilter gelten nur hier.";
     $("copyfallback").hidden=true;
   }
@@ -151,19 +153,26 @@ function start(data){
     const scale=$("log").checked?Math.log1p:x=>x;
     const bars=[];
     for(const [i,y]of calendar.entries()){
-      const n=annual[i],h=n?Math.max(2,106*scale(n)/scale(high)):0;
+      const n=annual[i],h=n?Math.max(3,106*scale(n)/scale(high)):covered.has(y)?2:3;
       const style=!covered.has(y)?"gap":n?"early-bar":"zero";
       bars.push('<rect class="'+style+'" x="'+(4*i+.4)+'" y="'+(109-h)+'" width="3.2" height="'+(h||2)+'"/>');
     }
+    $("jahre").setAttribute("viewBox","0 0 "+4*calendar.length+" 112");
     $("jahre").innerHTML=bars.join("")+'<path id="marker" stroke="#fff1d2" stroke-width="2"/>';
     $("jahre").setAttribute("aria-label","Nennungen von "+first+" bis "+last+". "+$("peak").textContent);
     mark();
+  }
+  function nextYear(direction){
+    for(let i=year?year-first+direction:direction>0?0:annual.length-1;i>=0&&i<annual.length;i+=direction){
+      if(annual[i])return first+i;
+    }
+    return 0;
   }
   function mark(){
     const x=(year-first)*4+2;
     $("marker").setAttribute("d",year?"M"+x+" 0V112":"");
     $("jahr").value=year||"";
-    $("zurueck").disabled=year===first;$("vor").disabled=year===last;
+    $("zurueck").disabled=!nextYear(-1);$("vor").disabled=!nextYear(1);
     $("alle").setAttribute("aria-pressed",String(!year));
     $("schieber").value=year||first;
     $("schieber").setAttribute("aria-valuetext",year?year+" · "+num(annual[year-first])+" Nennungen":"Gesamter Zeitraum");
@@ -193,6 +202,10 @@ function start(data){
       }
       hint.append(year&&year>=1830&&year<=1836?
         "Die frühen US-Listen sind lückenhaft. 1836 beginnt die neue Nummerierung.":
+        (year&&year<1616)||$("quelle").value==="vor1616"?
+          "Vor 1616 liegen Einzelbelege aus 23 Jahren vor. Die ältesten Namen können Beinamen sein. Der erste belegte Wohnort ist Venedig 1469.":
+        $("quelle").value==="espriv"?
+          "In Spanien zählt das Anmeldejahr. Die Anmelderfelder nennen auch Rechteinhaber. Ergänzende Belege stehen bei den einzelnen Namen.":
         "Die Quellen stammen vor allem aus Europa und den USA. Namen geben sprachliche Hinweise. Die persönliche Herkunft bleibt offen.");
     }
     $("csv").disabled=!shown.length;
@@ -217,7 +230,9 @@ function start(data){
     }
     $("mehr").hidden=groups.length<=5;$("mehr").textContent=openList?"Weniger anzeigen":"Alle "+num(groups.length)+" anzeigen";
     $("mehr").setAttribute("aria-expanded",String(openList));
-    $("basis").textContent=known?"* Anteile von "+num(known)+" regional eingeordneten Nennungen. "+num(shown.length-known)+" offen oder mehrdeutig.":"* Alle "+num(shown.length)+" Nennungen sind regional offen oder mehrdeutig.";
+    $("basis").textContent=known?
+      "* Anteile bezogen auf "+num(known)+(known===1?" eingeordnete Nennung":" eingeordnete Nennungen")+" ("+pct.format(known/shown.length)+" der Auswahl). "+num(shown.length-known)+" offen oder mehrdeutig.":
+      shown.length===1?"* Diese Nennung ist regional offen oder mehrdeutig.":"* Alle "+num(shown.length)+" Nennungen sind regional offen oder mehrdeutig.";
     $("unklar").hidden=shown.length===known;
     $("unklar").textContent=known?"Offene Fälle ansehen":"Alle Namensräume zeigen";
   }
@@ -325,7 +340,7 @@ function start(data){
       if(r.surnameOnly)what.append(el("span","Nur Familienname"));
       body.append(what);
       const refs=el("div",undefined,"ref-links");
-      const firstLabel=r.src==="brpriv"?"Buch 2 · Nr. "+r.id.slice(5):
+      const firstLabel=r.src==="privilege"?"Historischer Beleg":r.src==="gbroll"?"Lizenzverzeichnis":r.src==="espriv"?"Google Patents · "+r.id:r.src==="brpriv"?"Buch 2 · Nr. "+r.id.slice(5):
         r.src==="usindex"?"Register · "+r.id:r.src==="tuwien"?"TU Wien · "+r.id:
         r.src==="frinpi"?"Archives INPI · "+r.id.slice(2):
         r.id.startsWith("GBE")?"Britischer Band · "+r.id:r.id;
@@ -370,8 +385,8 @@ function start(data){
   };
   $("plot").onpointerleave=()=>{$("tooltip").hidden=true};
   $("plot").onclick=e=>{setYear(calendar[pos(e)]);$("tooltip").hidden=true};
-  $("vor").onclick=()=>setYear(year?year+1:first);
-  $("zurueck").onclick=()=>setYear(year?year-1:last);
+  $("vor").onclick=()=>setYear(nextYear(1));
+  $("zurueck").onclick=()=>setYear(nextYear(-1));
   $("alle").onclick=()=>setYear(0);
   $("jahr").onchange=()=>setYear(+$("jahr").value);
   $("jahr").onkeydown=e=>{if(e.key==="Enter")$("jahr").blur()};
@@ -382,7 +397,7 @@ function start(data){
   };
   $("schieber").onchange=e=>{cancelAnimationFrame(frame);setYear(+e.target.value)};
   $("schieber").onclick=e=>{if(!year)setYear(+e.target.value)};
-  for(const y of [1616,1650,1700,1750,1790,1836,1849]){
+  for(const y of [first,1500,1561,1616,1700,1790,last]){
     const b=btn(String(y),()=>setYear(y));b.style.left=(y-first)*100/(last-first)+"%";
     $("ticks").append(b);
   }
@@ -420,13 +435,13 @@ async function init(){
   const label=$("status");
   label.hidden=false;label.textContent="Die historischen Register werden geladen …";
   try{
-    let bytes=await fetchBytes(new URL("./daten.bin?v=2",import.meta.url));
+    let bytes=await fetchBytes(new URL("./daten.bin?v=3",import.meta.url));
     if(new Uint8Array(bytes)[0]===31){
       if(!globalThis.DecompressionStream)throw Error("Bitte einen aktuellen Browser mit Gzip-Unterstützung verwenden.");
       bytes=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
     }
     const data=JSON.parse(new TextDecoder().decode(bytes));
-    if(data.version!==2||!data.names.length||!data.rows.length)throw Error("Unvollständige Registerdaten.");
+    if(data.version!==3||!data.names.length||!data.rows.length)throw Error("Unvollständige Registerdaten.");
     start(data);
   }catch(e){
     console.error(e);

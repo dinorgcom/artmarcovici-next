@@ -10,7 +10,7 @@
 .early input[type=checkbox]{width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px}
 .early .masthead{padding:clamp(20px,2.4vw,36px) 0 10px}
 .early .masthead h1 em{color:var(--gold);font-variant-numeric:oldstyle-nums}
-.early .lead-early{color:#c1ced5;max-width:104ch;font-size:clamp(.94rem,1.12vw,1.07rem);margin:0 0 17px;line-height:1.55}
+.early .lead-early{color:#c1ced5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;font-size:clamp(.94rem,1.12vw,1.07rem);margin:0 0 17px;line-height:1.55}
 .early .loading{border-block:1px solid var(--line);margin:22px 0;padding:40px 10px;font-size:1.1rem;text-align:center}
 .early .loading button,.early #loesen{color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
 .early .period{border-block:1px solid var(--rule);display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,54px);padding:17px 0 12px}
@@ -35,6 +35,11 @@
 #jahre .early-bar{fill:#76d5c6}
 #jahre .zero{fill:#405865}
 #jahre .gap{fill:#ec9679}
+.early .entry-points{display:flex;gap:4px 20px;align-items:baseline;flex-wrap:wrap;font-size:.92em}
+.early .lead-early a{color:var(--gold);text-decoration:underline;text-decoration-color:#caa87866;text-underline-offset:.2em;white-space:nowrap}
+.series-guide{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 14px;color:var(--muted);font-size:.77rem;line-height:1.45;margin-top:3px}
+.gap-key{display:inline-block;vertical-align:middle;width:15px;height:3px;margin:0 6px 2px 0;background:#ec9679}
+.early .lead-early a:hover{color:var(--head)}
 #marker{stroke:var(--gold);stroke-width:3;vector-effect:non-scaling-stroke}
 #tooltip{position:absolute;pointer-events:none;top:1px;font:550 .77rem/1.4 var(--mono);background:#08141af2;color:var(--head);padding:5px 9px;border:1px solid #53656e;border-radius:4px;box-shadow:0 3px 12px #0003;white-space:nowrap;max-width:100%}
 .early #schieber{appearance:auto;width:100%;margin:1px 0 0;height:18px;display:block;background:transparent}
@@ -149,7 +154,10 @@
 }
 @media(max-width:620px){
   .early .masthead h1{font-size:clamp(1.96rem,8vw,2.7rem);line-height:1.12}
-  .early .lead-early{font-size:.88rem;margin-bottom:16px}
+  .early .lead-early{font-size:.88rem;margin-bottom:12px}
+  .early .entry-points{gap:4px 14px}
+  .series-guide{font-size:.72rem}
+  .series-head #peak{display:block}
   .early .main-research-nav.nav nav{display:grid;grid-template-columns:auto auto auto auto;gap:5px}
   .early .main-research-nav.nav nav a{font-size:clamp(.64rem,2.82vw,.82rem)}
   .early .all-years{font-size:.76rem;padding:9px 8px}
@@ -161,7 +169,7 @@
   .series-head{font-size:.74rem;gap:3px 8px}
   #peak{display:block}
   #jahre{height:74px}
-  #ticks button:nth-child(2){display:none}
+  #ticks button:nth-child(3){display:none}
   .early #ticks button{font-size:.72rem}
   .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
   .early .filter-grid :is(input,select){font-size:.84rem;padding:9px 6px}
@@ -182,7 +190,7 @@
   .early .year-step button{width:28px}
   .early #jahr{width:64px;font-size:1.5rem}
   .early .all-years{font-size:.72rem;padding-inline:5px}
-  .early #ticks button:nth-child(4){display:none}
+  .early #ticks button:nth-child(2){display:none}
   .early #bilanz strong{font-size:1.6rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

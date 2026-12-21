@@ -1,4 +1,28 @@
 ﻿Jahr;Quellenkürzel;Register;Dokumente oder Dokumentgruppen;Personennennungen;Mit Land;Mit Stadt;Mit Technikfeld
+1416;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1421;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1444;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1449;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1469;privilege;Frühe Privilegien · Europa;1;1;1;1;1
+1478;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1551;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1561;gbroll;England · Privilegien und Lizenzen;2;4;0;0;4
+1562;gbroll;England · Privilegien und Lizenzen;3;3;0;0;3
+1563;gbroll;England · Privilegien und Lizenzen;2;3;0;0;3
+1564;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1565;gbroll;England · Privilegien und Lizenzen;4;6;0;0;6
+1567;gbroll;England · Privilegien und Lizenzen;2;3;0;0;3
+1568;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1569;gbroll;England · Privilegien und Lizenzen;2;2;0;0;1
+1571;gbroll;England · Privilegien und Lizenzen;2;2;0;0;2
+1574;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1584;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1586;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1589;gbroll;England · Privilegien und Lizenzen;1;2;0;0;2
+1589;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1593;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1594;privilege;Frühe Privilegien · Europa;1;1;1;1;1
+1612;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
 1616;holland;Staten van Holland;2;2;2;2;2
 1617;gbarchiv;Britisches Register;5;6;0;0;4
 1618;gbarchiv;Britisches Register;5;6;0;0;6
@@ -387,34 +411,40 @@
 1825;tuwien;Privilegien TU Wien;193;233;146;146;63
 1825;usindex;US-Index;300;337;336;240;148
 1825;usnara;US-Nationalarchiv · Zeichnungen;1;1;0;0;1
+1826;espriv;Spanien · Privilegien;11;12;7;7;10
 1826;frinpi;Archives INPI · Anmeldungen;164;186;174;165;64
 1826;gbarchiv;Britisches Register;103;115;107;59;54
 1826;tuwien;Privilegien TU Wien;163;192;115;111;52
 1826;usindex;US-Index;314;363;363;262;163
 1826;usnara;US-Nationalarchiv · Zeichnungen;2;2;0;0;0
+1827;espriv;Spanien · Privilegien;14;17;7;7;6
 1827;frinpi;Archives INPI · Anmeldungen;207;251;226;209;87
 1827;gbarchiv;Britisches Register;116;121;115;67;52
 1827;tuwien;Privilegien TU Wien;147;181;102;102;55
 1827;usindex;US-Index;322;362;362;206;127
 1827;usnara;US-Nationalarchiv · Zeichnungen;1;1;0;0;0
+1828;espriv;Spanien · Privilegien;26;32;14;14;14
 1828;frinpi;Archives INPI · Anmeldungen;221;254;235;221;78
 1828;gbarchiv;Britisches Register;118;131;123;74;52
 1828;tuwien;Privilegien TU Wien;127;146;94;91;40
 1828;usindex;US-Index;354;391;391;247;171
 1828;usnara;US-Nationalarchiv · Zeichnungen;2;2;0;0;0
 1828;usscan;USA · Historische Patentblätter;1;1;0;0;1
+1829;espriv;Spanien · Privilegien;16;19;10;10;11
 1829;frinpi;Archives INPI · Anmeldungen;328;398;353;334;148
 1829;gbarchiv;Britisches Register;92;100;85;49;35
 1829;tuwien;Privilegien TU Wien;129;156;94;93;54
 1829;usindex;US-Index;442;503;500;349;210
 1829;usnara;US-Nationalarchiv · Zeichnungen;1;1;0;0;0
 1830;congress;US-Kongresslisten;1;1;1;1;1
+1830;espriv;Spanien · Privilegien;14;15;11;11;9
 1830;frinpi;Archives INPI · Anmeldungen;157;191;165;156;56
 1830;gbarchiv;Britisches Register;126;141;127;63;54
 1830;tuwien;Privilegien TU Wien;139;179;91;90;51
 1830;usdigest;US-Patentregister 1840 und 1847;377;377;377;237;160
 1830;usnara;US-Nationalarchiv · Zeichnungen;31;45;0;0;19
 1830;usscan;USA · Historische Patentblätter;2;2;0;0;0
+1831;espriv;Spanien · Privilegien;9;10;8;8;5
 1831;frinpi;Archives INPI · Anmeldungen;131;152;138;131;63
 1831;gbarchiv;Britisches Register;98;110;102;65;43
 1831;tuwien;Privilegien TU Wien;91;108;63;62;24
@@ -423,6 +453,7 @@
 1831;usregular;US-Patente ab Nr. 1;1;2;0;0;2
 1831;usscan;USA · Historische Patentblätter;5;5;0;0;2
 1832;congress;US-Kongresslisten;1;1;1;1;0
+1832;espriv;Spanien · Privilegien;15;17;11;11;4
 1832;frinpi;Archives INPI · Anmeldungen;187;209;199;187;60
 1832;gbarchiv;Britisches Register;100;112;100;52;52
 1832;tuwien;Privilegien TU Wien;105;126;77;73;34
@@ -430,6 +461,7 @@
 1832;usnara;US-Nationalarchiv · Zeichnungen;27;35;0;0;14
 1832;usregular;US-Patente ab Nr. 1;3;6;0;0;6
 1832;usscan;USA · Historische Patentblätter;8;10;1;1;2
+1833;espriv;Spanien · Privilegien;3;3;0;0;2
 1833;frinpi;Archives INPI · Anmeldungen;285;338;309;292;121
 1833;gbarchiv;Britisches Register;118;130;118;77;55
 1833;tuwien;Privilegien TU Wien;137;160;99;98;37
@@ -439,6 +471,7 @@
 1833;usscan;USA · Historische Patentblätter;18;23;3;1;13
 1834;brpriv;Brasilien NUPEP · Urhebervermerke;2;2;0;0;0
 1834;congress;US-Kongresslisten;323;323;323;323;159
+1834;espriv;Spanien · Privilegien;5;6;2;2;1
 1834;frinpi;Archives INPI · Anmeldungen;337;391;351;333;135
 1834;gbarchiv;Britisches Register;142;159;144;88;72
 1834;tuwien;Privilegien TU Wien;147;164;124;124;45
@@ -446,6 +479,7 @@
 1834;usnara;US-Nationalarchiv · Zeichnungen;34;52;0;0;19
 1834;usscan;USA · Historische Patentblätter;7;12;5;0;1
 1835;congress;US-Kongresslisten;197;198;198;197;91
+1835;espriv;Spanien · Privilegien;12;14;13;12;6
 1835;frinpi;Archives INPI · Anmeldungen;316;385;338;316;163
 1835;gbarchiv;Britisches Register;158;168;160;96;68
 1835;tuwien;Privilegien TU Wien;153;183;107;102;53
@@ -454,6 +488,7 @@
 1835;usregular;US-Patente ab Nr. 1;1;1;0;0;1
 1835;usscan;USA · Historische Patentblätter;32;50;1;0;19
 1836;congress;US-Kongresslisten;221;223;223;223;90
+1836;espriv;Spanien · Privilegien;10;11;11;11;2
 1836;frinpi;Archives INPI · Anmeldungen;433;514;465;436;180
 1836;gbarchiv;Britisches Register;195;209;195;116;80
 1836;tuwien;Privilegien TU Wien;174;201;130;129;56
@@ -461,69 +496,82 @@
 1836;usnara;US-Nationalarchiv · Zeichnungen;77;95;0;0;47
 1836;usregular;US-Patente ab Nr. 1;86;95;91;81;91
 1836;usscan;USA · Historische Patentblätter;12;20;2;2;6
+1837;espriv;Spanien · Privilegien;10;12;5;5;9
 1837;frinpi;Archives INPI · Anmeldungen;504;603;550;520;212
 1837;gbarchiv;Britisches Register;176;199;183;115;66
 1837;tuwien;Privilegien TU Wien;196;225;150;147;66
 1837;usnara;US-Nationalarchiv · Zeichnungen;1;1;0;0;0
 1837;usregular;US-Patente ab Nr. 1;423;449;448;356;445
+1838;espriv;Spanien · Privilegien;12;14;7;7;10
 1838;frinpi;Archives INPI · Anmeldungen;779;932;853;801;381
 1838;gbarchiv;Britisches Register;262;286;267;156;127
 1838;tuwien;Privilegien TU Wien;255;298;189;186;85
 1838;usnara;US-Nationalarchiv · Zeichnungen;1;1;0;0;0
 1838;usregular;US-Patente ab Nr. 1;513;548;546;422;542
+1839;espriv;Spanien · Privilegien;20;23;1;1;13
 1839;frinpi;Archives INPI · Anmeldungen;674;806;716;682;296
 1839;gbarchiv;Britisches Register;265;303;281;164;127
 1839;tuwien;Privilegien TU Wien;249;294;185;183;92
 1839;usregular;US-Patente ab Nr. 1;403;436;435;350;428
+1840;espriv;Spanien · Privilegien;12;13;3;3;9
 1840;frinpi;Archives INPI · Anmeldungen;608;721;644;614;281
 1840;gbarchiv;Britisches Register;300;336;310;190;115
 1840;tuwien;Privilegien TU Wien;271;315;200;194;91
 1840;usregular;US-Patente ab Nr. 1;458;504;502;413;495
 1841;brpriv;Brasilien NUPEP · Urhebervermerke;2;2;0;0;0
+1841;espriv;Spanien · Privilegien;25;25;5;5;13
 1841;frinpi;Archives INPI · Anmeldungen;672;799;720;675;321
 1841;gbarchiv;Britisches Register;297;333;299;186;143
 1841;gpfrueh;Google Patents FI und FR;1;1;0;0;0
 1841;tuwien;Privilegien TU Wien;214;245;162;160;72
 1841;usregular;US-Patente ab Nr. 1;490;550;546;465;546
+1842;espriv;Spanien · Privilegien;26;31;13;13;17
 1842;frinpi;Archives INPI · Anmeldungen;737;891;797;755;356
 1842;gbarchiv;Britisches Register;257;279;265;156;104
 1842;gpfrueh;Google Patents FI und FR;1;1;0;0;0
 1842;tuwien;Privilegien TU Wien;253;294;191;190;85
 1842;usregular;US-Patente ab Nr. 1;488;556;552;466;551
 1843;brpriv;Brasilien NUPEP · Urhebervermerke;1;1;0;0;0
+1843;espriv;Spanien · Privilegien;21;25;5;5;16
 1843;frinpi;Archives INPI · Anmeldungen;832;991;871;822;383
 1843;gbarchiv;Britisches Register;283;313;273;154;107
 1843;gpfrueh;Google Patents FI und FR;2;2;0;0;0
 1843;tuwien;Privilegien TU Wien;272;329;190;187;101
 1843;usregular;US-Patente ab Nr. 1;493;545;543;440;527
 1844;brpriv;Brasilien NUPEP · Urhebervermerke;3;3;0;0;0
+1844;espriv;Spanien · Privilegien;24;26;15;15;15
 1844;frinpi;Archives INPI · Anmeldungen;1269;1469;1310;1216;534
 1844;gbarchiv;Britisches Register;301;339;300;186;129
 1844;gpfrueh;Google Patents FI und FR;3;4;0;0;0
 1844;tuwien;Privilegien TU Wien;275;330;203;200;100
 1844;usregular;US-Patente ab Nr. 1;478;528;522;443;515
 1845;brpriv;Brasilien NUPEP · Urhebervermerke;1;1;0;0;0
+1845;espriv;Spanien · Privilegien;68;74;50;49;49
 1845;frinpi;Archives INPI · Anmeldungen;1879;2172;1933;1837;868
 1845;gbarchiv;Britisches Register;377;414;377;246;160
 1845;gpfrueh;Google Patents FI und FR;4;5;0;0;0
 1845;tuwien;Privilegien TU Wien;281;327;207;207;96
 1845;usregular;US-Patente ab Nr. 1;473;523;520;444;519
 1846;brpriv;Brasilien NUPEP · Urhebervermerke;1;1;0;0;0
+1846;espriv;Spanien · Privilegien;81;87;51;51;60
 1846;frinpi;Archives INPI · Anmeldungen;1873;2171;1929;1808;868
 1846;gbarchiv;Britisches Register;344;375;331;195;143
 1846;tuwien;Privilegien TU Wien;240;285;172;170;98
 1846;usregular;US-Patente ab Nr. 1;566;630;626;536;616
+1847;espriv;Spanien · Privilegien;91;107;82;82;59
 1847;frinpi;Archives INPI · Anmeldungen;1942;2256;1977;1845;874
 1847;gbarchiv;Britisches Register;321;351;303;172;140
 1847;gpfrueh;Google Patents FI und FR;2;3;0;0;0
 1847;tuwien;Privilegien TU Wien;271;324;196;192;80
 1847;usregular;US-Patente ab Nr. 1;495;560;558;478;548
+1848;espriv;Spanien · Privilegien;65;79;55;55;34
 1848;frinpi;Archives INPI · Anmeldungen;729;836;739;688;329
 1848;gbarchiv;Britisches Register;270;312;280;178;120
 1848;gpfrueh;Google Patents FI und FR;1;2;0;0;0
 1848;tuwien;Privilegien TU Wien;78;90;59;59;22
 1848;usregular;US-Patente ab Nr. 1;583;647;643;556;634
 1849;brpriv;Brasilien NUPEP · Urhebervermerke;1;1;0;0;0
+1849;espriv;Spanien · Privilegien;65;77;49;48;45
 1849;frinpi;Archives INPI · Anmeldungen;1318;1537;1351;1259;592
 1849;gbarchiv;Britisches Register;320;367;312;183;179
 1849;gpfrueh;Google Patents FI und FR;3;3;0;0;0

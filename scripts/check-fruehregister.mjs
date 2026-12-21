@@ -10,7 +10,10 @@ const register = new URL("fruehregister/", root);
 const json = async url => JSON.parse(gunzipSync(await readFile(url)));
 const page = await readFile(new URL("fruehregister.html", root), "utf8");
 const {version, first, last, sources, reasons, countries, names, rows} = await json(new URL("daten.bin", register));
-assert.equal(version, 2);
+assert.equal(version, 3);
+assert.equal(first, 1416);
+assert.equal(last, 1849);
+assert.equal(Object.keys(sources).length,15);
 const release = await readFile(new URL("register.js", register), "utf8");
 assert.ok(page.includes("daten.bin?v="+version) && release.includes("daten.bin?v="+version));
 assert.ok(page.includes("register.js?v="+version));
@@ -90,6 +93,27 @@ for(const r of rows){
 }
 assert.equal(spellings.size,names.length);
 assert.equal(hist.size,years.size);
+assert.equal(years.size,249);
+assert.equal(rows.length,57401);
+assert.equal(authors,7878);
+assert.equal(docs.size,50458);
+assert.equal(names.length,20861);
+assert.equal(rows.filter(r=>r[0]<1616).length,41);
+assert.deepEqual(rows.filter(r=>r[0]<1616&&r[5]!=="ZZ").map(r=>[r[0],r[5]]),[[1469,"IT"],[1594,"IT"]]);
+assert.equal(rows[0][2],"Franciscus Petri");
+assert.equal(rows.find(r=>r[13])[13],"GB178201321A");
+const spain=rows.filter(r=>r[4]==="espriv");
+assert.equal(new Set(spain.map(r=>r[3])).size,655);
+assert.equal(spain.length,749);
+assert.equal(spain.filter(r=>r[5]!=="ZZ").length,435);
+assert.equal(spain.filter(r=>r[6]).length,432);
+assert.ok(spain.every(r=>r[5]==="ZZ" || r[18].some(([,url])=>url.startsWith("https://www.boe.es/gazeta/"))));
+assert.equal(docs.get("ES260H3")[3].size,4);
+assert.equal(docs.get("ES737H1")[3].size,3);
+assert.equal(new Set(spain.filter(r=>r[3]==="ES120H3").map(r=>r[6])).size,2);
+assert.ok(spain.some(r=>r[3]==="ES1H3" && r[8]==="Urhebervermerk"));
+assert.equal(byGoogle.get("ES799H3"),"ES796H3");
+assert.equal(byGoogle.size,9657);
 assert.equal(byGoogle.get("USX5689I1"),byGoogle.get("USX8969I1"));
 assert.ok(byGoogle.has("USX8969I1"));
 assert.equal(byGoogle.get("GB178201321A"),"GB178201321A");
@@ -103,6 +127,9 @@ for(const [y,yr] of years){
     for(const entry of top?.rows??[]){
       assert.ok(yr.docs.has(entry.doc),entry.doc);
       https(entry.url);
+      if(/^ES\d+H[1-3]$/.test(entry.doc))assert.equal(entry.url,"https://patents.google.com/patent/"+entry.doc+"/en");
+      if(y===1469)assert.ok(entry.url.startsWith("https://copyrighthistory.org/"));
+      if(y===1594)assert.ok(entry.url.startsWith("https://catalogue.museogalileo.it/"));
       if(/^FR1B/.test(entry.doc))assert.ok(entry.url.startsWith("https://archives.inpi.fr/"));
       if(/^GBE/.test(entry.doc))assert.ok(entry.url.includes("English_Patents_of_Inventions_1617.pdf#page="));
     }

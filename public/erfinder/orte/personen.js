@@ -1,10 +1,13 @@
-import {read,num,pct,csv} from "./daten.js?v=9";
+import {read,num,pct,csv} from "./daten.js?v=10";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];
 const explanations=["","Erfinderkennung von PatentsView","Namens- und Adresseintrag beim Europäischen Patentamt",
   "Übereinstimmender Name oder Schreibvariante mit gemeinsamen Miterfindern","Vollständiger Name mit demselben Ort","Keine weitergehende Zusammenführung","Personenkennung aus dem britischen Quellenregister"];
 function role(doc){
+  if(doc==="ES1H3")return "Urhebervermerk";
+  if(/^ES\d+H[1-3]$/.test(doc))return "Anmelder oder Rechteinhaber";
+  if(/^[A-Z]{2}HIST\d{4}N/.test(doc))return "Im Privileg genannt";
   if(/^FR1B[AB]/.test(doc))return "Anmeldung · Archives INPI";
   if(doc.startsWith("NARA"))return "US-Nationalarchiv";
   if(doc.startsWith("GBE"))return "In der Akte genannt";
@@ -24,6 +27,11 @@ function make(tag,text,cls){
   return node;
 }
 function source(doc,gb,google){
+  if(/^[A-Z]{2}HIST\d{4}N/.test(doc)){
+    if(typeof gb==="string"&&/^https:\/\/(?:copyrighthistory\.org|catalogue\.museogalileo\.it)\//.test(gb))return gb;
+    return "/erfinder/fruehregister?q="+encodeURIComponent(doc)+"#akte";
+  }
+  if(/^ES\d+H[1-3]$/.test(doc))return "https://patents.google.com/patent/"+doc+"/en";
   if(google)return "https://patents.google.com/patent/"+encodeURIComponent(google)+"/en";
   if(/^FR1B[AB]/.test(doc))return "https://archives.inpi.fr/ark:55749/"+encodeURIComponent(gb);
   if(doc.startsWith("GBE"))return "https://archive.org/download/english-patents-of-inventions-1617/English_Patents_of_Inventions_1617.pdf#page="+Number(gb);

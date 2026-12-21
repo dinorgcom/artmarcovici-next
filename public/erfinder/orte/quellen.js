@@ -1,4 +1,4 @@
-import {num,pct} from "./daten.js?v=9";
+import {num,pct} from "./daten.js?v=10";
 const get=id=>document.getElementById(id);
 function tag(t,text){
   const n=document.createElement(t);
@@ -39,8 +39,8 @@ export function sourceLinks(intl,y,focus,topic,origin){
   const active=get(intl?"global-source":"local-source");
   active.onclick=e=>{if(!e.metaKey&&!e.ctrlKey)e.preventDefault()};
   if(!intl){
-    get("archive-jump").href="/erfinder/weltkarte?jahr="+(y<1900?"1616":"1835");
-    get("archive-jump").textContent=y<1900?"Zum Anfang · 1616":"Karte 1835";
+    get("archive-jump").href="/erfinder/weltkarte?jahr="+(y<1900?"1469":"1835");
+    get("archive-jump").textContent=y<1900?"Erster Ort · 1469":"Karte 1835";
     const reg=new URLSearchParams();
     if(y<=1849){
       reg.set("jahr",y);

@@ -1,4 +1,4 @@
-import {num,short,pct} from "./daten.js?v=7";
+import {num,short,pct} from "./daten.js?v=10";
 const colors=["#ffc371","#58decf","#a5afff","#fc957b","#8bc9fb","#d7dd94"];
 const get=id=>document.getElementById(id);
 function context(el){
@@ -13,7 +13,10 @@ function context(el){
 }
 function ticksFor(w,intl){
   if(intl)return w<300?[1980,2000,2014]:w<560?[1980,1990,2000,2014]:[1980,1985,1990,1995,2000,2005,2010,2014];
-  return w<300?[1616,1836,2025]:w<475?[1616,1750,1836,1950,2025]:w<790?[1616,1700,1750,1836,1900,1950,2025]:[1616,1700,1750,1800,1836,1875,1900,1925,1950,1975,2000,2025];
+  if(w<300)return [1416,1836,2025];
+  if(w<475)return [1416,1750,1836,1950,2025];
+  if(w<900)return [1416,1700,1750,1836,1900,1950,2025];
+  return [1416,1616,1700,1750,1800,1836,1875,1900,1925,1950,1975,2000,2025];
 }
 function nice(max){
   if(max<=0)return 1;
