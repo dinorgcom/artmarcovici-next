@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="/erfinder/orte/karte.css?v=4">
   <link rel="stylesheet" href="/erfinder/orte/quellen.css?v=4">
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
-  <script type="module" src="/erfinder/orte/karte.js?v=18"></script>
+  <link rel="stylesheet" href="/erfinder/orte/geschlecht.css?v=1">
+  <script type="module" src="/erfinder/orte/karte.js?v=19"></script>
   <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
   <script defer src="/erfinder/navigation.js?v=5"></script>
 </head>
@@ -153,6 +154,63 @@
           <div id="warning" hidden></div>
         </div>
       </div>
+      <section id="geschlecht" hidden aria-labelledby="est-title">
+        <div class="est-heading">
+          <div>
+            <p class="est-cap" id="est-source">Vornamenschätzung</p>
+            <h2 id="est-title">Frauen und Männer im Zeitverlauf</h2>
+          </div>
+          <div class="est-tools">
+            <label id="est-loc"><input type="checkbox" id="est-only"> Nur mit Ortsland</label>
+            <button type="button" id="est-csv" disabled>Jahreswerte ↓ CSV</button>
+          </div>
+        </div>
+        <p id="est-scope"></p>
+        <div id="est-wait" role="status">Die Zeitreihe wird geladen …</div>
+        <div id="est-content" hidden>
+          <div class="est-grid">
+            <div class="est-year">
+              <strong id="est-year"></strong>
+              <span id="est-total"></span>
+            </div>
+            <div class="est-group est-f"><span>Frauen</span><strong id="est-f"></strong><small id="est-fn"></small></div>
+            <div class="est-group est-m"><span>Männer</span><strong id="est-m"></strong><small id="est-mn"></small></div>
+            <div class="est-group est-u"><span>Unklar</span><strong id="est-u"></strong><small id="est-un"></small></div>
+          </div>
+          <div class="est-controls">
+            <div class="est-modes" role="group" aria-label="Bezugsgröße im Diagramm">
+              <button type="button" id="est-all" aria-pressed="true">Alle Nennungen</button>
+              <button type="button" id="est-known" aria-pressed="false">Nur schätzbare</button>
+            </div>
+            <span id="est-mode-note">Im Diagramm siehst du alle drei Anteile.</span>
+          </div>
+          <div class="est-plot">
+            <div class="est-scale" aria-hidden="true"><span>100 %</span><span>50 %</span><span>0 %</span></div>
+            <div class="est-chart">
+              <div id="est-bars" aria-hidden="true"></div>
+              <span id="est-hover" hidden></span>
+              <input type="range" id="est-slider" aria-label="Jahr für Vornamenschätzung und Karte" step="1">
+              <div id="est-axis" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="est-bottom">
+            <p id="est-ratio" aria-live="polite"></p>
+            <a href="#filter">Zur Karte ↑</a>
+          </div>
+          <p id="est-caveat"></p>
+        </div>
+        <details>
+          <summary>Wie verlässlich ist die Schätzung?</summary>
+          <div class="est-method">
+            <p>Wir zählen Nennungen in Erfinderfeldern. Dieselbe Person kann mehrfach vorkommen. Die drei Kennzahlen über dem Diagramm beziehen sich immer auf alle Nennungen der Auswahl. Mit „Nur schätzbare“ zeigt das Diagramm die Anteile unter den schätzbaren Nennungen ab 30 solchen Fällen pro Jahr. Die ergänzende Quote der Frauen bezieht sich nur auf schätzbare Vornamen. Die Daten beschreiben die statistische Verwendung von Vornamen. Das Geschlecht einzelner Personen ist daraus nicht ablesbar.</p>
+            <p>Der erste ausgeschriebene Namensteil ab drei Buchstaben wird mit dem <a href="https://doi.org/10.7910/DVN/MSEGSJ">World Gender Name Dictionary 2.0</a> der WIPO abgeglichen. Für einen Eintrag zum Ortsland verlangen wir mindestens 95 % Gewicht für dieselbe Kategorie. Ein schwächerer Ländereintrag bleibt unklar.</p>
+            <p>Fehlt ein passender Ländereintrag, muss die globale Einstufung durch mindestens zwei Länder gestützt sein. Mindestens 90 % der erfassten Länder müssen die Schwelle von 95 % für dieselbe Kategorie erreichen, keines für die andere. Diese Schwellen sind keine gemessenen Trefferquoten.</p>
+            <p>Initialen, kurze Vornamen, Umschriften, vertauschte Namen und Lücken im Wörterbuch verzerren den Vergleich. In einzelnen Sprachen und Jahren fehlen besonders viele Zuordnungen. Lücken im Diagramm stehen für weniger als 30 Nennungen oder fehlende Daten. Die Farben sind Schätzungen für die jeweilige Auswahl.</p>
+            <p id="est-basis"></p>
+            <p id="est-method-count"></p>
+          </div>
+        </details>
+      </section>
       <section id="belege" class="intl-only proof-samples" aria-labelledby="samples-title">
         <h2 id="samples-title">Orte im Originalbeleg</h2>
         <p>Die internationalen Datensätze enthalten Kennungen und Ortsangaben. Für eine Rangliste der Personen fehlen verlässlich verknüpfte Namen. Daher zeigen wir die zehn häufigsten belegten Orte. Diese drei Beispiele aus den Originalakten sind unabhängig von der aktuellen Filterauswahl.</p>

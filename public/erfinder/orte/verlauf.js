@@ -1,4 +1,4 @@
-import {num,short,pct,publications as pubs} from "./daten.js?v=18";
+import {num,short,pct,publications as pubs} from "./daten.js?v=19";
 const colors=["#ffc371","#58decf","#a5afff","#fc957b","#8bc9fb","#d7dd94"];
 const get=id=>document.getElementById(id);
 function context(el){

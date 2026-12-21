@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://biest.com/erfinder/patentregister-1960">
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/patentregister/register.css?v=4">
-  <script type="module" src="/erfinder/patentregister/register.js?v=6"></script>
+  <script type="module" src="/erfinder/patentregister/register.js?v=7"></script>
   <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
   <script defer src="/erfinder/navigation.js?v=5"></script>
 </head>
@@ -31,7 +31,7 @@
       </div>
       <a class="map-link" id="zur-karte" href="/erfinder/weltkarte?quelle=publikationen&amp;jahr=2025">Zur Weltkarte ↗</a>
     </div>
-    <p class="lead-11">82 Patentämter und Organisationen · Stand 23. Oktober 2025. Das letzte Jahr ist unvollständig. <a href="#nachsuche">Nachsuche für Japan und Italien ↓</a></p>
+    <p class="lead-11">82 Patentämter und Organisationen · Stand 23. Oktober 2025. Das letzte Jahr ist unvollständig. <a id="zur-schaetzung" href="/erfinder/weltkarte?quelle=publikationen&amp;jahr=2024#geschlecht">Frauen und Männer im Zeitverlauf ↗</a> · <a href="#nachsuche">Nachsuche für Japan und Italien ↓</a></p>
     <section class="volumes" aria-labelledby="volume-title">
       <div class="series-head">
         <h2 id="volume-title">Veröffentlichungen pro Jahr</h2>
@@ -122,13 +122,15 @@
       <p>Die <a href="https://www.wipo.int/en/web/patentscope/data/kind_codes">Dokumentarten</a> variieren zwischen Ämtern und Jahren. Für die USA verwenden wir A bis 2000 und A1 ab 2001, für Italien B bis 1987 und A1 ab 1988, für Japan A. Erteilungen und veröffentlichte Anmeldungen sind nur bedingt vergleichbar. Mehrere Ämter können dieselbe Erfindung veröffentlichen. Die Zahlen messen weder einzigartige Erfindungen noch einzelne Personen.</p>
       <p>Für die Namenssuche wählen wir über alle Jahre mit demselben Verfahren rund ein Zweiunddreißigstel der Publikationsnummern mit 1 bis 150 Erfindereinträgen aus. Wir verwenden DuckDB 2.0.1 und den Rest 0 bei Division des Hashwerts aus Amt und Nummer durch 32. Je Amt und Nummer bleibt die früheste ausgewählte Fassung. Innerhalb eines Dokuments werden gleiche Namen zusammengefasst. Firmen, Platzhalter und unlesbare Einträge werden so weit wie möglich entfernt.</p>
       <p>Im <a href="https://github.com/google/patents-public-data/blob/master/tables/dataset_Google%20Patents%20Public%20Datasets.md">Erfinderfeld</a> muss der Ländercode zu einem passenden Namenseintrag gehören. Das Patentamt allein liefert keinen Ort. Die Karte zeigt 2.599.121 Nennungen mit Land. Fehlende Ortsangaben betreffen besonders Japan und China. Alle 6.347.605 bereinigten Nennungen sind im Register verfügbar. Die Karte und die historischen Bestände können sich überschneiden und werden getrennt gezählt.</p>
-      <p>491.312 Schreibweisen wurden mit dem <a href="/erfinder/namensatlas">Namensatlas</a> abgeglichen. Für 3.937.970 Nennungen gibt es einen regionalen Hinweis, 1.969.315 sind mehrdeutig oder gebietsübergreifend und 440.320 bleiben offen. Der Namensraum ist ein sprachlicher Hinweis zur Schreibweise. Er belegt weder Abstammung noch Staatsangehörigkeit. Reihenfolge, Initialen und Umschrift können die Lesart verfälschen. Die strengere Zuordnung lässt schwach gestützte Fälle offen. Für die Technik verwenden wir das erste zuordenbare <a href="https://www.wipo.int/documents/2948119/3215563/ipc_technology.xlsx">IPC-Technikfeld der WIPO</a>.</p>
+      <p>493.905 Schreibweisen wurden mit dem <a href="/erfinder/namensatlas">Namensatlas</a> abgeglichen. Für 4.000.985 Nennungen gibt es einen regionalen Hinweis, 1.970.907 sind mehrdeutig oder gebietsübergreifend und 375.713 bleiben ohne regionalen Hinweis (5,92 %). Der Namensraum ist ein sprachlicher Hinweis zur Schreibweise. Er belegt weder Abstammung noch Staatsangehörigkeit. Reihenfolge, Initialen und Umschrift können die Lesart verfälschen. Die strengere Zuordnung lässt schwach gestützte Fälle offen. Für die Technik verwenden wir das erste zuordenbare <a href="https://www.wipo.int/documents/2948119/3215563/ipc_technology.xlsx">IPC-Technikfeld der WIPO</a>.</p>
       <div class="scroll" id="vergleich"><table>
         <caption>Namensstichprobe im gewählten Zeitraum vor dem Filtern</caption>
         <thead><tr><th>Patentamt</th><th>Jahre</th><th>Dokumente</th><th>Nennungen</th><th>Mit Ortsland</th></tr></thead>
         <tbody id="bestände"></tbody>
       </table></div>
       <p id="abdeckung"></p>
+      <p><strong>Zweitprüfung der offenen Namen.</strong> Von 440.320 Nennungen ohne Hinweis (6,94 %) erhielten 64.607 eine Lesart. Bei 10.007 Einträgen haben wir zuvor die Reihenfolge der Namen korrigiert. Diese beiden Zahlen überschneiden sich. Die Zahl der Nennungen blieb gleich.</p>
+      <p>Claude hat 209.997 einzelne Schreibweisen und Namensbestandteile anhand von Regeln geprüft. Für 31.285 Formen gab es einen sprachlichen Vorschlag. Wir haben die Vorschläge mit dem Namensatlas und mit Umschriften aus dem russischen <a href="https://opencorpora.org/dict.php">OpenCorpora-Wörterbuch</a> (<a href="https://pypi.org/project/pymorphy3-dicts-ru/">pymorphy3</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) abgeglichen. Bei zusammengesetzten Namen haben wir die Bestandteile gesondert geprüft. Ähnliche Endungen allein sind kein Beleg. Die strengere Zuordnung blendet diese vorläufigen Hinweise aus.</p>
       <p><a href="/erfinder/patentregister-1940">Zum vorigen Register 1940–1959 ↗</a></p>
     </section>
   </main>

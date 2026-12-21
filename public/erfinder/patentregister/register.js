@@ -1,4 +1,4 @@
-import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=18";
+import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=19";
 const $=id=>document.getElementById(id);
 const create=(tag,txt,cls)=>{
   const el=document.createElement(tag);
@@ -26,7 +26,7 @@ const endYear=recent?segment[1]:startYear+(modern?19:49);
 const fileCache=new Map();
 async function load(path) {
   if(fileCache.has(path))return fileCache.get(path);
-  const bytes=await fetchBytes(new URL((modern?"../"+section+"/":"")+(recent&&!["reihen","fruehe-orte"].includes(path)?startYear+"/":"")+path+".bin?v=1",import.meta.url));
+  const bytes=await fetchBytes(new URL((modern?"../"+section+"/":"")+(recent&&!["reihen","fruehe-orte"].includes(path)?startYear+"/":"")+path+".bin?v="+(recent?2:1),import.meta.url));
   const data=new Uint8Array(bytes);
   const result=data[0]===31
     ?await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
@@ -37,12 +37,13 @@ async function load(path) {
   return result;
 }
 const reasons={
+  lexmatch:"Wörterbuch und Umschrift",recheck:"Zweitprüfung · Formhinweis",
   atlas:"Namensatlas",source:"Quellennachweis",review:"Einzelprüfung",index:"Historisches Namenverzeichnis",
   dictionary:"Namenlexikon",form:"Formhinweis",register:"Registerhinweis",historical:"Historisches Register",
   component:"Namensbestandteil",variant:"Schreibvariante",end:"Namensendung",open:"Ohne Zuordnung",
   uncertain:"Unklar",multi:"Mehrdeutig"
 };
-const weak=new Set(["form","variant","register","historical","component","end"]);
+const weak=new Set(["recheck","lexmatch","form","variant","register","historical","component","end"]);
 const selectors=["jahr","amt","rolle","land","gebiet","fach"];
 const params=new URLSearchParams(location.search);
 const normalize=s=>plain(s).replace(/[’' .-]+/g,"");
@@ -203,6 +204,11 @@ async function init(){
       if($(s).value!==defaults[s]&&$(s).value!=="ZZ"&&!(strict&&s==="gebiet"))target.searchParams.set(t,$(s).value);
     }
     $("zur-karte").href=target;
+    if(recent){
+      target.searchParams.delete("name");
+      target.hash="geschlecht";
+      $("zur-schaetzung").href=target;
+    }
     $("zur-karte").textContent="Weltkarte "+(y||endYear)+" ↗";
   }
   const bars=baseYears.map(yr=>{

@@ -1,4 +1,4 @@
-import {read,num,pct,csv} from "./daten.js?v=18";
+import {read,num,pct,csv} from "./daten.js?v=19";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];

@@ -1,8 +1,9 @@
-import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl,publications as pubs} from "./daten.js?v=18";
-import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=13";
+import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl,publications as pubs} from "./daten.js?v=19";
+import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=14";
 import {Earth,ramp} from "./erde.js?v=2";
-import {Curves} from "./verlauf.js?v=15";
-import {Leaders} from "./personen.js?v=16";
+import {Curves} from "./verlauf.js?v=16";
+import {Estimates} from "./geschlecht.js?v=1";
+import {Leaders} from "./personen.js?v=17";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
   const node=document.createElement(tag);
@@ -63,6 +64,7 @@ function init(m,geometry,firstData,firstTopic){
     }
   },state.view);
   const curves=new Curves(m,i=>toYear(i),cc=>pickCountry(cc));
+  const estimates=intl?null:new Estimates(y=>toYear(m.annual.findIndex(r=>r[0]===y)));
   const leaders=intl?null:new Leaders(m,ccName,toYear,stop,cc=>map.highlight(cc,null));
   const compact=matchMedia("(max-width:639px)");
   function showPeople(active){
@@ -353,6 +355,7 @@ function init(m,geometry,firstData,firstTopic){
       (pubs?(a===-1?" · "+num(country)+" mit Land":""):" · "+num(city)+" mit Stadt · "+num(Math.max(0,country-city))+" nur mit Land")+(a===-1&&!intl?" · "+num(Math.max(0,total-country))+" ohne Land":"")
     );
     baseQuality();
+    estimates?.update(year(),state.focus,area().label,state.topic,field().label);
     const warning=get("warning");
     const v=year();
     const message=pubs?(v===2025?"Nur bis 23. Oktober 2025. ":"")+"Viele Publikationen aus Japan und China enthalten kein Ortsland. Die Länderanteile beziehen sich nur auf verortete Einträge.":intl?
