@@ -127,8 +127,12 @@ const nextConfig: NextConfig = {
           destination: "/erfinder/patentregister.html",
         },
         {
+          source: "/erfinder/index.html",
+          destination: "/erfinder/chronik.html",
+        },
+        {
           source: "/erfinder/chronik",
-          destination: "/erfinder/index.html",
+          destination: "/erfinder/chronik.html",
         },
         {
           // Preserve links with filters from the original catalogue.
@@ -140,7 +144,7 @@ const nextConfig: NextConfig = {
         },
         {
           source: "/erfinder",
-          destination: "/erfinder/index.html",
+          destination: "/erfinder/chronik.html",
         },
         {
           source: "/paris",
