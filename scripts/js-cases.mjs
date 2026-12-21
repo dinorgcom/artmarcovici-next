@@ -23,7 +23,7 @@ const CATS = {
   K1: "Anschlag gestoppt – Angriff belegt, ohne rechtliche Bewertung",
   K2: "Angriff behauptet – bestritten oder unabhängig nicht bestätigt",
   K3: "Konfrontation – z. B. Steinwürfe oder Handgemenge berichtet",
-  K4: "Überfall – keine eigene Gewalt der getöteten Person in den ausgewerteten Berichten",
+  K4: "Überfall oder Beschuss – keine eigene Gewalt der getöteten Person in den ausgewerteten Berichten",
   U: "Zuordnung offen – Schütze oder Einsatzrolle unklar, auch bei dokumentierten Angriffen",
 };
 const ROLES = {

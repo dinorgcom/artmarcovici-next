@@ -2,7 +2,7 @@
  "updated": "2026-12-21",
  "period": [
   "2023-10-07",
-  "2026-10-04"
+  "2026-12-21"
  ],
  "palestinians": [
   {
@@ -1775,6 +1775,108 @@
    "role": "V",
    "roleNote": "Israelische Quellen melden Brandsätze. Palästinensische Quellen widersprechen.",
    "roleNote_en": "Israeli sources report incendiary devices. Palestinian sources dispute the account."
+  },
+  {
+   "date": "2026-10-07",
+   "place": "Burqa bei Bizzariya (Nablus)",
+   "place_en": "Burqa near Bizzariya (Nablus)",
+   "victims": "Ali Hasan al-Bazari (44)",
+   "victims_en": "Ali Hasan al-Bazari (44)",
+   "n": 1,
+   "shooter": "Tödlicher Schuss laut Armee durch einen Kommandeur, laut PCHR durch einen Siedler",
+   "shooter_en": "The army attributes the shooting to a commander, PCHR to a settler",
+   "cat": "U",
+   "context": "Bei der Olivenernte kam es zu Gewalt. Laut Armee schossen auch ein Sicherheitsbeamter und ein weiterer Israeli. Ein Zeuge beschreibt einen Angriff auf die Erntehelfer.",
+   "context_en": "Violence broke out during the olive harvest. The army said a security officer and another Israeli also fired. A witness described an attack on the harvesters.",
+   "legal": "–",
+   "legal_en": "–",
+   "src": "A",
+   "links": [
+    "https://www.timesofisrael.com/palestinians-say-man-killed-as-settlers-raid-west-bank-village-accompanied-by-idf/",
+    "https://pchrgaza.org/two-palestinians-killed-by-settler-militia-gunfire-in-two-separate-attacks-in-the-west-bank/",
+    "https://www.ochaopt.org/content/humanitarian-situation-report-15-october-2026"
+   ],
+   "bt": "T",
+   "role": "V",
+   "roleNote": "Offizier der palästinensischen Sicherheitskräfte. Laut Armee lief er mit einem verdächtigen Gegenstand auf einen Kommandeur zu. Ein Angriff ist nicht unabhängig bestätigt.",
+   "roleNote_en": "Palestinian security officer. The army says he ran towards a commander carrying a suspicious object. An attack has not been independently confirmed."
+  },
+  {
+   "date": "2026-11-16",
+   "place": "Ein ad-Duyuk at-Tahta (Jericho)",
+   "place_en": "Ein ad-Duyuk at-Tahta (Jericho)",
+   "victims": "Fada Fheidat (72, OCHA / PCHR)",
+   "victims_en": "Fada Fheidat (72, OCHA / PCHR)",
+   "n": 1,
+   "shooter": "Vermutlich ein israelischer Zivilist aus einer Gruppe von Siedlern, so die Armee",
+   "shooter_en": "Probably an Israeli civilian among a group of settlers, according to the army",
+   "cat": "K3",
+   "context": "In der Nacht zum 17. November schossen laut Armee Israelis in Richtung von Steinwerfern. Die Familie berichtet, Siedler hätten zuerst auf Wohnhäuser geschossen. Die Reihenfolge ist strittig.",
+   "context_en": "Overnight on 16–17 November, Israelis fired towards stone throwers, according to the army. The family says settlers fired at homes first. The sequence is disputed.",
+   "legal": "–",
+   "legal_en": "–",
+   "src": "A",
+   "links": [
+    "https://www.timesofisrael.com/idf-probe-suggests-gunfire-that-killed-palestinian-in-jericho-was-likely-aimed-at-stone-throwers/",
+    "https://pchrgaza.org/an-elderly-palestinian-woman-killed-and-six-others-injured-in-settlers-attack-in-jericho/",
+    "https://www.ochaopt.org/content/humanitarian-situation-report-18-november-2026",
+    "https://www.timesofisrael.com/after-settlers-move-into-jericho-village-palestinians-say-death-and-destruction-came-with-them"
+   ],
+   "bt": "T",
+   "role": "N",
+   "roleNote": "Anwohnerin, laut PCHR in ihrem Haus getroffen. Kein Bericht belegt, dass sie selbst Steine warf oder jemanden angriff. Einzelne Meldungen nennen 62 als Alter.",
+   "roleNote_en": "Resident hit inside her home according to PCHR. No account establishes that she threw stones or attacked anyone. Some reports give her age as 62."
+  },
+  {
+   "date": "2026-11-20",
+   "place": "Dura al-Qar’ bei Beit El (Ramallah)",
+   "place_en": "Dura al-Qar’ near Beit El (Ramallah)",
+   "victims": "Hamza Masoud Salim Abdo (42)",
+   "victims_en": "Hamza Masoud Salim Abdo (42)",
+   "n": 1,
+   "shooter": "Ziviler Sicherheitskoordinator von Beit El",
+   "shooter_en": "Civilian security coordinator of Beit El",
+   "cat": "K4",
+   "context": "Laut Armee schoss der Sicherheitskoordinator zunächst in die Luft und dann auf einen der beiden Männer. Der Begleiter wurde festgenommen.",
+   "context_en": "The army says the coordinator fired into the air and then at one of the two men. The other man was detained.",
+   "legal": "Die Armee kündigte eine Prüfung an.",
+   "legal_en": "The army announced a review.",
+   "src": "A",
+   "links": [
+    "https://www.timesofisrael.com/liveblog_entry/settlement-security-coordinator-shoots-dead-unarmed-palestinian-in-central-west-bank-idf-reviewing-incident/",
+    "https://english.wafa.ps/Pages/Details/177158",
+    "https://www.ochaopt.org/content/humanitarian-situation-report-26-november-2026"
+   ],
+   "bt": "T",
+   "role": "N",
+   "roleNote": "Er näherte sich laut Armee mit einem anderen Mann der Siedlung. Die Times of Israel beschreibt ihn als unbewaffnet. Die Berichte nennen keinen Angriff durch ihn.",
+   "roleNote_en": "The army says he approached the settlement with another man. The Times of Israel describes him as unarmed. No attack by him is reported."
+  },
+  {
+   "date": "2026-12-09",
+   "place": "Kreuzung Efrat (Bethlehem)",
+   "place_en": "Efrat junction (Bethlehem)",
+   "victims": "Rani Yousef Ibrahim Shatat (33)",
+   "victims_en": "Rani Yousef Ibrahim Shatat (33)",
+   "n": 1,
+   "shooter": "Vorbeikommender Bewaffneter, laut Polizei Zivilist, laut Armee Naturschutzinspektor der israelischen Zivilverwaltung",
+   "shooter_en": "An armed passer-by described by police as a civilian and by the army as a nature inspector with the Israeli Civil Administration",
+   "cat": "U",
+   "context": "Shatat floh aus einem Militärfahrzeug. Laut Polizei gab ein Soldat einen Warnschuss ab und der Inspektor schoss auf Shatat. Ob der Inspektor dienstlich eingriff, bleibt offen.",
+   "context_en": "Shatat escaped from a military vehicle. According to police, a soldier fired a warning shot and the inspector shot Shatat. It is unclear whether the inspector acted in an official capacity.",
+   "legal": "Polizei und Militärpolizei leiteten Ermittlungen ein.",
+   "legal_en": "Police and military police opened investigations.",
+   "src": "A",
+   "links": [
+    "https://www.timesofisrael.com/palestinian-detainee-escapes-idf-custody-is-shot-dead-by-civil-administration-member/",
+    "https://www.jpost.com/israel-news/defense-news/article-917673",
+    "https://english.wafa.ps/Pages/Details/177714",
+    "https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026"
+   ],
+   "bt": "T",
+   "role": "V",
+   "roleNote": "Festgenommener auf dem Weg zur Haftanstalt. Israelische Behörden berichten von einem Angriff mit einem Eisengegenstand. Eine unabhängige Bestätigung fehlt.",
+   "roleNote_en": "Detainee being taken to a detention facility. Israeli authorities allege an attack with an iron object. Independent confirmation is lacking."
   }
  ],
  "israelis": [
@@ -2796,6 +2898,53 @@
    ],
    "shooter": "palästinensischer Schütze (Name nicht veröffentlicht)",
    "shooter_en": "Palestinian gunman (name not released)"
+  },
+  {
+   "id": "A26",
+   "list": "A",
+   "date": "2026-10-23",
+   "place": "Kontrollpunkt an der Yehuda-Kreuzung (Hebron)",
+   "place_en": "Checkpoint at Yehuda Junction (Hebron)",
+   "victims": [
+    {
+     "name": "Ron Yonatan Roytman",
+     "age": "23",
+     "age_en": "23",
+     "status": "S",
+     "role": "Gruppenführer des 775. Bataillons im Dienst am Kontrollpunkt",
+     "role_en": "Squad commander in the 775th Battalion on duty at the checkpoint"
+    },
+    {
+     "name": "Yuval Shai Svilem",
+     "age": "20",
+     "age_en": "20",
+     "status": "S",
+     "role": "Soldat des 775. Bataillons im Dienst am Kontrollpunkt",
+     "role_en": "Soldier in the 775th Battalion on duty at the checkpoint"
+    }
+   ],
+   "type": "Schusswaffenangriff auf den Kontrollpunkt",
+   "type_en": "Shooting attack on the checkpoint",
+   "perp": "Mohammad Jaaba und Firas Jaaba",
+   "perp_en": "Mohammad Jaaba and Firas Jaaba",
+   "affiliation": "Keine Gruppenzugehörigkeit belegt",
+   "affiliation_en": "No group affiliation established",
+   "outcome": "Israelische Soldaten erschossen beide Angreifer im Feuergefecht.",
+   "outcome_en": "Israeli soldiers shot and killed both attackers during the exchange of fire.",
+   "links": [
+    "https://www.timesofisrael.com/liveblog_entry/2-soldiers-killed-in-shooting-attack-at-west-bank-checkpoint-this-morning-idf-says/",
+    "https://www.timesofisrael.com/liveblog_entry/idf-troops-seal-homes-of-2-gunmen-who-killed-2-soldiers-near-hebron/",
+    "https://www.terrorism-info.org.il/en/spotlight-on-terrorism-and-the-israeli-palestinian-conflict-october-20-28-2026/",
+    "https://www.ochaopt.org/content/humanitarian-situation-report-29-october-2026"
+   ],
+   "flags": [
+    "Welcher Schütze welchen Soldaten tödlich traf, ist nicht belegt."
+   ],
+   "flags_en": [
+    "The sources do not establish which gunman killed each soldier."
+   ],
+   "shooter": "Mohammad Jaaba und Firas Jaaba",
+   "shooter_en": "Mohammad Jaaba and Firas Jaaba"
   },
   {
    "id": "B01",

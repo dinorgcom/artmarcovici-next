@@ -1977,6 +1977,12 @@ blockquote {
 .review p:not(.eyebrow), .archive > p { line-height: 1.55; font-size: .95rem; margin: 10px 0 14px; }
 .review details { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px; }
 .review summary, .archive summary { cursor: pointer; font-weight: 650; }
+.review.update { margin: 32px auto 0; scroll-margin-top: 85px; }
+.update h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 8px 0 16px; }
+.update .wb-two { margin: 0; }
+.update details p { max-width: 90ch; }
+.period-filter { display: flex; align-items: center; gap: 9px; font-size: .92rem; font-weight: 650; cursor: pointer; padding: 12px 0; scroll-margin-top: 88px; }
+.period-filter input { width: 18px; height: 18px; margin: 0; accent-color: var(--red-dark); }
 .archive { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .bt-info { display: block; color: #355668; font-size: .76rem; margin: 6px 0; font-weight: 600; }
 #pal-count { scroll-margin-top: 76px; }

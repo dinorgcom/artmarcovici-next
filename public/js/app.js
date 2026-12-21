@@ -14,7 +14,7 @@
     K1: { label: L("Anschlag gestoppt", "Attack stopped"), short: L("Anschlag", "attack"), color: "#2a6fb0", desc: L("Die Quellen dokumentieren einen Angriff des Getöteten. Ob der tödliche Schuss rechtmäßig war, wird hier nicht beurteilt.", "Sources document an attack by the person killed. We do not assess whether the fatal shot was lawful.") },
     K2: { label: L("Angriff behauptet", "Attack alleged"), short: L("behauptet", "alleged"), color: "#c98a12", desc: L("Ein Angriff wird berichtet. Andere Quellen widersprechen oder eine unabhängige Bestätigung fehlt.", "An attack is alleged. Other sources dispute it or independent confirmation is lacking.") },
     K3: { label: L("Konfrontation", "Confrontation"), short: L("Konfrontation", "confrontation"), color: "#7a4fa8", desc: L("Mindestens eine Quelle berichtet von einer Auseinandersetzung, etwa mit Steinwürfen. Die Rolle des Getöteten kann dabei offenbleiben.", "At least one source describes a confrontation, such as stone-throwing. The role of the person killed may be unclear.") },
-    K4: { label: L("Überfall", "Assault"), short: L("Überfall", "assault"), color: "#d6493d", desc: L("Die ausgewerteten Berichte beschreiben einen Angriff von Siedlern. Sie nennen keine Gewalthandlung des Getöteten.", "The accounts reviewed describe an attack by settlers and report no violent act by the person killed.") },
+    K4: { label: L("Überfall oder Beschuss", "Assault or shooting"), short: L("Überfall", "assault"), color: "#d6493d", desc: L("Die Berichte beschreiben einseitige Gewalt von Siedlern oder Wachleuten. Sie nennen keine Gewalthandlung des Getöteten.", "The accounts describe one-sided violence by settlers or guards and report no violent act by the person killed.") },
     U: { label: L("Zuordnung offen", "Attribution open"), short: L("offen", "open"), color: "#807b71", desc: L("Schütze oder Einsatzrolle bleiben offen. Diese Kategorie kann auch dokumentierte Angreifer enthalten.", "The shooter or their role remains uncertain. This group may include documented attackers.") },
   };
   const ROLES = {
@@ -43,7 +43,9 @@
   };
   const SRC_ORDER = ["A", "M", "N", "I", "P"];
   const BIEST_LC = EN ? "en" : "de";
-  let UNTIL = L("4. Oktober", "4 October");
+  let UNTIL;
+  const UPDATE_FROM = "2026-10-05";
+  const BT_UNTIL = "2026-09-30";
   const CAT_ORDER = ["K1", "K2", "K3", "K4", "U"];
   const YEARS = ["2023", "2024", "2025", "2026"];
   const STATUS = { Z: L("Zivilist", "Civilian"), S: L("Sicherheitskraft", "Security personnel") };
@@ -59,7 +61,7 @@
   // Vorfälle (siehe Quellenangaben unter den Diagrammen)
   const SETTLER_INC = [
     { label: "IDF/Shin Bet", color: "#2a6fb0", values: [1045, 682, 867, 660], notes: ["ganzes Jahr", "", "", "nur 1. Halbjahr"], notes_en: ["full year", "", "", "first half only"] },
-    { label: "OCHA", color: "#c98a12", values: [1291, 1449, 1836, 1623], notes: ["ganzes Jahr", "", "", "Jan.–Aug."], notes_en: ["full year", "", "", "Jan–Aug"] },
+    { label: "OCHA", color: "#c98a12", values: [1291, 1449, 1836, 2159], notes: ["ganzes Jahr", "", "", "bis 19. Oktober"], notes_en: ["full year", "", "", "to 19 October"] },
   ];
   const PAL_ATTACKS = [
     { label: L("IDF „Terroranschläge“", "IDF ‘terror attacks’"), color: "#2a6fb0", values: [847, 258, 57, null], notes: ["", "", "", "keine Jahreszahl"], notes_en: ["", "", "", "no annual figure"] },
@@ -154,11 +156,37 @@
     bindTips($("#cat-year-chart"));
   }
 
+  function bindRecent(id, reset, filter) {
+    const hash = "#" + id + "-neu";
+    const recent = $("#" + id + "-recent");
+    const show = () => {
+      reset();
+      recent.checked = true;
+      filter();
+      $(hash).scrollIntoView();
+    };
+    recent.addEventListener("change", () => {
+      if (!recent.checked && location.hash === hash) {
+        history.replaceState(null, "", location.pathname + location.search + "#" + id + "-count");
+      }
+      filter();
+    });
+    document.querySelector(`a[href="${hash}"]`).addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      history.pushState(null, "", "?lang=" + BIEST_LC + hash);
+      show();
+    });
+    window.addEventListener("popstate", () => { if (location.hash === hash) show(); });
+    if (location.hash === hash) show();
+  }
+
   // ---------------------------------------------------------------- palestinian cases
   function renderPal(pal) {
     const sel = $("#pal-cat");
     sel.insertAdjacentHTML("beforeend", CAT_ORDER.map((k) => `<option value="${k}">${CATS[k].label}</option>`).join(""));
     const role = $("#pal-role");
+    const recent = $("#pal-recent");
     const attribution = $("#pal-attribution");
     Object.entries(ROLES).forEach(([code, label]) => role.add(new Option(label, code)));
     const tbody = $("#pal-cases tbody");
@@ -181,6 +209,7 @@
       let dead = 0;
       rows.forEach((row, i) => {
         const show = (!role.value || pal[i].role === role.value)
+          && (!recent.checked || pal[i].date >= UPDATE_FROM)
           && (!attribution.value || (pal[i].cat === "U") === (attribution.value === "U"))
           && (!bt || pal[i].bt === bt) && (!q || row.textContent.toLocaleLowerCase(BIEST_LC).includes(q)) && (!cat || row.dataset.cat === cat) && (!year || row.dataset.year === year) && (!src || (src === "IL" ? "AMN".includes(row.dataset.src) : row.dataset.src === src));
         row.hidden = !show;
@@ -196,6 +225,7 @@
     }));
     const apply = (code = "", group = "") => {
       controls.forEach((el) => { el.value = ""; });
+      recent.checked = false;
       role.value = code;
       attribution.value = group;
       filter();
@@ -219,6 +249,7 @@
     loadSelection();
     const updateURL = () => {
       const url = new URL(location.href);
+      if (url.hash === "#pal-neu" && !recent.checked) url.hash = "pal-count";
       url.searchParams.delete("person");
       for (const [key, val] of [["rolle",role.value],["zuordnung",attribution.value]]) {
         if (val) url.searchParams.set(key, val);
@@ -228,6 +259,7 @@
     };
     controls.forEach((el) => el.addEventListener("change", updateURL));
     $("#pal-reset").addEventListener("click", updateURL);
+    recent.addEventListener("change", updateURL);
     $("#role-summary").addEventListener("click", (e) => {
       const a = e.target.closest("a[data-role]");
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -237,6 +269,7 @@
       $("#pal-count").scrollIntoView();
     });
     window.addEventListener("popstate", loadSelection);
+    bindRecent("pal", () => apply(), filter);
     // Initial anchors may be positioned before the asynchronous summary has a height.
     if (["#fallauswahl","#pal-count","#rollen"].includes(location.hash)) {
       document.getElementById(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
@@ -274,9 +307,16 @@
     bindTips($("#isr-year-chart"));
 
     const tbody = $("#isr-cases tbody");
+    function comparison(c, v) {
+      if (["D", "E"].includes(c.list)) return "";
+      if (c.date > BT_UNTIL) return "after";
+      return v.btMatch === true ? "yes" : v.btMatch === false ? "no" : "";
+    }
     const renderRow = (c) => {
       const names = c.victims.map((v) => {
-        const label = v.btMatch === false ? `<small class="bt-info">${L("Sonderfall", "Special case")}</small>` : "";
+        const group = comparison(c, v);
+        const label = group === "after" ? `<small class="bt-info">B’Tselem · ${BT.T}</small>` :
+          group === "no" ? `<small class="bt-info">${L("Sonderfall", "Special case")}</small>` : "";
         return `${esc(tx(v, "name"))}${v.age ? ` (${esc(tx(v, "age"))})` : ""}${label}`;
       }).join("<br />");
       const person = c.victims[0];
@@ -299,8 +339,9 @@
       const st = $("#isr-status").value;
       const bt = $("#isr-bt").value;
       // One incident may include people in different comparison groups.
-      const visible = isr.filter((c) => !list || c.list === list).flatMap((c) =>
-        c.victims.filter((v) => (!st || v.status === st) && (!bt || v.btMatch === (bt === "yes")))
+      const recent = $("#isr-recent").checked;
+      const visible = isr.filter((c) => (!list || c.list === list) && (!recent || c.date >= UPDATE_FROM)).flatMap((c) =>
+        c.victims.filter((v) => (!st || v.status === st) && (!bt || comparison(c, v) === bt))
           .map((person) => ({...c, victims: [person]})));
       tbody.innerHTML = visible.map(renderRow).join("");
       const cases = new Set();
@@ -317,14 +358,20 @@
       $("#isr-bt").disabled = ["D", "E"].includes($("#isr-list").value);
       filter();
     });
-    document.querySelector('a[href="#isr-bt"]').addEventListener("click", () => {
+    const reset = () => {
       $("#isr-q").value = $("#isr-status").value = "";
       $("#isr-list").value = "A";
       $("#isr-bt").disabled = false;
+      $("#isr-bt").value = "";
+      $("#isr-recent").checked = false;
+    };
+    document.querySelector('a[href="#isr-bt"]').addEventListener("click", () => {
+      reset();
       $("#isr-bt").value = "no";
       filter();
     });
     filter();
+    bindRecent("isr", reset, filter);
   }
 
   // ---------------------------------------------------------------- kennzahlen aus den daten
@@ -368,7 +415,7 @@
             const noteTxt = EN && s.notes_en ? s.notes_en[i] : s.notes[i];
             const note = noteTxt ? ` · ${noteTxt}` : "";
             if (v == null) return `<span class="gbar gbar-empty" tabindex="0" data-tip="<b>${y} · ${esc(s.label)}</b>${L("keine Zahl", "no figure")}${note}" aria-label="${y}, ${esc(s.label)}: ${L("keine Zahl", "no figure")}">–</span>`;
-            return `<span class="gbar" tabindex="0" style="height:${(v / max) * 100}%;background:${s.color}" data-tip="<b>${y} · ${esc(s.label)}</b>${de(v)}${note}" aria-label="${y}, ${esc(s.label)}: ${de(v)}${note}"><em>${de(v)}${s.notes[i] && /Halbjahr|Aug/.test(s.notes[i]) ? "*" : ""}</em></span>`;
+            return `<span class="gbar" tabindex="0" style="height:${(v / max) * 100}%;background:${s.color}" data-tip="<b>${y} · ${esc(s.label)}</b>${de(v)}${note}" aria-label="${y}, ${esc(s.label)}: ${de(v)}${note}"><em>${de(v)}${s.notes[i] && /Halbjahr|^bis /.test(s.notes[i]) ? "*" : ""}</em></span>`;
           }).join("")}
         </div>
         <span class="gbar-year">${y}</span>
@@ -471,7 +518,7 @@
   groupedBars($("#settler-chart"), $("#settler-legend"), SETTLER_INC);
   groupedBars($("#attack-chart"), $("#attack-legend"), PAL_ATTACKS);
 
-  fetch("/js/data/cases.json?v=20261221")
+  fetch("/js/data/cases.json?v=20261221b")
     .then((r) => r.json())
     .then((data) => {
       renderStats(data);
