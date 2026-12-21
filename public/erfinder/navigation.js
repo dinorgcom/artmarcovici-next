@@ -5,7 +5,7 @@
   const here = header.dataset.section;
   const items = [
     ["namensatlas", "Namensatlas"], ["personen", "Personen"],
-    ["fruehregister", "1416–1849"], ["patentregister", "1850–1899"],
+    ["fruehregister", "1416–1849"], ["patentregister", "1850–1899"], ["patentregister-1900", "1900–1919"],
     ["zeitreise", "3D-Zeitreise"], ["ki-register", "KI-Register"]
   ];
   if (here === "weltkarte") {
@@ -25,6 +25,7 @@
     if (key.startsWith("namensatlas?")) a.dataset.back = key.split("=")[1];
     if (key === "fruehregister") a.title = "Frühregister 1416–1849";
     if (key === "patentregister") a.title = "Internationale Patentakten 1850–1899";
+    if (key === "patentregister-1900") a.title = "Internationale Patentakten 1900–1919";
     if (key === here) a.setAttribute("aria-current", "page");
     if (key === "zeitreise" && here === "namensatlas") {
       a.id = "world-3d";

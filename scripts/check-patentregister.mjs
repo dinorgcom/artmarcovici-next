@@ -7,12 +7,14 @@ import { gunzipSync } from "node:zlib";
 const root = new URL("../public/erfinder/", import.meta.url);
 const file = async name => readFile(new URL(name, root));
 const decode = async name => JSON.parse(gunzipSync(await file(name+".bin")));
-const read = name => decode("patentregister/"+name);
+// Run with --1900 for the 1900–1919 supplement.
+const modern=process.argv.includes("--1900");
+const read = name => decode((modern?"patentregister-1900/":"patentregister/")+name);
 const [m, [names,flat], atlas, places] = await Promise.all([
   read("daten"), read("namen"), decode("orte/index"), decode("orte/staedte")
 ]);
-const sources = ["fr19","gp19","gp19r","br19"];
-assert.equal(m.years.length,50);
+const sources = modern?["gp20","gp20r","it20","jp20"]:["fr19","gp19","gp19r","br19"];
+assert.equal(m.years.length,modern?20:50);
 assert.equal(m.stats[0],names.length);
 assert.deepEqual(m.names,atlas.names);
 assert.deepEqual(m.countries,atlas.countries);
@@ -35,7 +37,7 @@ for (let start=0;start<names.length;start+=1000) {
 }
 let prior=0,baseDocs=0,count=0,located=0,cities=0,rankable=0,regional=0,open=0;
 for (const [i,summary] of m.years.entries()) {
-  const y=1850+i;
+  const y=(modern?1900:1850)+i;
   const [docs,rows,whys]=await read("jahre/"+y);
   const [,n,w]=atlas.annual.find(z=>z[0]===y);
   prior+=n-rows.length;
@@ -47,7 +49,18 @@ for (const [i,summary] of m.years.entries()) {
     const c=pub.slice(0,2);
     assert.equal(+date.slice(0,4),y);
     assert(whys[wi] && m.role[role]);
-    if(c==="FR"){assert.match(ref,/^[0-9a-f]{32}$/);assert.match(fac,/^[0-9a-f]{40}$/)}
+    if(modern){
+      if(role<2)assert.match(ref,/^patents-publications-[0-9]{12}\.parquet · Zeile [1-9]\d*$/);
+      else {
+        assert.equal(new URL(ref).protocol,"https:");
+        assert.equal(c,role===2?"IT":"JP");
+      }
+      // Both Spanish filings on Jan 1 have a separate publication date of Jan 31.
+      if(date==="1900-01-01"){
+        assert(["ES25311A1","ES25313A1"].includes(pub));
+        assert.match(whys[wi],/^Anmeldung/);
+      }
+    }else if(c==="FR"){assert.match(ref,/^[0-9a-f]{32}$/);assert.match(fac,/^[0-9a-f]{40}$/)}
     const [sn,tag]=names[id];
     assert(sn.trim() && atlas.names.keys[tag] && m.categories[tag]);
     const area=atlas.names.keys[tag][0];
@@ -68,7 +81,7 @@ for (const [i,summary] of m.years.entries()) {
     if(cc!=="ZZ"){l++;if(full)rankable++}
     if(town)t++;
     if(full)p++;
-    const code=sources[role]+"|"+(field?"historisch":"offen");
+    const code=sources[role]+"|"+(field?(modern&&role<2?"ipc":"historisch"):"offen");
     const sums=methods.get(code)||[0,0,0];
     sums[0]++;sums[1]+=cc!=="ZZ";sums[2]+=!!town;methods.set(code,sums);
   }
@@ -87,7 +100,18 @@ for (const [i,summary] of m.years.entries()) {
   count+=rows.length;located+=l;cities+=t;
 }
 for(const [cc,,,docs,n,l,t] of m.offices)assert.deepEqual(byOffice.get(cc),[docs,n,l,t]);
-assert.deepEqual([prior,baseDocs],[1149645,899847]);
+assert.deepEqual([prior,baseDocs],modern?[1320780,1060770]:[1149645,899847]);
+if(modern){
+  assert.deepEqual(m.focus.map(row=>row[0]),["DE","AT","JP","IT"]);
+  for(const [cc,prior,extra,n] of m.focus){
+    assert.equal(n,byOffice.get(cc)[0]);
+    let requested=0;
+    for(let i=0;i<flat.length;i+=7)if(m.countries[flat[i+4]]===cc)requested+=flat[i+6];
+    assert.equal(requested,extra);
+    const total=m.years.reduce((v,[y])=>v+(atlas.coverage[y][cc]?.[0]||0),0);
+    assert.equal(prior+extra,total);
+  }
+}
 assert.equal(index.size,0);
 assert.deepEqual([allNames.size,regional,open],m.stats.slice(0,3));
 console.log({years:m.years.length,documents:documents.size,count,located,cities,rankable,regional,open,surnames:names.length});

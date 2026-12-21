@@ -1,4 +1,4 @@
-import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=14";
+import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=15";
 const $=id=>document.getElementById(id);
 const create=(tag,txt,cls)=>{
   const el=document.createElement(tag);
@@ -14,10 +14,11 @@ function link(text,url){
   const a=create("a",text+" ↗");
   a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
 }
+const modern=document.querySelector('[data-section="patentregister-1900"]')!==null;
 const fileCache=new Map();
 async function load(path) {
   if(fileCache.has(path))return fileCache.get(path);
-  const bytes=await fetchBytes(new URL(path+".bin?v=1",import.meta.url));
+  const bytes=await fetchBytes(new URL((modern?"../patentregister-1900/":"")+path+".bin?v=1",import.meta.url));
   const data=new Uint8Array(bytes);
   const result=data[0]===31
     ?await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
@@ -36,12 +37,14 @@ const weak=new Set(["form","variant","register","historical","component","end"])
 const selectors=["jahr","amt","rolle","land","gebiet","fach"];
 const params=new URLSearchParams(location.search);
 const normalize=s=>plain(s).replace(/[’' .-]+/g,"");
-const baseYears=Array.from({length:50},(_,i)=>1850+i);
+const [startYear,endYear]=modern?[1900,1919]:[1850,1899];
+const baseYears=Array.from({length:endYear-startYear+1},(_,i)=>startYear+i);
 const sum=arr=>arr.reduce((s,n)=>s+n,0);
-const sources={FR:"Frankreich",CH:"Schweiz",DK:"Dänemark",ES:"Spanien",BR:"Brasilien",DE:"Deutschland",AT:"Österreich",FI:"Finnland"};
+const sources={IT:"Italien",JP:"Japan",NL:"Niederlande",AU:"Australien",FR:"Frankreich",CH:"Schweiz",DK:"Dänemark",ES:"Spanien",BR:"Brasilien",DE:"Deutschland",AT:"Österreich",FI:"Finnland"};
 const officeName=c=>sources[c]||c;
 function sourceURL(pub,ref){
-  if(pub.startsWith("FR"))return "https://archives.inpi.fr/ark:55749/"+ref;
+  if(modern&&/^(IT|JP)\d+$/.test(pub)&&ref.startsWith("https://"))return ref;
+  if(!modern&&pub.startsWith("FR"))return "https://archives.inpi.fr/ark:55749/"+ref;
   if(pub.startsWith("BR"))return "https://nupep.com.br/base-de-dados/";
   return "https://patents.google.com/patent/"+pub+"/en";
 }
@@ -53,9 +56,36 @@ async function init(){
   const cn=cc=>cc==="ZZ"?"Ort offen":m.cc[cc]?.[0]||cc;
   const nameKeys=names.map(([sn])=>normalize(sn));
   const [unique,regional,unknown]=m.stats;
-  $("umfang").textContent=num(entries)+" zusätzliche Nennungen in "+num(docs)+" Akten aus "+m.offices.length+" Patentämtern. Alle sind in der Weltkarte enthalten.";
+  $("umfang").textContent=num(entries)+" zusätzliche Nennungen in "+num(docs)+" Akten aus "+m.offices.length+" Patentämtern. Die Karte zeigt davon "+num(m.years.reduce((s,v)=>s+v[3],0))+" mit Ortsland.";
   $("abdeckung").textContent=num(unique)+" verschiedene Schreibweisen. Bei "+num(regional)+" Nennungen gibt es einen regionalen Hinweis zum Familiennamen. "+num(entries-regional-unknown)+" sind mehrdeutig oder gebietsübergreifend, "+num(unknown)+" bleiben offen.";
   const options=choices(m);
+  if(m.focus){
+    for(const [cc,prior,extra,docs] of m.focus){
+      const tr=create("tr");
+      for(const value of [officeName(cc),...[prior,extra,prior+extra,docs].map(num)])tr.append(create("td",value));
+      $("schwerpunkte").append(tr);
+      const b=button(officeName(cc),()=>{
+        const field=$("bezug").value;
+        const value=$(field).value===cc?defaults[field]:cc;
+        $("amt").value=defaults.amt;
+        $("land").value=defaults.land;
+        $(field).value=value;
+        update(true);
+      },"country-choice");
+      b.dataset.cc=cc;
+      $("fokus").append(b);
+    }
+    $("bezug").onchange=()=>{
+      const next=$("bezug").value;
+      const prev=next==="land"?"amt":"land";
+      const cc=$(prev).value;
+      if(m.focus.some(row=>row[0]===cc)){
+        $(prev).value=defaults[prev];
+        $(next).value=cc;
+      }
+      update(true);
+    };
+  }
   const add=(id,text,k)=>$(id).add(new Option(text,k));
   for(const [cc,start,end,...v]of m.offices){
     const tr=create("tr");
@@ -74,6 +104,7 @@ async function init(){
     const value=params.get(id);
     if(value&&[...$(id).options].some(o=>o.value===value))$(id).value=value;
   }
+  if(modern&&$("amt").value&&$("land").value==="welt")$("bezug").value="amt";
   $("suche").value=params.get("suche")||"";
   $("streng").checked=params.has("streng");
   let list=[],active=-1,y=0,limit=30,version=0,slot=0,records=[],counts,strict;
@@ -90,36 +121,47 @@ async function init(){
     if(strict)url.searchParams.set("streng",1);
     history.replaceState(null,"",url);
     const target=new URL("/erfinder/weltkarte",url);
-    target.searchParams.set("jahr",y||1899);
+    target.searchParams.set("jahr",y||endYear);
     for(const [s,t]of [["land","land"],["gebiet","name"],["fach","fach"]]){
       if($(s).value!==defaults[s]&&$(s).value!=="ZZ"&&!(strict&&s==="gebiet"))target.searchParams.set(t,$(s).value);
     }
     $("zur-karte").href=target;
-    $("zur-karte").textContent="Weltkarte "+(y||1899)+" ↗";
+    $("zur-karte").textContent="Weltkarte "+(y||endYear)+" ↗";
   }
   const bars=baseYears.map(yr=>{
     const b=button("",()=>setYear(yr),"year-bar");
     b.append(create("span"));
     b.onpointerenter=b.onfocus=()=>{$("wert").textContent=b.title};
-    b.onpointerleave=b.onblur=()=>{$("wert").textContent=y?bars[y-1850].title:"Jahr im Diagramm wählen"};
+    b.onpointerleave=b.onblur=()=>{$("wert").textContent=y?bars[y-startYear].title:"Jahr im Diagramm wählen"};
     $("balken").append(b);
     return b;
   });
   function update(reset=false){
     y=Number($("jahr").value);strict=$("streng").checked;
     const search=normalize($("suche").value.trim()),country=$("land").value,office=$("amt").value,role=$("rolle").value;
+    if(modern){
+      for(const b of $("fokus").querySelectorAll("button")){
+        b.setAttribute("aria-pressed",b.dataset.cc===$($("bezug").value).value);
+      }
+      const note=$("hinweis");
+      const sample=office==="IT"||office==="JP";
+      note.hidden=!sample;
+      if(sample)note.textContent=office==="JP"
+        ?"Japanisches Amt · 14 Einzelbelege ohne eigenes Ortsland. Für Nennungen mit Ort in Japan oben „Ortsland“ wählen."
+        :"Italienisches Amt · 30 Urkunden von 1900 bis 1907. Für Nennungen mit Ort in Italien oben „Ortsland“ wählen.";
+    }
     const match=chooseTags(m,options.origin.find(t=>t.id===$("gebiet").value));
     const [topic,,fields]=m.topics.find(t=>t[0]===$("fach").value);
     const classes=Array.from({length:37},(_,i)=>topic==="alle"||(topic==="offen"?i===0:fields.includes(i)));
     const allow=names.map((_,i)=>match[tag(i)]&&(!search||nameKeys[i].includes(search)));
     filterName=i=>allow[i];
     filterRow=(off,r,cc,f)=>(!office||off===office)&&(!role||r===Number(role))&&(country==="welt"||cc===country)&&classes[f];
-    const years=new Uint32Array(50);
+    const years=new Uint32Array(baseYears.length);
     counts=new Uint32Array(names.length);
     for(let i=0;i<data.length;i+=7){
       const id=data[i],yr=data[i+1];
       if(!filterName(id)||!filterRow(m.offices[data[i+2]][0],data[i+3],m.countries[data[i+4]],data[i+5]))continue;
-      years[yr-1850]+=data[i+6];
+      years[yr-startYear]+=data[i+6];
       if(!y||yr===y)counts[id]+=data[i+6];
     }
     list=[];
@@ -129,10 +171,10 @@ async function init(){
     bars.forEach((bar,i)=>{
       const title=baseYears[i]+" · "+num(years[i])+" Nennungen";
       bar.title=title;bar.setAttribute("aria-label",title);
-      bar.setAttribute("aria-pressed",y===i+1850);
+      bar.setAttribute("aria-pressed",y===i+startYear);
       bar.firstChild.style.height=years[i]?Math.max(2,100*years[i]/highest)+"%":"0";
     });
-    $("wert").textContent=y?bars[y-1850].title:"Jahr im Diagramm wählen";
+    $("wert").textContent=y?bars[y-startYear].title:"Jahr im Diagramm wählen";
     $("verlauf").textContent="Nennungen pro Jahr";
     $("ergebnis").textContent=num(list.length)+(list.length===1?" Name · ":" Namen · ")+num(sum(counts))+(sum(counts)===1?" Nennung":" Nennungen");
     $("alle").hidden=!y;
@@ -179,13 +221,13 @@ async function init(){
       if(other)evidence.append("Vergleichsform „"+other+"“. ");
       refs.forEach(([url,text],i)=>evidence.append(link(refs.some(([u,t])=>u!==url&&t===text)?text+" "+(i+1):text,url)," "));
     }).catch(e=>{evidence.textContent=error(e)});
-    const years=new Uint32Array(50);
+    const years=new Uint32Array(baseYears.length);
     for(let i=0;i<data.length;i+=7)if(data[i]===id&&filterRow(m.offices[data[i+2]][0],data[i+3],m.countries[data[i+4]],data[i+5]))
-      years[data[i+1]-1850]+=data[i+6];
-    const yearsWithRows=baseYears.filter(yr=>years[yr-1850]);
-    const yr=y||yearsWithRows.reduce((a,b)=>years[a-1850]>=years[b-1850]?a:b);
+      years[data[i+1]-startYear]+=data[i+6];
+    const yearsWithRows=baseYears.filter(yr=>years[yr-startYear]);
+    const yr=y||yearsWithRows.reduce((a,b)=>years[a-startYear]>=years[b-startYear]?a:b);
     for(const v of yearsWithRows){
-      const b=button(v+" · "+num(years[v-1850]),()=>showYear(v),"year-choice");
+      const b=button(v+" · "+num(years[v-startYear]),()=>showYear(v),"year-choice");
       $("jahreswahl").append(b);
     }
     async function showYear(year){
@@ -206,7 +248,7 @@ async function init(){
           const url=sourceURL(pub,ref);
           records.push({pub,date,title,ref,fac,role,field,full,cc,town,why:whys[why],url,office});
         }
-        if(records.length!==years[year-1850])throw Error("Abweichende Zahl der Jahresbelege");
+        if(records.length!==years[year-startYear])throw Error("Abweichende Zahl der Jahresbelege");
         $("info").replaceChildren(create("b",year+" · "+num(records.length)+(records.length===1?" Nennung":" Nennungen")));
         const map=new URL($("zur-karte").href);
         map.searchParams.set("jahr",year);
@@ -225,7 +267,7 @@ async function init(){
             links.append(link(officeName(office)+" · "+(office==="BR"?ref:pub),url));
             if(fac)links.append(link("FranceArchives","https://francearchives.gouv.fr/facomponent/"+fac));
             doc.append(links);
-            if(office!=="FR"&&office!=="BR"&&ref)doc.append(create("small",ref,"locator"));
+            if(ref.startsWith("patents-publications-"))doc.append(create("small",ref,"locator"));
             $("dokumente").append(doc);
           }
           cursor+=10;$("mehr").hidden=cursor>=records.length;
@@ -235,9 +277,9 @@ async function init(){
     }
     showYear(yr);
   }
-  $("csv").onclick=()=>csv("Patentnamen-"+(y||"1850-1899"),
+  $("csv").onclick=()=>csv("Patentnamen-"+(y||(startYear+"-"+endYear)),
     ["Jahr","Familienname","Nennungen","Namensraum","Hinweis","Patentamt","Rolle","Ortsland","Namensfilter","Fachgebiet","Strenger Modus"],
-    list.map(i=>[y||"1850–1899",names[i][0],counts[i],label(i),reason(i),...selectors.slice(1).map(k=>$(k).selectedOptions[0].textContent),strict?"ja":"nein"]));
+    list.map(i=>[y||(startYear+"–"+endYear),names[i][0],counts[i],label(i),reason(i),...selectors.slice(1).map(k=>$(k).selectedOptions[0].textContent),strict?"ja":"nein"]));
   $("jahr-csv").onclick=async()=>{
     const versionAtClick=version, year=y;
     const btn=$("jahr-csv");
@@ -253,16 +295,19 @@ async function init(){
           field?m.labels[field]:"Ohne Fachzuordnung",title,sourceURL(pub,ref),ref,fac?"https://francearchives.gouv.fr/facomponent/"+fac:"",strict?"ja":"nein"]);
       }
       csv("Patentakten-"+year,
-        ["Jahr","Datum","Amt","Kennung","Name mit Vorname oder Initialen","Familienname","Rolle","Namensraum","Hinweis","Ortsland","Stadt","Belegart","Fachschätzung","Titel oder Textauszug","Quelle","Fundstelle","FranceArchives","Strenger Modus"],records);
+        ["Jahr","Datum","Amt","Kennung","Name mit Vorname oder Initialen","Familienname","Rolle","Namensraum","Hinweis","Ortsland","Stadt","Belegart","Fachgebiet","Titel oder Textauszug","Quelle","Fundstelle","FranceArchives","Strenger Modus"],records);
     }catch(e){$("info").textContent=error(e)}
     finally{btn.disabled=false}
   };
   $("weiter").onclick=()=>{limit+=30;renderList()};
   $("alle").onclick=()=>setYear(0);
   $("filter").onsubmit=e=>e.preventDefault();
-  $("filter").onreset=()=>{setTimeout(()=>{$("streng").checked=false;update(true)},0)};
+  $("filter").onreset=()=>{setTimeout(()=>{$("streng").checked=false;if(modern)$("bezug").value="land";update(true)},0)};
   $("streng").onchange=()=>update(true);
-  for(const k of selectors)$(k).onchange=()=>update(true);
+  for(const k of selectors)$(k).onchange=()=>{
+    if(modern&&(k==="amt"||k==="land"))$("bezug").value=k;
+    update(true);
+  };
   let timer;
   $("suche").oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>update(true),140)};
   $("auswahl").hidden=false;

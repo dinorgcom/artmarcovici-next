@@ -1,4 +1,4 @@
-import {read,num,pct,csv} from "./daten.js?v=14";
+import {read,num,pct,csv} from "./daten.js?v=15";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];
@@ -27,6 +27,7 @@ function make(tag,text,cls){
   return node;
 }
 function source(doc,gb,google){
+  if(/^IT\d+$/.test(doc)&&typeof gb==="string"&&gb.startsWith("https://www.gazzettaufficiale.it/eli/gu/"))return gb;
   if(/^[A-Z]{2}HIST\d{4}N/.test(doc)){
     if(typeof gb==="string"&&/^https:\/\/(?:copyrighthistory\.org|catalogue\.museogalileo\.it|ifc\.dpz\.es|msa\.maryland\.gov|ipmall\.info|en\.wikisource\.org|upload\.wikimedia\.org|archive\.org|www\.dbnl\.org|adcs\.mijnweb\.site|musee-archeologienationale\.fr)\//.test(gb))return gb;
     return new URL("/erfinder/fruehregister?q="+encodeURIComponent(doc)+"#akte",location.href).href;

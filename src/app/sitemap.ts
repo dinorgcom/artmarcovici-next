@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/elements",
     "/erfinder/weltkarte",
     "/erfinder/patentregister",
+    "/erfinder/patentregister-1900",
     "/erfinder/fruehregister",
     "/erfinder/namensatlas",
     "/erfinder/personen",
