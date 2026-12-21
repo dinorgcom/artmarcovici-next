@@ -1,4 +1,4 @@
-import {fetchBytes,csv} from "../orte/daten.js?v=12";
+import {fetchBytes,csv} from "../orte/daten.js?v=13";
 
 const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat("de-DE");
@@ -461,13 +461,13 @@ async function init(){
   const label=$("status");
   label.hidden=false;label.textContent="Die historischen Register werden geladen …";
   try{
-    let bytes=await fetchBytes(new URL("./daten.bin?v=5",import.meta.url));
+    let bytes=await fetchBytes(new URL("./daten.bin?v=6",import.meta.url));
     if(new Uint8Array(bytes)[0]===31){
       if(!globalThis.DecompressionStream)throw Error("Bitte einen aktuellen Browser mit Gzip-Unterstützung verwenden.");
       bytes=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
     }
     const data=JSON.parse(new TextDecoder().decode(bytes));
-    if(data.version!==5||!data.names.length||!data.rows.length)throw Error("Unvollständige Registerdaten.");
+    if(data.version!==6||!data.names.length||!data.rows.length)throw Error("Unvollständige Registerdaten.");
     start(data);
   }catch(e){
     console.error(e);

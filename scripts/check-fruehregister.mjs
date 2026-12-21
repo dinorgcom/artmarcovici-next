@@ -10,13 +10,14 @@ const register = new URL("fruehregister/", root);
 const json = async url => JSON.parse(gunzipSync(await readFile(url)));
 const page = await readFile(new URL("fruehregister.html", root), "utf8");
 const {version, first, last, sources, reasons, countries, names, rows} = await json(new URL("daten.bin", register));
-assert.equal(version, 5);
+assert.equal(version, 6);
 assert.equal(first, 1416);
 assert.equal(last, 1849);
 assert.equal(Object.keys(sources).length,16);
 const release = await readFile(new URL("register.js", register), "utf8");
 assert.ok(page.includes("daten.bin?v="+version) && release.includes("daten.bin?v="+version));
 assert.ok(page.includes("register.js?v="+version));
+assert.ok(release.includes("data.version!=="+version+"||"));
 globalThis.location = new URL("https://biest.com/erfinder/weltkarte");
 globalThis.fetch = async url => {
   assert.ok(url.href.startsWith(atlas.href));
@@ -96,10 +97,10 @@ for(const r of rows){
 assert.equal(spellings.size,names.length);
 assert.equal(hist.size,years.size);
 assert.equal(years.size,289);
-assert.equal(rows.length,58023);
-assert.equal(authors,8247);
-assert.equal(docs.size,50997);
-assert.equal(names.length,21061);
+assert.equal(rows.length,59510);
+assert.equal(authors,9734);
+assert.equal(docs.size,52298);
+assert.equal(names.length,21227);
 assert.equal(rows.filter(r=>r[0]<1616).length,124);
 const earliest = rows.filter(r=>r[0]<1616);
 assert.equal(new Set(earliest.map(r=>r[0])).size,55);
@@ -168,6 +169,17 @@ assert.equal(new Set(spain.filter(r=>r[3]==="ES120H3").map(r=>r[6])).size,2);
 assert.ok(spain.some(r=>r[3]==="ES1H3" && r[8]==="Urhebervermerk"));
 assert.equal(byGoogle.get("ES799H3"),"ES796H3");
 assert.equal(byGoogle.size,9785);
+for (const [doc,fullName,city] of [
+  ["GB180002368A","Apollos Kinsley","Hartford, CT"],
+  ["GB183406574A","Daniel Harrington","Philadelphia, PA"],
+  ["GB184812351A","William George Armstrong","Newcastle upon Tyne"],
+]) {
+  const people=rows.filter(r=>r[3]===doc);
+  assert.deepEqual(people.map(r=>[r[2],r[6],r[8]]),[[fullName,city,"Urhebervermerk"]]);
+}
+assert.ok(!rows.some(r=>["GB184812350A","GB182104564A"].includes(r[3])));
+assert.deepEqual(rows.filter(r=>r[3]==="GB184510687A").map(r=>r[2]).sort(),["Jeremiah Simpson","Joshua Seddon"]);
+assert.equal(rows.filter(r=>r[3]==="GB184711576Ai").length,2);
 assert.equal(byGoogle.get("USX5689I1"),byGoogle.get("USX8969I1"));
 assert.ok(byGoogle.has("USX8969I1"));
 assert.equal(byGoogle.get("GB178201321A"),"GB178201321A");

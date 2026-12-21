@@ -30,7 +30,7 @@ export async function read(path,signal){
   const year=Number(path.split("/")[1]);
   // The added years shift every topic's year index. Keep later city and ranking files cached.
   const changed=path==="staedte"||(!international&&(path==="index"||path.startsWith("themen/")||year<=1849));
-  const version=changed?8:path==="welt"||path==="masken"?1:path.startsWith("top/")?year<1900?3:year>=1975?2:1:path.startsWith("jahre/")&&year>=1900?1:2;
+  const version=changed?9:path==="welt"||path==="masken"?1:path.startsWith("top/")?year<1900?3:year>=1975?2:1:path.startsWith("jahre/")&&year>=1900?1:2;
   let b=await fetchBytes(new URL(prefix+path+".bin?v="+version,base),signal);
   if(new Uint8Array(b)[0]===31){
     if(!globalThis.DecompressionStream)throw new Error("Bitte einen aktuellen Browser mit Gzip-Unterstützung verwenden.");

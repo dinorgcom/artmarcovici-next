@@ -1,4 +1,4 @@
-import {read,num,pct,csv} from "./daten.js?v=12";
+import {read,num,pct,csv} from "./daten.js?v=13";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];
@@ -18,7 +18,7 @@ function role(doc){
   if(doc.startsWith("NLH"))return "Person im Octrooien-Register";
   if(doc.startsWith("BRH"))return "Begünstigte Person";
   if(doc.startsWith("USX")||doc.startsWith("USG"))return "Patentinhaber";
-  return /^GB1[6-8][0-9]{7}A$/.test(doc)?"In der Akte genannt":"";
+  return /^GB1[6-8][0-9]{7}Ai?$/.test(doc)?"In der Akte genannt":"";
 }
 function make(tag,text,cls){
   const node=document.createElement(tag);
