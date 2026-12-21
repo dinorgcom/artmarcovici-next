@@ -47,7 +47,7 @@ function sourceURL(pub,ref){
 }
 const error=e=>{console.error(e);return "Daten konnten nicht geladen werden. Bitte erneut versuchen."};
 async function init(){
-  const [m,[names,data]]=await Promise.all([load("index"),load("namen")]);
+  const [m,[names,data]]=await Promise.all([load("daten"),load("namen")]);
   const entries=m.years.reduce((s,v)=>s+v[2],0);
   const docs=m.years.reduce((s,v)=>s+v[1],0);
   const cn=cc=>cc==="ZZ"?"Ort offen":m.cc[cc]?.[0]||cc;

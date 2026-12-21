@@ -9,7 +9,7 @@ const file = async name => readFile(new URL(name, root));
 const decode = async name => JSON.parse(gunzipSync(await file(name+".bin")));
 const read = name => decode("patentregister/"+name);
 const [m, [names,flat], atlas, places] = await Promise.all([
-  read("index"), read("namen"), decode("orte/index"), decode("orte/staedte")
+  read("daten"), read("namen"), decode("orte/index"), decode("orte/staedte")
 ]);
 const sources = ["fr19","gp19","gp19r","br19"];
 assert.equal(m.years.length,50);
