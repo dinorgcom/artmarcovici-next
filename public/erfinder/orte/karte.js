@@ -2,7 +2,7 @@ import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,
 import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=14";
 import {Earth,ramp} from "./erde.js?v=2";
 import {Curves} from "./verlauf.js?v=16";
-import {Estimates} from "./geschlecht.js?v=1";
+import {Estimates} from "./geschlecht.js?v=2";
 import {Leaders} from "./personen.js?v=17";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){

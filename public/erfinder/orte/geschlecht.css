@@ -1,3 +1,28 @@
+#vornamencheck{border-block:1px solid var(--fine);padding:11px 0;color:var(--sky);font-size:.88rem}
+#vornamencheck>summary{font-size:.98rem}
+#py-badge{color:var(--sky);font:normal .78rem var(--mono);margin-left:10px;display:inline-block}
+#vornamencheck .py-top,#vornamencheck .py-top>div,#vornamencheck label{display:flex;flex-flow:row wrap;gap:7px 14px;align-items:center;color:var(--sky)}
+#vornamencheck .py-top{justify-content:space-between;margin:27px 0 11px}
+#vornamencheck h3{font-size:clamp(1.35rem,2vw,1.8rem);letter-spacing:-.02em}
+#vornamencheck h4{margin:0 0 5px;color:var(--head);font-size:.94rem;font-weight:600}
+#vornamencheck select{padding:7px 11px;border-color:#536574;border-radius:4px;width:auto;font-size:.88rem}
+#vornamencheck p{max-width:112ch;margin:5px 0 9px}
+#py-groups,.py-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 34px;margin:18px 0}
+#py-groups>div{border-bottom:3px solid var(--fine);position:relative;padding-bottom:12px}
+#py-groups strong{color:var(--ef);font:normal clamp(1.4rem,2vw,2.1rem) var(--serif);margin-right:8px;white-space:nowrap}
+#py-groups small{display:block;font:normal .82rem/1.6 var(--mono);margin-top:5px}
+#py-groups i{position:absolute;bottom:-3px;left:0;height:3px;background:var(--ef)}
+.py-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.py-bar{background:var(--fine);height:12px;margin-top:8px}
+.py-bar i{display:block;height:100%;background:#a3b6c1}
+#py-new{background:var(--em)}
+#vornamencheck .py-warning{border-left:2px solid var(--ef);padding-left:12px;color:var(--head)}
+@media(max-width:850px){
+  #py-groups,.py-grid{grid-template-columns:1fr;gap:14px}
+  #py-badge{margin:4px 0 0}
+  #vornamencheck select{font-size:1rem}
+  #vornamencheck .py-top>div{width:100%;justify-content:space-between}
+}
 #geschlecht{--ef:#ffc377;--em:#51afba;--eu:#475969;max-width:1760px;margin:29px auto 0;border-top:1px solid var(--fine);padding-top:27px;scroll-margin-top:12px;font-variant-numeric:tabular-nums}
 #geschlecht [hidden],#geschlecht[hidden]{display:none}
 #geschlecht p{margin:0}

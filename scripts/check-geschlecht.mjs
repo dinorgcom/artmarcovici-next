@@ -62,3 +62,36 @@ assert.equal(countsByArea.get("open"),375713);
 assert.equal(countsByArea.get("multi")+countsByArea.get("transregional"),1970907);
 assert.equal([...countsByArea.values()].reduce((a,b)=>a+b,0),6347605);
 console.log("Namensräume geprüft",Object.fromEntries(countsByArea),"Angezeigte Schreibweisen",names.size);
+const dir="orte/publikationen/";
+const {reference,years}=JSON.parse(await readFile(new URL(dir+"pinyin.json",root),"utf8"));
+const all=(await data(dir+"geschlecht")).bins.alle_welt;
+assert.equal(Object.keys(years).length,all.length);
+for(const [year,n,f,m] of all){
+  const {all:summary,groups,matched,rules}=years[year];
+  const u=n-f-m;
+  assert.deepEqual(summary,[n,u,f,m]);
+  let missing=n,unclear=u;
+  for(const [count,unknown,noLoc,noLocU] of Object.values(groups)){
+    assert.ok(count>=30&&count>=unknown&&count>=noLoc&&unknown>=noLocU&&noLoc>=noLocU);
+    missing-=count;unclear-=unknown;
+  }
+  assert.ok(missing>=0&&missing<60&&unclear>=0&&unclear<=missing);
+  if(year<2008){
+    assert.ok(!matched&&!Object.keys(rules).length);
+    continue;
+  }
+  const [size,previouslyOpen,conflicts,raw,calibrated]=matched;
+  assert.ok(size>=100&&size<=n&&size>=previouslyOpen+conflicts&&previouslyOpen<=u&&raw>=0&&raw<=1&&calibrated>=0&&calibrated<=1);
+  let prev=0;
+  for(const threshold of [90,95,97]){
+    const [F,M,U,added,dropped,changed]=rules[threshold];
+    assert.equal(F+M+U,n);
+    assert.ok(U>=prev&&added<=previouslyOpen&&dropped+changed<=n-u);
+    assert.equal(U,u-added+dropped);
+    prev=U;
+  }
+}
+assert.deepEqual(years[2024].groups.amt,[277388,236535,277388,236535]);
+assert.deepEqual(years[2024].rules[95],[17190,136596,266280,51928,19619,416]);
+assert.deepEqual(reference[95],[50720,10306,1289,1210,14363,14002]);
+console.log("Alle 66 Jahrgänge und 54 Pinyin-Vergleiche geprüft.");

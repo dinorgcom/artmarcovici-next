@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="/erfinder/orte/karte.css?v=4">
   <link rel="stylesheet" href="/erfinder/orte/quellen.css?v=4">
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
-  <link rel="stylesheet" href="/erfinder/orte/geschlecht.css?v=1">
-  <script type="module" src="/erfinder/orte/karte.js?v=19"></script>
+  <link rel="stylesheet" href="/erfinder/orte/geschlecht.css?v=2">
+  <script type="module" src="/erfinder/orte/karte.js?v=20"></script>
   <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
   <script defer src="/erfinder/navigation.js?v=5"></script>
 </head>
@@ -199,6 +199,52 @@
           </div>
           <p id="est-caveat"></p>
         </div>
+        <details id="vornamencheck" hidden>
+          <summary>Warum bleiben so viele Vornamen unklar? <span id="py-badge"></span></summary>
+          <div class="py-top"><h3 id="py-title">Datenprüfung</h3><div>
+            <label>Jahr <select id="py-year" aria-label="Jahr für Datenprüfung und Karte"></select></label>
+            <a href="/erfinder/orte/publikationen/vornamenvergleich.csv" download>Alle Jahreswerte ↓ CSV</a>
+          </div></div>
+          <p>Die Prüfung umfasst die gesamte internationale Jahresstichprobe einschließlich aller Länder und Fachgebiete. Das veröffentlichende Patentamt belegt keine persönliche Herkunft.</p>
+          <div id="py-groups"></div>
+          <p id="py-detail"></p>
+          <div id="py-experiment">
+            <div class="py-top"><h3>Test mit Pinyin</h3>
+              <label>Schwelle im Vergleichsdatensatz
+                <select id="py-cutoff"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="97">97 %</option></select>
+              </label>
+            </div>
+            <p>Pinyin ist eine lateinische Umschrift des Chinesischen. Verschiedene Schriftzeichen können gleich geschrieben werden. Wir prüfen den ganzen Vornamen und fassen getrennte Silben zusammen. Die Schwelle bestimmt, wie einseitig der Vorname im Vergleichsdatensatz verwendet werden muss.</p>
+            <div class="py-grid">
+              <div><h4 id="py-prev"></h4><div class="py-bar"><i id="py-old"></i></div></div>
+              <div><h4 id="py-next"></h4><div class="py-bar"><i id="py-new"></i></div></div>
+            </div>
+            <p id="py-moves"></p>
+            <div class="py-grid">
+              <div><h4>Was der Kontrolltest zeigt</h4>
+                <p id="py-control"></p>
+                <p id="py-precision"></p>
+              </div>
+              <div><h4>Eine Schätzung für die Gruppe</h4>
+                <p id="py-proxy"></p>
+                <p>In der auswertbaren Kontrollgruppe lag diese Schätzung bei 20,61 % gegenüber belegten 20,58 %. Bei getrennter Auswertung nach Geburtsjahr lag sie bis zu 2,2 Prozentpunkte daneben.</p>
+              </div>
+            </div>
+            <p class="py-warning">Der Test ersetzt die Zeitreihe oben nicht. Selbst ein gutes Ergebnis bei Forschenden lässt sich nur bedingt auf Patentnennungen übertragen.</p>
+          </div>
+          <p id="py-early" hidden>Der Pinyin-Test beginnt 2008. In einigen früheren Jahrgängen wechselt die Reihenfolge von Vor- und Nachnamen zu häufig für diesen Vergleich.</p>
+          <details>
+            <summary>Datenbasis, Auswahl und Grenzen</summary>
+            <div class="est-method">
+              <p>Die drei Gruppen überschneiden sich nicht. Gruppen unter 30 Nennungen werden ausgelassen. „Ortsland“ meint den im Erfinderfeld dokumentierten Ort. Die dritte Gruppe enthält auch Fälle ohne Ortsangabe. Pinyin wird ab 2008 für das chinesische Amt bei fehlendem oder chinesischem Ortsland sowie für andere Ämter mit Ortsland China getestet.</p>
+              <p>Wir verlangen eine mit Pinyin vereinbare Vornamensform und eine im Atlas oder in der <a href="https://github.com/psychbruce/ChineseNames">chinesischen Nachnamenstatistik</a> belegte bzw. gängige Umschrift des Familiennamens. Der Test kann mehrdeutige Schreibweisen einschließen. Er ergänzt kein Ortsland.</p>
+              <p>Die <a href="https://doi.org/10.1038/s41597-025-06276-y">Studie von Shi und Tong</a> nutzt Daten von Geschäftsanteilsinhabern bis 2018. Wir verwenden die in der <a href="https://github.com/tongt1213/Chinese-Gender-dataset/tree/53036be6135432804838f76552d858834118d8bb/ChineseGender/Result_data">veröffentlichten Vergleichsdatei</a> enthaltenen 19.933 Pinyin-Formen mit Häufigkeitsangabe. Der Test erfordert mindestens 50 Vorkommen pro Form. Fehlt im geprüften Bereich ein ausreichend eindeutiger Treffer, bleibt der Fall unklar. Außerhalb gilt die bisherige Methode.</p>
+              <p>Von 99.656 auswertbaren Forschungsprofilen entfielen 48.936 auf die Entwicklung und 50.720 auf die Kontrolle. Wir trennten nach Schreibweise, sodass keine in beiden Gruppen vorkommt. Die Referenzangaben recherchierte das Studienteam. Die Kontrollrechnung zur bisherigen Methode simuliert ein fehlendes Ortsland.</p>
+              <p>Für die Gruppenschätzung bilden wir zehn gleich breite Klassen nach dem Anteil männlicher Einträge in der Pinyin-Quelle. Jede Klasse erhält den beobachteten Frauenanteil aus dem Entwicklungsteil. Wir gewichten diese Anteile mit den Nennungen je Klasse. Die 49.393 auswertbaren Kontrollen verteilen sich auf Geburtsjahre vor 1960, 1960–1969 und ab 1970.</p>
+              <p>Eine Änderung der Schwelle betrifft nur den Zuordnungstest. Die Gruppenschätzung nutzt auch mehrdeutige Vornamen. Sie hängt vom damaligen Verhältnis bei Forschenden ab. Ein ähnliches Ergebnis in mehreren Jahren kann daher auch durch die Methode entstehen. Es werden keine Geschlechtsangaben zu einzelnen Personen veröffentlicht.</p>
+            </div>
+          </details>
+        </details>
         <details>
           <summary>Wie verlässlich ist die Schätzung?</summary>
           <div class="est-method">
