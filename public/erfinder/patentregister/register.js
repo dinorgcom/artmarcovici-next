@@ -1,4 +1,4 @@
-import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=16";
+import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=17";
 const $=id=>document.getElementById(id);
 const create=(tag,txt,cls)=>{
   const el=document.createElement(tag);
@@ -14,12 +14,14 @@ function link(text,url){
   const a=create("a",text+" ↗");
   a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
 }
-const latest=document.querySelector('[data-section="patentregister-1920"]')!==null;
-const modern=latest||document.querySelector('[data-section="patentregister-1900"]')!==null;
+const section=document.querySelector(".project-bar").dataset.section;
+const modern=/^patentregister-(1900|1920|1940)$/.test(section);
+const startYear=modern?Number(section.slice(-4)):1850;
+const endYear=startYear+(modern?19:49);
 const fileCache=new Map();
 async function load(path) {
   if(fileCache.has(path))return fileCache.get(path);
-  const bytes=await fetchBytes(new URL((latest?"../patentregister-1920/":modern?"../patentregister-1900/":"")+path+".bin?v=1",import.meta.url));
+  const bytes=await fetchBytes(new URL((modern?"../"+section+"/":"")+path+".bin?v=1",import.meta.url));
   const data=new Uint8Array(bytes);
   const result=data[0]===31
     ?await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
@@ -38,10 +40,9 @@ const weak=new Set(["form","variant","register","historical","component","end"])
 const selectors=["jahr","amt","rolle","land","gebiet","fach"];
 const params=new URLSearchParams(location.search);
 const normalize=s=>plain(s).replace(/[’' .-]+/g,"");
-const [startYear,endYear]=latest?[1920,1939]:modern?[1900,1919]:[1850,1899];
 const baseYears=Array.from({length:endYear-startYear+1},(_,i)=>startYear+i);
 const sum=arr=>arr.reduce((s,n)=>s+n,0);
-const sources={SU:"Sowjetunion",GR:"Griechenland",US:"USA",IE:"Irland",BE:"Belgien",IS:"Island",CY:"Zypern",SE:"Schweden",GB:"Großbritannien",IT:"Italien",JP:"Japan",NL:"Niederlande",AU:"Australien",FR:"Frankreich",CH:"Schweiz",DK:"Dänemark",ES:"Spanien",BR:"Brasilien",DE:"Deutschland",AT:"Österreich",FI:"Finnland"};
+const sources={CS:"Tschechoslowakei",DD:"DDR",LU:"Luxemburg",MY:"Malaya",SU:"Sowjetunion",GR:"Griechenland",US:"USA",IE:"Irland",BE:"Belgien",IS:"Island",CY:"Zypern",SE:"Schweden",GB:"Großbritannien",IT:"Italien",JP:"Japan",NL:"Niederlande",AU:"Australien",FR:"Frankreich",CH:"Schweiz",DK:"Dänemark",ES:"Spanien",BR:"Brasilien",DE:"Deutschland",AT:"Österreich",FI:"Finnland"};
 const officeName=c=>sources[c]||c;
 function sourceURL(pub,ref){
   if(modern&&/^(IT|JP)\d+$/.test(pub)&&ref.startsWith("https://"))return ref;
@@ -50,6 +51,52 @@ function sourceURL(pub,ref){
   return "https://patents.google.com/patent/"+pub+"/en";
 }
 const error=e=>{console.error(e);return "Daten konnten nicht geladen werden. Bitte erneut versuchen."};
+function setupIntervals(){
+  const panel=$("japan");
+  if(!panel)return;
+  const span=$("jp-span"),query=$("jp-name"),more=$("jp-more"),count=$("jp-count");
+  let rows,limit=20,pending=false;
+  function show(){
+    const term=normalize(query.value.trim());
+    const results=rows.filter(([from,to,pub,name,surname])=>
+      (!span.value||span.value===from+"–"+to)&&
+      (!term||[pub,name,surname].some(value=>normalize(value).includes(term))));
+    const docs=new Set(results.map(r=>r[2])).size;
+    count.textContent=num(docs)+(docs===1?" Patent · ":" Patente · ")+num(results.length)+(results.length===1?" Nennung":" Nennungen");
+    const table=$("jp-results");
+    table.replaceChildren();
+    for(const [from,to,pub,name,surname,year,url]of results.slice(0,limit)){
+      const tr=create("tr");
+      for(const value of [from+"–"+to,pub,name,surname])tr.append(create("td",value));
+      const evidence=create("td");
+      evidence.append(link(year,url));
+      tr.append(evidence);
+      table.append(tr);
+    }
+    more.hidden=limit>=results.length;
+  }
+  async function render(){
+    if(!panel.open||pending)return;
+    pending=true;
+    count.textContent="Lade Preislisten …";
+    try{
+      rows??=await load("japan");
+      limit=20;
+      show();
+    }catch(e){count.textContent=error(e)}
+    finally{pending=false}
+  }
+  panel.ontoggle=render;
+  span.onchange=query.oninput=render;
+  more.onclick=()=>{limit+=30;show()};
+  const openLink=()=>{
+    if(location.hash!=="#japan")return;
+    panel.open=true;
+    panel.scrollIntoView({block:"start"});
+  };
+  window.addEventListener("hashchange",openLink);
+  openLink();
+}
 async function init(){
   const [m,[names,data]]=await Promise.all([load("daten"),load("namen")]);
   const entries=m.years.reduce((s,v)=>s+v[2],0);
@@ -147,7 +194,12 @@ async function init(){
       const note=$("hinweis");
       const sample=office==="IT"||office==="JP";
       note.hidden=!sample;
-      if(latest&&sample){
+      if(startYear===1940&&sample){
+        const docs=m.offices.find(o=>o[0]===office)[3];
+        note.textContent=office==="JP"
+          ?"Japan · "+num(docs)+" Patente von 1956 bis 1959 aus Preislisten. Die Auswahl hat keine Ortsangaben. Frühere Nummern mit Zeitspannen stehen im Download."
+          :"Italien · "+num(docs)+" Akten, überwiegend aus dem Archiv Giulio Natta. Für Einträge mit Ort in Italien aus allen Ämtern oben „Ortsland“ wählen.";
+      }else if(startYear===1920&&sample){
         const docs=m.offices.find(o=>o[0]===office)[3];
         const description=office==="JP"?"überwiegend aus der Präfektur Miyagi":"überwiegend aus den Archiven Natta und D’Ascanio";
         note.textContent=officeName(office)+" · Stichprobe mit "+num(docs)+" Akten, "+description+". Für Einträge aus allen Ämtern oben „Ortsland“ wählen.";
@@ -271,6 +323,7 @@ async function init(){
             doc.append(create("small",[date,why,field?m.labels[field]:null].filter(Boolean).join(" · ")));
             const links=create("div","","links");
             links.append(link(officeName(office)+" · "+(office==="BR"?ref:pub),url));
+            if(startYear===1940&&office==="JP"&&role===3)links.append(link("Registerjahr prüfen","https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000031429640#page=1"));
             if(fac)links.append(link("FranceArchives","https://francearchives.gouv.fr/facomponent/"+fac));
             doc.append(links);
             if(ref.startsWith("patents-publications-"))doc.append(create("small",ref,"locator"));
@@ -319,4 +372,4 @@ async function init(){
   $("auswahl").hidden=false;
   update(true);
 }
-init().catch(e=>{$("umfang").textContent=error(e)});
+init().then(setupIntervals).catch(e=>{$("umfang").textContent=error(e)});

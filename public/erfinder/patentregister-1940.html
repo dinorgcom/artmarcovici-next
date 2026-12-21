@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internationale Patentakten 1940–1959 · BIEST.COM</title>
+  <meta name="description" content="Die Ergänzungen zur Weltkarte der Erfinder für 1940 bis 1959. Familiennamen, belegte Orte und Quellen nach Patentamt und Jahr durchsuchen.">
+  <link rel="canonical" href="https://biest.com/erfinder/patentregister-1940">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/patentregister/register.css?v=3">
+  <script type="module" src="/erfinder/patentregister/register.js?v=5"></script>
+  <link rel="stylesheet" href="/erfinder/navigation.css?v=4">
+  <script defer src="/erfinder/navigation.js?v=4"></script>
+</head>
+<body>
+  <a class="skip-main" href="#suche">Zur Namenssuche</a>
+  <header class="project-bar" data-section="patentregister-1940">
+    <div class="wrap project-row">
+      <a class="project-home" href="/">BIEST.COM</a>
+      <a class="project-map" href="/erfinder/weltkarte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Weltkarte</a>
+      <nav class="project-links" aria-label="Erfinderprojekt">
+        <a href="/erfinder/namensatlas">Namensatlas</a><a href="/erfinder/patentregister-1940">1940–1959</a><a href="#quellen">Quellen und Methode</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="reg-heading">
+      <div>
+        <p class="eyebrow">Weltkarte der Erfinder · Internationale Ergänzungen</p>
+        <h1>Patentakten <em>1940–1959</em></h1>
+      </div>
+      <a class="map-link" id="zur-karte" href="/erfinder/weltkarte?jahr=1959">Zur Weltkarte ↗</a>
+    </div>
+    <p id="umfang" aria-live="polite">Das Register wird geladen …</p>
+    <noscript>Die Suche benötigt JavaScript.</noscript>
+    <section id="auswahl" hidden aria-label="Suche in den zusätzlichen Patentakten">
+      <div class="focus-line">
+        <fieldset id="fokus"><legend>Direktauswahl</legend>
+          <select aria-label="Land auswählen nach" id="bezug"><option value="land">Ortsland</option><option value="amt">Patentamt</option></select>
+        </fieldset>
+        <a href="#vergleich">Ortsland und Amt vergleichen ↓</a>
+      </div>
+      <form id="filter" role="search">
+        <label>Familienname<input type="search" id="suche" name="suche" autocomplete="off" placeholder="z. B. Natta"></label>
+        <label>Jahr<select id="jahr"><option value="">Alle 20 Jahre</option></select></label>
+        <label>Patentamt<select id="amt"><option value="">Alle Ämter</option></select></label>
+        <label>Rolle in der Akte<select id="rolle"><option value="">Alle Rollen</option></select></label>
+        <label>Ortsland<select id="land"></select></label>
+        <label>Namensraum<select id="gebiet"></select></label>
+        <label>Fachgebiet<select id="fach"></select></label>
+        <button type="reset">Zurücksetzen</button>
+      </form>
+      <p id="hinweis" hidden></p>
+      <details id="japan">
+        <summary>Japan 1941–1955 <span>310 weitere Patente ohne genaues Jahr</span></summary>
+        <p>Für diese Patentnummern nennt das japanische Patentamt nur Grenzen in Fünfjahresschritten. Die 436 Nennungen sind separat durchsuchbar und fließen weder in die Jahreswerte noch in die Karte ein. Die Preislisten zeigen die Namen der Ausgezeichneten.</p>
+        <div class="interval-filter">
+          <label>Zeitraum<select id="jp-span"><option value="">Alle Zeiträume</option><option>1941–1945</option><option>1946–1950</option><option>1951–1955</option></select></label>
+          <label>Name oder Patentnummer<input type="search" id="jp-name" placeholder="z. B. Takagi oder JP202221"></label>
+          <span id="jp-count" role="status"></span>
+        </div>
+        <div class="scroll"><table>
+          <thead><tr><th>Registerzeitraum</th><th>Patentnummer</th><th>Name</th><th>Lesart des Familiennamens</th><th>Preisliste</th></tr></thead>
+          <tbody id="jp-results"></tbody>
+        </table></div>
+        <button class="link" id="jp-more" hidden>Weitere Namen</button>
+      </details>
+      <div class="series">
+        <div class="series-head">
+          <h2 id="verlauf">Nennungen pro Jahr</h2>
+          <span id="wert">Jahr im Diagramm wählen</span>
+        </div>
+        <div id="balken" role="group" aria-label="Jahr auswählen"></div>
+        <div class="ticks" aria-hidden="true"><span>1940</span><span>1945</span><span>1950</span><span>1955</span><span>1959</span></div>
+      </div>
+      <div class="results">
+        <section>
+          <h2 id="ergebnis" aria-live="polite">Familiennamen</h2>
+          <div class="toolbar">
+            <button type="button" class="link" id="csv">Namensliste ↓ CSV</button>
+            <button type="button" class="link" id="jahr-csv" hidden>Jahresbelege ↓ CSV</button>
+            <label><input id="streng" type="checkbox"> Strengere Zuordnung</label>
+          </div>
+          <div id="liste"></div>
+          <button type="button" id="weiter">Weitere Namen</button>
+        </section>
+        <section id="akte" aria-label="Quellennachweise">
+          <div class="detail-title">
+            <h2 id="familie" tabindex="-1">Belege</h2>
+            <button class="link" id="alle" hidden>Alle Jahre</button>
+          </div>
+          <div id="beleg"></div>
+          <div id="jahreswahl" aria-label="Jahre mit Belegen"></div>
+          <div id="info" role="status"></div>
+          <div id="dokumente"></div>
+          <button id="mehr" hidden>Weitere Akten</button>
+        </section>
+      </div>
+    </section>
+    <section id="quellen">
+      <p class="eyebrow">Abdeckung und Methode</p>
+      <h2>Welche Akten sind hier erfasst?</h2>
+      <p>Das Register zeigt die neu erschlossenen Quellen für 1940–1959. Die Weltkarte enthält zusätzlich den früheren Bestand, unter anderem aus Großbritannien, Kanada und den USA. Beide Ansichten zählen Nennungen. Ein Familienname kann zu vielen Menschen gehören und dieselbe Person kann in mehreren Akten stehen.</p>
+      <div class="scroll" id="vergleich"><table>
+        <caption>Vier Schwerpunktländer im gesamten Zeitraum von 1940 bis 1959</caption>
+        <thead><tr><th>Land</th><th>Bisher verortet</th><th>Neu verortet</th><th>Verortet gesamt</th><th>Neue Akten beim Amt</th></tr></thead>
+        <tbody id="schwerpunkte"></tbody>
+      </table></div>
+      <p>Die ersten drei Zahlen zählen Nennungen mit Ortsland, auch in ausländischen Akten. Die letzte Zahl zählt Dokumente des jeweiligen Patentamts, unabhängig vom Ort der Personen. Diese Spalten lassen sich nicht addieren.</p>
+      <div class="scroll"><table>
+        <caption>Gesamter Zusatzbestand nach Patentamt, unabhängig von der Auswahl</caption>
+        <thead><tr><th>Patentamt</th><th>Jahre</th><th>Akten</th><th>Nennungen</th><th>Mit Ortsland</th><th>Mit Stadt</th></tr></thead>
+        <tbody id="bestände"></tbody>
+      </table></div>
+      <p id="abdeckung"></p>
+      <p><a download href="/erfinder/patentregister-1940/BIEST-Namensmatrix-1940-1959.zip">Alle neuen Belege, Namenshäufigkeiten nach Jahr und Ländervergleich herunterladen ↓ ZIP</a></p>
+      <div class="notes">
+        <section><h3>Italien</h3><p>Von den <a href="?amt=IT">130 italienischen Akten</a> stammen 126 aus dem <a href="https://www.giulionatta.it/ITA/parte_II_brevetti_01.html">Archiv Giulio Natta</a>. Wir nutzen das dort verzeichnete Anmeldedatum und die genannten Miterfinder. Vier weitere Akten enthalten Personennamen im Inhaberfeld von Google Patents. Durch die Auswahl sind Natta und sein Forschungsumfeld besonders häufig vertreten.</p></section>
+        <section><h3>Japan</h3><p>Die <a href="?amt=JP">217 Patente von 1956 bis 1959</a> stammen aus den <a href="https://koueki.jiii.or.jp/hyosho/zenkoku/zenkoku_jusho_pastichiran.html">Preislisten des Japan Institute of Invention and Innovation</a>. Die Namen bezeichnen Ausgezeichnete. Die Listen können weitere Miterfinder auslassen. Wir schließen reine Umsetzungspreise aus. Das Registerjahr folgt aus der Patentnummer und den <a href="https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&amp;statInfId=000031429640#page=1">amtlichen Jahresendnummern</a>. Die lateinische Lesart der Familiennamen ist vereinfacht und kann abweichen.</p></section>
+        <section><h3>Deutschland und die Kriegsjahre</h3><p>Die 20 Jahrgänge enthalten bereits zuvor erschlossene Akten. Die Erweiterung führt das deutsche Patentamt und das der DDR getrennt. Das Ortsland richtet sich nach dem Eintrag zur Person. Durch Krieg, unterbrochene Reihen und unterschiedliche Publikationsfristen sind die Jahreswerte nur eingeschränkt vergleichbar.</p></section>
+        <section><h3>Internationaler Datenabgleich</h3><p>Aus dem <a href="https://huggingface.co/datasets/labofsahil/patents-publications-dataset/tree/4b67cee3bc34ec78f7d2173c227b6c827d038f20">Datenstand von Google Patents</a> übernehmen wir das Erfinderfeld. Fehlt es, berücksichtigen wir in ausgewählten Reihen namentlich genannte Anmelder oder Rechteinhaber. Wir filtern Firmenbezeichnungen und prüfen den Ländercode am zugehörigen Namen. Maßgeblich ist das Veröffentlichungsjahr, ersatzweise das Anmeldejahr. Für Spanien hat das Anmeldejahr Vorrang. Die Fundstelle nennt Datei und Zeile ab eins. Die Webansicht zeigt teils nur „Individual“.</p></section>
+        <section><h3>Fachgebiete und Grenzen</h3><p>Die erste verwertbare IPC-Klasse bestimmt das Fachgebiet nach der <a href="https://www.wipo.int/documents/2948119/3215563/ipc_technology.xlsx">WIPO IPC-Technology Concordance Table</a>. Für die Preislisten und das Natta-Archiv bleibt das Fachgebiet offen. Mehrfachpublikationen in verschiedenen Ländern können dieselbe Erfindung betreffen. Die Suche erfasst nur die Ergänzungen. Die Weltkarte umfasst auch den bisherigen Bestand.</p></section>
+        <section><h3>Was die Zuordnung bedeutet</h3><p>Das Patentamt bezeichnet das Register. Das Ortsland folgt der Ortsangabe, soweit möglich in heutigen Grenzen. Der Namensraum beschreibt die Schreibweise des Familiennamens. Abstammung, Verwandtschaft und persönliche Herkunft lassen sich daraus nicht ableiten. Die strengere Ansicht lässt reine Register-, Form- und Variantenhinweise offen. Die Weltkarte nutzt die reguläre Zuordnung. Die <a href="/erfinder/namensatlas#daten">Belegquellen des Namensatlas</a> umfassen unter anderem Wikidata, Wiktionary über Kaikki und Wiktextract (CC BY-SA 4.0), INSEE, das niederländische Namenregister und historische Wörterbücher.</p></section>
+      </div>
+      <p>Die Quellen sind unterschiedlich vollständig. Ein Anstieg kann den Beginn einer neuen Reihe zeigen. Eine technische Entwicklung kann in mehreren Ländern angemeldet sein. Für den Vergleich zählen wir jedes aufgenommene Dokument innerhalb seines Registers einmal und jeden bereinigten Namenseintrag darin höchstens einmal. Wir haben die Reihenfolge von Vor- und Nachnamen an das jeweilige Register angepasst. Gerade bei Initialen, zusammengesetzten Namen und fehlerhaften Abschriften sind Verwechslungen möglich.</p>
+      <a href="/erfinder/weltkarte#daten">Zur Methodik der gesamten Weltkarte ↗</a>
+    </section>
+  </main>
+</body>
+</html>

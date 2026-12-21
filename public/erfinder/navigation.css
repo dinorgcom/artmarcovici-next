@@ -18,8 +18,8 @@
 .project-list{position:absolute;inset:100% 0 auto auto;border:1px solid #344650;background:#13212a;box-shadow:0 16px 36px #0006;padding:20px 26px 24px;display:grid;grid-auto-flow:column;gap:32px;max-height:calc(100dvh - 68px);overflow:auto;max-width:100%;border-radius:0 0 8px 8px}
 .project-bar .project-list a{min-height:34px;white-space:normal}
 .project-list strong{display:block;color:#89b5c3;font:650 11px/1.4 system-ui;letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}
-@media(max-width:1510px){.maps .project-bar .project-links>a[data-back]{display:none}}
-@media(max-width:1360px){.project-bar .project-links>a:nth-child(n+5){display:none}}
+@media(max-width:1610px){.maps .project-bar .project-links>a[data-back]{display:none}}
+@media(max-width:1380px){.project-bar .project-links>a:nth-child(n+5){display:none}}
 @media(max-width:970px){.project-bar .project-links>a:nth-child(n+3){display:none}}
 @media(max-width:740px){
  .project-bar .project-links>a{display:none}

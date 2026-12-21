@@ -7,14 +7,15 @@ import { gunzipSync } from "node:zlib";
 const root = new URL("../public/erfinder/", import.meta.url);
 const file = async name => readFile(new URL(name, root));
 const decode = async name => JSON.parse(gunzipSync(await file(name+".bin")));
-// Use --1900 or --1920 to select a twentieth-century supplement.
+// Select the twentieth-century supplement by its start year.
+const postwar=process.argv.includes("--1940");
 const latest=process.argv.includes("--1920");
-const modern=latest||process.argv.includes("--1900");
-const read = name => decode((latest?"patentregister-1920/":modern?"patentregister-1900/":"patentregister/")+name);
+const modern=postwar||latest||process.argv.includes("--1900");
+const read = name => decode((postwar?"patentregister-1940/":latest?"patentregister-1920/":modern?"patentregister-1900/":"patentregister/")+name);
 const [m, [names,flat], atlas, places] = await Promise.all([
   read("daten"), read("namen"), decode("orte/index"), decode("orte/staedte")
 ]);
-const sources = latest?["gp21","gp21r","it21","jp21","na21","jm21"]:modern?["gp20","gp20r","it20","jp20"]:["fr19","gp19","gp19r","br19"];
+const sources = postwar?["gp22","gp22r","na22","ja22"]:latest?["gp21","gp21r","it21","jp21","na21","jm21"]:modern?["gp20","gp20r","it20","jp20"]:["fr19","gp19","gp19r","br19"];
 assert.equal(m.years.length,modern?20:50);
 assert.equal(m.stats[0],names.length);
 assert.deepEqual(m.names,atlas.names);
@@ -38,7 +39,7 @@ for (let start=0;start<names.length;start+=1000) {
 }
 let prior=0,baseDocs=0,count=0,located=0,cities=0,rankable=0,regional=0,open=0;
 for (const [i,summary] of m.years.entries()) {
-  const y=(latest?1920:modern?1900:1850)+i;
+  const y=(postwar?1940:latest?1920:modern?1900:1850)+i;
   const [docs,rows,whys]=await read("jahre/"+y);
   const [,n,w]=atlas.annual.find(z=>z[0]===y);
   prior+=n-rows.length;
@@ -55,6 +56,18 @@ for (const [i,summary] of m.years.entries()) {
       else {
         assert.equal(new URL(ref).protocol,"https:");
         assert.equal(c,role===2||role===4?"IT":"JP");
+        if(postwar){
+          const host=new URL(ref).hostname;
+          assert.equal(cc,"ZZ");
+          if(role===2)assert.equal(host,"www.giulionatta.it");
+          if(role===3){
+            assert.equal(host,"koueki.jiii.or.jp");
+            assert.match(full,/\p{Script=Han}/u);
+            const number=Number(pub.slice(2));
+            const ends=[218806,228237,238050,248022,258300];
+            assert(number>ends[y-1956]&&number<=ends[y-1955]);
+          }
+        }
         if(latest){
           const host=new URL(ref).hostname;
           if(role===2)assert.equal(host,"dgagaeta.cultura.gov.it");
@@ -111,7 +124,7 @@ for (const [i,summary] of m.years.entries()) {
   count+=rows.length;located+=l;cities+=t;
 }
 for(const [cc,,,docs,n,l,t] of m.offices)assert.deepEqual(byOffice.get(cc),[docs,n,l,t]);
-assert.deepEqual([prior,baseDocs],latest?[1629797,1349965]:modern?[1320780,1060770]:[1149645,899847]);
+assert.deepEqual([prior,baseDocs],postwar?[1753918,1385766]:latest?[1629797,1349965]:modern?[1320780,1060770]:[1149645,899847]);
 if(modern){
   assert.deepEqual(m.focus.map(row=>row[0]),["DE","AT","JP","IT"]);
   for(const [cc,prior,extra,n] of m.focus){
@@ -122,6 +135,22 @@ if(modern){
     const total=m.years.reduce((v,[y])=>v+(atlas.coverage[y][cc]?.[0]||0),0);
     assert.equal(prior+extra,total);
   }
+}
+if(postwar){
+  const intervals=await read("japan");
+  const japDocs=new Set(),distinct=new Set();
+  for(const [lo,hi,pub,name,surname,year,url]of intervals){
+    const number=Number(pub.slice(2));
+    const ends=[140781,172000,185604,218806];
+    const pos=(lo-1941)/5;
+    assert(hi===lo+4&&year>=lo&&number>ends[pos]&&number<=ends[pos+1]);
+    assert.match(name,/\p{Script=Han}/u);
+    assert(surname&&new URL(url).hostname==="koueki.jiii.or.jp");
+    assert(!documents.has(pub)&&!distinct.has(pub+"|"+name));
+    distinct.add(pub+"|"+name);
+    japDocs.add(pub);
+  }
+  assert.deepEqual([japDocs.size,distinct.size],[310,436]);
 }
 assert.equal(index.size,0);
 assert.deepEqual([allNames.size,regional,open],m.stats.slice(0,3));
