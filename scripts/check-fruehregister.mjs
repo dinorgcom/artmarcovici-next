@@ -10,7 +10,7 @@ const register = new URL("fruehregister/", root);
 const json = async url => JSON.parse(gunzipSync(await readFile(url)));
 const page = await readFile(new URL("fruehregister.html", root), "utf8");
 const {version, first, last, sources, reasons, countries, names, rows} = await json(new URL("daten.bin", register));
-assert.equal(version, 4);
+assert.equal(version, 5);
 assert.equal(first, 1416);
 assert.equal(last, 1849);
 assert.equal(Object.keys(sources).length,16);
@@ -95,13 +95,35 @@ for(const r of rows){
 }
 assert.equal(spellings.size,names.length);
 assert.equal(hist.size,years.size);
-assert.equal(years.size,264);
-assert.equal(rows.length,57944);
-assert.equal(authors,8219);
-assert.equal(docs.size,50934);
-assert.equal(names.length,21013);
-assert.equal(rows.filter(r=>r[0]<1616).length,49);
-assert.deepEqual(rows.filter(r=>r[0]<1616&&r[5]!=="ZZ").map(r=>[r[0],r[5]]),[[1469,"IT"],[1550,"ES"],[1572,"ES"],[1594,"IT"]]);
+assert.equal(years.size,289);
+assert.equal(rows.length,58023);
+assert.equal(authors,8247);
+assert.equal(docs.size,50997);
+assert.equal(names.length,21061);
+assert.equal(rows.filter(r=>r[0]<1616).length,124);
+const earliest = rows.filter(r=>r[0]<1616);
+assert.equal(new Set(earliest.map(r=>r[0])).size,55);
+assert.equal(new Set(earliest.map(r=>r[3])).size,101);
+assert.equal(earliest.filter(r=>r[8]==="Urhebervermerk").length,28);
+assert.equal(earliest.filter(r=>r[5]!=="ZZ").length,28);
+assert.equal(earliest.filter(r=>r[6]).length,22);
+assert.equal(new Set(earliest.map(r=>r[6]).filter(Boolean)).size,12);
+assert.equal(earliest.find(r=>r[6])[0],1469);
+for(const [year,cc,town] of [[1550,"ES","Córdoba"],[1551,"FR","Saint-Germain-en-Laye"],[1572,"ES","Valencia"],[1594,"IT","Padua"],[1597,"NL","Hoorn"],[1597,"NL","Amsterdam"],[1598,"NL","Alkmaar"],[1614,"DE","Bremen"]]){
+  assert.ok(earliest.some(r=>r[0]===year&&r[5]===cc&&r[6]===town),town);
+}
+const withVariants=rows.filter(r=>r[22]?.length);
+assert.equal(withVariants.length,40);
+assert.equal(withVariants.reduce((n,r)=>n+r[22].length,0),69);
+for(const r of withVariants){
+  const vs=r[22];
+  assert.ok(Array.isArray(vs)&&vs.every(v=>typeof v==="string"&&v.trim()),r[3]);
+  assert.equal(new Set([r[2],...vs]).size,vs.length+1,r[3]);
+  for(const name of vs)assert.ok(!docs.get(r[3])[3].has(name),r[3]+" "+name);
+}
+assert.ok(withVariants.some(r=>r[0]===1563&&r[22].includes("Burchard Kranich")));
+assert.equal(earliest.filter(r=>r[3]==="GBHIST1611NPE"&&r[8]==="Urhebervermerk").length,1);
+assert.deepEqual(rows.filter(r=>r[3]==="NLH694").map(r=>[r[2],r[7],r[8]]),[["Johan Reynier","1673-09-28","Urhebervermerk"]]);
 assert.equal(rows[0][2],"Franciscus Petri");
 for(let y=1616;y<=1849;y++)assert.ok(years.has(y),"Year absent "+y);
 const states=rows.filter(r=>r[4]==="usstate");

@@ -6,33 +6,68 @@
 1460;privilege;Frühe Privilegien · Europa;1;1;0;0;1
 1469;privilege;Frühe Privilegien · Europa;1;1;1;1;1
 1478;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1492;privilege;Frühe Privilegien · Europa;1;2;0;0;2
 1522;privilege;Frühe Privilegien · Europa;1;1;0;0;1
 1526;privilege;Frühe Privilegien · Europa;1;1;0;0;1
 1550;privilege;Frühe Privilegien · Europa;1;1;1;1;1
-1551;privilege;Frühe Privilegien · Europa;1;1;0;0;1
-1561;gbroll;England · Privilegien und Lizenzen;2;4;0;0;4
-1562;gbroll;England · Privilegien und Lizenzen;3;3;0;0;3
+1551;privilege;Frühe Privilegien · Europa;2;2;1;1;2
+1561;gbroll;England · Privilegien und Lizenzen;2;4;2;2;4
+1562;gbroll;England · Privilegien und Lizenzen;3;3;1;1;3
 1563;gbroll;England · Privilegien und Lizenzen;2;3;0;0;3
-1564;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
-1565;gbroll;England · Privilegien und Lizenzen;4;6;0;0;6
-1567;gbroll;England · Privilegien und Lizenzen;2;3;0;0;3
-1568;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1564;gbroll;England · Privilegien und Lizenzen;3;3;1;1;3
+1565;gbroll;England · Privilegien und Lizenzen;5;8;1;1;8
+1567;gbroll;England · Privilegien und Lizenzen;2;3;1;1;3
+1568;gbroll;England · Privilegien und Lizenzen;2;3;1;0;3
+1568;privilege;Frühe Privilegien · Europa;1;1;0;0;1
 1569;gbroll;England · Privilegien und Lizenzen;2;2;0;0;1
-1569;privilege;Frühe Privilegien · Europa;1;1;0;0;1
-1571;gbroll;England · Privilegien und Lizenzen;2;2;0;0;2
+1569;privilege;Frühe Privilegien · Europa;2;2;0;0;2
+1570;gbroll;England · Privilegien und Lizenzen;1;4;3;0;4
+1571;gbroll;England · Privilegien und Lizenzen;3;3;2;1;3
 1572;privilege;Frühe Privilegien · Europa;1;1;1;1;1
-1574;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1573;gbroll;England · Privilegien und Lizenzen;3;3;1;1;3
+1574;gbroll;England · Privilegien und Lizenzen;3;4;1;1;4
+1575;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1575;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1578;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1582;gbroll;England · Privilegien und Lizenzen;2;2;0;0;2
+1583;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1584;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
 1584;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1585;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1586;gbroll;England · Privilegien und Lizenzen;1;2;0;0;2
 1586;privilege;Frühe Privilegien · Europa;1;1;0;0;1
-1589;gbroll;England · Privilegien und Lizenzen;1;2;0;0;2
+1587;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1588;gbroll;England · Privilegien und Lizenzen;3;3;0;0;2
+1589;gbroll;England · Privilegien und Lizenzen;3;6;2;1;6
 1589;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1590;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1591;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
 1593;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1594;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
 1594;privilege;Frühe Privilegien · Europa;1;1;1;1;1
-1603;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1595;privilege;Frühe Privilegien · Europa;2;2;1;1;2
+1597;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1597;privilege;Frühe Privilegien · Europa;3;3;2;2;3
+1598;gbroll;England · Privilegien und Lizenzen;2;2;0;0;2
+1598;privilege;Frühe Privilegien · Europa;1;1;1;1;1
+1599;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1600;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1602;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1603;privilege;Frühe Privilegien · Europa;3;3;0;0;2
 1606;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1607;gbroll;England · Privilegien und Lizenzen;2;4;0;0;4
+1608;privilege;Frühe Privilegien · Europa;1;1;0;0;1
+1609;gbroll;England · Privilegien und Lizenzen;1;1;1;1;1
+1610;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1610;privilege;Frühe Privilegien · Europa;2;2;1;1;2
+1611;gbroll;England · Privilegien und Lizenzen;1;4;0;0;4
 1612;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1613;gbroll;England · Privilegien und Lizenzen;1;1;0;0;1
+1614;gbroll;England · Privilegien und Lizenzen;1;2;0;0;2
+1614;privilege;Frühe Privilegien · Europa;2;2;1;1;2
 1616;holland;Staten van Holland;2;2;2;2;2
 1617;gbarchiv;Britisches Register;5;6;0;0;4
+1617;privilege;Frühe Privilegien · Europa;2;2;1;1;2
 1618;gbarchiv;Britisches Register;5;6;0;0;6
 1618;holland;Staten van Holland;2;4;0;0;2
 1619;gbarchiv;Britisches Register;5;6;0;0;6
@@ -44,6 +79,7 @@
 1624;holland;Staten van Holland;1;1;1;1;1
 1625;gbarchiv;Britisches Register;2;2;0;0;2
 1625;holland;Staten van Holland;1;1;0;0;1
+1625;privilege;Frühe Privilegien · Europa;1;1;0;0;1
 1626;gbarchiv;Britisches Register;3;5;2;2;5
 1627;gbarchiv;Britisches Register;6;11;0;0;10
 1628;gbarchiv;Britisches Register;3;3;0;0;2
@@ -99,6 +135,7 @@
 1663;holland;Staten van Holland;8;8;6;6;2
 1664;gbarchiv;Britisches Register;4;4;2;2;1
 1664;holland;Staten van Holland;7;9;5;5;1
+1664;privilege;Frühe Privilegien · Europa;1;1;0;0;1
 1665;gbarchiv;Britisches Register;2;3;0;0;1
 1665;holland;Staten van Holland;2;3;1;1;2
 1666;gbarchiv;Britisches Register;2;2;0;0;2

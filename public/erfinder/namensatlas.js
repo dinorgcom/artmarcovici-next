@@ -132,10 +132,23 @@ function displayChanges(){
   p.replaceChildren(el("b",title()+" · Quellenabgleich im gesamten Namensbestand. "),
     `${num(ling)} Nennungen erhielten einen ersten Sprachhinweis. Regional offen bleiben ${txt} ${num(open)} von ${num(slot().s)} auswertbaren Nennungen (${pct(open,slot().s)}). Vor dem zusätzlichen Quellenabgleich waren es ${num(prev)}. ${num(added)} dieser Fälle lassen sich jetzt einer einzelnen Region zuordnen.`);
 }
+// The text indexes use raw scan leaves. BookReader skips covers and loose sheets.
+const bookOffsets={"bardsley":[[1,1]],"harrison":[],"barber":[[1,1]],"lower":[[1,1],[13,3],[16,5],[74,7],[128,9],[156,11],[224,13],[326,15],[362,17],[396,19],[454,21]],"heintze":[[1,1]],"woulfe":[[1,1]]};
+function bookPage(tag,leaf){
+  let offset=0;
+  for(const [first,skip] of bookOffsets[tag]||[]){
+    if(leaf<first)break;
+    offset=skip;
+  }
+  return leaf-offset;
+}
 function proofLink(tag,t,value,meta){
   const word=String(value),encoded=encodeURIComponent(word.replaceAll(" ","_"));
   const lang=meta.labels[t]||t;
-  if(meta.books[tag])return [meta.books[tag][0]+" · Scan "+word,"https://archive.org/details/"+meta.books[tag][1]+"/page/n"+word+"/mode/1up"];
+  if(meta.books[tag]){
+    const page=bookPage(tag,Number(word));
+    return [meta.books[tag][0]+" · Scan "+(page+1),"https://archive.org/details/"+meta.books[tag][1]+"/page/n"+page+"/mode/1up"];
+  }
   if(tag==="primary")return ["Einzelnachweis · "+lang,word];
   if(tag==="cat")return ["Wikipedia · "+lang+" · "+word,"https://en.wikipedia.org/wiki/"+encoded];
   if(tag==="wiktr")return ["Wiktionary · "+lang,"https://en.wiktionary.org/w/index.php?oldid="+encoded];

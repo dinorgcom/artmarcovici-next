@@ -100,7 +100,7 @@ try {
   }));
   data.origins = new Map([...Object.entries(data.origins), ...Object.entries(clues.origins)]);
   if(adjusted){
-    const [res,evidence]=await Promise.all([fetch("/erfinder/namensatlas/"+root+"top100.json?v=2"),fetch("/erfinder/namensatlas/detail/jahresquellen.json?v=1")]);
+    const [res,evidence]=await Promise.all([fetch("/erfinder/namensatlas/"+root+"top100.json?v=2"),fetch("/erfinder/namensatlas/detail/jahresquellen.json?v=2")]);
     if(!res.ok||!evidence.ok)throw Error(!res.ok?res.status:evidence.status);
     for(const [key,entries] of Object.entries(await evidence.json()))data.origins.set(key,entries);
     const top=await res.json(),names=new Set();

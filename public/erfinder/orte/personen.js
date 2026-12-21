@@ -1,4 +1,4 @@
-import {read,num,pct,csv} from "./daten.js?v=11";
+import {read,num,pct,csv} from "./daten.js?v=12";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];
@@ -28,7 +28,7 @@ function make(tag,text,cls){
 }
 function source(doc,gb,google){
   if(/^[A-Z]{2}HIST\d{4}N/.test(doc)){
-    if(typeof gb==="string"&&/^https:\/\/(?:copyrighthistory\.org|catalogue\.museogalileo\.it|ifc\.dpz\.es|msa\.maryland\.gov|ipmall\.info|en\.wikisource\.org|upload\.wikimedia\.org)\//.test(gb))return gb;
+    if(typeof gb==="string"&&/^https:\/\/(?:copyrighthistory\.org|catalogue\.museogalileo\.it|ifc\.dpz\.es|msa\.maryland\.gov|ipmall\.info|en\.wikisource\.org|upload\.wikimedia\.org|archive\.org|www\.dbnl\.org|adcs\.mijnweb\.site|musee-archeologienationale\.fr)\//.test(gb))return gb;
     return new URL("/erfinder/fruehregister?q="+encodeURIComponent(doc)+"#akte",location.href).href;
   }
   if(/^ES\d+H[1-3]$/.test(doc))return "https://patents.google.com/patent/"+doc+"/en";

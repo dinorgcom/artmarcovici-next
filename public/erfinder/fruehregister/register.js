@@ -1,4 +1,4 @@
-import {fetchBytes,csv} from "../orte/daten.js?v=11";
+import {fetchBytes,csv} from "../orte/daten.js?v=12";
 
 const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat("de-DE");
@@ -55,13 +55,13 @@ function start(data){
     codes:[regionCode[tags[0]],...tags.slice(1).filter(t=>t&&t!=="multi")],
     open:unresolved.has(region)
   }));
-  const rows=data.rows.map(([y,k,full,id,src,cc,city,date,proof,field,how,url,alt,google,note,spelling,title,tech,extra=[],dateKind,associated=[],surnameOnly=false])=>{
+  const rows=data.rows.map(([y,k,full,id,src,cc,city,date,proof,field,how,url,alt,google,note,spelling,title,tech,extra=[],dateKind,associated=[],surnameOnly=false,variants=[]])=>{
     const f=names[k],sn=spelling||f.s;
     const archiveIds=src==="gbarchiv"?extra.flatMap(([label])=>label.match(/\bGB\d{9}A(?:-[12])?\b/g)||[]):[];
     const role=proof==="Urhebervermerk"?proof:sources[src][1];
     const kind=dateKind||(google&&src==="gbarchiv"?"Veröffentlichung":sources[src][2]);
-    return {y,k,f,full,id,src,cc,city,date,proof,field,how,url,alt,google,note,sn,title,tech,role,kind,extra,surnameOnly,associated,
-      search:fold([full,sn,city,id,google,...associated,...archiveIds,alias(full),alias(sn)].join(" "))};
+    return {y,k,f,full,id,src,cc,city,date,proof,field,how,url,alt,google,note,sn,title,tech,role,kind,extra,surnameOnly,associated,variants,
+      search:fold([full,sn,city,id,google,...associated,...archiveIds,...variants,...variants.map(alias),alias(full),alias(sn)].join(" "))};
   });
   const calendar=Array.from({length:last-first+1},(_,i)=>i+first);
   const covered=new Set(rows.map(r=>r.y));
@@ -210,7 +210,7 @@ function start(data){
       hint.append(year&&year>=1830&&year<=1836?
         "Die frühen US-Listen sind lückenhaft. 1836 beginnt die neue Nummerierung.":
         (year&&year<1616)||$("quelle").value==="vor1616"?
-          "Vor 1616 liegen Einzelbelege aus 30 Jahren vor. Die ältesten Namen können Beinamen sein. Der erste belegte Wohnort ist Venedig 1469.":
+          "Vor 1616 liegen Einzelbelege aus 55 Jahren vor. Die ältesten Namen können Beinamen sein. Der erste belegte Wohnort ist Venedig 1469.":
         $("quelle").value==="usstate"?
         "Einzelne Privilegien der Kolonien und späterer US-Bundesstaaten. Das Schutzgebiet allein ergibt keinen Wohnort.":
         $("quelle").value==="espriv"?
@@ -320,7 +320,23 @@ function start(data){
     if(!masked(f)&&(f.note||f.variant))box.append(el("p",[f.note,f.variant?"Verglichene Form „"+f.variant+"“.":""].filter(Boolean).join(" ")));
     if(!masked(f)&&f.links.length){
       const sources=el("div",undefined,"ref-links");
-      for(const [href,title]of f.links)sources.append(link(title+" ↗",href));
+      const labels=f.links.map(([href,title])=>{
+        if(f.links.filter(([,t])=>t===title).length===1)return title;
+        const url=new URL(href);
+        const host=url.hostname.replace(/^www\./,"");
+        if(host.endsWith(".wiktionary.org"))return "Wiktionary · "+host.split(".")[0].toUpperCase();
+        if(host==="archive.org"){
+          const book=url.pathname.split("/")[2];
+          const author={adictionaryengl00goog:"Bardsley",cu31924092512635:"Harrison",britishfamilynam01barb:"Barber",patronymicabrita00lowerich:"Lower",diedeutschenfam00cascgoog:"Heintze",irishnamessurnam00woul:"Woulfe"}[book];
+          if(author)return "Namenbuch · "+author;
+          if(book.startsWith("calendarofpatent"))return "Patent Rolls";
+        }
+        return host;
+      });
+      f.links.forEach(([href],i)=>{
+        const title=labels[i]+(labels.indexOf(labels[i])!==labels.lastIndexOf(labels[i])?" · "+(i+1):"");
+        sources.append(link(title+" ↗",href));
+      });
       box.append(sources);
     }
     const foot=el("div",undefined,"record-count");
@@ -360,6 +376,7 @@ function start(data){
       body.append(refs);
       const d=el("details");d.append(el("summary","Fundstelle und Prüfung"));
       d.append(el("p",r.kind+" · "+dateLabel(r.date)+" · "+r.proof));
+      if(r.variants.length)d.append(el("p","Auch belegt als "+r.variants.join(" · ")));
       if(r.note)d.append(el("p",r.note));
       if(r.field)d.append(el("p",r.field+" · "+timeHint[r.how]));
       if(r.title)d.append(el("p","Registerauszug, teils automatische Texterkennung"),el("blockquote",r.title));
@@ -368,10 +385,10 @@ function start(data){
     pager("blatt",records.length,nrDocs,leaf,p=>{leaf=p;documents();updateURL();scrollToArea("akte")});
   }
   function download(){
-    const columns=["Jahr","Datum","Datumsart","Name","Familienname","Namensraum","Region","Namensmethode","Quellenrolle","Bestand","Schlüssel","Ortsland","Stadt","Technik","Fachmethode","Abgleich","Anmerkung","Quelle","Weitere Quelle","Google Patents","Namensbeleg 1","Namensbeleg 2","Nur Familienname","Weitere Google-Nummern","Weitere Belege"];
+    const columns=["Jahr","Datum","Datumsart","Name","Familienname","Namensraum","Region","Namensmethode","Quellenrolle","Bestand","Schlüssel","Ortsland","Stadt","Technik","Fachmethode","Abgleich","Anmerkung","Quelle","Weitere Quelle","Google Patents","Namensbeleg 1","Namensbeleg 2","Nur Familienname","Weitere Google-Nummern","Weitere Belege","Weitere belegte Schreibweisen","Namensbeleg 3"];
     const values=shown.map(r=>[r.y,r.date,r.kind,r.full,r.sn,group(r.f),masked(r.f)?"Ohne Hinweis":r.f.region,
       masked(r.f)?"Schwacher Hinweis ausgeblendet":reasons[r.f.method],r.role,sources[r.src][0],r.id,countries[r.cc],r.city,
-      r.field,timeHint[r.how],r.proof,r.note,r.url,r.alt,r.google?gp(r.google):"",...Array.from({length:2},(_,i)=>masked(r.f)?"":r.f.links[i]?.[0]||""),r.surnameOnly?"ja":"nein",r.associated.join(" | "),r.extra.map(a=>a[1]).join(" | ")]);
+      r.field,timeHint[r.how],r.proof,r.note,r.url,r.alt,r.google?gp(r.google):"",...Array.from({length:2},(_,i)=>masked(r.f)?"":r.f.links[i]?.[0]||""),r.surnameOnly?"ja":"nein",r.associated.join(" | "),r.extra.map(a=>a[1]).join(" | "),r.variants.join(" | "),masked(r.f)?"":r.f.links[2]?.[0]||""]);
     csv("BIEST-Fruehregister-"+(year||first+"-"+last),columns,values);
   }
   function setYear(y){
@@ -444,13 +461,13 @@ async function init(){
   const label=$("status");
   label.hidden=false;label.textContent="Die historischen Register werden geladen …";
   try{
-    let bytes=await fetchBytes(new URL("./daten.bin?v=4",import.meta.url));
+    let bytes=await fetchBytes(new URL("./daten.bin?v=5",import.meta.url));
     if(new Uint8Array(bytes)[0]===31){
       if(!globalThis.DecompressionStream)throw Error("Bitte einen aktuellen Browser mit Gzip-Unterstützung verwenden.");
       bytes=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
     }
     const data=JSON.parse(new TextDecoder().decode(bytes));
-    if(data.version!==4||!data.names.length||!data.rows.length)throw Error("Unvollständige Registerdaten.");
+    if(data.version!==5||!data.names.length||!data.rows.length)throw Error("Unvollständige Registerdaten.");
     start(data);
   }catch(e){
     console.error(e);

@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
   <link rel="stylesheet" href="/erfinder/namensatlas/wege.css?v=3">
   <link rel="stylesheet" href="/erfinder/fruehregister/register.css?v=4">
-  <link rel="preload" href="/erfinder/fruehregister/daten.bin?v=4" as="fetch" crossorigin>
-  <script type="module" src="/erfinder/fruehregister/register.js?v=4"></script>
+  <link rel="preload" href="/erfinder/fruehregister/daten.bin?v=5" as="fetch" crossorigin>
+  <script type="module" src="/erfinder/fruehregister/register.js?v=5"></script>
 </head>
 <body class="atlas early">
   <a href="#suche" class="skip-main">Zur Namenssuche</a>
@@ -33,7 +33,7 @@
       <div class="mast-stamp"><span>Patente und Privilegien</span><span>16 Bestände</span></div>
     </div>
     <div class="lead-early"><span>Finde Familiennamen und prüfe, wer als Erfinder, Inhaber oder Begünstigter genannt ist.</span>
-      <span class="entry-points"><a href="?quelle=vor1616">49 Nennungen vor 1616</a><a href="?quelle=usstate">Nordamerika ab 1641</a><a href="?quelle=espriv">Spanien ab 1826</a></span>
+      <span class="entry-points"><a href="?quelle=vor1616">124 Nennungen vor 1616</a><a href="?quelle=usstate">Nordamerika ab 1641</a><a href="?quelle=espriv">Spanien ab 1826</a></span>
     </div>
     <div class="loading" id="status" role="status">Die historischen Register werden geladen …</div>
     <noscript>Für die interaktive Auswahl ist JavaScript erforderlich. <a href="/erfinder/fruehregister/BIEST-Fruehregister.zip">Tabellen herunterladen</a></noscript>
@@ -115,7 +115,10 @@
         <a href="?jahr=1416&amp;name=Petri#akte">1416 · Petri</a>
       <a href="?jahr=1421&amp;name=Brunelleschi#akte">1421 · Brunelleschi</a>
       <a href="?jahr=1469&amp;name=of+Speyer#akte">1469 · of Speyer</a>
-      <a href="?jahr=1594&amp;name=Galilei#akte">1594 · Galilei</a>
+      <a href="?jahr=1563&amp;q=Kranich#akte">1563 · Cranick / Kranich</a>
+        <a href="?jahr=1594&amp;name=Galilei#akte">1594 · Galilei</a>
+        <a href="?jahr=1597&amp;name=Hondius#akte">1597 · Hondius</a>
+        <a href="?q=Drebbel#akte">1598–1634 · Drebbel</a>
       <a href="?jahr=1616&amp;name=de+Wildt#akte">1616 · de Wildt</a>
         <a href="?jahr=1649&amp;name=Pascal#akte">1649 · Pascal</a>
         <a href="?jahr=1653&amp;name=Calthoff#akte">1653 · Calthoff</a>
@@ -134,20 +137,21 @@
     </div>
     <section id="methode">
       <h2>Was die Quellen zeigen</h2>
-      <p>Vor 1616 gibt es 49 Nennungen aus 30 Jahren. Für jedes Jahr von 1616 bis 1849 ist mindestens ein Eintrag belegt. Manche Jahre sind nur durch eine einzige Akte vertreten. Die Balken zeigen, wie viel in dieser Auswahl überliefert und ausgewertet ist. Um 1836 ändert sich unter anderem die Erfassung der US-Patente. Lücken sind Jahre ohne Beleg im Register.</p>
+      <p>Vor 1616 gibt es <a href="?quelle=vor1616">124 Nennungen aus 55 Jahren</a>. Bei <a href="?quelle=vor1616&amp;rolle=urheber">28 davon</a> schreibt die Quelle die Erfindung ausdrücklich einer Person zu. Für jedes Jahr von 1616 bis 1849 ist mindestens ein Eintrag belegt. Manche Jahre sind nur durch eine einzige Akte vertreten. Die Balken zeigen, wie viel in dieser Auswahl überliefert und ausgewertet ist. Um 1836 ändert sich unter anderem die Erfassung der US-Patente. Lücken sind Jahre ohne Beleg im Register.</p>
       <details>
         <summary>Rollen, Orte und Doppelzählungen</summary>
         <p>Wir zählen eine namentliche Nennung je Person und Dokument oder Registergruppe. Eine Person kann in mehreren Dokumenten vorkommen. Für den Filter „Erfinder oder Urheber“ braucht es ein Erfinderfeld oder einen ausdrücklichen Urhebervermerk. In anderen Registern sind auch Inhaber, Begünstigte und Vertreter genannt. Die Zuordnung kann bei frühen Akten unsicher bleiben.</p>
         <p>Je nach Quelle zählt das Jahr der Einreichung, Eintragung, Erteilung oder Veröffentlichung. Gleich datierte Einträge mit gleichem Titel werden in frühen US-Listen teilweise gruppiert. Wir gleichen Nummern, Titel, Daten und Namen ab. Ähnliche Titel und fehlerhafte Lesungen können zu falschen Trennungen oder Zusammenführungen führen. Erkennbare Neuausstellungen und weitere Blätter derselben Akte zählen einmal. Eigene Anmeldungen in mehreren Ländern bleiben getrennt. Das Register zählt daher keine weltweit eindeutigen Erfindungen.</p>
         <p>Ein Beispiel ist <a href="?jahr=1715&amp;name=Masters#akte">Sybilla Masters</a>. Die Urkunde nennt sie als Erfinderin des Maisverfahrens. Die Rechte erhielt ihr Mann Thomas. Die spätere Registrierung in Pennsylvania erhöht die Zahl der Nennungen nicht. Ihr zweites Patent von 1716 behandelt die Verarbeitung von Stroh und zählt gesondert.</p>
         <p>Orte werden auf heutige Länder bezogen. Sie beschreiben eine belegte Ortsangabe der Person. Wo die Idee entstand, bleibt meist unbekannt. Gemeinsame Angaben ohne individuelle Zuordnung bleiben offen. Technikfelder beruhen auf Patentklassen oder einer gesondert bezeichneten Textschätzung.</p>
-        <p>Die <a href="/erfinder/weltkarte?jahr=1782">Weltkarte</a> verwendet dieselben Nennungen für die Jahre bis 1849. Die Personenranglisten der Karte setzen ein bekanntes Ortsland und einen Vornamen oder Initialen voraus. Die 5.933 Einträge mit bloßem Familiennamen zählen zur Namenshäufigkeit. Die lange Vergleichsreihe im <a href="/erfinder/namensatlas#daten">Namensatlas</a> verwendet teils andere Quellen und überschneidet sich mit dieser Auswahl.</p>
+        <p>Die <a href="/erfinder/weltkarte?jahr=1782">Weltkarte</a> verwendet dieselben Nennungen für die Jahre bis 1849. Die Personenranglisten der Karte setzen ein bekanntes Ortsland und einen Vornamen oder Initialen voraus. Die 5.935 Einträge mit bloßem Familiennamen zählen zur Namenshäufigkeit. Die lange Vergleichsreihe im <a href="/erfinder/namensatlas#daten">Namensatlas</a> verwendet teils andere Quellen und überschneidet sich mit dieser Auswahl.</p>
       </details>
       <details>
         <summary>Wie wir Familiennamen einordnen</summary>
-        <p>Eine Namensform ist ein sprachlicher Hinweis. Sie belegt weder die Herkunft einer Person noch eine Verwandtschaft. Die Suche findet auch Varianten ohne Akzente. In der Zählung bleiben unterschiedliche Schreibweisen getrennt. Vornamen und Ortsland fließen nicht in die sprachliche Einordnung ein.</p>
+        <p>Eine Namensform ist ein sprachlicher Hinweis. Sie belegt weder die Herkunft einer Person noch eine Verwandtschaft. Die Suche findet Varianten ohne Akzente und zusätzlich belegte Schreibweisen wie <a href="?q=Kranich&amp;jahr=1563#akte">Kranich für Cranick</a>. Solche Verweise erzeugen keine zweite Nennung. Für die Häufigkeit zählt die Hauptschreibung der jeweiligen Akte. Vornamen und Ortsland fließen nicht in die sprachliche Einordnung ein.</p>
+        <p>Von 124 frühen Nennungen vor 1616 haben 108 einen regionalen Namenshinweis. Unter den übrigen sind sieben Ortsbeinamen oder Patronyme, sechs unsichere Lesarten und drei Namen mit mehreren möglichen Regionen. Die <a href="?quelle=vor1616&amp;ohneform=1">strengere Ansicht</a> behält 64 der 108 Hinweise bei.</p>
         <p>Die Einträge verweisen unter anderem auf Wörterbücher, Namenregister und den <a href="/erfinder/namensatlas#daten">Namensatlas</a>. Bei zusammengesetzten Namen können auch nur ihre Bestandteile in der <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736177009&amp;idp=1254735572981&amp;menu=resultados">spanischen Namenstatistik</a> belegt sein. Solche Hinweise werden gesondert bezeichnet. Ein Register kann den Gebrauch einer Schreibweise belegen, auch wenn ihre sprachliche Entstehung ungeklärt bleibt. Die regional eingeordneten Namen in dieser frühen Auswahl verweisen derzeit alle auf Europa. Das hängt mit den erschlossenen Archiven und den verfügbaren Namenbelegen zusammen. Die Anteile lassen sich deshalb nicht auf die Weltbevölkerung oder alle Erfindungen übertragen.</p>
-        <p>Der Schalter „Strengere Namenszuordnung“ führt Hinweise aus Formvergleichen, Schreibvarianten, Endungen und reinem Registergebrauch als offen. Von 49.430 regional eingeordneten Nennungen bleiben so 37.362. Die Suche enthält weiterhin alle Belege. Für die zusätzliche Prüfung der Endung vergleichen wir mindestens vier letzte Buchstaben mit mindestens 25 anderen Schreibweisen. Mindestens 98 % davon müssen denselben regionalen Hinweis haben. Diese Übereinstimmung misst die Vergleichsgruppe, keine individuelle Wahrscheinlichkeit.</p>
+        <p>Der Schalter „Strengere Namenszuordnung“ führt Hinweise aus Formvergleichen, Schreibvarianten, Endungen und reinem Registergebrauch als offen. Von 49.521 regional eingeordneten Nennungen bleiben so 37.409. Die Suche enthält weiterhin alle Belege. Für die zusätzliche Prüfung der Endung vergleichen wir mindestens vier letzte Buchstaben mit mindestens 25 anderen Schreibweisen. Mindestens 98 % davon müssen denselben regionalen Hinweis haben. Diese Übereinstimmung misst die Vergleichsgruppe, keine individuelle Wahrscheinlichkeit.</p>
       </details>
       <details>
         <summary>16 Bestände und der Abgleich mit Google Patents</summary>
@@ -166,7 +170,16 @@
           <li>Einzelne finnische und französische Dokumente mit Erfinderfeld bei <a href="https://patents.google.com/">Google Patents</a>. Für diese Rolle ist eine ausdrückliche Nennung als Erfinder erforderlich.</li>
         </ul>
       </details>
-      <a class="get-all" href="/erfinder/fruehregister/BIEST-Fruehregister.zip" download>Alle zehn Tabellen und Methodenhinweise herunterladen ↓ <span>ZIP · 7,6 MB</span></a>
+      <details id="vorlaeufer">
+        <summary>Vor 1416 · Vier frühe Belege außerhalb der Zählung</summary>
+        <p>Schon im 14. Jahrhundert honorierten Städte technische Neuerungen. Für die folgenden Fälle ist die Art der Vereinbarung oder der Familienname nicht ausreichend belegt, um sie mit den späteren Registereinträgen zu zählen.</p>
+        <ul>
+          <li><a href="https://escholarship.org/content/qt75635711/qt75635711_noSplash_8012518729806e0b173797c648e9f6fc.pdf#page=4">Venedig 1334 und 1346</a>. Die Stadt belohnte Leonardo Albizio und später einen als „dalle barche“ bezeichneten Erfinder für Geräte zum Ausbaggern der Kanäle. Beide durften ihre Geräte in der Stadt einsetzen.</li>
+          <li><a href="https://escholarship.org/content/qt75635711/qt75635711_noSplash_8012518729806e0b173797c648e9f6fc.pdf#page=4">Venedig 1371</a>. Hendrigeto Maringon erhielt den Auftrag, Kanäle mit einem selbst entwickelten Bagger zu räumen.</li>
+          <li><a href="https://www.bergbaumuseum.de/fileadmin/forschung/zeitschriften/der-anschnitt/1980/1980-04/anschnitt-4-1980-helmut-oehlschleger-zur-entstehung-des-patentrechts-aus-dem-bergrecht.pdf#page=2">Iglau 1378</a>. Für ein geplantes Wasserhebewerk wird ein Privileg für Mauritius erwähnt. Ein Familienname fehlt.</li>
+        </ul>
+      </details>
+      <a class="get-all" href="/erfinder/fruehregister/BIEST-Fruehregister.zip?v=5" download>Alle zehn Tabellen und Methodenhinweise herunterladen ↓ <span>ZIP · 7,6 MB</span></a>
     </section>
   </main>
 </body>
