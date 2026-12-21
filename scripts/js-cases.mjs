@@ -22,9 +22,14 @@ const FILE = path.join(ROOT, "public/js/data/cases.json");
 const CATS = {
   K1: "Anschlag gestoppt – Angriff belegt, ohne rechtliche Bewertung",
   K2: "Angriff behauptet – bestritten oder unabhängig nicht bestätigt",
-  K3: "Konfrontation – Steinwürfe/Handgemenge berichtet, Schütze beruft sich auf Gefahr",
-  K4: "Überfall – keine Quelle (auch keine israelische) berichtet Gewalt des Getöteten",
+  K3: "Konfrontation – z. B. Steinwürfe oder Handgemenge berichtet",
+  K4: "Überfall – keine eigene Gewalt der getöteten Person in den ausgewerteten Berichten",
   U: "Zuordnung offen – Schütze oder Einsatzrolle unklar, auch bei dokumentierten Angriffen",
+};
+const ROLES = {
+  A: "Anschlag belegt", M: "Messerangriff behauptet", V: "Anderer Angriff strittig",
+  S: "Steinwurf berichtet", H: "Handgemenge", R: "Abwehr oder Straßensperre",
+  N: "Kein eigener Angriff belegt",
 };
 const SRC = {
   A: "Israelische Behörde (IDF, Polizei, Shin Bet, Justiz) äußert sich",
@@ -42,8 +47,8 @@ const LISTS = {
 };
 // Englische Fassung (biest.com/js?lang=en): parallele Felder <feld>_en je Fall, z. B. context_en.
 // Fehlt ein _en-Feld, zeigt die englische Seite den deutschen Text; „check“ meldet das als Hinweis.
-const EN_PAL = ["place", "victims", "shooter", "context", "legal"];
-const EN_ISR = ["place", "type", "perp", "affiliation", "outcome"];
+const EN_PAL = ["place", "victims", "shooter", "roleNote", "context", "legal"];
+const EN_ISR = ["place", "type", "shooter", "perp", "affiliation", "outcome"];
 const EN_DEFAULTS = { "keine bekannt": "none known", unbekannt: "unknown", "nicht bekannt": "not known", unklar: "unclear", "–": "–" };
 const missingEn = (c, fields) => {
   const miss = fields.filter((f) => c[f] && !(typeof c[f + "_en"] === "string" && c[f + "_en"].trim()));
@@ -100,6 +105,11 @@ function stats() {
     return r;
   });
   console.table(rows);
+  console.table(Object.entries(ROLES).map(([code, Rolle]) => {
+    const people = pal.filter((c) => c.role === code);
+    const Offen = sum(people.filter((c) => c.cat === "U"));
+    return { Rolle, Zivil: sum(people) - Offen, Offen, Gesamt: sum(people) };
+  }));
   console.table(Object.keys(SRC).map((k) => ({ Quellenlage: SRC[k], Einträge: pal.filter((c) => c.src === k).length, Tote: sum(pal.filter((c) => c.src === k)) })));
   const isr = d.israelis;
   console.log("ISRAELISCHE LISTEN (einschließlich Sonderfällen)");
@@ -126,7 +136,10 @@ async function check(withLinks) {
     if (!(c.cat in CATS)) errors.push(`${id}: Kategorie „${c.cat}“ unbekannt`);
     if (c.bt != null && !["Z","U","S","W","X","T"].includes(c.bt)) errors.push(`${id}: B’Tselem-Gruppe ungültig`);
     if (!(c.src in SRC)) errors.push(`${id}: Quellenlage „${c.src}“ unbekannt`);
-    if (!Number.isInteger(c.n) || c.n < 1) errors.push(`${id}: Zahl der Toten ungültig`);
+    if (c.n !== 1) errors.push(`${id}: Pro Person einen eigenen Eintrag anlegen`);
+    if (!Object.hasOwn(ROLES, c.role) || !c.roleNote?.trim()) errors.push(`${id}: Rolle oder Begründung fehlt`);
+    if (c.deathDate && (!isDate(c.deathDate) || c.deathDate < c.date)) errors.push(`${id}: Todestag ungültig`);
+    if (c.cat !== "U" && (c.cat === "K1") !== (c.role === "A")) errors.push(`${id}: Kategorie und Rolle widersprechen sich`);
     if (!c.links?.length) errors.push(`${id}: keine Links`);
     c.links?.forEach((u) => { if (!host(u)) errors.push(`${id}: Link ungültig: ${u}`); });
     const s = suggestSrc(c.links || []);
@@ -144,6 +157,10 @@ async function check(withLinks) {
     if (!isDate(c.date)) errors.push(`${id}: Datum ungültig`);
     if (!(c.list in LISTS)) errors.push(`${id}: Liste „${c.list}“ unbekannt`);
     if (!c.victims?.length) errors.push(`${id}: keine Opfer`);
+    c.victims?.forEach((v) => {
+      if (!v.role?.trim() || !(v.shooter || c.shooter)?.trim()) errors.push(`${id}: Rolle oder Schütze für ${v.name} fehlt`);
+      if (!v.role_en || (v.shooter && !v.shooter_en)) warn.push(`${id}: Übersetzung für ${v.name} fehlt`);
+    });
     c.victims?.forEach((v) => { if (!["Z", "S"].includes(v.status)) errors.push(`${id}: Status von ${v.name} muss Z oder S sein`); });
     c.victims?.forEach((v) => { if (v.btMatch != null && typeof v.btMatch !== "boolean") errors.push(`${id}: Ungültiger B’Tselem-Abgleich`); });
     if (!c.links?.length) warn.push(`${id}: keine Links`);
@@ -242,8 +259,12 @@ async function add() {
     const c = {};
     c.date = await askDate("Datum (JJJJ-MM-TT)");
     c.place = await askReq("Ort (z. B. „Sinjil (Ramallah)“)");
-    c.victims = await askReq("Getötete (Name und Alter, mehrere mit Komma)");
-    c.n = Number(await askReq("Zahl der Toten", String(c.victims.split(",").length)));
+    c.victims = await askReq("Getötete Person (Name und Alter, weitere Personen separat anlegen)");
+    c.n = 1;
+    const deathDate = await ask("Abweichender Todestag (JJJJ-MM-TT, sonst leer)");
+    if (deathDate) c.deathDate = deathDate;
+    c.role = await askChoice("Rolle der getöteten Person", ROLES);
+    c.roleNote = await askReq("Welche eigene Handlung ist belegt oder strittig?");
     c.shooter = await askReq("Schütze (z. B. Siedler, Wachmann der Siedlung, Soldat außer Dienst, Siedler-Reservist, unklar)");
     c.cat = await askChoice("Kategorie", CATS);
     c.context = await askReq("Hergang nach beiden Seiten (israelische UND palästinensische Darstellung)");
@@ -251,7 +272,7 @@ async function add() {
     c.links = await askLinks();
     if (!c.links.length) console.log("  ⚠ ohne Links – bitte später nachtragen");
     c.src = await askChoice("Quellenlage", SRC, suggestSrc(c.links));
-    const e = await askEnglish(c, [["place", "Ort", true], ["victims", "Getötete", true], ["shooter", "Schütze (z. B. Settler, Settlement security guard, Off-duty soldier, Settler reservist, unclear)"], ["context", "Hergang nach beiden Seiten"], ["legal", "Verfahren"]]);
+    const e = await askEnglish(c, [["place", "Ort", true], ["victims", "Getötete", true], ["shooter", "Schütze oder Todesursache"], ["roleNote", "Eigene Handlung"], ["context", "Hergang nach beiden Seiten"], ["legal", "Verfahren"]]);
     console.log("\n" + JSON.stringify(e, null, 2));
     if ((await ask("Speichern? j/n", "j")).toLowerCase().startsWith("j")) data.palestinians.push(e);
     else { console.log("Verworfen."); rl.close(); return; }
@@ -268,17 +289,22 @@ async function add() {
       if (!name) { if (c.victims.length) break; console.log("  mindestens ein Opfer"); continue; }
       const age = await ask("  Alter");
       const status = await askChoice("  Status", { Z: "Zivilist", S: "Sicherheitskraft (auch außer Dienst)" });
-      const role = await ask("  Rolle/Wohnort (optional)");
-      c.victims.push({ name, age: age ? Number(age) : null, status, role });
+      const role = await askReq("  Rolle beim Vorfall");
+      const role_en = await ask("  EN Rolle");
+      const shooter = await ask("  Individuelle Zuordnung des Schützen, wenn abweichend");
+      const person = { name, age: age ? Number(age) : null, status, role, role_en };
+      if (shooter) Object.assign(person, { shooter, shooter_en: await ask("  EN individuelle Zuordnung") });
+      c.victims.push(person);
     }
     c.type = await askReq("Tat (z. B. Schusswaffe, Messer, Ramming)");
+    c.shooter = await askReq("Schütze oder Todesursache");
     c.perp = await ask("Täter", "unbekannt");
     c.affiliation = await ask("Zugehörigkeit/Bekennung", "nicht bekannt");
     c.outcome = await ask("Ausgang für den Täter (getötet, festgenommen …)", "unklar");
     c.links = await askLinks();
     const flags = await ask("Hinweise/Grenzfall (optional, mehrere mit ;)");
     c.flags = flags ? flags.split(";").map((s) => s.trim()).filter(Boolean) : [];
-    const e = await askEnglish(c, [["place", "Ort", true], ["type", "Tat (z. B. Firearm, Knife, Ramming)"], ["perp", "Täter"], ["affiliation", "Zugehörigkeit/Bekennung"], ["outcome", "Ausgang für den Täter"]]);
+    const e = await askEnglish(c, [["place", "Ort", true], ["type", "Tat (z. B. Firearm, Knife, Ramming)"], ["shooter", "Schütze oder Todesursache"], ["perp", "Täter"], ["affiliation", "Zugehörigkeit/Bekennung"], ["outcome", "Ausgang für den Täter"]]);
     console.log("\n" + JSON.stringify(e, null, 2));
     if ((await ask("Speichern? j/n", "j")).toLowerCase().startsWith("j")) data.israelis.push(e);
     else { console.log("Verworfen."); rl.close(); return; }

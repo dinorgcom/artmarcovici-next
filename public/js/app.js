@@ -17,6 +17,15 @@
     K4: { label: L("Überfall", "Assault"), short: L("Überfall", "assault"), color: "#d6493d", desc: L("Die ausgewerteten Berichte beschreiben einen Angriff von Siedlern. Sie nennen keine Gewalthandlung des Getöteten.", "The accounts reviewed describe an attack by settlers and report no violent act by the person killed.") },
     U: { label: L("Zuordnung offen", "Attribution open"), short: L("offen", "open"), color: "#807b71", desc: L("Schütze oder Einsatzrolle bleiben offen. Diese Kategorie kann auch dokumentierte Angreifer enthalten.", "The shooter or their role remains uncertain. This group may include documented attackers.") },
   };
+  const ROLES = {
+    A: L("Anschlag belegt", "Documented attacker"),
+    M: L("Messerangriff behauptet", "Alleged knife attack"),
+    V: L("Anderer Angriff strittig", "Other disputed attack"),
+    S: L("Steinwurf berichtet", "Stone-throwing reported"),
+    H: L("Handgemenge", "Physical struggle"),
+    R: L("Abwehr oder Straßensperre", "Defensive action or roadblock"),
+    N: L("Kein eigener Angriff belegt", "No personal attack established"),
+  };
   const BT = {
     Z: L("Zivilisten", "Civilians"),
     U: L("Status offen", "Status unclear"),
@@ -64,6 +73,7 @@
   const de = (v) => v.toLocaleString(NUM_LOCALE);
   const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return EN ? `${+d} ${MON_EN[+m - 1]} ${y}` : `${+d}.${+m}.${y}`; };
   const HOSTS = {
+    "aurdip.org": "DCIP", "streetinsider.com": "Reuters", "yahoo.com": "AP", "washingtonpost.com": "Washington Post",
     "timesofisrael.com": "Times of Israel", "haaretz.com": "Haaretz", "ynetnews.com": "Ynet", "ynet.co.il": "Ynet",
     "jpost.com": "Jerusalem Post", "jns.org": "JNS", "israelnationalnews.com": "Arutz 7", "israelhayom.com": "Israel Hayom",
     "tps.co.il": "TPS", "t.me": "IDF (Telegram)", "terrorism-info.org.il": "ITIC", "jewishpress.com": "Jewish Press",
@@ -148,14 +158,17 @@
   function renderPal(pal) {
     const sel = $("#pal-cat");
     sel.insertAdjacentHTML("beforeend", CAT_ORDER.map((k) => `<option value="${k}">${CATS[k].label}</option>`).join(""));
+    const role = $("#pal-role");
+    const attribution = $("#pal-attribution");
+    Object.entries(ROLES).forEach(([code, label]) => role.add(new Option(label, code)));
     const tbody = $("#pal-cases tbody");
     tbody.innerHTML = pal.map((c) => `
       <tr data-cat="${c.cat}" data-year="${c.date.slice(0, 4)}" data-src="${c.src}" class="${c.src === "P" ? "row-weak" : ""}">
-        <td data-label="${L("Datum / Ort", "Date / place")}"><div><strong>${fmtDate(c.date)}</strong><br />${esc(tx(c, "place"))}</div></td>
+        <td data-label="${L("Datum / Ort", "Date / place")}"><div><strong>${fmtDate(c.date)}</strong><br />${esc(tx(c, "place"))}${c.deathDate ? `<small class="bt-info">${L("Gestorben am", "Died")} ${fmtDate(c.deathDate)}</small>` : ""}</div></td>
         <td data-label="${L("Getötete", "Killed")}"><div>${esc(tx(c, "victims"))}${c.n > 1 ? `<br /><span class="wb-n">${DEAD(c.n)}</span>` : ""}</div></td>
-        <td data-label="${L("Kategorie", "Category")}"><div><span class="cat-badge" style="--cat:${CATS[c.cat].color}">${CATS[c.cat].label}</span></div></td>
-        <td data-label="${L("Hergang", "What happened")}"><div>${esc(tx(c, "context"))}</div></td>
-        <td data-label="${L("Verantwortliche / Verfahren", "Attribution / proceedings")}"><div><b>${esc(tx(c, "shooter"))}</b>${c.bt ? `<small class="bt-info">B’Tselem · ${BT[c.bt]}</small>` : ""}${esc(tx(c, "legal"))}</div></td>
+        <td data-label="${L("Rolle der Person", "Person’s role")}"><div><span class="role-badge">${ROLES[c.role]}</span>${esc(tx(c,"roleNote"))}</div></td>
+        <td data-label="${L("Schütze / Todesursache", "Shooter / cause of death")}"><div><b>${esc(tx(c, "shooter"))}</b><small class="attribution">${c.cat === "U" ? L("BIEST · Zuordnung offen", "BIEST · Attribution open") : L("BIEST · Zivile Zuordnung", "BIEST · Civilian attribution")}</small>${c.bt ? `<small class="bt-info">B’Tselem · ${BT[c.bt]}</small>` : ""}</div></td>
+        <td data-label="${L("Hergang / Verfahren", "Events / proceedings")}"><div><span class="cat-badge" style="--cat:${CATS[c.cat].color}">${CATS[c.cat].label}</span> ${esc(tx(c, "context"))}${c.legal !== "–" ? `<small class="legal">${esc(tx(c,"legal"))}</small>` : ""}</div></td>
         <td data-label="${L("Belege", "Sources")}"><div><span class="src-badge ${SRC[c.src].cls}" title="${SRC[c.src].label}">${SRC[c.src].short}</span><br />${linkList(c.links)}</div></td>
       </tr>`).join("");
     const rows = [...tbody.rows];
@@ -165,21 +178,74 @@
       const year = $("#pal-year").value;
       const src = $("#pal-src").value;
       const bt = $("#pal-bt").value;
-      let cases = 0, dead = 0;
+      let dead = 0;
       rows.forEach((row, i) => {
-        const show = (!bt || pal[i].bt === bt) && (!q || row.textContent.toLocaleLowerCase(BIEST_LC).includes(q)) && (!cat || row.dataset.cat === cat) && (!year || row.dataset.year === year) && (!src || (src === "IL" ? "AMN".includes(row.dataset.src) : row.dataset.src === src));
+        const show = (!role.value || pal[i].role === role.value)
+          && (!attribution.value || (pal[i].cat === "U") === (attribution.value === "U"))
+          && (!bt || pal[i].bt === bt) && (!q || row.textContent.toLocaleLowerCase(BIEST_LC).includes(q)) && (!cat || row.dataset.cat === cat) && (!year || row.dataset.year === year) && (!src || (src === "IL" ? "AMN".includes(row.dataset.src) : row.dataset.src === src));
         row.hidden = !show;
-        if (show) { cases += 1; dead += pal[i].n; }
+        if (show) dead += pal[i].n;
       });
-      $("#pal-count").textContent = L(`${cases} von ${rows.length} Einträgen · ${dead} Tote`, `${cases} of ${rows.length} entries · ${dead} dead`);
+      $("#pal-count").textContent = L(`${dead} von ${rows.length} Personen`, `${dead} of ${rows.length} people`);
     };
-    ["#pal-q", "#pal-cat", "#pal-year", "#pal-src", "#pal-bt"].forEach((s) => $(s).addEventListener(s === "#pal-q" ? "input" : "change", filter));
-    filter();
+    const controls = ["#pal-q","#pal-cat","#pal-year","#pal-src","#pal-bt","#pal-role","#pal-attribution"].map($);
+    controls.forEach((el) => el.addEventListener(el.type === "search" ? "input" : "change", () => {
+      if (el === sel && sel.value) attribution.value = "";
+      if (el === attribution && attribution.value) sel.value = "";
+      filter();
+    }));
+    const apply = (code = "", group = "") => {
+      controls.forEach((el) => { el.value = ""; });
+      role.value = code;
+      attribution.value = group;
+      filter();
+    };
+    $("#pal-reset").addEventListener("click", () => apply());
+    const cell = (code, group) => {
+      const n = pal.filter((c) => (!code || c.role === code) && (!group || (c.cat === "U") === (group === "U"))).length;
+      const title = [ROLES[code] || L("Alle Rollen", "All roles"), group === "U" ? L("offen","open") : group === "Z" ? L("zivil","civilian") : L("gesamt","total"), n].join(" · ");
+      return n ? `<td><a href="?lang=${EN ? "en" : "de"}&amp;rolle=${code}&amp;zuordnung=${group}#pal-count" aria-label="${title}" data-role="${code}" data-group="${group}">${n}</a></td>` : "<td>0</td>";
+    };
+    $("#role-summary").innerHTML = [...Object.entries(ROLES), ["", L("Gesamt", "Total")]].map(([code, label]) =>
+      `<tr><th scope="row">${label}</th>${cell(code,"Z")}${cell(code,"U")}${cell(code,"")}</tr>`).join("");
+    const loadSelection = () => {
+      const q = new URLSearchParams(location.search);
+      apply(q.get("rolle") || "", q.get("zuordnung") || "");
+      if (q.has("person")) {
+        $("#pal-q").value = q.get("person");
+        filter();
+      }
+    };
+    loadSelection();
+    const updateURL = () => {
+      const url = new URL(location.href);
+      url.searchParams.delete("person");
+      for (const [key, val] of [["rolle",role.value],["zuordnung",attribution.value]]) {
+        if (val) url.searchParams.set(key, val);
+        else url.searchParams.delete(key);
+      }
+      history.replaceState(null, "", url);
+    };
+    controls.forEach((el) => el.addEventListener("change", updateURL));
+    $("#pal-reset").addEventListener("click", updateURL);
+    $("#role-summary").addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-role]");
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      history.pushState(null, "", a.href);
+      apply(a.dataset.role, a.dataset.group);
+      $("#pal-count").scrollIntoView();
+    });
+    window.addEventListener("popstate", loadSelection);
+    // Initial anchors may be positioned before the asynchronous summary has a height.
+    if (["#fallauswahl","#pal-count","#rollen"].includes(location.hash)) {
+      document.getElementById(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
+    }
 
     const tot = Object.fromEntries(SRC_ORDER.map((k) => [k, { f: 0, t: 0 }]));
     pal.forEach((c) => { tot[c.src].f += 1; tot[c.src].t += c.n; });
     $("#src-summary").innerHTML = SRC_ORDER.filter((k) => tot[k].f).map((k) =>
-      `<li><span class="src-badge ${SRC[k].cls}">${SRC[k].short}</span> ${SRC[k].label} · <b>${L(`${tot[k].f} Einträge, ${tot[k].t} Tote`, `${tot[k].f} entries, ${tot[k].t} dead`)}</b></li>`).join("");
+      `<li><span class="src-badge ${SRC[k].cls}">${SRC[k].short}</span> ${SRC[k].label} · <b>${L(`${tot[k].t} Personen`, `${tot[k].t} people`)}</b></li>`).join("");
   }
 
   // ---------------------------------------------------------------- israeli cases
@@ -213,17 +279,17 @@
         const label = v.btMatch === false ? `<small class="bt-info">${L("Sonderfall", "Special case")}</small>` : "";
         return `${esc(tx(v, "name"))}${v.age ? ` (${esc(tx(v, "age"))})` : ""}${label}`;
       }).join("<br />");
-      const statuses = [...new Set(c.victims.map((v) => v.status))];
-      const statusTxt = statuses.map((s) => STATUS[s] || s).join(" / ");
+      const person = c.victims[0];
+      const statusTxt = STATUS[person.status];
       const flagTxt = c.flags.map((f, i) => (EN && Array.isArray(c.flags_en) && c.flags_en[i]) || f);
       const flags = c.flags.length ? `<br /><span class="wb-flag">${esc(flagTxt.join(" · "))}</span>` : "";
       return `
-      <tr data-list="${c.list}" data-status="${statuses.join(" ")}">
-        <td data-label="${L("Datum / Ort", "Date / place")}"><div><strong>${fmtDate(c.date)}</strong><br />${esc(tx(c, "place"))}</div></td>
+      <tr data-list="${c.list}" data-status="${person.status}">
+        <td data-label="${L("Datum / Ort", "Date / place")}"><div><strong>${fmtDate(c.date)}</strong><br />${esc(tx(c, "place"))}${c.deathDate ? `<small class="bt-info">${L("Gestorben am", "Died")} ${fmtDate(c.deathDate)}</small>` : ""}</div></td>
         <td data-label="${L("Getötete", "Killed")}"><div>${names}${c.victims.length > 1 ? `<br /><span class="wb-n">${DEAD(c.victims.length)}</span>` : ""}</div></td>
-        <td data-label="Status"><div>${statusTxt}</div></td>
-        <td data-label="${L("Tat", "Attack")}"><div>${esc(tx(c, "type"))}${flags}</div></td>
-        <td data-label="${L("Täter / Ausgang", "Perpetrator / outcome")}"><div>${esc(tx(c, "perp"))}${c.affiliation ? `<br /><i>${esc(tx(c, "affiliation"))}</i>` : ""}<br />${esc(tx(c, "outcome"))}</div></td>
+        <td data-label="${L("Rolle der Person", "Person’s role")}"><div><b>${statusTxt}</b><br />${esc(tx(person, "role"))}</div></td>
+        <td data-label="${L("Schütze / Todesursache", "Shooter / cause of death")}"><div><b>${esc(tx(person, "shooter") || tx(c, "shooter"))}</b><br />${esc(tx(c, "type"))}${flags}</div></td>
+        <td data-label="${L("Täter / Ausgang", "Perpetrator / outcome")}"><div>${c.perp === c.shooter ? "" : esc(tx(c, "perp")) + "<br />"}${c.affiliation ? `<i>${esc(tx(c, "affiliation"))}</i><br />` : ""}${esc(tx(c, "outcome"))}</div></td>
         <td data-label="${L("Belege", "Sources")}"><div>${linkList(c.links)}</div></td>
       </tr>`;
     };
@@ -233,16 +299,17 @@
       const st = $("#isr-status").value;
       const bt = $("#isr-bt").value;
       // One incident may include people in different comparison groups.
-      const visible = isr.filter((c) => !list || c.list === list).map((c) => ({
-        ...c, victims: c.victims.filter((v) => (!st || v.status === st) && (!bt || v.btMatch === (bt === "yes"))),
-      })).filter((c) => c.victims.length);
+      const visible = isr.filter((c) => !list || c.list === list).flatMap((c) =>
+        c.victims.filter((v) => (!st || v.status === st) && (!bt || v.btMatch === (bt === "yes")))
+          .map((person) => ({...c, victims: [person]})));
       tbody.innerHTML = visible.map(renderRow).join("");
-      let cases = 0, dead = 0;
+      const cases = new Set();
+      let dead = 0;
       [...tbody.rows].forEach((row, i) => {
         row.hidden = !!q && !row.textContent.toLocaleLowerCase(BIEST_LC).includes(q);
-        if (!row.hidden) { cases++; dead += visible[i].victims.length; }
+        if (!row.hidden) { cases.add(visible[i].id); dead++; }
       });
-      $("#isr-count").textContent = L(`${cases} Vorfälle · ${dead} Tote`, `${cases} ${cases === 1 ? "incident" : "incidents"} · ${dead} dead`);
+      $("#isr-count").textContent = L(`${cases.size} ${cases.size === 1 ? "Vorfall" : "Vorfälle"} · ${dead} Tote`, `${cases.size} ${cases.size === 1 ? "incident" : "incidents"} · ${dead} dead`);
     };
     ["#isr-q", "#isr-status", "#isr-bt"].forEach((s) => $(s).addEventListener(s === "#isr-q" ? "input" : "change", filter));
     $("#isr-list").addEventListener("change", () => {
@@ -279,7 +346,9 @@
       "pal-dead": sum(pal),
       "pal-clear": sum(pal.filter((c) => c.cat !== "U")),
       "pal-u": sum(pal.filter((c) => c.cat === "U")),
-      "pal-k1": sum(pal.filter((c) => c.cat === "K1")),
+      "pal-attacks": sum(pal.filter((c) => c.role === "A")),
+      "pal-open-attacks": sum(pal.filter((c) => c.cat === "U" && c.role === "A")),
+      "pal-k1": sum(pal.filter((c) => c.cat !== "U" && c.role === "A")),
       indicted: pal.filter((c) => /angeklagt/i.test(c.legal)).length, // deutsches Feld ist maßgeblich
     };
     document.querySelectorAll("[data-stat]").forEach((el) => {
@@ -402,7 +471,7 @@
   groupedBars($("#settler-chart"), $("#settler-legend"), SETTLER_INC);
   groupedBars($("#attack-chart"), $("#attack-legend"), PAL_ATTACKS);
 
-  fetch("/js/data/cases.json?v=20261220")
+  fetch("/js/data/cases.json?v=20261221")
     .then((r) => r.json())
     .then((data) => {
       renderStats(data);

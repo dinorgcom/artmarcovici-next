@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "period": [
   "2023-10-07",
   "2026-10-04"
@@ -9,9 +9,9 @@
    "date": "2023-10-11",
    "place": "Qusra (Nablus)",
    "place_en": "Qusra (Nablus)",
-   "victims": "Abadah Abu Srur (17), Mus'ab Abu Ridah (18/20), Mu'ad 'Odeh (29)",
-   "victims_en": "Abadah Abu Srur (17), Mus'ab Abu Ridah (18/20), Mu'ad 'Odeh (29)",
-   "n": 3,
+   "victims": "Abadah Abu Srur (17)",
+   "victims_en": "Abadah Abu Srur (17)",
+   "n": 1,
    "shooter": "Siedler",
    "shooter_en": "Settler",
    "cat": "K3",
@@ -26,15 +26,70 @@
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-6",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Steinwürfe aus der Gruppe zur Abwehr. Ein persönlicher Wurf ist nicht belegt.",
+   "roleNote_en": "Residents threw stones in response. No individual throw is established."
+  },
+  {
+   "date": "2023-10-11",
+   "place": "Qusra (Nablus)",
+   "place_en": "Qusra (Nablus)",
+   "victims": "Mus'ab Abu Ridah (18/20)",
+   "victims_en": "Mus'ab Abu Ridah (18/20)",
+   "n": 1,
+   "shooter": "Siedler",
+   "shooter_en": "Settler",
+   "cat": "K3",
+   "context": "Siedler aus Außenposten Esh Kodesh überfallen Dorf, beschießen Haus; Jugendliche werfen aus ~20 m Steine zur Abwehr (B'Tselem), Schüsse in den Rücken. IDF: Vorfall „unter Prüfung“.",
+   "context_en": "Settlers from the Esh Kodesh outpost raid the village and fire at a house; youths throw stones from ~20 m to fend them off (B'Tselem), shots in the back. IDF: incident ‘under review’.",
+   "legal": "keine Festnahme, keine Anklage",
+   "legal_en": "no arrest, no indictment",
+   "src": "A",
+   "links": [
+    "https://reliefweb.int/report/occupied-palestinian-territory/two-days-settlers-killed-five-palestinians-qusrah-one-them-17-and-soldiers-killed-another",
+    "https://www.timesofisrael.com/three-palestinians-said-killed-in-clashes-with-settlers-in-west-bank/",
+    "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-6",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
+   ],
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Steinwürfe aus der Gruppe zur Abwehr. Ein persönlicher Wurf ist nicht belegt.",
+   "roleNote_en": "Residents threw stones in response. No individual throw is established."
+  },
+  {
+   "date": "2023-10-11",
+   "place": "Qusra (Nablus)",
+   "place_en": "Qusra (Nablus)",
+   "victims": "Mu'ad 'Odeh (29)",
+   "victims_en": "Mu'ad 'Odeh (29)",
+   "n": 1,
+   "shooter": "Siedler",
+   "shooter_en": "Settler",
+   "cat": "K3",
+   "context": "Siedler aus Außenposten Esh Kodesh überfallen Dorf, beschießen Haus; Jugendliche werfen aus ~20 m Steine zur Abwehr (B'Tselem), Schüsse in den Rücken. IDF: Vorfall „unter Prüfung“.",
+   "context_en": "Settlers from the Esh Kodesh outpost raid the village and fire at a house; youths throw stones from ~20 m to fend them off (B'Tselem), shots in the back. IDF: incident ‘under review’.",
+   "legal": "keine Festnahme, keine Anklage",
+   "legal_en": "no arrest, no indictment",
+   "src": "A",
+   "links": [
+    "https://reliefweb.int/report/occupied-palestinian-territory/two-days-settlers-killed-five-palestinians-qusrah-one-them-17-and-soldiers-killed-another",
+    "https://www.timesofisrael.com/three-palestinians-said-killed-in-clashes-with-settlers-in-west-bank/",
+    "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-6",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
+   ],
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Steinwürfe aus der Gruppe zur Abwehr. Ein persönlicher Wurf ist nicht belegt.",
+   "roleNote_en": "Residents threw stones in response. No individual throw is established."
   },
   {
    "date": "2023-10-12",
    "place": "Qusra/Qabalan (Nablus)",
    "place_en": "Qusra/Qabalan (Nablus)",
-   "victims": "Ibrahim Wadi (62), Ahmad Wadi (25)",
-   "victims_en": "Ibrahim Wadi (62), Ahmad Wadi (25)",
-   "n": 2,
+   "victims": "Ibrahim Wadi (62)",
+   "victims_en": "Ibrahim Wadi (62)",
+   "n": 1,
    "shooter": "Siedler",
    "shooter_en": "Settler",
    "cat": "K4",
@@ -49,7 +104,36 @@
     "https://reliefweb.int/report/occupied-palestinian-territory/two-days-settlers-killed-five-palestinians-qusrah-one-them-17-and-soldiers-killed-another",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Auf der Flucht vor Schüssen beim Trauerzug.",
+   "roleNote_en": "Fleeing gunfire during a funeral procession."
+  },
+  {
+   "date": "2023-10-12",
+   "place": "Qusra/Qabalan (Nablus)",
+   "place_en": "Qusra/Qabalan (Nablus)",
+   "victims": "Ahmad Wadi (25)",
+   "victims_en": "Ahmad Wadi (25)",
+   "n": 1,
+   "shooter": "Siedler",
+   "shooter_en": "Settler",
+   "cat": "K4",
+   "context": "Siedler blockieren Trauerzug; Vater und Sohn auf Route 60 aus Auto mit israel. Kennzeichen erschossen (Video). Keine israelische Gegendarstellung.",
+   "context_en": "Settlers block a funeral procession; father and son shot dead on Route 60 from a car with Israeli plates (video). No Israeli counter-account.",
+   "legal": "keine Anklage",
+   "legal_en": "no indictment",
+   "src": "N",
+   "links": [
+    "https://english.wafa.ps/Pages/Details/138174",
+    "https://www.aljazeera.com/news/2023/10/12/palestinian-man-son-attending-funeral-procession-in-west-bank-shot-dead",
+    "https://reliefweb.int/report/occupied-palestinian-territory/two-days-settlers-killed-five-palestinians-qusrah-one-them-17-and-soldiers-killed-another",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
+   ],
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Auf der Flucht vor Schüssen beim Trauerzug.",
+   "roleNote_en": "Fleeing gunfire during a funeral procession."
   },
   {
    "date": "2023-10-12",
@@ -59,8 +143,8 @@
    "victims_en": "Suliman Malasah (24)",
    "n": 1,
    "cat": "U",
-   "shooter": "Zuordnung offen",
-   "shooter_en": "Attribution unresolved",
+   "shooter": "Soldaten oder Siedler",
+   "shooter_en": "Soldiers or settlers",
    "context": "Schüsse auf ein Auto am gesperrten Dorfeingang. B’Tselem nennt Soldaten oder Siedler. WAFA schreibt den Tod israelischen Kräften zu.",
    "context_en": "Shots hit a car near the closed village entrance. B’Tselem lists soldiers or settlers. WAFA attributes the death to Israeli forces.",
    "legal": "–",
@@ -70,7 +154,10 @@
     "https://english.wafa.ps/Pages/Details/138211",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "N",
+   "roleNote": "Schüsse auf das Auto, in dem er zum geschlossenen Dorftor fuhr. Weder WAFA noch B’Tselem beschreiben einen Angriff von ihm.",
+   "roleNote_en": "He was travelling in a car near a closed village gate. Neither WAFA nor B’Tselem describes an attack by him."
   },
   {
    "date": "2023-10-13",
@@ -80,8 +167,8 @@
    "victims_en": "Hussein Musa (16)",
    "n": 1,
    "cat": "U",
-   "shooter": "Zuordnung offen",
-   "shooter_en": "Attribution unresolved",
+   "shooter": "Soldaten oder Siedler",
+   "shooter_en": "Soldiers or settlers",
    "context": "Nach Zusammenstößen nahe der Sperranlage mit einem Kopfschuss aufgefunden. Laut B’Tselem waren auch Siedler dort. DCIP dokumentiert den Tod nach einer Demonstration.",
    "context_en": "Found with a gunshot wound to the head near the barrier after clashes. B’Tselem reports that settlers were also present. DCIP records his death following a demonstration.",
    "legal": "–",
@@ -91,7 +178,10 @@
     "https://aurdip.org/wp-content/uploads/2024/09/Targeting_Childhood_report.pdf#page=28",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "N",
+   "roleNote": "Nach einer Demonstration nahe der Sperranlage tot aufgefunden. Ein verdecktes Gesicht und frühere Zusammenstöße belegen keine eigene Gewalthandlung.",
+   "roleNote_en": "Found dead near the barrier after a demonstration. A covered face and earlier clashes do not establish personal violence."
   },
   {
    "date": "2023-10-18",
@@ -100,8 +190,8 @@
    "victims": "Mohammed Fawaqa (21)",
    "victims_en": "Mohammed Fawaqa (21)",
    "n": 1,
-   "shooter": "Zuordnung offen",
-   "shooter_en": "Attribution unresolved",
+   "shooter": "Soldaten oder Siedler",
+   "shooter_en": "Soldiers or settlers",
    "cat": "U",
    "context": "Bei Siedlerangriff nahe Quelle erschossen. Nur Ynet gibt Gesundheitsministerium wieder; keine IDF-Version. B’Tselem nennt Soldaten oder Siedler und gibt das Alter mit 22 an.",
    "context_en": "Shot dead during a settler attack near a spring. Only Ynet relays the Ministry of Health; no IDF version. B’Tselem lists soldiers or settlers and gives his age as 22.",
@@ -114,7 +204,10 @@
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-13",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "N",
+   "roleNote": "Laut B’Tselem war er auf einem Wachgang mit einem zweiten Dorfbewohner. Die Berichte nennen keine Gewalthandlung von ihm.",
+   "roleNote_en": "On a local patrol with another resident according to B’Tselem. No personal attack is documented."
   },
   {
    "date": "2023-10-24",
@@ -136,7 +229,10 @@
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-24",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Im Auto getroffen. Der Schütze meldete ein schussähnliches Geräusch, kein individueller Angriff belegt.",
+   "roleNote_en": "Hit in a car. The shooter reported a sound like a gunshot. No personal attack is established."
   },
   {
    "date": "2023-10-28",
@@ -160,7 +256,10 @@
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-22",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "S"
+   "bt": "S",
+   "role": "N",
+   "roleNote": "Bei der Olivenernte. Ein Steinwurf von Saleh selbst ist nicht belegt.",
+   "roleNote_en": "Harvesting olives. No stone throw by Saleh himself is established."
   },
   {
    "date": "2023-12-02",
@@ -169,8 +268,8 @@
    "victims": "Ahmad Assi (38)",
    "victims_en": "Ahmad Assi (38)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Soldaten oder Siedler",
+   "shooter_en": "Soldiers or settlers",
    "cat": "U",
    "context": "Siedler mit Soldaten im Dorf; IDF: Warnschüsse gegen Steinewerfer. OCHA: Armee oder Siedler.",
    "context_en": "Settlers with soldiers in the village; IDF: warning shots at stone-throwers. OCHA: army or settlers.",
@@ -178,12 +277,15 @@
    "legal_en": "no arrest",
    "src": "A",
    "links": [
-    "https://english.wafa.ps/Pages/Details/139785",
     "https://www.timesofisrael.com/settlers-kill-west-bank-palestinian-during-clash-pa-media/",
+    "https://english.wafa.ps/Pages/Details/139785",
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-58",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "N",
+   "roleNote": "Beide Seiten warfen laut B’Tselem Steine. Die Berichte ordnen Assi persönlich keinen Wurf zu. Er wurde laut B’Tselem am Rücken getroffen.",
+   "roleNote_en": "B’Tselem reports that both sides threw stones. No account identifies him as a thrower. He was shot in the back."
   },
   {
    "date": "2024-01-19",
@@ -192,42 +294,105 @@
    "victims": "Tawfic Abdel Jabbar (17, US-Bürger)",
    "victims_en": "Tawfic Abdel Jabbar (17, US citizen)",
    "n": 1,
-   "shooter": "unklar (Polizist außer Dienst, Soldat, Siedler)",
-   "shooter_en": "unclear (off-duty police officer, soldier, settler)",
+   "shooter": "Polizist außer Dienst, Soldat oder bewaffneter Zivilist",
+   "shooter_en": "Off-duty police officer, soldier or armed civilian",
    "cat": "U",
-   "context": "Polizei: alle drei schossen wegen Steinwürfen; Familie und B'Tselem bestreiten Steinwürfe.",
-   "context_en": "Police: all three fired because of stone-throwing; family and B'Tselem deny there was stone-throwing.",
+   "context": "Schüsse auf den Wagen an der Straße 60. Angaben dazu, wer schoss und welche Gefahr bestand, weichen voneinander ab.",
+   "context_en": "Shots at a vehicle near Route 60. Accounts differ on who fired and what threat existed.",
    "legal": "Akte bei Staatsanwaltschaft Jerusalem; keine Anklage",
    "legal_en": "case file with the Jerusalem prosecution; no indictment",
    "src": "A",
    "links": [
     "https://www.timesofisrael.com/liveblog_entry/us-says-it-is-devastated-by-killing-of-palestinian-american-teen-near-ramallah/",
+    "https://www.yahoo.com/news/witness-fatal-shooting-american-palestinian-053220932.html",
     "https://ccrjustice.org/sites/default/files/attach/2025/08/Tawfic%20Abdel%20Jabbar%20FOIA%20Final%20-%20No%20Exhibits.pdf",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "V",
+   "roleNote": "Die Polizei vermutete Steinwürfe aus dem Umfeld seines Fahrzeugs. Sein Begleiter bestritt sie gegenüber AP. Auch die Recherche von B’Tselem widerspricht dem Verdacht.",
+   "roleNote_en": "Police suspected stone-throwing. His companion denied it to AP. B’Tselem also disputes the allegation."
   },
   {
    "date": "2024-02-22",
    "place": "Route 1 bei Ma'ale Adumim",
    "place_en": "Route 1 near Ma'ale Adumim",
-   "victims": "Ahmad al-Wahsh (31), Muhammad Zawahrah (26)",
-   "victims_en": "Ahmad al-Wahsh (31), Muhammad Zawahrah (26)",
-   "n": 2,
-   "shooter": "Zuordnung offen",
-   "shooter_en": "Attribution unresolved",
+   "victims": "Ahmad al-Wahsh (31)",
+   "victims_en": "Ahmad al-Wahsh (31)",
+   "n": 1,
+   "shooter": "Polizei oder bewaffneter Zivilist",
+   "shooter_en": "Police or an armed civilian",
    "cat": "U",
-   "context": "Schüsse auf Autos töteten Matan Elmaliah. Laut Times of Israel traf ein Reservist außer Dienst einen Angreifer. B’Tselem nennt Schüsse von Zivilisten und Polizei. Die tödlichen Treffer lassen sich den beiden Angreifern nicht einzeln zuordnen.",
-   "context_en": "Gunfire at vehicles killed Matan Elmaliah. The Times of Israel reports that an off-duty reservist shot one attacker. B’Tselem records fire from civilians and police. Attribution of the two fatal shots remains uncertain.",
+   "context": "Drei Männer schossen auf wartende Fahrzeuge und töteten Matan Elmaliah. Zwei Angreifer starben vor Ort. Laut einem Polizisten wurden beide von Zivilisten getroffen. B’Tselem nennt auch die Polizei. Der einzelne Treffer ist nicht sicher zugeordnet.",
+   "context_en": "Three men fired at waiting vehicles and killed Matan Elmaliah. Two attackers died at the scene. An officer credits civilians with stopping the first two. B’Tselem also lists police. Individual shots remain uncertain.",
    "legal": "–",
    "legal_en": "–",
    "src": "A",
    "links": [
+    "https://www.israelnationalnews.com/news/385647",
+    "https://www.timesofisrael.com/liveblog_entry/shin-bet-identifies-terrorists-from-deadly-shooting-as-brothers-muhammad-and-kathem-zawahra-and-ahmed-al-wahsh/",
     "https://www.timesofisrael.com/reservist-soldier-fresh-from-gaza-war-shot-maale-adumim-terrorist-attacker/",
-    "https://english.wafa.ps/Pages/Details/141929",
+    "https://www.timesofisrael.com/liveblog_entry/terrorist-freed-during-ceasefire-dies-of-wounds-sustained-in-deadly-west-bank-attack-last-year/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "A",
+   "roleNote": "Der israelische Inlandsgeheimdienst und B’Tselem nennen ihn als Beteiligten am Schusswaffenangriff auf Fahrzeuge. Matan Elmaliah wurde getötet.",
+   "roleNote_en": "Shin Bet and B’Tselem identify him as a gunman who fired on vehicles. Matan Elmaliah was killed."
+  },
+  {
+   "date": "2024-02-22",
+   "place": "Route 1 bei Ma'ale Adumim",
+   "place_en": "Route 1 near Ma'ale Adumim",
+   "victims": "Muhammad Zawahrah (26)",
+   "victims_en": "Muhammad Zawahrah (26)",
+   "n": 1,
+   "shooter": "Polizei oder bewaffneter Zivilist",
+   "shooter_en": "Police or an armed civilian",
+   "cat": "U",
+   "context": "Drei Männer schossen auf wartende Fahrzeuge und töteten Matan Elmaliah. Zwei Angreifer starben vor Ort. Laut einem Polizisten wurden beide von Zivilisten getroffen. B’Tselem nennt auch die Polizei. Der einzelne Treffer ist nicht sicher zugeordnet.",
+   "context_en": "Three men fired at waiting vehicles and killed Matan Elmaliah. Two attackers died at the scene. An officer credits civilians with stopping the first two. B’Tselem also lists police. Individual shots remain uncertain.",
+   "legal": "–",
+   "legal_en": "–",
+   "src": "A",
+   "links": [
+    "https://www.israelnationalnews.com/news/385647",
+    "https://www.timesofisrael.com/liveblog_entry/shin-bet-identifies-terrorists-from-deadly-shooting-as-brothers-muhammad-and-kathem-zawahra-and-ahmed-al-wahsh/",
+    "https://www.timesofisrael.com/reservist-soldier-fresh-from-gaza-war-shot-maale-adumim-terrorist-attacker/",
+    "https://www.timesofisrael.com/liveblog_entry/terrorist-freed-during-ceasefire-dies-of-wounds-sustained-in-deadly-west-bank-attack-last-year/",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
+   ],
+   "bt": "U",
+   "role": "A",
+   "roleNote": "B’Tselem und der israelische Inlandsgeheimdienst nennen ihn als Schützen beim Angriff auf Fahrzeuge. Sein Bruder wurde zunächst verletzt festgenommen.",
+   "roleNote_en": "Shin Bet and B’Tselem name him as a gunman in the attack on vehicles. His brother was arrested wounded."
+  },
+  {
+   "date": "2024-02-22",
+   "place": "Route 1 bei Ma'ale Adumim",
+   "place_en": "Route 1 near Ma'ale Adumim",
+   "victims": "Kazem Zawahreh (Kathem Zawahra)",
+   "victims_en": "Kazem Zawahreh (Kathem Zawahra)",
+   "n": 1,
+   "shooter": "Wahrscheinlich ein Polizist. Einzeltreffer nicht sicher zugeordnet.",
+   "shooter_en": "Probably a police officer. The exact shot is not confirmed.",
+   "cat": "U",
+   "context": "Beim Angriff am Kopf getroffen und verletzt festgenommen. Nach seiner Freilassung starb er an den Folgen. Ein Polizist berichtet, er habe den dritten Angreifer getroffen, nennt aber keinen Namen.",
+   "context_en": "Shot in the head during the attack and arrested wounded. He died of his wounds after release. A police officer reports shooting the third attacker without naming him.",
+   "legal": "–",
+   "legal_en": "–",
+   "src": "A",
+   "links": [
+    "https://www.timesofisrael.com/liveblog_entry/terrorist-freed-during-ceasefire-dies-of-wounds-sustained-in-deadly-west-bank-attack-last-year/",
+    "https://www.timesofisrael.com/liveblog_entry/shin-bet-identifies-terrorists-from-deadly-shooting-as-brothers-muhammad-and-kathem-zawahra-and-ahmed-al-wahsh/",
+    "https://www.israelnationalnews.com/news/385647",
+    "https://www.ynetnews.com/article/hy2r86vna"
+   ],
+   "bt": "X",
+   "role": "A",
+   "roleNote": "Dritter Schütze beim Angriff auf wartende Fahrzeuge. Der israelische Inlandsgeheimdienst nennt ihn und seinen Bruder Muhammad als Beteiligte.",
+   "roleNote_en": "Third gunman in the attack on waiting traffic. Shin Bet identifies him and his brother Muhammad as participants.",
+   "deathDate": "2025-03-18"
   },
   {
    "date": "2024-02-29",
@@ -236,8 +401,8 @@
    "victims": "Mohammad Manasra (31)",
    "victims_en": "Mohammad Manasra (31)",
    "n": 1,
-   "shooter": "Zivilist (Reservist auf Urlaub)",
-   "shooter_en": "Civilian (reservist on leave)",
+   "shooter": "Reservist auf Urlaub laut Medien, Soldat laut B’Tselem",
+   "shooter_en": "Reservist on leave per media, soldier per B’Tselem",
    "cat": "K1",
    "context": "Erschoss zuvor Uria Hartum (16) und Yitzhak Zeiger (57); am Tatort erschossen.",
    "context_en": "Had earlier shot dead Uria Hartum (16) and Yitzhak Zeiger (57); shot dead at the scene.",
@@ -249,7 +414,10 @@
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-130",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "S"
+   "bt": "S",
+   "role": "A",
+   "roleNote": "Schoss an einer Tankstelle auf zwei Menschen und tötete sie.",
+   "roleNote_en": "Shot and killed two people at a petrol station."
   },
   {
    "date": "2024-03-19",
@@ -258,8 +426,8 @@
    "victims": "Fakher Bani Jaber (43)",
    "victims_en": "Fakher Bani Jaber (43)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Soldat laut B’Tselem, Siedler in Uniform laut Zeugen",
+   "shooter_en": "Soldier per B’Tselem, settler in uniform per witnesses",
    "cat": "U",
    "context": "Palästinensisch: Siedler in Uniform; Armeequelle: ein Soldat schoss.",
    "context_en": "Palestinian side: settlers in uniform; army source: a soldier fired.",
@@ -270,7 +438,10 @@
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-143",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "S"
+   "bt": "S",
+   "role": "R",
+   "roleNote": "Laut OCHA stieß er nach einem Angriff einen der Männer zurück. Laut B’Tselem hob er einen Stein zur Abwehr auf. Ein Wurf von ihm ist nicht belegt.",
+   "roleNote_en": "Witnesses cited by OCHA say he pushed back an assailant. B’Tselem says he picked up a stone in defence. A throw is not documented."
   },
   {
    "date": "2024-04-12",
@@ -279,8 +450,8 @@
    "victims": "Jihad Abu Alia (25)",
    "victims_en": "Jihad Abu Alia (25)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Siedler oder Sicherheitskräfte",
+   "shooter_en": "Settlers or security forces",
    "cat": "U",
    "context": "Massenangriff nach Mord an Binyamin Achimeir; IDF: Soldaten schossen auf Steinewerfer.",
    "context_en": "Mass attack after the murder of Binyamin Achimeir; IDF: soldiers fired at stone-throwers.",
@@ -288,11 +459,16 @@
    "legal_en": "–",
    "src": "N",
    "links": [
+    "https://mondoweiss.net/2024/04/unleashed-israeli-settlers-rampage-through-west-bank-villages-kill-two-people-injure-dozens/",
+    "https://www.washingtonpost.com/world/2024/04/16/israel-settlers-attack-violence-palestinians/",
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-154",
     "https://en.wikipedia.org/wiki/April_2024_Israeli_settler_rampages",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "S",
+   "roleNote": "Ein Augenzeuge nennt ihn ausdrücklich als Steinwerfer auf dem Dach. Die Washington Post beschreibt, wie die Männer von dort Steine zurückwarfen, als das Haus angegriffen wurde.",
+   "roleNote_en": "An eyewitness says he threw stones from a roof. The Washington Post describes the group throwing stones back as the house came under attack."
   },
   {
    "date": "2024-04-13",
@@ -314,17 +490,20 @@
     "https://www.reuters.com/world/middle-east/missing-israeli-teen-found-dead-west-bank-military-says-2024-04-13/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Wollte laut B’Tselem mit anderen einen Angriff abwehren. Keine konkrete Gewalthandlung belegt.",
+   "roleNote_en": "Joined others to repel an attack according to B’Tselem. No specific act of violence is documented."
   },
   {
    "date": "2024-04-15",
    "place": "Aqraba (Nablus)",
    "place_en": "Aqraba (Nablus)",
-   "victims": "Abdulrahman Bani Fadel (30), Mohammed Bani Jame' (21)",
-   "victims_en": "Abdulrahman Bani Fadel (30), Mohammed Bani Jame' (21)",
-   "n": 2,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "victims": "Abdulrahman Bani Fadel (30)",
+   "victims_en": "Abdulrahman Bani Fadel (30)",
+   "n": 1,
+   "shooter": "Siedler laut B’Tselem, auch Soldaten schossen",
+   "shooter_en": "Settlers per B’Tselem, soldiers also fired",
    "cat": "U",
    "context": "Streit um Weideland, danach Schüsse von Siedlern und Armee; IDF: griff zur Beendigung von Zusammenstößen ein. B’Tselem ordnet beide Treffer Siedlern zu und verweist auf eine vorläufige Prüfung der Armee.",
    "context_en": "Dispute over grazing land, followed by shots from settlers and the army; IDF: intervened to end clashes. B’Tselem attributes both deaths to settlers and cites a preliminary military inquiry.",
@@ -332,11 +511,43 @@
    "legal_en": "–",
    "src": "N",
    "links": [
+    "https://www.btselem.org/node/216333",
+    "https://english.wafa.ps/Pages/Details/143264",
     "https://www.theguardian.com/world/2024/apr/16/israel-settlers-kill-palestinians-west-bank-gaza",
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-154",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "B’Tselem berichtet, Anwohner hätten Steine zurückgeworfen. Der Zeuge nennt Bani Fadel als Getroffenen, ohne ihm persönlich einen Wurf zuzuordnen.",
+   "roleNote_en": "Residents threw stones back according to B’Tselem. A witness identifies him as a casualty but does not attribute a throw to him."
+  },
+  {
+   "date": "2024-04-15",
+   "place": "Aqraba (Nablus)",
+   "place_en": "Aqraba (Nablus)",
+   "victims": "Mohammed Bani Jame' (21)",
+   "victims_en": "Mohammed Bani Jame' (21)",
+   "n": 1,
+   "shooter": "Siedler laut B’Tselem, auch Soldaten schossen",
+   "shooter_en": "Settlers per B’Tselem, soldiers also fired",
+   "cat": "U",
+   "context": "Streit um Weideland, danach Schüsse von Siedlern und Armee; IDF: griff zur Beendigung von Zusammenstößen ein. B’Tselem ordnet beide Treffer Siedlern zu und verweist auf eine vorläufige Prüfung der Armee.",
+   "context_en": "Dispute over grazing land, followed by shots from settlers and the army; IDF: intervened to end clashes. B’Tselem attributes both deaths to settlers and cites a preliminary military inquiry.",
+   "legal": "–",
+   "legal_en": "–",
+   "src": "N",
+   "links": [
+    "https://www.btselem.org/node/216333",
+    "https://english.wafa.ps/Pages/Details/143264",
+    "https://www.theguardian.com/world/2024/apr/16/israel-settlers-kill-palestinians-west-bank-gaza",
+    "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-154",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
+   ],
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Der Bericht nennt ihn als zweiten Getroffenen. Er benennt die einzelnen Steinwerfer unter den Anwohnern nicht.",
+   "roleNote_en": "Named as the second person hit. The account does not identify the individual stone throwers."
   },
   {
    "date": "2024-04-20",
@@ -345,8 +556,8 @@
    "victims": "Mohammad Musa (~50, Rettungsfahrer)",
    "victims_en": "Mohammad Musa (~50, ambulance driver)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Soldaten oder Siedler",
+   "shooter_en": "Soldiers or settlers",
    "cat": "U",
    "context": "Beim Abtransport Verletzter erschossen. WAFA: Siedler; Ynet: IDF-Feuer.",
    "context_en": "Shot dead while evacuating the wounded. WAFA: settlers; Ynet: IDF fire.",
@@ -354,11 +565,14 @@
    "legal_en": "IDF investigation",
    "src": "N",
    "links": [
-    "https://abc17news.com/news/national-world/cnn-world/2024/04/20/ambulance-driver-killed-while-aiding-palestinians-injured-in-attack-by-israeli-settlers-in-the-west-bank/",
     "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-157",
+    "https://abc17news.com/news/national-world/cnn-world/2024/04/20/ambulance-driver-killed-while-aiding-palestinians-injured-in-attack-by-israeli-settlers-in-the-west-bank/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "N",
+   "roleNote": "Nach Angaben von OCHA und B’Tselem transportierte der Rettungsfahrer zwei Verletzte ab, als er getroffen wurde.",
+   "roleNote_en": "According to OCHA and B’Tselem, the ambulance driver was transporting two injured people when hit."
   },
   {
    "date": "2024-06-18",
@@ -380,7 +594,10 @@
     "https://english.wafa.ps/Pages/Details/145129",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "M",
+   "roleNote": "Laut Armee lief er mit gezogenem Messer auf Wachleute zu. Unabhängige Bestätigung fehlt.",
+   "roleNote_en": "The military says he ran towards guards with a drawn knife. No independent confirmation."
   },
   {
    "date": "2024-07-09",
@@ -390,19 +607,23 @@
    "victims_en": "Ghassan Zahran (13/14)",
    "n": 1,
    "cat": "U",
-   "shooter": "Zuordnung offen",
-   "shooter_en": "Attribution unresolved",
+   "shooter": "Bereitschaftsteam laut B’Tselem, Soldaten laut DCIP",
+   "shooter_en": "Civilian response team per B’Tselem, soldiers per DCIP",
    "context": "B’Tselem berichtet von Steinwürfen an der Straße 465 und Schüssen eines zivilen Bereitschaftsteams. WAFA nennt Soldaten. DCIP beschreibt die Kinder als spielend. Die Darstellungen zu Ablauf und Schützen weichen ab.",
    "context_en": "B’Tselem describes stone throwing on Route 465 and shots by a civilian response team. WAFA identifies soldiers. DCIP describes the children playing. Accounts of the events and shooters differ.",
    "legal": "–",
    "legal_en": "–",
    "src": "N",
    "links": [
-    "https://english.wafa.ps/Pages/Details/145761",
+    "https://www.streetinsider.com/Reuters/Israeli%2Bforces%2Bkill%2BPalestinian%2Bboy%2Bin%2BWest%2BBank%2C%2Bsays%2BPalestinian%2BHealth%2BMinistry/23446218.html",
     "https://aurdip.org/en/israeli-forces-fatally-shoot-14-year-old-palestinian-boy-in-the-back-near-ramallah/",
+    "https://english.wafa.ps/Pages/Details/145761",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "V",
+   "roleNote": "B’Tselem schreibt ihm Steinwürfe an der Straße 465 zu. Die Armee meldete Steinwürfe auf Fahrzeuge. DCIP beschreibt ihn und zwei andere Kinder als spielend. Der Widerspruch bleibt offen.",
+   "roleNote_en": "B’Tselem says he threw stones at Route 465. The military reported stones thrown at cars. DCIP describes the children as playing."
   },
   {
    "date": "2024-08-15",
@@ -425,7 +646,10 @@
     "https://www.aljazeera.com/news/2024/8/16/palestinian-killed-in-attacks-by-israeli-settlers-in-occupied-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Beim Angriff auf das Dorf getroffen. Eigene Gewalt ist nicht dokumentiert.",
+   "roleNote_en": "Hit during the attack on the village. No personal violence documented."
   },
   {
    "date": "2024-08-26",
@@ -447,7 +671,10 @@
     "https://www.aljazeera.com/news/2024/8/27/israeli-strike-kills-five-palestinians-in-occupied-west-bank-refugee-camp",
     "https://statistics.btselem.org/api/fatalities/search?period=since&mode=event&dateFrom=2024-08-26&dateTo=2024-08-26&name=Kh&page=1"
    ],
-   "bt": "W"
+   "bt": "W",
+   "role": "N",
+   "roleNote": "Berichte über gegenseitige Steinwürfe ohne individuelle Zuordnung.",
+   "roleNote_en": "Mutual stone-throwing reported without individual attribution."
   },
   {
    "date": "2024-08-30",
@@ -456,8 +683,8 @@
    "victims": "Zuhdi Abu Afifah (19)",
    "victims_en": "Zuhdi Abu Afifah (19)",
    "n": 1,
-   "shooter": "Sicherheitskoordinator der Siedlung (lt. OCHA)",
-   "shooter_en": "Settlement security coordinator (per OCHA)",
+   "shooter": "Wachmann laut B’Tselem, Soldaten laut Times of Israel",
+   "shooter_en": "Guard per B’Tselem, soldiers per Times of Israel",
    "cat": "K1",
    "context": "Drang mit Autobombe in Siedlung ein; Hamas bekannte sich. ToI: von Soldaten getötet. B’Tselem nennt einen Wachmann. Maraqah kam laut B’Tselem an einem anderen Tatort ums Leben.",
    "context_en": "Broke into the settlement with a car bomb; Hamas claimed responsibility. ToI: killed by soldiers. B’Tselem identifies a security guard as the shooter and places Maraqah’s death at a separate site.",
@@ -469,7 +696,10 @@
     "https://www.timesofisrael.com/hamas-claims-responsibility-for-dual-car-bombing-in-west-bank-last-week/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "A",
+   "roleNote": "Fuhr mit einer Autobombe in die Siedlung. Die Armee meldete auch einen Rammversuch und Schüsse.",
+   "roleNote_en": "Entered the settlement with a car bomb. The military also reported attempted ramming and gunfire."
   },
   {
    "date": "2024-11-06",
@@ -492,7 +722,10 @@
     "https://www.ochaopt.org/content/humanitarian-situation-update-238-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "A",
+   "roleNote": "Fuhr an einer Haltestelle Menschen an. Laut Armee versuchte er anschließend, sie mit einem Messer anzugreifen.",
+   "roleNote_en": "Drove into people at a bus stop. The military says he then tried to stab them."
   },
   {
    "date": "2025-06-19",
@@ -513,20 +746,23 @@
     "https://www.unocha.org/publications/report/occupied-palestinian-territory/humanitarian-situation-update-299-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "R",
+   "roleNote": "Bückte sich laut B’Tselem zur Abwehr nach einem Stein. Ein Wurf ist nicht belegt.",
+   "roleNote_en": "Bent down to pick up a stone in defence per B’Tselem. No throw is documented."
   },
   {
    "date": "2025-07-10",
    "place": "Gush Etzion",
    "place_en": "Gush Etzion",
-   "victims": "Mahmoud Abed (23), Malek Salem (23)",
-   "victims_en": "Mahmoud Abed (23), Malek Salem (23)",
-   "n": 2,
+   "victims": "Mahmoud Abed (23)",
+   "victims_en": "Mahmoud Abed (23)",
+   "n": 1,
    "cat": "U",
-   "shooter": "Zuordnung offen",
-   "shooter_en": "Attribution unresolved",
-   "context": "Nach dem tödlichen Angriff auf den Wachmann Shalev Zvuluny schossen laut Times of Israel ein Soldat und ein bewaffneter Zivilist auf die beiden Angreifer. B’Tselem lässt die Zuordnung der tödlichen Schüsse offen.",
-   "context_en": "After the fatal attack on guard Shalev Zvuluny, a soldier and an armed civilian fired at both attackers, according to the Times of Israel. B’Tselem leaves the fatal shots unattributed.",
+   "shooter": "Soldat oder bewaffneter Zivilist",
+   "shooter_en": "Soldier or armed civilian",
+   "context": "Nach dem tödlichen Angriff auf den Wachmann schossen ein Soldat und ein bewaffneter Zivilist. Wer welchen Angreifer traf, ist ungeklärt.",
+   "context_en": "A soldier and an armed civilian fired after the fatal attack on the guard. Individual shots remain unattributed.",
    "legal": "–",
    "legal_en": "–",
    "src": "M",
@@ -534,7 +770,34 @@
     "https://www.timesofisrael.com/israeli-man-killed-in-terror-attack-at-west-bank-shopping-complex-2-attackers-killed/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "A",
+   "roleNote": "Laut den Berichten griffen die beiden Männer den Wachmann Shalev Zvuluny mit Messern an, nahmen dessen Waffe und schossen. Beide werden als Angreifer genannt.",
+   "roleNote_en": "The two men attacked guard Shalev Zvuluny with knives, took his weapon and fired. Both are identified as attackers."
+  },
+  {
+   "date": "2025-07-10",
+   "place": "Gush Etzion",
+   "place_en": "Gush Etzion",
+   "victims": "Malek Salem (23)",
+   "victims_en": "Malek Salem (23)",
+   "n": 1,
+   "cat": "U",
+   "shooter": "Soldat oder bewaffneter Zivilist",
+   "shooter_en": "Soldier or armed civilian",
+   "context": "Nach dem tödlichen Angriff auf den Wachmann schossen ein Soldat und ein bewaffneter Zivilist. Wer welchen Angreifer traf, ist ungeklärt.",
+   "context_en": "A soldier and an armed civilian fired after the fatal attack on the guard. Individual shots remain unattributed.",
+   "legal": "–",
+   "legal_en": "–",
+   "src": "M",
+   "links": [
+    "https://www.timesofisrael.com/israeli-man-killed-in-terror-attack-at-west-bank-shopping-complex-2-attackers-killed/",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
+   ],
+   "bt": "U",
+   "role": "A",
+   "roleNote": "Er wird als zweiter Beteiligter am tödlichen Messer- und Schusswaffenangriff genannt. Welche Einzelverletzung von wem stammte, wird hier nicht zugeordnet.",
+   "roleNote_en": "Identified as the second assailant in the fatal stabbing and shooting. The individual injuries are not assigned to a specific attacker."
   },
   {
    "date": "2025-07-11",
@@ -543,8 +806,8 @@
    "victims": "Saif Musallet (20, US-Bürger)",
    "victims_en": "Saif Musallet (20, US citizen)",
    "n": 1,
-   "shooter": "Siedler",
-   "shooter_en": "Settler",
+   "shooter": "Siedler · tödliche Schläge, kein Schuss",
+   "shooter_en": "Settlers · fatal beating, no gunshot",
    "cat": "K3",
    "context": "Zu Tode geprügelt, Rettung stundenlang blockiert. IDF: Palästinenser warfen zuerst Steine, zwei Israelis leicht verletzt.",
    "context_en": "Beaten to death; rescue blocked for hours. IDF: Palestinians threw stones first, two Israelis lightly injured.",
@@ -555,7 +818,10 @@
     "https://www.timesofisrael.com/family-of-us-palestinian-man-allegedly-killed-by-settlers-urges-state-department-probe/",
     "https://www.unocha.org/publications/report/occupied-palestinian-territory/humanitarian-situation-update-305-west-bank"
    ],
-   "bt": "X"
+   "bt": "X",
+   "role": "N",
+   "roleNote": "Bei einer Konfrontation erschlagen. Die gemeldeten Steinwürfe sind ihm nicht persönlich zugeordnet.",
+   "roleNote_en": "Beaten to death in a confrontation. Reported stone-throwing is not individually attributed to him."
   },
   {
    "date": "2025-07-11",
@@ -564,8 +830,8 @@
    "victims": "Mohammed al-Shalabi (23)",
    "victims_en": "Mohammed al-Shalabi (23)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Israeli in Zivil, mögliche Reservistenrolle",
+   "shooter_en": "Israeli in plain clothes, possibly a reservist",
    "cat": "U",
    "context": "B’Tselem berichtet von einem Schuss in den Rücken durch einen Israeli in Zivil und von Ermittlungen gegen einen Reservisten. Die genaue Rolle des Schützen bleibt offen.",
    "context_en": "B’Tselem reports a shot in the back by an Israeli in civilian clothes and an investigation involving a reservist. The shooter’s precise role remains unclear.",
@@ -573,11 +839,16 @@
    "legal_en": "–",
    "src": "M",
    "links": [
+    "https://www.btselem.org/node/218995",
+    "https://www.ochaopt.org/content/humanitarian-situation-update-305-west-bank",
     "https://www.timesofisrael.com/family-of-us-palestinian-man-allegedly-killed-by-settlers-urges-state-department-probe/",
     "https://www.unocha.org/publications/report/occupied-palestinian-territory/humanitarian-situation-update-305-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Nach der Recherche von B’Tselem wurde er auf der Flucht in den Rücken geschossen. Die Berichte zu den Zusammenstößen belegen keinen eigenen Angriff von ihm.",
+   "roleNote_en": "B’Tselem reports that he was shot in the back while fleeing. The accounts of the clashes do not establish a personal attack by him."
   },
   {
    "date": "2025-07-25",
@@ -599,7 +870,10 @@
     "https://www.unocha.org/publications/report/occupied-palestinian-territory/humanitarian-situation-update-310-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "M",
+   "roleNote": "Laut Armee lief er mit Messer zum Tor und warf Steine. Unabhängige Bestätigung fehlt.",
+   "roleNote_en": "The military says he ran towards the gate with a knife and threw stones. No independent confirmation."
   },
   {
    "date": "2025-07-25",
@@ -608,19 +882,23 @@
    "victims": "Wadee' Samamra (19)",
    "victims_en": "Wadee' Samamra (19)",
    "n": 1,
-   "shooter": "Zuordnung offen",
-   "shooter_en": "Attribution unresolved",
+   "shooter": "Soldat laut Armee und B’Tselem, andere Angaben bei PCHR",
+   "shooter_en": "Soldier per the military and B’Tselem, disputed by PCHR",
    "cat": "U",
-   "context": "IDF: Messerangriff versucht. PCHR: „Siedlermilizen“. OCHA zählt Armee. Auch B’Tselem nennt einen Soldaten. Eine zivile Funktion ist nicht gesichert.",
-   "context_en": "IDF: attempted stabbing. PCHR: ‘settler militias’. OCHA counts it as the army. B’Tselem also lists a soldier. A civilian role has not been established.",
+   "context": "Vorfall bei Shim’a. OCHA ordnet den Schuss der Armee zu. PCHR nennt eine Siedlermiliz.",
+   "context_en": "Incident near Shim’a. OCHA attributes the shooting to the military. PCHR refers to a settler militia.",
    "legal": "–",
    "legal_en": "–",
    "src": "A",
    "links": [
     "https://t.me/idf_telegram/18495",
+    "https://www.ochaopt.org/content/humanitarian-situation-update-310-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "S"
+   "bt": "S",
+   "role": "M",
+   "roleNote": "Die israelische Armee meldete einen versuchten Messerangriff. OCHA referiert diese Aussage. Laut B’Tselem zeigen Aufnahmen ihn vor dem Schuss beim Weglaufen. Das lässt die Frage nach einem früheren Versuch offen.",
+   "roleNote_en": "The military reports an attempted stabbing. OCHA cites that account. B’Tselem describes footage of him running away before the shot. An earlier attempt remains unverified."
   },
   {
    "date": "2025-07-28",
@@ -643,7 +921,10 @@
     "https://www.ynet.co.il/news/article/hjzodzsvxx",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Filmte die Konfrontation. Kein persönlicher Steinwurf belegt.",
+   "roleNote_en": "Filmed the confrontation. No personal stone throw established."
   },
   {
    "date": "2025-08-02",
@@ -665,7 +946,10 @@
     "https://www.unocha.org/publications/report/occupied-palestinian-territory/humanitarian-situation-update-312-west-bank-enarhe",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Einer der Landwirte warf einen Stein. Keine eindeutige Zuordnung zu al-Asfar.",
+   "roleNote_en": "One farmer threw a stone. The accounts do not identify al-Asfar as that person."
   },
   {
    "date": "2025-08-13",
@@ -688,7 +972,10 @@
     "https://www.ochaopt.org/content/humanitarian-situation-update-316-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "S",
+   "roleNote": "Laut B’Tselem warf er nach Warnschüssen einen Stein auf den Bewaffneten und verfehlte ihn.",
+   "roleNote_en": "B’Tselem says he threw a stone at the armed man after warning shots and missed."
   },
   {
    "date": "2025-09-12",
@@ -697,8 +984,8 @@
    "victims": "Mohammed 'Alawi (20)",
    "victims_en": "Mohammed 'Alawi (20)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Soldaten laut B’Tselem, auch Siedler laut OCHA",
+   "shooter_en": "Soldiers per B’Tselem, settlers also fired per OCHA",
    "cat": "U",
    "context": "OCHA: „Armee zusammen mit Siedlern schossen“; Ortsvorsteher: Soldaten.",
    "context_en": "OCHA: ‘army together with settlers fired’; village head: soldiers.",
@@ -706,11 +993,16 @@
    "legal_en": "–",
    "src": "N",
    "links": [
+    "https://www.ochaopt.org/content/humanitarian-situation-update-324-west-bank",
+    "https://english.wafa.ps/Pages/Details/161311",
     "https://www.unocha.org/publications/report/occupied-palestinian-territory/humanitarian-situation-update-324-west-bank",
     "https://imemc.org/article/israeli-colonizers-army-kill-a-palestinian-near-ramallah/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "S"
+   "bt": "S",
+   "role": "R",
+   "roleNote": "B’Tselem beschreibt den Aufbau einer Straßensperre mit zwei Freunden. Für einen gezielten Angriff auf Menschen fand sich kein personenbezogener Beleg.",
+   "roleNote_en": "B’Tselem describes him placing obstacles on a road with two friends. No direct attack on people is documented."
   },
   {
    "date": "2025-09-23",
@@ -732,7 +1024,10 @@
     "https://www.unocha.org/publications/report/occupied-palestinian-territory/humanitarian-situation-update-328-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Wollte einen Siedler vertreiben. Die Berichte über Steine aus der Gruppe lassen seine konkrete Handlung offen.",
+   "roleNote_en": "Tried to drive a settler away. Reports of stones from the group leave his own action unclear."
   },
   {
    "date": "2025-10-08",
@@ -741,8 +1036,8 @@
    "victims": "Jihad 'Ajaj (26)",
    "victims_en": "Jihad 'Ajaj (26)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Soldaten laut B’Tselem, auch Siedler laut OCHA",
+   "shooter_en": "Soldiers per B’Tselem, settlers also fired per OCHA",
    "cat": "U",
    "context": "Armee und Siedler schossen nach gegenseitigen Steinwürfen.",
    "context_en": "Army and settlers fired after mutual stone-throwing.",
@@ -750,11 +1045,15 @@
    "legal_en": "–",
    "src": "N",
    "links": [
+    "https://www.ochaopt.org/content/humanitarian-situation-update-332-west-bank",
     "https://www.arabnews.com/node/2618251/middle-east",
     "https://www.unocha.org/publications/report/occupied-palestinian-territory/humanitarian-situation-update-332-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "S"
+   "bt": "S",
+   "role": "R",
+   "roleNote": "B’Tselem berichtet von Hindernissen auf einer Straße. OCHA beschreibt gegenseitige Steinwürfe, ohne ihm selbst einen Wurf zuzuschreiben.",
+   "roleNote_en": "B’Tselem reports a roadblock. OCHA mentions mutual stone-throwing without identifying him as a thrower."
   },
   {
    "date": "2025-11-03",
@@ -776,7 +1075,10 @@
     "https://www.ochaopt.org/content/humanitarian-situation-update-337-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "V",
+   "roleNote": "Die Polizei berichtet von einem Angriff beim Abschleppen. Andere Darstellungen widersprechen.",
+   "roleNote_en": "Police report an attack during a towing incident. Other accounts differ."
   },
   {
    "date": "2025-12-16",
@@ -787,18 +1089,22 @@
    "n": 1,
    "shooter": "Siedler",
    "shooter_en": "Settler",
-   "cat": "K4",
-   "context": "Siedler stieg nach Beerdigung aus dem Auto und schoss. Keine israelische Darstellung.",
-   "context_en": "Settler got out of his car after a funeral and fired. No Israeli account.",
+   "cat": "K3",
+   "context": "Schüsse nach einer Beerdigung. B’Tselem beschreibt Steinwürfe und die anschließende Flucht. PCHR gibt den Vorwurf der Siedler wieder.",
+   "context_en": "Gunfire after a funeral. B’Tselem describes stone-throwing followed by flight. PCHR reports the settlers’ allegation.",
    "legal": "keine bekannt",
    "legal_en": "none known",
    "src": "M",
    "links": [
+    "https://pchrgaza.org/israels-violations-of-human-rights-and-international-humanitarian-law-in-the-west-bank-in-december-2025/",
     "https://jpost.com/middle-east/article-880492",
     "https://www.unocha.org/publications/report/occupied-palestinian-territory/humanitarian-situation-update-350-west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "S",
+   "roleNote": "Laut B’Tselem warf er Steine auf die Straße 356. Beim Schuss lief er davon. Das Ziel einzelner Würfe bleibt offen.",
+   "roleNote_en": "B’Tselem says he threw stones at Route 356. He was running away when shot. The specific target remains unclear."
   },
   {
    "date": "2026-02-18",
@@ -821,15 +1127,18 @@
     "https://www.npr.org/2026/02/20/nx-s1-5720677/israeli-settlers-kill-19-year-old-palestinian-american-officials-and-witnesses-say",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Versuchte laut B’Tselem Schafe zurückzuholen. Kein individueller Steinwurf belegt.",
+   "roleNote_en": "Tried to retrieve sheep according to B’Tselem. No individual throw established."
   },
   {
    "date": "2026-03-02",
    "place": "Qaryut (Nablus)",
    "place_en": "Qaryut (Nablus)",
-   "victims": "Muhammad Muammar (52), Fahim Muammar (47/48)",
-   "victims_en": "Muhammad Muammar (52), Fahim Muammar (47/48)",
-   "n": 2,
+   "victims": "Muhammad Muammar (52)",
+   "victims_en": "Muhammad Muammar (52)",
+   "n": 1,
    "shooter": "Siedler-Reservist in Uniform",
    "shooter_en": "Settler reservist in uniform",
    "cat": "K4",
@@ -843,7 +1152,35 @@
     "https://www.hrw.org/news/2026/08/20/west-bank-israel-backed-settler-violence-drives-displacement",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Stand mit seinem Bruder am Hofeingang, um den Zutritt zu verhindern.",
+   "roleNote_en": "Stood with his brother at the yard entrance to prevent entry."
+  },
+  {
+   "date": "2026-03-02",
+   "place": "Qaryut (Nablus)",
+   "place_en": "Qaryut (Nablus)",
+   "victims": "Fahim Muammar (47/48)",
+   "victims_en": "Fahim Muammar (47/48)",
+   "n": 1,
+   "shooter": "Siedler-Reservist in Uniform",
+   "shooter_en": "Settler reservist in uniform",
+   "cat": "K4",
+   "context": "Siedler planieren Olivenhain; Anwohner schauen zu und rufen; Schütze kniet und schießt. IDF verurteilt, nimmt Waffe ab.",
+   "context_en": "Settlers bulldoze an olive grove; residents watch and shout; the shooter kneels and fires. IDF condemns, confiscates his weapon.",
+   "legal": "Strafermittlung; keine Anklage bekannt",
+   "legal_en": "criminal investigation; no known indictment",
+   "src": "A",
+   "links": [
+    "https://www.timesofisrael.com/two-men-shot-dead-by-settlers-in-northern-west-bank-palestinian-authority-says/",
+    "https://www.hrw.org/news/2026/08/20/west-bank-israel-backed-settler-violence-drives-displacement",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
+   ],
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Stand mit seinem Bruder am Hofeingang, um den Zutritt zu verhindern.",
+   "roleNote_en": "Stood with his brother at the yard entrance to prevent entry."
   },
   {
    "date": "2026-03-07",
@@ -866,7 +1203,10 @@
     "https://english.wafa.ps/Pages/Details/168094",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Kam laut B’Tselem während eines Streits auf dem Feld hinzu. Kein eigener Angriff belegt.",
+   "roleNote_en": "Arrived during a dispute in a field according to B’Tselem. No personal attack established."
   },
   {
    "date": "2026-03-08",
@@ -888,7 +1228,10 @@
     "https://www.un.org/unispal/document/palestine-human-rights-bulletin-reporting-period-1-march-31-march-2026-en-ar/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Laut B’Tselem Teil einer Gruppe im gegenseitigen Steinwurf. Kein individueller Wurf belegt.",
+   "roleNote_en": "In a group exchanging stones per B’Tselem. No individual throw established."
   },
   {
    "date": "2026-03-08",
@@ -897,8 +1240,8 @@
    "victims": "Thaer Hamayel (24/30)",
    "victims_en": "Thaer Hamayel (24/30)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Soldat oder Siedler",
+   "shooter_en": "Soldier or settler",
    "cat": "U",
    "context": "Gesundheitsministerium: Siedler; OHCHR: Sicherheitskräfte.",
    "context_en": "Ministry of Health: settlers; OHCHR: security forces.",
@@ -906,11 +1249,15 @@
    "legal_en": "–",
    "src": "M",
    "links": [
+    "https://www.btselem.org/settler_violence/20260512_two_palestinians_killed_by_gunfire_and_another_apparently_died_from_tear_gas_inhalation_in_a_combined_settler_and_soldier_attack_in_khirbet_abu_falah",
     "https://www.timesofisrael.com/two-palestinians-reported-killed-in-fresh-settler-attack-in-west-bank/",
     "https://www.un.org/unispal/document/palestine-human-rights-bulletin-reporting-period-1-march-31-march-2026-en-ar/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "N",
+   "roleNote": "Er gehörte laut B’Tselem zu einer Gruppe, die sich mit Siedlern gegenseitig mit Steinen bewarf. Ein eigener Wurf ist nicht individuell belegt. Er wurde beim Rückzug getroffen.",
+   "roleNote_en": "He was in a group exchanging stones with settlers according to B’Tselem. An individual throw is not established. He was hit while retreating."
   },
   {
    "date": "2026-03-14",
@@ -933,7 +1280,10 @@
     "https://english.wafa.ps/Pages/Details/168338",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Beim Angriff auf Häuser getroffen. Steinwürfe aus Gruppen sind ihm nicht individuell zugeordnet.",
+   "roleNote_en": "Hit during an attack on homes. Group stone-throwing is not attributed to him individually."
   },
   {
    "date": "2026-03-26",
@@ -956,7 +1306,10 @@
     "https://english.wafa.ps/Pages/Details/168706",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Beim Streit um Familienland getroffen. Kein persönlicher Angriff belegt.",
+   "roleNote_en": "Hit during a dispute over family land. No personal attack established."
   },
   {
    "date": "2026-04-08",
@@ -978,7 +1331,10 @@
     "https://www.ochaopt.org/content/humanitarian-situation-report-17-april-2026",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "V",
+   "roleNote": "Die Armee wirft ihm vor, einen Mann mit einem Stein verletzt zu haben. Landwirte schildern den Ablauf anders.",
+   "roleNote_en": "The military alleges that he injured a man with a stone. Farmers give a different account."
   },
   {
    "date": "2026-04-11",
@@ -1000,7 +1356,10 @@
     "https://www.aljazeera.com/news/2026/4/11/israeli-settlers-kill-palestinian-during-raid-on-occupied-west-bank-village",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Laut B’Tselem auf der Flucht. Ein persönlicher Steinwurf ist nicht belegt.",
+   "roleNote_en": "Fleeing per B’Tselem. No individual stone throw established."
   },
   {
    "date": "2026-04-15",
@@ -1023,7 +1382,10 @@
     "https://www.ochaopt.org/content/humanitarian-situation-report-15-may-2026",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "M",
+   "roleNote": "Die Armee meldet einen Messerangriff. Palästinensische Quellen bestreiten ihn.",
+   "roleNote_en": "The military reports an attempted stabbing. Palestinian sources dispute it."
   },
   {
    "date": "2026-04-21",
@@ -1046,7 +1408,10 @@
     "https://www.ochaopt.org/content/humanitarian-situation-report-23-april-2026",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "S",
+   "roleNote": "Laut B’Tselem warf er mit Schülern Steine und lief bei den Schüssen zurück ins Dorf.",
+   "roleNote_en": "B’Tselem says he threw stones with other pupils and ran back towards the village when shot."
   },
   {
    "date": "2026-04-21",
@@ -1055,21 +1420,25 @@
    "victims": "Jihad Abu Naim (32/37)",
    "victims_en": "Jihad Abu Naim (32/37)",
    "n": 1,
-   "shooter": "Zuordnung offen",
-   "shooter_en": "Attribution unresolved",
+   "shooter": "Soldat oder Siedler in Uniform",
+   "shooter_en": "Soldier or settler in uniform",
    "cat": "U",
-   "context": "Zweiter Toter beim selben Vorfall. Laut B’Tselem warf Abu Naim Steine, um die Schützen von den Schülern abzulenken. Ob ihn ein Soldat oder ein Siedler in Uniform traf, bleibt offen.",
-   "context_en": "Second death in the same incident. B’Tselem reports that Abu Naim threw stones to divert fire from the pupils. It is unclear whether a soldier or a settler in uniform shot him.",
+   "context": "Zweiter Todesfall bei den Schüssen nahe der Schule. Die Berichte über die ersten Steinwürfe belegen nicht, dass er die Konfrontation begann.",
+   "context_en": "Second death in the shooting near the school. Reports of the first stones thrown do not identify him as the initiator.",
    "legal": "–",
    "legal_en": "–",
    "src": "A",
    "links": [
-    "https://edition.cnn.com/2026/04/22/middleeast/west-bank-settler-attack-school-intl",
+    "https://www.btselem.org/the_elimination_project/page.php?slug=07-social-and-political-destruction-03-attacks-on-spaces-where-collective-consciousness-is-formed",
     "https://www.bbc.com/news/articles/cp864d661rro",
+    "https://edition.cnn.com/2026/04/22/middleeast/west-bank-settler-attack-school-intl",
     "https://www.ochaopt.org/content/humanitarian-situation-report-23-april-2026",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "S",
+   "roleNote": "B’Tselem berichtet, er habe Steine auf die Schützen geworfen, um das Feuer von Schülern abzulenken. Wer die frühere Konfrontation begann, ist davon zu trennen.",
+   "roleNote_en": "B’Tselem reports that he threw stones at the shooters to draw fire away from pupils. This does not establish who started the confrontation."
   },
   {
    "date": "2026-04-22",
@@ -1092,7 +1461,10 @@
     "https://www.ochaopt.org/content/humanitarian-situation-report-1-may-2026",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Bei der Abwehr eines mutmaßlichen Viehdiebstahls getroffen. Kein persönlicher Steinwurf belegt.",
+   "roleNote_en": "Hit during efforts to prevent an alleged livestock theft. No individual throw established."
   },
   {
    "date": "2026-05-13",
@@ -1101,8 +1473,8 @@
    "victims": "Yusuf Kaabneh (16/18)",
    "victims_en": "Yusuf Kaabneh (16/18)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Soldaten oder Grenzpolizei laut B’Tselem, auch Siedler laut OCHA",
+   "shooter_en": "Soldiers or Border Police per B’Tselem, settlers also involved per OCHA",
    "cat": "U",
    "context": "Schafdiebstahl; Familie: Soldaten; OCHA: Armee und Siedler.",
    "context_en": "Sheep theft; family: soldiers; OCHA: army and settlers.",
@@ -1115,15 +1487,18 @@
     "https://www.ochaopt.org/content/humanitarian-situation-report-25-may-2026",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "S"
+   "bt": "S",
+   "role": "N",
+   "roleNote": "TPS zitiert eine Militärquelle zu Steinwürfen gegen Einsatzkräfte. Sein Vater sagt, der Sohn habe die Schafe zurückholen wollen. Kein konkreter Wurf ist ihm zugeordnet.",
+   "roleNote_en": "TPS cites a military source on stones thrown at forces. His father says he wanted to recover sheep. No individual throw is attributed to him."
   },
   {
    "date": "2026-07-23",
    "place": "Beit Furik (Nablus)",
    "place_en": "Beit Furik (Nablus)",
-   "victims": "Mahmoud Abu Samrah (20), Muhammad Mleitat (16)",
-   "victims_en": "Mahmoud Abu Samrah (20), Muhammad Mleitat (16)",
-   "n": 2,
+   "victims": "Mahmoud Abu Samrah (20)",
+   "victims_en": "Mahmoud Abu Samrah (20)",
+   "n": 1,
    "shooter": "Israelischer Zivilist",
    "shooter_en": "Israeli civilian",
    "cat": "K2",
@@ -1137,30 +1512,116 @@
     "https://english.wafa.ps/Pages/Details/172850",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "M",
+   "roleNote": "Israelische Berichte nennen eine Messerattacke, palästinensische Berichte Löscharbeiten. Die persönliche Tat bleibt strittig.",
+   "roleNote_en": "Israeli accounts allege a stabbing, Palestinian accounts describe firefighting. The individual act is disputed."
+  },
+  {
+   "date": "2026-07-23",
+   "place": "Beit Furik (Nablus)",
+   "place_en": "Beit Furik (Nablus)",
+   "victims": "Muhammad Mleitat (16)",
+   "victims_en": "Muhammad Mleitat (16)",
+   "n": 1,
+   "shooter": "Israelischer Zivilist",
+   "shooter_en": "Israeli civilian",
+   "cat": "K2",
+   "context": "Israelisch: zwei Palästinenser stachen 51-Jährigen nieder, anderer Israeli schoss. Palästinensisch: Löscharbeiten, Siedler legte Feuer (Video). Namen und Alter laut B’Tselem.",
+   "context_en": "Israeli side: two Palestinians stabbed a 51-year-old, another Israeli fired. Palestinian side: firefighting; a settler had set a fire (video). Names and ages from B’Tselem.",
+   "legal": "keine bekannt",
+   "legal_en": "none known",
+   "src": "A",
+   "links": [
+    "https://www.ynetnews.com/article/rjnhjdkrgx",
+    "https://english.wafa.ps/Pages/Details/172850",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
+   ],
+   "bt": "Z",
+   "role": "M",
+   "roleNote": "Israelische Berichte nennen eine Messerattacke, palästinensische Berichte Löscharbeiten. Die persönliche Tat bleibt strittig.",
+   "roleNote_en": "Israeli accounts allege a stabbing, Palestinian accounts describe firefighting. The individual act is disputed."
   },
   {
    "date": "2026-07-24",
    "place": "Tell (Nablus)",
    "place_en": "Tell (Nablus)",
-   "victims": "Umran Ramadan (37), Ibrahim Ramadan (32), Jawad Ramadan (27)",
-   "victims_en": "Umran Ramadan (37), Ibrahim Ramadan (32), Jawad Ramadan (27)",
-   "n": 3,
-   "shooter": "Zuordnung offen",
-   "shooter_en": "Attribution unresolved",
+   "victims": "Umran Ramadan (37)",
+   "victims_en": "Umran Ramadan (37)",
+   "n": 1,
+   "shooter": "Soldaten laut Armee, B’Tselem lässt es offen",
+   "shooter_en": "Soldiers per the military, unresolved by B’Tselem",
    "cat": "U",
-   "context": "Bei der Konfrontation starben auch Yuval Ezra und Benayahu Mellet. Laut IDF-Bericht erschossen Soldaten diese drei Palästinenser. B’Tselem lässt offen, ob Soldaten oder Siedler trafen. Der vierte Getötete, Farouq Ramadan (41), nahm ein Gewehr und schoss. Laut Times of Israel traf ihn der Offizier Ezra. B’Tselem führt ihn ebenfalls unter Militär. Er wird hier nicht mitgezählt.",
-   "context_en": "Yuval Ezra and Benayahu Mellet also died in this confrontation. The military attributes these three Palestinian deaths to soldiers. B’Tselem leaves open whether soldiers or settlers fired the fatal shots. A fourth man, Farouq Ramadan (41), seized a rifle and fired. The Times of Israel reports that officer Ezra shot him. B’Tselem also attributes his death to soldiers. He is excluded from this count.",
+   "context": "Bei der Konfrontation starben auch Yuval Ezra und Benayahu Mellet. Laut Armee schoss Farouq Ramadan mit einem erbeuteten Gewehr und wurde von Ezra getroffen. Farouq zählt nicht zu den drei hier erfassten Männern.",
+   "context_en": "Yuval Ezra and Benayahu Mellet also died. The military reports that Farouq Ramadan fired a seized rifle and was shot by Ezra. Farouq is outside the three deaths listed here.",
    "legal": "–",
    "legal_en": "–",
    "src": "A",
    "links": [
     "https://www.timesofisrael.com/liveblog_entry/idf-probe-says-too-few-troops-sent-to-deal-with-deadly-tell-melee/",
+    "https://www.972mag.com/tel-palestinian-israeli-settler-unarmed-video-analysis/",
     "https://pchrgaza.org/four-palestinians-killed-in-joint-attack-by-israeli-occupation-forces-and-settlers-in-nablus/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
    ],
-   "bt": "U"
+   "bt": "U",
+   "role": "N",
+   "roleNote": "Laut B’Tselem griff er zum Schutz zweier Dorfbewohner ein. Keine konkrete Gewalthandlung ist ihm zugeordnet. Der Mann, der das Gewehr nahm und schoss, war Farouq Ramadan.",
+   "roleNote_en": "B’Tselem says he intervened to protect two villagers. No specific violent act is attributed to him. Farouq Ramadan took the rifle and fired."
+  },
+  {
+   "date": "2026-07-24",
+   "place": "Tell (Nablus)",
+   "place_en": "Tell (Nablus)",
+   "victims": "Ibrahim Ramadan (32)",
+   "victims_en": "Ibrahim Ramadan (32)",
+   "n": 1,
+   "shooter": "Soldaten laut Armee, B’Tselem lässt es offen",
+   "shooter_en": "Soldiers per the military, unresolved by B’Tselem",
+   "cat": "U",
+   "context": "Bei der Konfrontation starben auch Yuval Ezra und Benayahu Mellet. Laut Armee schoss Farouq Ramadan mit einem erbeuteten Gewehr und wurde von Ezra getroffen. Farouq zählt nicht zu den drei hier erfassten Männern.",
+   "context_en": "Yuval Ezra and Benayahu Mellet also died. The military reports that Farouq Ramadan fired a seized rifle and was shot by Ezra. Farouq is outside the three deaths listed here.",
+   "legal": "–",
+   "legal_en": "–",
+   "src": "A",
+   "links": [
+    "https://www.timesofisrael.com/liveblog_entry/idf-probe-says-too-few-troops-sent-to-deal-with-deadly-tell-melee/",
+    "https://www.972mag.com/tel-palestinian-israeli-settler-unarmed-video-analysis/",
+    "https://pchrgaza.org/four-palestinians-killed-in-joint-attack-by-israeli-occupation-forces-and-settlers-in-nablus/",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
+   ],
+   "bt": "U",
+   "role": "H",
+   "roleNote": "B’Tselem nennt ihn und seinen Bruder Jawad als Beteiligte am Handgemenge mit Benayahu Mellet. Wer es begann und wer genau nach dem Gewehr griff, lässt sich daraus nicht ableiten.",
+   "roleNote_en": "B’Tselem describes him and his brother Jawad in a physical struggle with Benayahu Mellet. It does not show who started it or who reached for the rifle."
+  },
+  {
+   "date": "2026-07-24",
+   "place": "Tell (Nablus)",
+   "place_en": "Tell (Nablus)",
+   "victims": "Jawad Ramadan (27)",
+   "victims_en": "Jawad Ramadan (27)",
+   "n": 1,
+   "shooter": "Soldaten laut Armee, B’Tselem lässt es offen",
+   "shooter_en": "Soldiers per the military, unresolved by B’Tselem",
+   "cat": "U",
+   "context": "Bei der Konfrontation starben auch Yuval Ezra und Benayahu Mellet. Laut Armee schoss Farouq Ramadan mit einem erbeuteten Gewehr und wurde von Ezra getroffen. Farouq zählt nicht zu den drei hier erfassten Männern.",
+   "context_en": "Yuval Ezra and Benayahu Mellet also died. The military reports that Farouq Ramadan fired a seized rifle and was shot by Ezra. Farouq is outside the three deaths listed here.",
+   "legal": "–",
+   "legal_en": "–",
+   "src": "A",
+   "links": [
+    "https://www.timesofisrael.com/liveblog_entry/idf-probe-says-too-few-troops-sent-to-deal-with-deadly-tell-melee/",
+    "https://www.972mag.com/tel-palestinian-israeli-settler-unarmed-video-analysis/",
+    "https://pchrgaza.org/four-palestinians-killed-in-joint-attack-by-israeli-occupation-forces-and-settlers-in-nablus/",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-un/west-bank"
+   ],
+   "bt": "U",
+   "role": "H",
+   "roleNote": "Er war nach B’Tselem mit seinem Bruder Ibrahim am Handgemenge beteiligt. Der Bericht zur Armeeuntersuchung identifiziert ihn nicht als Schützen. Der Beginn des Handgemenges ist offen.",
+   "roleNote_en": "B’Tselem reports that he and his brother Ibrahim were in a physical struggle. The military report does not name him as the shooter. Who started the struggle is unclear."
   },
   {
    "date": "2026-08-21",
@@ -1182,17 +1643,20 @@
     "https://english.wafa.ps/Pages/Details/173992",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "Z"
+   "bt": "Z",
+   "role": "N",
+   "roleNote": "Filmte laut B’Tselem den Überfall und wollte zum Haus seiner Familie.",
+   "roleNote_en": "Filmed the attack and tried to reach his family home according to B’Tselem."
   },
   {
    "date": "2026-09-02",
    "place": "Al-Mughayyir",
    "place_en": "Al-Mughayyir",
-   "victims": "Omar al-Na’asan (17/19), Khalil Shehadah / Abu Alia (16)",
-   "victims_en": "Omar al-Na’asan (17/19), Khalil Shehadah / Abu Alia (16)",
-   "n": 2,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "victims": "Omar al-Na’asan (17/19)",
+   "victims_en": "Omar al-Na’asan (17/19)",
+   "n": 1,
+   "shooter": "Soldaten oder Grenzpolizei laut B’Tselem, Siedler laut CWRC",
+   "shooter_en": "Soldiers or Border Police per B’Tselem, settlers per CWRC",
    "cat": "U",
    "context": "Streit um Vieh. IDF: Truppen sicherten Polizei und einen Israeli, der Vieh zurückholen wollte; Steinwürfe, Vorfall „unter Prüfung“. OCHA: Grenzpolizei schoss. CWRC: Siedler.",
    "context_en": "Dispute over livestock. IDF: troops were securing police and an Israeli trying to retrieve livestock; stone-throwing, incident ‘under review’. OCHA: Border Police fired. CWRC: settlers.",
@@ -1200,11 +1664,41 @@
    "legal_en": "IDF review",
    "src": "A",
    "links": [
-    "https://www.i24news.tv/en/news/middle-east/palestinian-territories/artc-two-palestinians-killed-during-clashes-with-israeli-forces-in-west-bank-village",
+    "https://www.ochaopt.org/content/humanitarian-situation-report-11-september-2026",
     "https://english.wafa.ps/Pages/Details/174316",
+    "https://www.i24news.tv/en/news/middle-east/palestinian-territories/artc-two-palestinians-killed-during-clashes-with-israeli-forces-in-west-bank-village",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "S"
+   "bt": "S",
+   "role": "N",
+   "roleNote": "Er schloss sich laut B’Tselem Jugendlichen an, aus deren Gruppe Steine flogen. Die Quellen benennen ihn nicht individuell als Werfer.",
+   "roleNote_en": "He joined youths from whose group stones were thrown. The sources do not single him out as a thrower."
+  },
+  {
+   "date": "2026-09-02",
+   "place": "Al-Mughayyir",
+   "place_en": "Al-Mughayyir",
+   "victims": "Khalil Shehadah / Abu Alia (16)",
+   "victims_en": "Khalil Shehadah / Abu Alia (16)",
+   "n": 1,
+   "shooter": "Soldaten oder Grenzpolizei laut B’Tselem, Siedler laut CWRC",
+   "shooter_en": "Soldiers or Border Police per B’Tselem, settlers per CWRC",
+   "cat": "U",
+   "context": "Streit um Vieh. IDF: Truppen sicherten Polizei und einen Israeli, der Vieh zurückholen wollte; Steinwürfe, Vorfall „unter Prüfung“. OCHA: Grenzpolizei schoss. CWRC: Siedler.",
+   "context_en": "Dispute over livestock. IDF: troops were securing police and an Israeli trying to retrieve livestock; stone-throwing, incident ‘under review’. OCHA: Border Police fired. CWRC: settlers.",
+   "legal": "IDF-Prüfung",
+   "legal_en": "IDF review",
+   "src": "A",
+   "links": [
+    "https://www.ochaopt.org/content/humanitarian-situation-report-11-september-2026",
+    "https://english.wafa.ps/Pages/Details/174316",
+    "https://www.i24news.tv/en/news/middle-east/palestinian-territories/artc-two-palestinians-killed-during-clashes-with-israeli-forces-in-west-bank-village",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
+   ],
+   "bt": "S",
+   "role": "N",
+   "roleNote": "Er ging laut B’Tselem mit seinem Vater in Richtung des Geschehens. Die Berichte über Steine aus einer Gruppe belegen keine eigene Tat von ihm.",
+   "roleNote_en": "He approached the scene with his father according to B’Tselem. Group stone-throwing cannot be attributed to him individually."
   },
   {
    "date": "2026-09-06",
@@ -1213,20 +1707,24 @@
    "victims": "Omar Tubasi (19/20)",
    "victims_en": "Omar Tubasi (19/20)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Soldaten laut Armee, Siedler laut PCHR",
+   "shooter_en": "Soldiers per the military, settlers per PCHR",
    "cat": "U",
    "context": "PCHR: Siedler schoss; OCHA: Armee.",
    "context_en": "PCHR: a settler fired; OCHA: army.",
    "legal": "–",
    "legal_en": "–",
-   "src": "N",
+   "src": "M",
    "links": [
+    "https://www.ynetnews.com/article/875w82num",
     "https://pchrgaza.org/palestinian-killed-and-five-others-injured-by-settler-fire-in-qalqiliya/",
     "https://english.wafa.ps/Pages/Details/174429",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "S"
+   "bt": "S",
+   "role": "N",
+   "roleNote": "Die Armee meldete Schüsse auf Personen, die sie als Anstifter bezeichnete. Der Bericht identifiziert Tubasi nicht persönlich als Steinwerfer.",
+   "roleNote_en": "The military reports firing at alleged instigators. The report does not individually identify him as a stone thrower."
   },
   {
    "date": "2026-10-01",
@@ -1235,8 +1733,8 @@
    "victims": "Mashhour Yassin (51)",
    "victims_en": "Mashhour Yassin (51)",
    "n": 1,
-   "shooter": "unklar",
-   "shooter_en": "unclear",
+   "shooter": "Soldaten laut Armee, Siedler laut PCHR",
+   "shooter_en": "Soldiers per the military, settlers per PCHR",
    "cat": "U",
    "context": "Palästinensisch: Siedler aus Havat Anton. IDF: Soldaten schossen auf Steinewerfer.",
    "context_en": "Palestinian side: settlers from Havat Anton. IDF: soldiers fired at stone-throwers.",
@@ -1244,11 +1742,15 @@
    "legal_en": "investigation announced (unconfirmed)",
    "src": "A",
    "links": [
-    "https://www.timesofisrael.com/liveblog_entry/idf-on-shooting-of-51-year-old-palestinian-soldiers-opened-fire-at-stone-throwers",
+    "https://pchrgaza.org/palestinian-killed-and-another-injured-by-settler-fire-in-salfit/",
+    "https://www.timesofisrael.com/palestinian-reportedly-shot-dead-by-settlers-in-west-bank-amid-olive-harvest-clashes/",
     "https://english.wafa.ps/Pages/Details/175370",
-    "https://pchrgaza.org/palestinian-killed-and-another-injured-by-settler-fire-in-salfit/"
+    "https://www.timesofisrael.com/liveblog_entry/idf-on-shooting-of-51-year-old-palestinian-soldiers-opened-fire-at-stone-throwers"
    ],
-   "bt": "T"
+   "bt": "T",
+   "role": "S",
+   "roleNote": "PCHR zählt den Hausbesitzer und seinen Neffen zu den Anwohnern, die bei der Abwehr Steine warfen. Vorname, Alter, Ort, Datum und verletzter Neffe passen, der Nachname lautet dort Theeb statt Yassin. Die Zuordnung ist deshalb weniger sicher.",
+   "roleNote_en": "PCHR describes the homeowner and his nephew throwing stones to defend the house. The given name, age, date, place and injured nephew match, but the surname is Theeb rather than Yassin. Identification is less certain."
   },
   {
    "date": "2026-10-02",
@@ -1269,7 +1771,10 @@
     "https://www.timesofisrael.com/liveblog_entry/pa-19-year-old-killed-by-settler-gunfire-in-west-bank-body-confiscated-by-idf",
     "https://english.wafa.ps/Pages/Details/175397"
    ],
-   "bt": "T"
+   "bt": "T",
+   "role": "V",
+   "roleNote": "Israelische Quellen melden Brandsätze. Palästinensische Quellen widersprechen.",
+   "roleNote_en": "Israeli sources report incendiary devices. Palestinian sources dispute the account."
   }
  ],
  "israelis": [
@@ -1284,8 +1789,9 @@
      "name": "Elhanan (Elchanan) Ariel Klein",
      "age": 29,
      "status": "S",
-     "role": "Sgt. Maj. (Res.), auf Heimweg vom Reservedienst (außer Dienst)",
-     "btMatch": true
+     "role": "Reservist auf dem Heimweg, außer Dienst",
+     "btMatch": true,
+     "role_en": "Reservist returning home, off duty"
     }
    ],
    "type": "Schusswaffe (aus überholendem Fahrzeug)",
@@ -1306,7 +1812,9 @@
    ],
    "flags_en": [
     "Outcome for perpetrator unclear"
-   ]
+   ],
+   "shooter": "Schüsse aus dem überholenden Auto. Einzelner Schütze offen.",
+   "shooter_en": "Shots from the overtaking car. Individual shooter unclear."
   },
   {
    "id": "A02",
@@ -1319,8 +1827,9 @@
      "name": "Avraham Fetena",
      "age": 20,
      "status": "S",
-     "role": "Soldat",
-     "btMatch": true
+     "role": "Soldat am Kontrollpunkt",
+     "btMatch": true,
+     "role_en": "Soldier at the checkpoint"
     }
    ],
    "type": "Schusswaffe",
@@ -1337,7 +1846,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-sec-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Angreifer aus Hebron. Einzelner Treffer offen.",
+   "shooter_en": "Attackers from Hebron. Individual shot unattributed."
   },
   {
    "id": "A03",
@@ -1350,15 +1861,17 @@
      "name": "Amar (Ammar) Mansour",
      "age": "32/33",
      "status": "Z",
-     "role": "Lieferunternehmer; lt. JNS arabischer Israeli aus Beit Hanina (Ost-Jerusalem); B'Tselem führt ihn als Palästinenser",
-     "btMatch": false
+     "role": "Lieferunternehmer im Fahrzeug",
+     "btMatch": false,
+     "role_en": "Delivery business owner in the vehicle"
     },
     {
      "name": "Lara Tannous",
      "age": 42,
      "status": "Z",
-     "role": "Apothekerin; israel. Staatsbürgerin lt. B'Tselem; starb am 25.1.2024",
-     "btMatch": true
+     "role": "Apothekerin im Fahrzeug",
+     "btMatch": true,
+     "role_en": "Pharmacist in the vehicle"
     }
    ],
    "type": "Schusswaffe (Drive-by)",
@@ -1383,7 +1896,9 @@
    "flags_en": [
     "JNS describes Mansour as an Arab Israeli. B’Tselem lists him as Palestinian. Only Lara Tannous appears in B’Tselem’s Israeli comparison group.",
     "B’Tselem attributes the shooting to Palestinians. Some Palestinian reports blamed settlers."
-   ]
+   ],
+   "shooter": "Identität des Schützen offen. B’Tselem nennt palästinensische Schützen.",
+   "shooter_en": "Identity unresolved. B’Tselem reports Palestinian shooters."
   },
   {
    "id": "A04",
@@ -1396,29 +1911,31 @@
      "name": "Matan Elmaliah",
      "age": 26,
      "status": "Z",
-     "role": "Zivilist",
-     "btMatch": true
+     "role": "Zivilist im wartenden Verkehr",
+     "btMatch": true,
+     "role_en": "Civilian in stopped traffic"
     }
    ],
    "type": "Schusswaffe (auf wartende Autos)",
    "type_en": "Firearm (at waiting cars)",
-   "perp": "Muhammad & Kathem Zawahra (Ta'amra), Ahmed al-Wahsh (Za'atara), Raum Bethlehem",
-   "perp_en": "Muhammad & Kathem Zawahra (Ta'amra), Ahmed al-Wahsh (Za'atara), Bethlehem area",
+   "perp": "Muhammad Zawahrah, Kazem Zawahreh (Kathem Zawahra) und Ahmad al-Wahsh",
+   "perp_en": "Muhammad Zawahrah, Kazem Zawahreh (Kathem Zawahra) and Ahmad al-Wahsh",
    "affiliation": "keine formelle Bekennung; Hamas lobte Anschlag (ToI)",
    "affiliation_en": "no formal claim; Hamas praised the attack (ToI)",
-   "outcome": "2 vor Ort getötet; dritter lt. ToI später 'neutralisiert', lt. B'Tselem verletzt festgenommen",
-   "outcome_en": "2 killed at the scene; the third later 'neutralised' per ToI, arrested wounded per B'Tselem",
+   "outcome": "Zwei Angreifer starben vor Ort. Kazem Zawahreh wurde verletzt festgenommen und starb am 18. März 2025 an den Verletzungen.",
+   "outcome_en": "Two attackers died at the scene. Kazem Zawahreh was arrested wounded and died of his injuries on 18 March 2025.",
    "links": [
+    "https://www.timesofisrael.com/liveblog_entry/terrorist-freed-during-ceasefire-dies-of-wounds-sustained-in-deadly-west-bank-attack-last-year/",
+    "https://www.timesofisrael.com/liveblog_entry/shin-bet-identifies-terrorists-from-deadly-shooting-as-brothers-muhammad-and-kathem-zawahra-and-ahmed-al-wahsh/",
+    "https://www.israelnationalnews.com/news/385647",
     "https://timesofisrael.com/one-killed-11-wounded-in-terror-shooting-attack-near-jerusalem-checkpoint/",
     "https://www.ynetnews.com/article/hy2r86vna",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-civ-by-pal/west-bank"
    ],
-   "flags": [
-    "Ausgang 3. Täter widersprüchlich"
-   ],
-   "flags_en": [
-    "Outcome for 3rd perpetrator contradictory"
-   ]
+   "flags": [],
+   "flags_en": [],
+   "shooter": "Drei Angreifer schossen. Einzelner Treffer offen.",
+   "shooter_en": "Three attackers fired. Individual shot unattributed."
   },
   {
    "id": "A05",
@@ -1431,15 +1948,17 @@
      "name": "Uria (Oriah) Hartum",
      "age": 16,
      "status": "Z",
-     "role": "Schüler",
-     "btMatch": true
+     "role": "Schüler an der Tankstelle",
+     "btMatch": true,
+     "role_en": "Student at the petrol station"
     },
     {
      "name": "Yitzhak Zeiger",
      "age": 57,
      "status": "Z",
-     "role": "Zivilist",
-     "btMatch": true
+     "role": "Beim Tanken beschossen. Laut israelischem Außenministerium zog er seine Waffe, um das Feuer zu erwidern.",
+     "btMatch": true,
+     "role_en": "Shot at while refuelling. The Israeli Foreign Ministry says he drew his gun to return fire."
     }
    ],
    "type": "Schusswaffe",
@@ -1451,12 +1970,15 @@
    "outcome": "getötet (von bewaffnetem Zivilisten lt. israel. Medien; B'Tselem: Soldat)",
    "outcome_en": "killed (by an armed civilian per Israeli media; B'Tselem: a soldier)",
    "links": [
+    "https://www.gov.il/en/pages/yitzhak-zeiger",
     "https://www.israelhayom.com/2024/03/01/victims-of-eli-gas-station-terror-attack-named",
     "https://www.jns.org/idf-to-demolish-home-of-terrorist-who-killed-two-israelis-near-eli/",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-civ-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Muhammad Manasra, Offizier der PA-Polizei (Qalandiya-Lager)",
+   "shooter_en": "Muhammad Manasra, PA police officer (Qalandiya camp)"
   },
   {
    "id": "A06",
@@ -1469,8 +1991,9 @@
      "name": "Ilay David Garfinkel",
      "age": "21/22",
      "status": "S",
-     "role": "Sgt. 1st Cl., Einheit Duvdevan",
-     "btMatch": true
+     "role": "Soldat in einem Militärbus",
+     "btMatch": true,
+     "role_en": "Soldier in a military minibus"
     }
    ],
    "type": "Schusswaffe (Scharfschütze auf Militär-Kleinbus)",
@@ -1486,7 +2009,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-sec-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Mujahid Barakat Mansour",
+   "shooter_en": "Mujahid Barakat Mansour"
   },
   {
    "id": "A07",
@@ -1500,7 +2025,8 @@
      "age": 14,
      "status": "Z",
      "role": "Hirte",
-     "btMatch": true
+     "btMatch": true,
+     "role_en": "Shepherd"
     }
    ],
    "type": "Messer/Tötung",
@@ -1517,7 +2043,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-civ-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "A08",
@@ -1530,15 +2058,17 @@
      "name": "Eliya Hillel",
      "age": 20,
      "status": "S",
-     "role": "Sgt., Kfir/Nachshon",
-     "btMatch": true
+     "role": "Soldat in der Nähe des Kontrollpunkts",
+     "btMatch": true,
+     "role_en": "Soldier near the checkpoint"
     },
     {
      "name": "Diego Shvisha Harsaj",
      "age": 20,
      "status": "S",
-     "role": "Sgt., Kfir/Nachshon",
-     "btMatch": true
+     "role": "Soldat in der Nähe des Kontrollpunkts",
+     "btMatch": true,
+     "role_en": "Soldier near the checkpoint"
     }
    ],
    "type": "Fahrzeug-Ramming",
@@ -1555,7 +2085,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-sec-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "A09",
@@ -1568,8 +2100,9 @@
      "name": "Moshe Dadush",
      "age": 76,
      "status": "Z",
-     "role": "Zivilist",
-     "btMatch": false
+     "role": "Fahrer beim Autoraub",
+     "btMatch": false,
+     "role_en": "Driver targeted in a carjacking"
     }
    ],
    "type": "Raub/Schläge, anschl. Herzversagen",
@@ -1590,7 +2123,9 @@
    ],
    "flags_en": [
     "Cardiac arrest after a violent carjacking. A political motive has not been established."
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "A10",
@@ -1603,8 +2138,9 @@
      "name": "Amnon Muchtar",
      "age": 66,
      "status": "Z",
-     "role": "Gemüsehändler",
-     "btMatch": true
+     "role": "Gemüsehändler im Auto",
+     "btMatch": true,
+     "role_en": "Produce dealer in his car"
     }
    ],
    "type": "Schusswaffe",
@@ -1621,7 +2157,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-civ-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Palästinensische Schützen, einzelner Treffer offen.",
+   "shooter_en": "Palestinian gunmen, individual shot unattributed."
   },
   {
    "id": "A11",
@@ -1634,8 +2172,9 @@
      "name": "Yochai Avni",
      "age": 40,
      "status": "S",
-     "role": "Gefängnisdienst (IPS), Hundeführer – außer Dienst, zu Hause",
-     "btMatch": true
+     "role": "Hundeführer des Gefängnisdienstes, außer Dienst zu Hause",
+     "btMatch": true,
+     "role_en": "Prison service dog handler off duty at home"
     }
    ],
    "type": "Messer + Brandstiftung",
@@ -1656,7 +2195,9 @@
    ],
    "flags_en": [
     "Off duty – OCHA probably counts him as a civilian"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "A12",
@@ -1669,8 +2210,9 @@
      "name": "Yonatan Deutsch",
      "age": 23,
      "status": "Z",
-     "role": "Zivilist",
-     "btMatch": true
+     "role": "Autofahrer",
+     "btMatch": true,
+     "role_en": "Driver"
     }
    ],
    "type": "Schusswaffe (Drive-by)",
@@ -1692,7 +2234,9 @@
    ],
    "flags_en": [
     "Outcome for perpetrator unclear"
-   ]
+   ],
+   "shooter": "Schüsse aus einem vorbeifahrenden Auto. Einzelner Treffer offen.",
+   "shooter_en": "Gunfire from a passing car. Individual shot unattributed."
   },
   {
    "id": "A13",
@@ -1706,8 +2250,9 @@
      "age": "38 (ToI; JVL: 35)",
      "age_en": "38 (ToI; JVL: 35)",
      "status": "Z",
-     "role": "Wachmann lt. ToI / Fabrikleiter lt. TPS",
-     "btMatch": false
+     "role": "Wachmann laut Times of Israel, Fabrikleiter laut TPS",
+     "btMatch": false,
+     "role_en": "Guard per Times of Israel, factory manager per TPS"
     }
    ],
    "type": "Hammer (Schlag), Waffe geraubt",
@@ -1728,7 +2273,9 @@
    ],
    "flags_en": [
     "Documented in the Times of Israel. No match in either B’Tselem comparison list."
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "A14",
@@ -1741,22 +2288,25 @@
      "name": "Arik Ben Eliyahu",
      "age": 37,
      "status": "S",
-     "role": "Chief Inspector, Polizei",
-     "btMatch": true
+     "role": "Polizist im angegriffenen Fahrzeug",
+     "btMatch": true,
+     "role_en": "Police officer in the targeted vehicle"
     },
     {
      "name": "Hadas Branch (Barnatz)",
      "age": 53,
      "status": "S",
-     "role": "Command Sgt. Maj., Polizei",
-     "btMatch": true
+     "role": "Polizistin im angegriffenen Fahrzeug",
+     "btMatch": true,
+     "role_en": "Police officer in the targeted vehicle"
     },
     {
      "name": "Roni Shakuri",
      "age": 61,
      "status": "S",
-     "role": "1st Sgt., Polizei",
-     "btMatch": true
+     "role": "Polizistin im angegriffenen Fahrzeug",
+     "btMatch": true,
+     "role_en": "Police officer in the targeted vehicle"
     }
    ],
    "type": "Ramming + Schusswaffe",
@@ -1774,7 +2324,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-sec-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Muhannad al-Asawda (Idhna, Ex-PA-Sicherheitsdienst)",
+   "shooter_en": "Muhannad al-Asawda (Idhna, former PA security service member)"
   },
   {
    "id": "A15",
@@ -1787,8 +2339,9 @@
      "name": "Geri Gideon Hanghal",
      "age": 24,
      "status": "S",
-     "role": "Staff Sgt., Kfir/Nachshon",
-     "btMatch": true
+     "role": "Soldat der Kfir-Brigade",
+     "btMatch": true,
+     "role_en": "Kfir Brigade soldier"
     }
    ],
    "type": "Ramming (Gastanklaster)",
@@ -1809,7 +2362,9 @@
    ],
    "flags_en": [
     "B'Tselem gives the date of death as 23 Sep 2024, ToI death on the same day"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "A16",
@@ -1822,8 +2377,9 @@
      "name": "Yehoshua Aharon Tuvia Simcha",
      "age": 12,
      "status": "Z",
-     "role": "Kind",
-     "btMatch": true
+     "role": "Kind im Bus mit der Familie",
+     "btMatch": true,
+     "role_en": "Child on a bus with his family"
     }
    ],
    "type": "Schusswaffe (auf Bus)",
@@ -1841,7 +2397,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-civ-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Ezz al-Din Malluh (Beit Awwa, Hebron)",
+   "shooter_en": "Ezz al-Din Malluh (Beit Awwa, Hebron)"
   },
   {
    "id": "A17",
@@ -1854,24 +2412,27 @@
      "name": "Elad Yaakov Winkelstein",
      "age": 35,
      "status": "S",
-     "role": "Polizei-Ermittler, außer Dienst (mit Sohn im Auto)",
-     "btMatch": true
+     "role": "Polizist außer Dienst mit Sohn im Auto",
+     "btMatch": true,
+     "role_en": "Off-duty police officer in a car with his son"
     },
     {
      "name": "Rachel Cohen",
      "age": "73 (Wiki: 70)",
      "age_en": "73 (Wiki: 70)",
      "status": "Z",
-     "role": "Zivilistin",
-     "btMatch": true
+     "role": "Zivilistin im Auto",
+     "btMatch": true,
+     "role_en": "Civilian in a car"
     },
     {
      "name": "Aliza Reiss",
      "age": "71 (JVL 69, Wiki 73)",
      "age_en": "71 (JVL 69, Wiki 73)",
      "status": "Z",
-     "role": "Zivilistin",
-     "btMatch": true
+     "role": "Zivilistin im Auto",
+     "btMatch": true,
+     "role_en": "Civilian in a car"
     }
    ],
    "type": "Schusswaffe (auf Bus und Autos)",
@@ -1893,7 +2454,9 @@
    ],
    "flags_en": [
     "Ages differ between sources"
-   ]
+   ],
+   "shooter": "Bewaffnete Gruppe, einzelner Treffer offen.",
+   "shooter_en": "Armed group, individual shot unattributed."
   },
   {
    "id": "A18",
@@ -1906,15 +2469,17 @@
      "name": "Avraham Tzvi Tzvika Friedman",
      "age": 43,
      "status": "S",
-     "role": "Sgt. Maj. (Res.)",
-     "btMatch": true
+     "role": "Reservist am Militärposten",
+     "btMatch": true,
+     "role_en": "Reservist at a military post"
     },
     {
      "name": "Ofer Yung",
      "age": 39,
      "status": "S",
-     "role": "Sgt. Maj. (Res.)",
-     "btMatch": true
+     "role": "Reservist am Militärposten",
+     "btMatch": true,
+     "role_en": "Reservist at a military post"
     }
    ],
    "type": "Schusswaffe (Eindringen in Posten)",
@@ -1935,7 +2500,9 @@
    ],
    "flags_en": [
     "Affiliation not established"
-   ]
+   ],
+   "shooter": "Ein palästinensischer Schütze, Name offen.",
+   "shooter_en": "One Palestinian gunman, name unknown."
   },
   {
    "id": "A19",
@@ -1948,16 +2515,20 @@
      "name": "Tzeela Gez",
      "age": 30,
      "status": "Z",
-     "role": "Hochschwangere auf Weg zur Entbindung",
-     "btMatch": true
+     "role": "Auf dem Weg zur Entbindung",
+     "btMatch": true,
+     "role_en": "Travelling to give birth"
     },
     {
      "name": "Ravid Chaim Gez",
      "age": "Neugeborenes",
      "age_en": "newborn",
      "status": "Z",
-     "role": "per Notkaiserschnitt geboren, starb nach ~2 Wochen",
-     "btMatch": true
+     "role": "Nach Notkaiserschnitt geboren, starb mit 15 Tagen",
+     "btMatch": true,
+     "role_en": "Born by emergency caesarean, died at 15 days",
+     "shooter": "Kein eigener Schusstreffer belegt. Tod nach Notentbindung infolge des Angriffs auf die Mutter.",
+     "shooter_en": "No direct gunshot documented. Died after emergency delivery following the shooting of his mother."
     }
    ],
    "type": "Schusswaffe (Hinterhalt)",
@@ -1978,7 +2549,9 @@
    ],
    "flags_en": [
     "Ravid Gez is not included in all counts"
-   ]
+   ],
+   "shooter": "Schütze Nael Samara; weitere Verdächtige",
+   "shooter_en": "Gunman Nael Samara; further suspects"
   },
   {
    "id": "A20",
@@ -1992,8 +2565,9 @@
      "age": "22 (JVL: 20)",
      "age_en": "22 (JVL: 20)",
      "status": "Z",
-     "role": "ziviler Wachmann des Einkaufszentrums",
-     "btMatch": true
+     "role": "Ziviler Wachmann am Einkaufszentrum",
+     "btMatch": true,
+     "role_en": "Civilian guard at the shopping centre"
     }
    ],
    "type": "Schusswaffe + Messer (Waffe des Wachmanns geraubt)",
@@ -2005,13 +2579,16 @@
    "outcome": "beide getötet",
    "outcome_en": "both killed",
    "links": [
+    "https://www.timesofisrael.com/israeli-man-killed-in-terror-attack-at-west-bank-shopping-complex-2-attackers-killed/",
     "https://www.jns.org/idf-chief-urges-vigilance-at-site-of-deadly-terror-attack-in-judea/",
     "https://www.ynetnews.com/article/mq0yp5glh",
     "https://themedialine.org/?p=166271",
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-civ-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Abed und Salem griffen an. Einzelner Schuss und Stich nicht sicher zugeordnet.",
+   "shooter_en": "Abed and Salem attacked. Individual shot and stab wound unattributed."
   },
   {
    "id": "A21",
@@ -2024,8 +2601,9 @@
      "name": "Inbar Avraham Kav",
      "age": 20,
      "status": "S",
-     "role": "Staff Sgt., Fallschirmjäger 890",
-     "btMatch": false
+     "role": "Fallschirmjäger beim Rammangriff",
+     "btMatch": false,
+     "role_en": "Paratrooper at the scene of the ramming"
     }
    ],
    "type": "Ramming (Lkw)",
@@ -2040,12 +2618,10 @@
     "https://www.timesofisrael.com/israeli-seriously-injured-by-gunfire-during-car-ramming-in-northern-west-bank/",
     "https://www.ynetnews.com/article/yqfts6fim"
    ],
-   "flags": [
-    "Beim Rammangriff traf ihn laut Armee wohl Feuer der eigenen Truppe."
-   ],
-   "flags_en": [
-    "During the ramming, he was apparently hit by fire from his own unit, according to military reports."
-   ]
+   "flags": [],
+   "flags_en": [],
+   "shooter": "Wahrscheinlich Feuer der eigenen Truppe laut Armee.",
+   "shooter_en": "Likely friendly fire according to the military."
   },
   {
    "id": "A22",
@@ -2059,8 +2635,9 @@
      "age": "71 (teils 60)",
      "age_en": "71 (some sources: 60)",
      "status": "Z",
-     "role": "Zivilist",
-     "btMatch": true
+     "role": "Zivilist am Ort des Angriffs",
+     "btMatch": true,
+     "role_en": "Civilian at the attack site"
     }
    ],
    "type": "Ramming + Messer",
@@ -2083,7 +2660,9 @@
    ],
    "flags_en": [
     "Age contradictory"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "A23",
@@ -2096,8 +2675,9 @@
      "name": "Yehuda Shmuel Sherman",
      "age": 18,
      "status": "Z",
-     "role": "auf ATV-'Patrouille' mit Bruder",
-     "btMatch": true
+     "role": "Mit dem Bruder auf einem Geländefahrzeug unterwegs",
+     "btMatch": true,
+     "role_en": "Travelling on an ATV with his brother"
     }
    ],
    "type": "Ramming (Pickup gegen ATV)",
@@ -2119,7 +2699,9 @@
    ],
    "flags_en": [
     "According to the indictment, the Israelis had previously driven through Beit Imrin"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "A24",
@@ -2132,15 +2714,21 @@
      "name": "Maj. Yuval Ezra",
      "age": 27,
      "status": "S",
-     "role": "Batteriekommandeur, Artillerie 411",
-     "btMatch": false
+     "role": "Batteriekommandeur. Schoss laut Armee auf Ramadan.",
+     "btMatch": false,
+     "role_en": "Battery commander. Fired at Ramadan per the military.",
+     "shooter": "Farouq Ramadan laut Armee. B’Tselem lässt die Zuordnung offen.",
+     "shooter_en": "Farouq Ramadan per the military. B’Tselem leaves the attribution open."
     },
     {
      "name": "Benayahu Mellet",
      "age": 32,
      "status": "S",
-     "role": "Mitglied des Bereitschaftsteams (Kitat Konenut) Havat Gilad; einzelne Berichte: Reservist",
-     "btMatch": false
+     "role": "Bereitschaftsteam von Havat Gilad. In Handgemenge und Schusswechsel verwickelt.",
+     "btMatch": false,
+     "role_en": "Havat Gilad response team. Involved in a struggle and exchange of fire.",
+     "shooter": "Farouq Ramadan oder israelischer Soldat. Treffer ungeklärt.",
+     "shooter_en": "Farouq Ramadan or an Israeli soldier. Attribution unresolved."
     }
    ],
    "type": "Schusswaffe (erbeutetes Gewehr) während Konfrontation",
@@ -2165,7 +2753,9 @@
    "flags_en": [
     "Context: Israeli group (hikers/settlers) entered Area A without coordination; Palestinian accounts: settlers attacked homes",
     "B’Tselem leaves both fatal shots unattributed and counts Mellet as a civilian. The project includes him as a response team member."
-   ]
+   ],
+   "shooter": "Umstritten, siehe Einzelangaben",
+   "shooter_en": "Disputed, see individual accounts"
   },
   {
    "id": "A25",
@@ -2179,8 +2769,9 @@
      "age": "36/48",
      "age_en": "36/48",
      "status": "Z",
-     "role": "Zivilist, Vater von 6",
-     "btMatch": true
+     "role": "Im Auto mit seinem Sohn",
+     "btMatch": true,
+     "role_en": "In his car with his son"
     }
    ],
    "type": "Schusswaffe (aus Fahrzeug)",
@@ -2202,7 +2793,9 @@
    ],
    "flags_en": [
     "After the OCHA cut-off date of 31 Aug 2026"
-   ]
+   ],
+   "shooter": "palästinensischer Schütze (Name nicht veröffentlicht)",
+   "shooter_en": "Palestinian gunman (name not released)"
   },
   {
    "id": "B01",
@@ -2215,8 +2808,9 @@
      "name": "Maxim Rozinkov (B'Tselem: Rizhkov)",
      "age": 33,
      "status": "S",
-     "role": "Master Sgt. (Res.), Grenzpolizei-Spezialeinheit",
-     "btMatch": true
+     "role": "Reservist der Grenzpolizei im Einsatz",
+     "btMatch": true,
+     "role_en": "Border Police reservist on an operation"
     }
    ],
    "type": "geworfener Sprengsatz bei Razzia",
@@ -2236,7 +2830,9 @@
    ],
    "flags_en": [
     "Israeli URL assigned only via a search result"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "B02",
@@ -2249,8 +2845,9 @@
      "name": "Shai Garmai (Germay)",
      "age": 19,
      "status": "S",
-     "role": "Grenzpolizistin",
-     "btMatch": true
+     "role": "Grenzpolizistin im Einsatz",
+     "btMatch": true,
+     "role_en": "Border Police officer on an operation"
     }
    ],
    "type": "Sprengfalle (IED) gegen Jeep",
@@ -2269,7 +2866,9 @@
    ],
    "flags_en": [
     "Israeli source not verified"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "B03",
@@ -2282,8 +2881,9 @@
      "name": "Alon Sacgiu",
      "age": 22,
      "status": "S",
-     "role": "Kommandeur Scharfschützenzug",
-     "btMatch": true
+     "role": "Zugführer im Militäreinsatz",
+     "btMatch": true,
+     "role_en": "Platoon commander on an operation"
     }
    ],
    "type": "IED (16 weitere verletzt)",
@@ -2303,7 +2903,9 @@
    ],
    "flags_en": [
     "Israeli source not verified"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "B04",
@@ -2316,8 +2918,9 @@
      "name": "Yehuda Geto",
      "age": 22,
      "status": "S",
-     "role": "Sgt. 1st Cl. (Res.)",
-     "btMatch": true
+     "role": "Reservist im Militäreinsatz",
+     "btMatch": true,
+     "role_en": "Reservist on an operation"
     }
    ],
    "type": "IED gegen Fahrzeug",
@@ -2333,7 +2936,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-sec-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "B05",
@@ -2346,8 +2951,9 @@
      "name": "Elkana Navon",
      "age": 20,
      "status": "S",
-     "role": "Staff Sgt., Bislamach 906",
-     "btMatch": true
+     "role": "Soldat im Feuergefecht",
+     "btMatch": true,
+     "role_en": "Soldier in a firefight"
     }
    ],
    "type": "Feuergefecht",
@@ -2363,7 +2969,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-sec-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Bei einem Feuergefecht. Einzelner Treffer offen.",
+   "shooter_en": "During a firefight. Individual shot unattributed."
   },
   {
    "id": "B06",
@@ -2376,8 +2984,9 @@
      "name": "Evyatar Ben Yehuda",
      "age": 31,
      "status": "S",
-     "role": "Soldat (Reservist)",
-     "btMatch": true
+     "role": "Reservist im Militäreinsatz",
+     "btMatch": true,
+     "role_en": "Reservist on an operation"
     }
    ],
    "type": "IED gegen Fahrzeug",
@@ -2397,7 +3006,9 @@
    ],
    "flags_en": [
     "JNS URL assigned via a search result"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "B07",
@@ -2410,8 +3021,9 @@
      "name": "Liam Hazi",
      "age": 20,
      "status": "S",
-     "role": "Staff Sgt., Haruv",
-     "btMatch": true
+     "role": "Soldat im Feuergefecht",
+     "btMatch": true,
+     "role_en": "Soldier in a firefight"
     }
    ],
    "type": "Feuergefecht in Gebäude",
@@ -2427,7 +3039,9 @@
     "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-sec-by-pal/west-bank"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Bei einem Feuergefecht. Einzelner Treffer offen.",
+   "shooter_en": "During a firefight. Individual shot unattributed."
   },
   {
    "id": "C01",
@@ -2440,8 +3054,9 @@
      "name": "Elisheva Rose Ida Lubin",
      "age": 20,
      "status": "S",
-     "role": "Sgt., Grenzpolizei",
-     "btMatch": true
+     "role": "Grenzpolizistin",
+     "btMatch": true,
+     "role_en": "Border Police officer"
     }
    ],
    "type": "Messer",
@@ -2462,7 +3077,9 @@
    ],
    "flags_en": [
     "Perpetrator an East Jerusalem resident, not J&S"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "C02",
@@ -2475,43 +3092,49 @@
      "name": "Yaakov Pinto",
      "age": 25,
      "status": "Z",
-     "role": "",
-     "btMatch": true
+     "role": "Zivilperson beim Busangriff",
+     "btMatch": true,
+     "role_en": "Civilian in the bus attack"
     },
     {
      "name": "Rabbi Levi Yitzhak Pash",
      "age": 57,
      "status": "Z",
-     "role": "",
-     "btMatch": true
+     "role": "Zivilperson beim Busangriff",
+     "btMatch": true,
+     "role_en": "Civilian in the bus attack"
     },
     {
      "name": "Yisrael Matzner",
      "age": 28,
      "status": "Z",
-     "role": "",
-     "btMatch": true
+     "role": "Zivilperson beim Busangriff",
+     "btMatch": true,
+     "role_en": "Civilian in the bus attack"
     },
     {
      "name": "Yosef David",
      "age": 43,
      "status": "Z",
-     "role": "",
-     "btMatch": true
+     "role": "Zivilperson beim Busangriff",
+     "btMatch": true,
+     "role_en": "Civilian in the bus attack"
     },
     {
      "name": "Sarah (Sarita) Mendelson",
      "age": 60,
      "status": "Z",
-     "role": "",
-     "btMatch": true
+     "role": "Zivilperson beim Busangriff",
+     "btMatch": true,
+     "role_en": "Civilian in the bus attack"
     },
     {
      "name": "Rabbi Mordechai Steinsteg",
      "age": 79,
      "status": "Z",
-     "role": "",
-     "btMatch": true
+     "role": "Zivilperson beim Busangriff",
+     "btMatch": true,
+     "role_en": "Civilian in the bus attack"
     }
    ],
    "type": "Schusswaffe (Bus/Haltestelle)",
@@ -2533,7 +3156,9 @@
    ],
    "flags_en": [
     "Classification as East Jerusalem vs Israel differs by source"
-   ]
+   ],
+   "shooter": "Angreifer am Bus. Einzelner Treffer offen.",
+   "shooter_en": "Attackers at the bus. Individual shot unattributed."
   },
   {
    "id": "D01",
@@ -2546,19 +3171,22 @@
      "name": "Yohanan Shchori",
      "age": 61,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson am Grenzübergang",
+     "role_en": "Civilian at the crossing"
     },
     {
      "name": "Yuri Birnbaum",
      "age": 65,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson am Grenzübergang",
+     "role_en": "Civilian at the crossing"
     },
     {
      "name": "Adrian Marcelo Podzamczer",
      "age": 57,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson am Grenzübergang",
+     "role_en": "Civilian at the crossing"
     }
    ],
    "type": "Schusswaffe",
@@ -2578,7 +3206,9 @@
    ],
    "flags_en": [
     "Perpetrator Jordanian, not Palestinian; Israeli primary source not verified"
-   ]
+   ],
+   "shooter": "Maher al-Jazi, jordanischer Lkw-Fahrer",
+   "shooter_en": "Maher al-Jazi, Jordanian lorry driver"
   },
   {
    "id": "D02",
@@ -2591,13 +3221,15 @@
      "name": "Yitzhak Haroush",
      "age": 68,
      "status": "S",
-     "role": "Soldat (Reservist)"
+     "role": "Reservist am Grenzübergang",
+     "role_en": "Reservist at the crossing"
     },
     {
      "name": "Oren Hershko",
      "age": 20,
      "status": "S",
-     "role": "Soldat"
+     "role": "Soldat am Grenzübergang",
+     "role_en": "Soldier at the crossing"
     }
    ],
    "type": "Schusswaffe + Messer",
@@ -2609,6 +3241,7 @@
    "outcome": "getötet",
    "outcome_en": "killed",
    "links": [
+    "https://www.timesofisrael.com/liveblog_entry/two-soldiers-slain-in-allenby-attack-named/",
     "https://www.terrorism-info.org.il/en/spotlight-on-terrorism-and-the-israeli-palestinian-conflict-september-16-29-2025/",
     "https://statistics.btselem.org/en/all-fatalities/by-date-of-incident/wb-gaza/israelis-killed?section=overall&tab=overview"
    ],
@@ -2617,7 +3250,9 @@
    ],
    "flags_en": [
     "Perpetrator Jordanian"
-   ]
+   ],
+   "shooter": "Jordanischer Lkw-Fahrer. Laut Armee Schüsse und tödliche Messerstiche.",
+   "shooter_en": "Jordanian truck driver. Gunfire and fatal stabbing according to the military."
   },
   {
    "id": "E01",
@@ -2630,7 +3265,8 @@
      "name": "Edna Bluestein",
      "age": 79,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff",
+     "role_en": "Civilian caught in the attack"
     }
    ],
    "type": "Ramming + Messer",
@@ -2646,7 +3282,9 @@
     "https://www.jewishvirtuallibrary.org/comprehensive-listing-of-terrorism-victims-in-israel"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "E02",
@@ -2659,7 +3297,8 @@
      "name": "Lidor Levy",
      "age": 34,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff",
+     "role_en": "Civilian caught in the attack"
     }
    ],
    "type": "Messer",
@@ -2675,7 +3314,9 @@
     "https://www.jewishvirtuallibrary.org/comprehensive-listing-of-terrorism-victims-in-israel"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "E03",
@@ -2688,13 +3329,15 @@
      "name": "Rina Daniv",
      "age": 66,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff",
+     "role_en": "Civilian caught in the attack"
     },
     {
      "name": "Avraham Soumichi",
      "age": 77,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff",
+     "role_en": "Civilian caught in the attack"
     }
    ],
    "type": "Messer",
@@ -2710,7 +3353,9 @@
     "https://statistics.btselem.org/en/all-fatalities/by-date-of-incident/wb-gaza/israelis-killed?section=overall&tab=overview"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "E04",
@@ -2723,61 +3368,72 @@
      "name": "Revital Bronstein",
      "age": 24,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff an der Stadtbahn",
+     "role_en": "Civilian in the light rail attack"
     },
     {
      "name": "Shahar Goldman",
      "age": 30,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff an der Stadtbahn",
+     "role_en": "Civilian in the light rail attack"
     },
     {
      "name": "Inbar Segev-Vigder",
      "age": 33,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff an der Stadtbahn",
+     "role_en": "Civilian in the light rail attack"
     },
     {
      "name": "Nadia Sokolenko",
      "age": 40,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff an der Stadtbahn",
+     "role_en": "Civilian in the light rail attack"
     },
     {
      "name": "Ilia Nozadze (georg. Staatsbürger lt. B'Tselem)",
      "name_en": "Ilia Nozadze (Georgian citizen per B'Tselem)",
      "age": 42,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff an der Stadtbahn",
+     "role_en": "Civilian in the light rail attack"
     },
     {
      "name": "Victor Shimshon Green",
      "age": 33,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff an der Stadtbahn",
+     "role_en": "Civilian in the light rail attack"
     },
     {
      "name": "Yona (Jonah) Karussis",
      "age": 26,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff an der Stadtbahn",
+     "role_en": "Civilian in the light rail attack"
     }
    ],
    "type": "Schusswaffe + Messer",
    "type_en": "Firearm + knife",
-   "perp": "2 Bewohner Hebrons (u. a. Muhammad Misk)",
-   "perp_en": "2 Hebron residents (incl. Muhammad Misk)",
+   "perp": "Muhammad Misk und Ahmed Himouni aus Hebron",
+   "perp_en": "Muhammad Misk and Ahmed Himouni from Hebron",
    "affiliation": "nicht geprüft",
    "affiliation_en": "not checked",
    "outcome": "1 getötet, 1 festgenommen",
    "outcome_en": "1 killed, 1 arrested",
    "links": [
+    "https://13tv.co.il/item/news/politics/security/gh52j-904340184/?pid=99147",
+    "https://www.timesofisrael.com/idf-demolishes-hebron-homes-of-two-terrorists-who-killed-seven-in-tel-aviv/",
     "https://statistics.btselem.org/en/all-fatalities/by-date-of-incident/wb-gaza/israelis-killed?section=overall&tab=overview",
     "https://www.jewishvirtuallibrary.org/comprehensive-listing-of-terrorism-victims-in-israel",
     "https://en.wikipedia.org/wiki/2024_Jaffa_shooting"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Laut Anklage schoss Muhammad Misk. Die Todesursache ist hier nicht je Person gesichert.",
+   "shooter_en": "According to the indictment, Muhammad Misk fired the rifle. The cause of each individual death is not confirmed here."
   },
   {
    "id": "E05",
@@ -2790,7 +3446,8 @@
      "name": "Ludmila Lipovsky",
      "age": 83,
      "status": "Z",
-     "role": ""
+     "role": "Zivilistin beim Angriff",
+     "role_en": "Civilian caught in the attack"
     }
    ],
    "type": "Messer",
@@ -2810,7 +3467,9 @@
    ],
    "flags_en": [
     "Borderline case: origin"
-   ]
+   ],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "E06",
@@ -2823,7 +3482,8 @@
      "name": "Yaheli Gur",
      "age": 17,
      "status": "Z",
-     "role": ""
+     "role": "Zivilistin beim Rammangriff",
+     "role_en": "Civilian in a ramming attack"
     }
    ],
    "type": "Ramming + Messer",
@@ -2840,7 +3500,9 @@
     "https://statistics.btselem.org/en/all-fatalities/by-date-of-incident/wb-gaza/israelis-killed?section=overall&tab=overview"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   },
   {
    "id": "E07",
@@ -2853,13 +3515,15 @@
      "name": "Shimshon Mordechai",
      "age": 68,
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff",
+     "role_en": "Civilian caught in the attack"
     },
     {
      "name": "Aviv Maor",
      "age": "18/19",
      "status": "Z",
-     "role": ""
+     "role": "Zivilperson beim Angriff",
+     "role_en": "Civilian caught in the attack"
     }
    ],
    "type": "Ramming + Messer",
@@ -2876,7 +3540,9 @@
     "https://www.jewishvirtuallibrary.org/comprehensive-listing-of-terrorism-victims-in-israel"
    ],
    "flags": [],
-   "flags_en": []
+   "flags_en": [],
+   "shooter": "Kein tödlicher Schuss dokumentiert",
+   "shooter_en": "No fatal gunshot documented"
   }
  ]
 }

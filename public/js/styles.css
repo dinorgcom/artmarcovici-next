@@ -1706,9 +1706,9 @@ blockquote {
 /* ---------------------------------------------------------------- Überarbeitung 10/2026 */
 .wb-cases th:nth-child(1) { width: 12%; }
 .wb-cases th:nth-child(2) { width: 14%; }
-.wb-cases th:nth-child(3) { width: 11%; }
-.wb-cases th:nth-child(4) { width: 33%; }
-.wb-cases th:nth-child(5) { width: 19%; }
+.wb-cases th:nth-child(3) { width: 21%; }
+.wb-cases th:nth-child(4) { width: 17%; }
+.wb-cases th:nth-child(5) { width: 25%; }
 .wb-cases th:nth-child(6) { width: 11%; }
 .wb-cases { min-width: 1080px; }
 .wb-cases td b { font-weight: 650; }
@@ -1930,6 +1930,8 @@ blockquote {
   .wb-chart-card figcaption strong { text-align: left; }
   .stack-row { grid-template-columns: 52px minmax(0, 1fr) 28px; gap: 8px; }
   .wb-plain-table td:first-child { white-space: normal; }
+  .wb-plain-table { overflow-x: auto; }
+  .wb-plain-table:not(.area-review .wb-plain-table) table { min-width: 560px; }
 }
 
 .wb-filters { grid-template-columns: minmax(220px, 1.4fr) minmax(200px, 1fr) minmax(130px, 0.5fr); }
@@ -1977,13 +1979,35 @@ blockquote {
 .review summary, .archive summary { cursor: pointer; font-weight: 650; }
 .archive { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .bt-info { display: block; color: #355668; font-size: .76rem; margin: 6px 0; font-weight: 600; }
-#abgleich, #pal-bt, #isr-bt, #ortspruefung { scroll-margin-top: 90px; }
+#pal-count { scroll-margin-top: 76px; }
+@media (max-width: 760px) {
+  .case-table td:first-child .bt-info { color: #c1e0f0; }
+}
+#fallauswahl, #abgleich, #pal-bt, #isr-bt, #ortspruefung, #rollen, #faelle-palaestinenser { scroll-margin-top: 90px; }
+.pal-filters label, .pal-filters select { min-width: 0; }
+.role-review table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.role-review th, .role-review td { text-align: center; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.role-review th:first-child { text-align: left; width: 52%; }
+.role-review tbody th { font-weight: 500; }
+.role-review thead th { padding-block: 10px; }
+.role-review tbody tr:last-child { background: var(--paper-deep); border-top: 2px solid var(--ink); }
+.role-review tbody tr:last-child th { font-weight: 700; }
+.role-review tbody a { display: inline-block; min-width: 38px; padding: 8px 0; }
+.role-review tbody a:hover, .role-review tbody a:focus-visible { background: var(--red-dark); color: white; }
+.role-badge, .legal, .attribution { display: block; margin: 0 0 6px; font-size: inherit; }
+.role-badge { font-weight: 700; color: #23465d; }
+.legal, .attribution { color: var(--muted); margin: 6px 0 0; }
+.wb-cases td { overflow-wrap: anywhere; }
+.wb-cases .cat-badge { margin: 0 3px 4px 0; }
+#pal-reset { background: none; color: var(--red-dark); font: inherit; font-size: .85rem; font-weight: 650; border: 0; padding: 12px 0; text-decoration: underline; cursor: pointer; }
+.metric a { color: var(--red-dark); }
 .area-review { margin-top: 32px; }
 .area-review .wb-plain-table { margin-top: 16px; }
 .area-review td:nth-child(3) { width: 52%; line-height: 1.5; }
 .area-review td:last-child { font-weight: 650; }
 @media (min-width: 1000px) {
-  .wb-filters.pal-filters { grid-template-columns: 1.4fr 1.1fr .65fr 1.15fr 1fr; }
+  .wb-filters.pal-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pal-filters label:nth-child(6) { grid-column: span 2; }
 }
 @media (min-width: 761px) and (max-width: 999px) {
   .wb-filters { grid-template-columns: 1fr 1fr; }
@@ -1991,6 +2015,10 @@ blockquote {
 @media (max-width: 760px) {
   .review { padding: 16px; }
   .review-nav { gap: 10px 16px; }
+  .role-review table, .role-review tbody a { font-size: .8rem; }
+  .role-review th, .role-review td { padding: 4px 2px; }
+  .role-review th:first-child { width: auto; overflow-wrap: anywhere; }
+  .role-review tbody a { min-width: 34px; padding: 11px 0; }
   .area-review table, .area-review tbody, .area-review caption { display: block; }
   .area-review thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .area-review tr { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; padding: 14px 0; border-top: 1px solid var(--line); }
