@@ -5,6 +5,7 @@ export function area(box){
  const [x0,y0,x1,y1]=box
  const proj=d3.geoEqualEarth().rotate([-8,0]).scale(1).translate([0,0])
  return row=>{
+  if(row.unplaced)return false
   const [x,y]=proj([row.lon,row.lat])
   return x>=x0&&x<=x1&&y>=y0&&y<=y1
  }
@@ -338,6 +339,7 @@ export function globe(geo,state,pick,restrict) {
   ctrl.transition().duration(time()).call(zoom.transform,constrained)
  }
  function frame(list,min=1){
+  list=list.filter(x=>!x.unplaced)
   if(!w||!list.length)return
   const projected=list.map(x=>project([x.lon,x.lat]))
   const [x0,x1]=d3.extent(projected,d=>d[0]),[y0,y1]=d3.extent(projected,d=>d[1])
@@ -379,7 +381,7 @@ export function globe(geo,state,pick,restrict) {
  fit()
  return {update(r,f){
   if(rows!==r||f!==focus||mode!==state.areas){hint(null);hideTray()}
-  rows=r;focus=f;highlightRegion=null
+  rows=r.filter(x=>!x.unplaced);focus=f?.unplaced?null:f;highlightRegion=null
   if(mode!==state.areas){
    mode=state.areas;dirty=true
    box.classList.toggle('by-area',mode);regional.hidden=!mode;canvas.tabIndex=mode?-1:0
@@ -396,12 +398,12 @@ export function globe(geo,state,pick,restrict) {
    if(!legend.hidden)legend.innerHTML='<i></i>Direkt im Vergleich <i></i>Weitere Punkte'
   }
   $('#map-empty').hidden=mode?!!distribution.length:!!rows.length
-  $('#map-empty strong').textContent=mode&&rows.length?'Kein zuordenbarer Ort':'Keine Treffer'
+  $('#map-empty strong').textContent=r.length?'Kein zuordenbarer Ort':'Keine Treffer'
   inview.setAttribute('aria-pressed',String(!!state.scope));inview.innerHTML=icon(state.scope?'x':'focus-2',15)+(state.scope?'Ausschnitt lösen':'Im Ausschnitt')
   inview.hidden=(state.areas||trans.k<1.01)&&!state.scope
   render()
  },pins,highlight(region=null){if(region!==highlightRegion){highlightRegion=region;colour();render()}},frame,back,fit,show(f){
-  if(!w)return
+  if(!w||!f||f.unplaced)return
   const [x,y]=screen([f.lon,f.lat])
   if(x<10||x>w-10||y<10||y>h-10)move(d3.zoomIdentity.translate(w/2,h/2).scale(trans.k).translate(...project([f.lon,f.lat]).map(v=>-v)))
  }}

@@ -53,9 +53,9 @@ export function knowledge(trails,measures,find,save,entries){
   <p>„Seit Beginn“ zeigt, was bis dahin mindestens einmal belegt ist. Wähle eine kürzere Zeitspanne für zeitnahe Beispiele. Ein älterer Höchstwert sagt wenig darüber aus, ob das Wissen später noch verfügbar war.</p></div>
   <div class="stand-control">
    <button class="toolbtn" title="Eine Station zurück" aria-label="Eine Station zurück" data-stand-step="-1">${icon('chevron-left')}</button>
-   <div><input id="stand-range" aria-label="Stichtag bis zum Jahr" type="range" min="0" max="100000" value="${Math.round(scale(ord(cut))*100000)}" aria-valuetext="${year(cut)}"><span><small>20.000 v. Chr.</small><small>1 n. Chr.</small><small>1800</small></span></div>
+   <div><input id="stand-range" aria-label="Stichtag bis zum Jahr" type="range" min="0" max="100000" value="${Math.round(scale(ord(cut))*100000)}" aria-valuetext="${year(cut)}"><span><small>20.000 v. Chr.</small><small>1 n. Chr.</small><small>2000</small></span></div>
    <button class="toolbtn" title="Eine Station weiter" aria-label="Eine Station weiter" data-stand-step="1">${icon('chevron-right')}</button>
-   <label>Jahr<input type="number" min="-20000" max="1800" value="${cut}" aria-label="Bezugsjahr, vor Christus mit Minus" id="stand-number"></label>
+   <label>Jahr<input type="number" min="-20000" max="2000" value="${cut}" aria-label="Bezugsjahr, vor Christus mit Minus" id="stand-number"></label>
   </div>
   <div class="stand-choice">
    <label>Zeitraum<select id="stand-span"><option value="0">Seit Beginn</option>${spans.map(n=>`<option value="${n}" ${n===period?'selected':''}>Letzte ${fmt(n)} Jahre</option>`).join('')}</select></label>
@@ -64,7 +64,7 @@ export function knowledge(trails,measures,find,save,entries){
   </div>
   <div id="stand-results">${results()}</div>`
  }
- const events=[...new Set([-20000,1800,...trails.flatMap(t=>moments(t).map(x=>x.end)),...measures.flatMap(d=>d.rows.map(r=>r.y))])].sort((a,b)=>a-b)
+ const events=[...new Set([-20000,2000,...trails.flatMap(t=>moments(t).map(x=>x.end)),...measures.flatMap(d=>d.rows.map(r=>r.y))])].sort((a,b)=>a-b)
  function change(y,commit=true){
   cut=y
   const el=$('#stand-range')
@@ -107,7 +107,7 @@ export function knowledge(trails,measures,find,save,entries){
  return {render,year:()=>cut,
   params(p){p.set('jahr',cut);if(period)p.set('jahre',period);if(region)p.set('gebiet',region)},
   set(y,n=0,r=''){
-   cut=Number.isInteger(y)&&y&&y>=-20000&&y<=1800?y:1450
+   cut=Number.isInteger(y)&&y&&y>=-20000&&y<=2000?y:1450
    period=spans.includes(n)?n:0;region=areas.includes(r)?r:''
   }
  }

@@ -4,7 +4,7 @@ const viewer=$('#lightbox')
 let zoom=1,drag=null,observer
 function resize(next=1,anchor){
  const panel=viewer.querySelector('.viewer-stage'),image=panel.querySelector('img')
- if(!viewer.open||!image.naturalWidth)return
+ if(!viewer.open||!image?.naturalWidth)return
  const bounds=panel.getBoundingClientRect(),width=panel.clientWidth,height=panel.clientHeight
  const at=anchor||[bounds.x+width/2,bounds.y+height/2]
  const pos=image.getBoundingClientRect()

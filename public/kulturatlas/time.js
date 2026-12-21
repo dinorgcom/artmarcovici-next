@@ -1,7 +1,7 @@
 import {$,$$,fmt,lo,hi,year,span,clamp,yr,ord,cat,categories,icon,at,count} from './shared.js'
-export const ranges={all:[lo,hi],early:[lo,-3000],bronze:[-2999,-999],ancient:[-999,0],roman:[1,500],med:[501,1000],um1000:[950,1049],hi:[1001,1400],late:[1401,1500],earlynew:[1501,1800]}
-const axis=[lo,-9999,-4999,-2999,-1999,-999,-499,1,500,1000,1250,1500,1600,1700,1800]
-const density=[0,.08,.157,.226,.277,.342,.397,.475,.55,.65,.713,.794,.85,.92,1]
+export const ranges={all:[lo,hi],early:[lo,-3000],bronze:[-2999,-999],ancient:[-999,0],roman:[1,500],med:[501,1000],um1000:[950,1049],hi:[1001,1400],late:[1401,1500],earlynew:[1501,1800],bis1800:[lo,1800],neunzehn:[1801,1900],zwanzig:[1901,2000]}
+const axis=[lo,-9999,-4999,-2999,-1999,-999,-499,1,500,1000,1250,1500,1600,1700,1800,1900,2000]
+const density=[0,.08,.157,.226,.277,.342,.397,.475,.55,.65,.709,.764,.811,.86,.906,.952,1]
 export function makeScale(start=lo,end=hi,linear=false) {
  if(linear)return d3.scaleLinear([start,end],[0,1]).clamp(true)
  const raw=d3.scaleLinear(axis,density)
