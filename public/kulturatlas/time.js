@@ -1,4 +1,4 @@
-import {$,$$,fmt,lo,hi,year,span,clamp,yr,ord,cat,categories,icon,at,count,assessed} from './shared.js'
+import {$,$$,fmt,lo,hi,year,span,clamp,yr,ord,cat,categories,icon,at,count,assessed,limitedReview} from './shared.js'
 export const ranges={all:[lo,hi],early:[lo,-3000],bronze:[-2999,-999],ancient:[-999,0],roman:[1,500],med:[501,1000],um1000:[950,1049],hi:[1001,1400],late:[1401,1500],earlynew:[1501,1800],bis1800:[lo,1800],neunzehn:[1801,1900],zwanzig:[1901,2000]}
 const axis=[lo,-9999,-4999,-2999,-1999,-999,-499,1,500,1000,1250,1500,1600,1700,1800,1900,2000]
 const density=[0,.08,.157,.226,.277,.342,.397,.475,.55,.65,.709,.764,.811,.86,.906,.952,1]
@@ -65,7 +65,7 @@ export function timeControl(state,refresh) {
   const dpr=Math.min(window.devicePixelRatio||1,2.5),h=bars.clientHeight
   const ctx=bars.getContext('2d')
   bars.width=Math.ceil(w*dpr);bars.height=Math.ceil(h*dpr);ctx.scale(dpr,dpr)
-  occupancy=Array.from({length:n},()=>({total:0,all:0,reviewed:0}));bounds=[]
+  occupancy=Array.from({length:n},()=>({total:0,all:0,reviewed:0,partial:0}));bounds=[]
   const shown=state.peak?new Set(data):null
   for(const x of context){
    if(x.timeOpen)continue
@@ -74,6 +74,7 @@ export function timeControl(state,refresh) {
    const j=Math.min(n-1,Math.floor(scale(y)*n)),col=occupancy[j]
    col.all++
    if(assessed(x))col.reviewed++
+   else if(limitedReview(x))col.partial++
    if(shown&&!shown.has(x))continue
    col.total++;col[x.g]=(col[x.g]||0)+1
   }
@@ -84,6 +85,7 @@ export function timeControl(state,refresh) {
    if(bin.all){
     const left=i*w/n+.6,width=w/n-1.2
     ctx.fillStyle='#ccc7bd';ctx.fillRect(left,h-3,width,3)
+    ctx.fillStyle='#b78438';ctx.fillRect(left,h-3,width*(bin.reviewed+bin.partial)/bin.all,3)
     ctx.fillStyle='#22756b';ctx.fillRect(left,h-3,width*bin.reviewed/bin.all,3)
    }
    for(const g of categories){
@@ -99,7 +101,7 @@ export function timeControl(state,refresh) {
   }
   paintTicks(w)
   $('#bar-info').textContent=(state.topic.startsWith('messung-')?'Balken nach Bezugsjahr':state.dating==='ende'?'Balken nach Datierungsende':state.dating==='bau'?'Balken nach Bauabschluss':'Balken nach Beginn bzw. Vollendung')+(data.length?' · bis '+count(max)+' je Abschnitt':'')
-  $('#bar-info').insertAdjacentHTML('beforeend','<span class="coverage-key" title="Anteil mit Einzelurteil pro Abschnitt">Unterkante <i></i>bewertet <i></i>offen</span>')
+  $('#bar-info').insertAdjacentHTML('beforeend','<span class="coverage-key" title="Anteile pro Zeitabschnitt">Unterkante <i></i>Werkurteil <i></i>Teilurteil <i></i>offen</span>')
  }
  function paintTicks(w) {
   const formatT=y=>year(yr(y),y===1)
@@ -130,7 +132,7 @@ export function timeControl(state,refresh) {
   if(!locked){
    if(e.pointerType==='touch'||!bounds.length)return
    const i=Math.min(bounds.length-1,Math.floor(p*bounds.length)),[a,b]=bounds[i]
-   hint(p,span(yr(a),yr(b))+' · '+count(occupancy[i].total)+' · '+fmt(occupancy[i].reviewed)+' von '+fmt(occupancy[i].all)+' bewertet')
+   hint(p,span(yr(a),yr(b))+' · '+count(occupancy[i].total)+' · '+fmt(occupancy[i].reviewed)+' Werkurteile · '+fmt(occupancy[i].partial)+' Teilurteile · '+fmt(occupancy[i].all-occupancy[i].partial-occupancy[i].reviewed)+' offen')
    return
   }
   if(locked.type==='move'){

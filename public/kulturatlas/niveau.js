@@ -1,4 +1,4 @@
-import {$,fmt,esc,at,lo,hi,year,span,yr,cat,categories,icon,art,point,place,date,external,download,count,assessed} from './shared.js'
+import {$,fmt,esc,at,lo,hi,year,span,yr,cat,categories,icon,art,point,place,date,external,download,count,assessed,limitedReview,undecided,reviewStatus,processName} from './shared.js'
 
 // A work has one editorial decision. Changing the visible pool must never promote a local maximum.
 export const honours={
@@ -9,7 +9,7 @@ export const honours={
 }
 const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip bereits belegt',v:'Variante oder Anpassung',s:'Entwicklungsschritt',g:'Gestaltung oder Gedanke',d:'Überlieferung oder Fortführung',o:'Einordnung offen'}
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
-const kindName=x=>x.model?.kind||(x.wave==='werke'?'Werkbeleg':kinds[x.level.type])
+const kindName=x=>x.level.scope26==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
 const peakName=x=>honours[x.level.peak]?.[0]||''
 const criterionName=k=>honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Alle Spitzenkriterien')
 export const earlier=x=>x.level.relation==='gleich'
@@ -44,7 +44,7 @@ const pastGroups={...terms,wege:'Bezug geprüft',direkt:'Bezug belegt'}
 const matchesFeature=(x,k)=>k==='wege'?!!x.level.path:k==='direkt'?x.level.pathKind==='direkt':x.level.featureType===k
 const pathwayButton=e=>e.path?`<button class="path-check" data-pair="${e.path}" title="Belege zum Verhältnis der beiden Werke öffnen">${icon('route',15)}${pathwayNames[e.pathKind]}${icon('arrow-right',14)}</button>`:''
 export const priorView=s=>['vorher','tausend','typ','fern'].includes(s.source)
-export const priorMatch=(x,s)=>!priorView(s)||((s.source==='tausend'?millennial(x):earlier(x))&&(!s.feature||matchesFeature(x,s.feature)))
+export const priorMatch=(x,s)=>!priorView(s)||s.source==='typ'||s.source==='fern'||((s.source==='tausend'?millennial(x):earlier(x))&&(!s.feature||matchesFeature(x,s.feature)))
 const featureText=x=>terms[x.level.featureType]||''
 export function configurePast(s,changed){
  const box=$('#precedents'),selector=$('#shared-feature'),reset=$('[data-previous="alle"]')
@@ -92,8 +92,8 @@ export function juxtaposed(row,lookup){
    <span class="past-title"><span class="tiletime">${date(o)}</span><b>${esc(o.title)}</b>${place(o)}${o.caption?`<span class="depiction">Bild · ${esc(o.caption)}</span>`:''}${prior?'':badge(o,true)}</span>
   </button>`
  const gap=e.gap[0]
- return `<article class="paired" aria-label="${esc(e.feature)}">
-   <div class="past-copy"><div class="past-context"><p class="kicker">${e.method==='typ'?'Typvergleich · automatisch':featureText(x)}</p>${pathwayButton(e)}</div><h3>${esc(e.feature)}</h3></div>
+ return `<article class="paired" aria-label="${esc(e.feature26||e.feature)}">
+   <div class="past-copy"><div class="past-context"><p class="kicker">${e.relation==='hinweis'?'Suchhinweis · unbestätigt':e.side26?'Ergänzender Vergleich · automatisch':e.method==='typ'?'Typvergleich · automatisch':featureText(x)}</p>${pathwayButton(e)}</div><h3>${esc(e.feature26||e.feature)}</h3></div>
    <div class="side-pair">${item(y,true)}${item(x,false)}</div>
    <button class="compare-two" data-duo="${y.id}" data-with="${x.id}" aria-label="${esc(y.title)} und ${esc(x.title)} vergleichen">
    <span>${e.gap[1]>gap?'Mindestens ':''}${fmt(gap)} ${gap===1?'Jahr':'Jahre'} früher${x.time==='Näherung'||y.time==='Näherung'?' *':''}</span>
@@ -108,22 +108,23 @@ export function assessment(entries,find,review,links){
  function columns(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const prior=e.gap?.[0]>0
-  return [x.id,kindName(x),e.peak?'Ja':assessed(x)?'Nicht ausgewählt':'Offen',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | ')]
+  return [x.id,kindName(x),e.peak?'Ja':assessed(x)?'Nicht ausgewählt':'Offen',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | ')]
  }
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const paths=outgoing(x)
-  const head=e.type==='k'?'Prüfstand':e.peak?'Spitze der Zeit':e.type==='o'?'Urteil offen':'Zeitvergleich'
-  const connect=y?e.method==='typ'?'Älterer Typvergleich':earlier(x)?'Merkmal früher belegt':e.gap[0]>0?'Früheres Vergleichswerk':'Zeitlich überlappender Vergleich':''
+  const head=limitedReview(x)?'Teilurteil':e.peak?'Spitze der Zeit':e.type==='o'?'Urteil offen':'Zeitvergleich'
+  const connect=y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis · unbestätigt':e.method==='typ'?'Älterer Typvergleich':earlier(x)?'Merkmal früher belegt':e.gap[0]>0?'Früheres Vergleichswerk':'Zeitlich überlappender Vergleich':''
   const location=x.unplaced?'Ohne gesicherten Ort. Nur in Chronik und Zeitreihe erfasst.':extended(x)?'Ergänzte Zuordnung für '+areaOf(x)+'. Kartenpunkt · '+x.where+'.':e.geo==='ort'?'Im Regionalvergleich am angegebenen Ort erfasst.':e.geo==='raum'?'Nur der Raum geht in den Regionalvergleich ein. Die genaue Werkstatt oder der Arbeitsort kann offen sein.':'Dieser Kartenpunkt dient der Orientierung und zählt im Regionalvergleich nicht mit.'
   const note=e.sources||[]
   return `<section class="study" tabindex="-1" aria-label="Einordnung zur eigenen Zeit">
    <div class="study-head"><h3>${head}</h3><button data-criteria class="quiet" title="Wie die Einordnung zustande kommt">${icon('info-circle',16)}Maßstäbe</button></div>
-   <div class="study-verdict">${badge(x,true)}${e.peak&&e.peak==='G'&&e.type==='g'?'':e.peak?'<span> · '+kindName(x)+'</span>':e.type==='o'||x.wave?'':e.method==='regel'?'<span> · Vorläufig</span>':'<span> · Außerhalb der Spitzenauswahl</span>'}</div>
+   <div class="study-verdict">${badge(x,true)}${e.peak&&e.type!=='g'?'<span> · '+kindName(x)+'</span>':!e.peak&&assessed(x)?'<span> · Außerhalb der Spitzenauswahl</span>':''}</div>
    ${x.note&&x.note===rationale(x,p)?'':'<p>'+esc(rationale(x,p))+'</p>'}
-   ${e.method?`<small class="review-method">${x.wave?({typ:'Automatischer Vergleich der Katalogtitel · Ohne Einzelurteil',katalog:'Katalogdaten · Ohne Einzelurteil',werk:'Werkbeleg · Ohne Spitzenbewertung',vorbild:'Vorbilder nach Katalogangaben · Ohne Spitzenbewertung'})[e.method]:e.recheck?'KI-Einzelbewertung nach den Museumskatalogen · Luna, gegengeprüft mit Astra 6.3.'+(e.featureType==='m'?' Der automatische Vergleich unten betrifft nur den Werkstoff.':''):x.addition==='sammlung23'?'Einzelbewertung nach dem verlinkten Museums- oder Ausstellungsbeleg.':x.addition?'Einzelbewertung anhand der verlinkten Fachliteratur und Fundberichte.':e.method==='einzeln'?'Einzelprüfung anhand der Museumsangaben':'Automatischer Katalogvergleich · Vorläufige Einordnung. Für die Spitzenauswahl ist eine Einzelprüfung erforderlich.'}</small>`:''}
+   ${e.scope26?`<small class="review-method">${esc(processName(x))}${limitedReview(x)?' · Kein Rangurteil über das Gesamtwerk.':''}</small>`:e.method?`<small class="review-method">${e.recheck?'KI-Einzelbewertung nach den Museumskatalogen · Luna, gegengeprüft mit Astra 6.3.'+(e.featureType==='m'?' Der automatische Vergleich unten betrifft nur den Werkstoff.':''):x.addition==='sammlung23'?'Einzelbewertung nach dem verlinkten Museums- oder Ausstellungsbeleg.':x.addition?'Einzelbewertung anhand der verlinkten Fachliteratur und Fundberichte.':'Einzelprüfung anhand der Museumsangaben'}</small>`:''}
+   ${e.cohort26?`<div class="geo-evidence"><strong>Vergleichsgruppe · ${esc(e.cohort26[0])}</strong><p>${fmt(e.cohort26[1])} weitere Katalogeinträge derselben Sparte im Prüflos mit gleicher Bezeichnung. Davon ${fmt(e.cohort26[2])} sicher früher und ${fmt(e.cohort26[3])} mit überlappender Datierung. Die Bezeichnung kann sehr weit gefasst sein.</p></div>`:''}
    ${y?`<div class="preceding">
-    <strong>${connect}</strong>${e.feature?`<span class="common-feature">${esc(e.feature)}</span>`:''}
+    <strong>${connect}</strong>${e.feature?`<span class="common-feature">${esc(e.feature26||e.feature)}</span>`:''}
     <div><button data-related="${y.id}">${art(y)}<span><b>${esc(y.title)}</b><small>${date(y)} · ${esc(y.place)}</small></span></button>
     <button class="match-btn" data-duo="${x.id}" data-with="${y.id}" title="Beide Werke nebeneinander" aria-label="Mit ${esc(y.title)} vergleichen">${icon('scale',18)}<span>Vergleichen</span></button></div>
     <small>${gapText(e,x.time==='Näherung'||y.time==='Näherung')}${earlier(x)&&!e.path?'. Der Abstand allein belegt keine Übernahme.':''}</small>
@@ -147,7 +148,8 @@ export function standards(rows){
  const peaks=rows.filter(x=>x.level.peak)
  const total=fmt(rows.length),n=fmt(peaks.length)
  const analogue=fmt(rows.filter(millennial).length)
- return `<p>Der Atlas enthält ${total} Einträge. Für ${fmt(rows.filter(assessed).length)} liegt ein Einzelurteil vor. Bei ${fmt(rows.filter(x=>!assessed(x)).length)} steht es noch aus. Dazu zählen ${fmt(rows.filter(x=>x.wave).length)} neue Katalog- und Werkbelege, ${fmt(rows.filter(x=>x.level.method==='regel').length)} vorläufige Vergleiche und ${fmt(rows.filter(x=>x.level.type==='o').length)} weitere offene Fälle. ${fmt(rows.filter(x=>x.level.other).length)} sind direkt mit einem Vergleichswerk verknüpft. „Spitze der Zeit“ ist unsere redaktionelle Auswahl von ${n} Werken mit einer besonderen Leistung im damaligen Vergleich. Gezählt werden Einträge. Gebäude und eigenständig untersuchte Teile einer Anlage können in verschiedenen Bereichen vorkommen. Wie gut ein Urteil abgesichert ist, hängt von den erhaltenen Vergleichsstücken, Messungen und Quellen ab.</p>
+ return `<p>Der Atlas enthält ${total} Einträge. ${fmt(rows.filter(assessed).length)} haben ein Werkurteil. Bei ${fmt(rows.filter(limitedReview).length)} ist ein einzelnes Merkmal oder eine Vorlage belegt. ${fmt(rows.filter(undecided).length)} bleiben offen. Nur Werkurteile zählen als Bewertungsgrundlage für die ${n} Werke der Auswahl „Spitze der Zeit“. Ein älteres Vergleichsstück schließt eine besondere Neuleistung in einem anderen Aspekt nicht aus.</p>
+ <p>Der Schieber zählt Einträge. Teile eines größeren Werks können eigene Einträge haben. Die Kartenorte umfassen auch Fundorte, Aufführungen oder Verlagsorte. Für einen regionalen Vergleich gelten engere Kriterien. Besonders nach 1800 ist der Bestand lückenhaft.</p>
  <div class="standards-grid">${Object.entries(honours).map(([k,[name,why]])=>`<div data-merit="${k}"><strong>${name} <span>${fmt(peaks.filter(x=>x.level.peak===k).length)}</span></strong><p>${why}</p></div>`).join('')}</div>
  <p>Bei den 3.300 Museumsobjekten der Erweiterung unterscheiden wir Einzelprüfungen und automatische Vergleiche der Katalogangaben. Für 1.389 zuvor offene Werke wurde eine KI-Einzelbewertung mit einem zweiten Modell überprüft. Nur einzeln geprüfte Werke können in die Spitzenauswahl kommen. Die Prüfung ist noch ungleich verteilt. Aus der Anzahl der Spitzenwerke lässt sich deshalb keine Rangfolge der Kulturen ableiten.</p>
  <p>Wir vergleichen die konkrete Aufgabe mit Werken aus derselben oder einer früheren Zeit. Eine Stufenplattform kann auf einer alten Bauform beruhen, während ihre Wasserführung eine eigene technische Prüfung verdient. Ein bekanntes Prinzip schließt eine Spitzenleistung bei der Ausführung also nicht aus. Ein großer Aufwand allein genügt dafür ebenso wenig wie ein späterer Ruhm.</p>

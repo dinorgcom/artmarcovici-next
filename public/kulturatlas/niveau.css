@@ -864,3 +864,13 @@ body[data-tab=chronik] #regions{display:none}
  #legend button{min-height:26px}
  .timeline{padding-block:8px}
 }
+.coverage-key i:nth-child(2){background:#b78438}
+.coverage-key i:nth-child(3){background:#ccc7bd}
+#time-brief{grid-template-columns:1.32fr 1.53fr 1fr 1fr 1.12fr}
+@media(max-width:860px){#time-brief{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){
+ #time-brief button:first-child{grid-column:span 3}
+ #time-brief button:first-child small{font-size:clamp(9px,2.52vw,10.5px)}
+ #time-brief button:nth-child(2){grid-column:span 3}
+ .coverage-key{white-space:normal}
+}
