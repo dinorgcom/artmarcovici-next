@@ -1,4 +1,4 @@
-import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=19";
+import {choices, chooseTags, csv, fetchBytes, num, plain} from "../orte/daten.js?v=20";
 const $=id=>document.getElementById(id);
 const create=(tag,txt,cls)=>{
   const el=document.createElement(tag);
@@ -16,9 +16,11 @@ function link(text,url){
 }
 const section=document.querySelector(".project-bar").dataset.section;
 const recent=section==="patentregister-1960";
+if(recent&&location.hash==="#jun")$("jun").open=true;
 const modern=recent||/^patentregister-(1900|1920|1940)$/.test(section);
 const ranges=[[1960,1979],[1980,1999],[2000,2009],[2010,2014],[2015,2019],[2020,2022],[2023,2025]];
 const requested=new URLSearchParams(location.search);
+let scrollToProof=recent&&location.hash==="#familie"&&requested.has("beleg");
 const point=Number(requested.get("jahr"))||Number(requested.get("ab"));
 const segment=ranges.find(([lo,hi])=>lo<=point&&point<=hi)||ranges.at(-1);
 const startYear=recent?segment[0]:modern?Number(section.slice(-4)):1850;
@@ -26,7 +28,7 @@ const endYear=recent?segment[1]:startYear+(modern?19:49);
 const fileCache=new Map();
 async function load(path) {
   if(fileCache.has(path))return fileCache.get(path);
-  const bytes=await fetchBytes(new URL((modern?"../"+section+"/":"")+(recent&&!["reihen","fruehe-orte"].includes(path)?startYear+"/":"")+path+".bin?v="+(recent?2:1),import.meta.url));
+  const bytes=await fetchBytes(new URL((modern?"../"+section+"/":"")+(recent&&!["reihen","fruehe-orte"].includes(path)?startYear+"/":"")+path+".bin?v="+(recent?3:1),import.meta.url));
   const data=new Uint8Array(bytes);
   const result=data[0]===31
     ?await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
@@ -187,6 +189,7 @@ async function init(){
     for(const id of selectors)if($(id).value!==defaults[id])url.searchParams.set(id,$(id).value);
     if($("suche").value)url.searchParams.set("suche",$("suche").value);
     if(strict)url.searchParams.set("streng",1);
+    if(recent&&requested.has("beleg")&&y===point&&$("suche").value===requested.get("suche"))url.searchParams.set("beleg",requested.get("beleg"));
     history.replaceState(null,"",url);
     const target=new URL("/erfinder/weltkarte",url);
     target.searchParams.set("jahr",y||endYear);
@@ -335,13 +338,17 @@ async function init(){
         const [docs,rows,whys]=await load("jahre/"+year);
         if(token!==version||request!==slot)return;
         records=[];
-        for(const [doc,sid,full,cc,town,why] of rows){
+        for(const [doc,sid,full,cc,town,why,original,restored] of rows){
           if(sid!==id)continue;
           const [pub,date,title,ref,fac,role,field]=docs[doc];
           if(!filterRow(pub.slice(0,2),role,cc,field))continue;
           const office=pub.slice(0,2);
           const url=sourceURL(pub,ref);
-          records.push({pub,date,title,ref,fac,role,field,full,cc,town,why:whys[why],url,office});
+          records.push({pub,date,title,ref,fac,role,field,full,original,restored,cc,town,why:whys[why],url,office});
+        }
+        if(recent){
+          const focus=requested.get("beleg");
+          records.sort((a,b)=>Number(b.pub===focus)-Number(a.pub===focus)||Number(!!b.original)-Number(!!a.original)||Number(!!b.restored)-Number(!!a.restored));
         }
         if(records.length!==years[year-startYear])throw Error("Abweichende Zahl der Jahresbelege");
         $("info").replaceChildren(create("b",year+" · "+num(records.length)+(records.length===1?" Nennung":" Nennungen")));
@@ -352,14 +359,22 @@ async function init(){
         let cursor=0;
         function more(){
           for(const row of records.slice(cursor,cursor+10)){
-            const {pub,date,title,ref,fac,role,field,full,cc,town,why,url,office}=row;
+            const {pub,date,title,ref,fac,role,field,full,original,restored,cc,town,why,url,office}=row;
             const doc=create("article");
             doc.append(create("h3",full||names[id][0]+" · nur Familienname"));
             doc.append(create("p",m.role[role]+" · "+[town,cn(cc)].filter(Boolean).join(", ")));
+            if(original){
+              const chars=create("p","Originalschrift · ");
+              const spelling=create("strong",original);
+              spelling.lang="zh-Hans";
+              chars.append(spelling);doc.append(chars);
+            }
+            if(restored)doc.append(create("p","Nachprüfung · Der Vorname Jun wurde aus dem Erfinderfeld wieder aufgenommen.","doc-title"));
             if(title)doc.append(create("p",title,"doc-title"));
             doc.append(create("small",[date,why,field?m.labels[field]:null].filter(Boolean).join(" · ")));
             const links=create("div","","links");
             links.append(link(officeName(office)+" · "+(!recent&&office==="BR"?ref:pub),url));
+            if(original||restored)links.append(link("Chinesische Fassung","https://patents.google.com/patent/"+pub+"/zh"));
             if(startYear===1940&&office==="JP"&&role===3)links.append(link("Registerjahr prüfen","https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000031429640#page=1"));
             if(fac)links.append(link("FranceArchives","https://francearchives.gouv.fr/facomponent/"+fac));
             doc.append(links);
@@ -369,6 +384,10 @@ async function init(){
           cursor+=10;$("mehr").hidden=cursor>=records.length;
         }
         $("mehr").onclick=more;more();
+        if(scrollToProof&&records[0]?.pub===requested.get("beleg")){
+          scrollToProof=false;
+          requestAnimationFrame(()=>$("familie").scrollIntoView({behavior:"instant",block:"start"}));
+        }
       }catch(e){if(token===version&&request===slot)$("info").textContent=error(e)}
     }
     showYear(yr);
@@ -384,14 +403,14 @@ async function init(){
       const [docs,rows,whys]=await load("jahre/"+year);
       if(versionAtClick!==version)return;
       const records=[];
-      for(const [di,i,full,cc,town,wi] of rows){
+      for(const [di,i,full,cc,town,wi,original,restored] of rows){
         const [pub,date,title,ref,fac,role,field]=docs[di];
         if(!filterName(i)||!filterRow(pub.slice(0,2),role,cc,field))continue;
         records.push([year,date,officeName(pub.slice(0,2)),pub,full,names[i][0],m.role[role],label(i),reason(i),cn(cc),town,whys[wi],
-          field?m.labels[field]:"Ohne Fachzuordnung",title,sourceURL(pub,ref),ref,fac?"https://francearchives.gouv.fr/facomponent/"+fac:"",strict?"ja":"nein"]);
+          field?m.labels[field]:"Ohne Fachzuordnung",title,sourceURL(pub,ref),ref,fac?"https://francearchives.gouv.fr/facomponent/"+fac:"",strict?"ja":"nein",...(recent?[original||"",restored?"ja":"nein"]:[])]);
       }
       csv("Patentakten-"+year,
-        ["Jahr","Datum","Amt","Kennung","Name mit Vorname oder Initialen","Familienname","Rolle","Namensraum","Hinweis","Ortsland","Stadt","Belegart","Fachgebiet","Titel oder Textauszug","Quelle","Fundstelle","FranceArchives","Strenger Modus"],records);
+        ["Jahr","Datum","Amt","Kennung","Name mit Vorname oder Initialen","Familienname","Rolle","Namensraum","Hinweis","Ortsland","Stadt","Belegart","Fachgebiet","Titel oder Textauszug","Quelle","Fundstelle","FranceArchives","Strenger Modus",...(recent?["Originalschrift","Jun ergänzt"]:[])],records);
     }catch(e){$("info").textContent=error(e)}
     finally{btn.disabled=false}
   };

@@ -39,6 +39,16 @@ for(const [i,[key]] of m.topics.entries()){
   const layer = await load("themen/"+key);
   assert.equal(total(layer.n),m.counts[i],key);
 }
+const jun=await rows("patentregister-1960/jun.csv");
+const chars=await rows("patentregister-1960/originalschrift.csv");
+const charMap=new Map(chars.map(([pub,name,original])=>[pub+"|"+name,original]));
+const junSet=new Set(jun.map(([y,pub,name])=>y+"|"+pub+"|"+name));
+assert.equal(junSet.size,16554);
+assert.equal(jun.filter(r=>r[0]==="2024").length,1987);
+assert.equal(jun.filter(r=>r[5]).length,261);
+assert.equal(new Set(jun.map(r=>r[1])).size,16176);
+assert.equal(charMap.size,chars.length);
+assert.equal(charMap.get("CN118282560A|Jun Xiong"),"熊骏");
 let year=1960;
 for(const lo of [1960,1980,2000,2010,2015,2020,2023]){
   const r = await reg(lo+"/daten");
@@ -82,7 +92,17 @@ for(const lo of [1960,1980,2000,2010,2015,2020,2023]){
     const ns=years.get(y);
     let prev=-1;
     const seen=new Set();
-    for(const [di,id,name,cc]of entries){
+    for(const [di,id,name,cc,,,original,restored]of entries){
+      if(original){
+        assert.equal(y,2024);
+        const key=pubs[di][0]+"|"+name;
+        assert.equal(charMap.get(key),original);
+        charMap.delete(key);
+      }
+      if(restored){
+        assert.ok(y>=2008&&pubs[di][0].startsWith("CN")&&name.startsWith("Jun "));
+        assert.ok(junSet.delete(y+"|"+pubs[di][0]+"|"+name));
+      }
       if(prev!==di){prev=di;seen.clear()}
       assert.ok(name&&!seen.has(name)&&ns[id]>0);
       seen.add(name);
@@ -97,4 +117,8 @@ for(const lo of [1960,1980,2000,2010,2015,2020,2023]){
   console.log(lo,year-1,names.length,"Schreibweisen");
 }
 assert.equal(year,2026);
+assert.equal(junSet.size,0);
+assert.equal(charMap.size,0);
+assert.equal(total(n.map(item=>item.total)),6364159);
+assert.equal(total(n.map(item=>item.located)),2599382);
 console.log("Alle Jahresbelege, Amtsreihen, Länderwerte, Ranglisten und Technikfelder geprüft.");

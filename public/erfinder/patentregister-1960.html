@@ -8,7 +8,13 @@
   <link rel="canonical" href="https://biest.com/erfinder/patentregister-1960">
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/patentregister/register.css?v=4">
-  <script type="module" src="/erfinder/patentregister/register.js?v=7"></script>
+  <style>
+    #jun{margin:14px 0 0;padding:12px 0;border-block:1px solid #34444d}
+    #jun summary{cursor:pointer;color:var(--gold);font-size:.94rem}
+    #jun p{max-width:100ch;margin:12px 0 0}
+    #jun a{display:inline-block}
+  </style>
+  <script type="module" src="/erfinder/patentregister/register.js?v=8"></script>
   <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
   <script defer src="/erfinder/navigation.js?v=5"></script>
 </head>
@@ -44,7 +50,14 @@
     </section>
     <section id="zeitraum">
       <h2>Familiennamen in der Stichprobe</h2>
-      <p>6.347.605 Nennungen aus 2.252.477 Dokumenten. Die Stichprobe umfasst rund jede 32. Veröffentlichung mit Erfindereintrag. Ein Balken oben öffnet das gewählte Jahr und Amt. Für mehrere Jahre einen Zeitraum wählen.</p>
+      <p>6.364.159 Nennungen aus 2.253.757 Dokumenten. Die Stichprobe umfasst rund jede 32. Veröffentlichung mit Erfindereintrag. Ein Balken oben öffnet das gewählte Jahr und Amt. Für mehrere Jahre einen Zeitraum wählen.</p>
+      <details id="jun">
+        <summary>Jun und chinesische Originalnamen · 16.554 Ergänzungen</summary>
+        <p>Von 2008 bis 2025 hatte die Bereinigung den Vornamen Jun als Abkürzung für „Junior“ entfernt. Wir haben die Erfinderfelder chinesischer Veröffentlichungen erneut geprüft und 16.554 Nennungen in 16.176 Dokumenten wieder aufgenommen. Damit sind 1.280 Dokumente erstmals im Namensregister vertreten. Für 261 Nennungen ist ein Ortsland vermerkt.</p>
+        <p>Wir haben nur zuvor fehlende, zweiteilige Einträge mit einem passenden Familiennamen und dem letzten Wort JUN übernommen. Mehrfachnennungen im selben Dokument zählen einmal. Die Zuordnung zu einem Geschlecht bleibt in der Hauptauswertung offen.</p>
+        <p><a href="?jahr=2024&amp;amt=CN&amp;suche=Xiong&amp;beleg=CN118282560A#familie">Beispiel Jun Xiong · <span lang="zh-Hans">熊骏</span> ↗</a> · <a href="/erfinder/weltkarte?quelle=publikationen&amp;jahr=2024#schriftzeichen">Schriftzeichen im Vergleich ↗</a></p>
+        <p><a href="/erfinder/patentregister-1960/jun.csv" download>Alle Jun-Ergänzungen ↓ CSV</a> · <a href="/erfinder/patentregister-1960/originalschrift.csv" download>Verknüpfte Originalnamen ↓ CSV</a></p>
+      </details>
       <nav id="spans" aria-label="Zeitraum der Namenssuche"></nav>
     </section>
     <p id="umfang" aria-live="polite">Das Register wird geladen …</p>
@@ -121,15 +134,15 @@
       <p>Die obere Grafik zählt alle Veröffentlichungen der <a href="/erfinder/patentregister-1960/amtsreihen.csv">ausgewählten Dokumentarten nach Amt und Jahr</a> im <a href="https://huggingface.co/datasets/labofsahil/patents-publications-dataset/tree/4b67cee3bc34ec78f7d2173c227b6c827d038f20">Datenabzug von Google Patents</a>. Die Zeitachse folgt dem Veröffentlichungsdatum. *2025 endet am 23. Oktober. Fehlende Einträge und stark wechselnde Abdeckung können wie Einbrüche oder Wachstum aussehen.</p>
       <p>Die <a href="https://www.wipo.int/en/web/patentscope/data/kind_codes">Dokumentarten</a> variieren zwischen Ämtern und Jahren. Für die USA verwenden wir A bis 2000 und A1 ab 2001, für Italien B bis 1987 und A1 ab 1988, für Japan A. Erteilungen und veröffentlichte Anmeldungen sind nur bedingt vergleichbar. Mehrere Ämter können dieselbe Erfindung veröffentlichen. Die Zahlen messen weder einzigartige Erfindungen noch einzelne Personen.</p>
       <p>Für die Namenssuche wählen wir über alle Jahre mit demselben Verfahren rund ein Zweiunddreißigstel der Publikationsnummern mit 1 bis 150 Erfindereinträgen aus. Wir verwenden DuckDB 2.0.1 und den Rest 0 bei Division des Hashwerts aus Amt und Nummer durch 32. Je Amt und Nummer bleibt die früheste ausgewählte Fassung. Innerhalb eines Dokuments werden gleiche Namen zusammengefasst. Firmen, Platzhalter und unlesbare Einträge werden so weit wie möglich entfernt.</p>
-      <p>Im <a href="https://github.com/google/patents-public-data/blob/master/tables/dataset_Google%20Patents%20Public%20Datasets.md">Erfinderfeld</a> muss der Ländercode zu einem passenden Namenseintrag gehören. Das Patentamt allein liefert keinen Ort. Die Karte zeigt 2.599.121 Nennungen mit Land. Fehlende Ortsangaben betreffen besonders Japan und China. Alle 6.347.605 bereinigten Nennungen sind im Register verfügbar. Die Karte und die historischen Bestände können sich überschneiden und werden getrennt gezählt.</p>
-      <p>493.905 Schreibweisen wurden mit dem <a href="/erfinder/namensatlas">Namensatlas</a> abgeglichen. Für 4.000.985 Nennungen gibt es einen regionalen Hinweis, 1.970.907 sind mehrdeutig oder gebietsübergreifend und 375.713 bleiben ohne regionalen Hinweis (5,92 %). Der Namensraum ist ein sprachlicher Hinweis zur Schreibweise. Er belegt weder Abstammung noch Staatsangehörigkeit. Reihenfolge, Initialen und Umschrift können die Lesart verfälschen. Die strengere Zuordnung lässt schwach gestützte Fälle offen. Für die Technik verwenden wir das erste zuordenbare <a href="https://www.wipo.int/documents/2948119/3215563/ipc_technology.xlsx">IPC-Technikfeld der WIPO</a>.</p>
+      <p>Im <a href="https://github.com/google/patents-public-data/blob/master/tables/dataset_Google%20Patents%20Public%20Datasets.md">Erfinderfeld</a> muss der Ländercode zu einem passenden Namenseintrag gehören. Das Patentamt allein liefert keinen Ort. Die Karte zeigt 2.599.382 Nennungen mit Land. Fehlende Ortsangaben betreffen besonders Japan und China. Alle 6.364.159 bereinigten Nennungen sind im Register verfügbar. Die Karte und die historischen Bestände können sich überschneiden und werden getrennt gezählt.</p>
+      <p>493.905 Schreibweisen wurden mit dem <a href="/erfinder/namensatlas">Namensatlas</a> abgeglichen. Für 4.009.833 Nennungen gibt es einen regionalen Hinweis, 1.978.613 sind mehrdeutig oder gebietsübergreifend und 375.713 bleiben ohne regionalen Hinweis (5,90 %). Der Namensraum ist ein sprachlicher Hinweis zur Schreibweise. Er belegt weder Abstammung noch Staatsangehörigkeit. Reihenfolge, Initialen und Umschrift können die Lesart verfälschen. Die strengere Zuordnung lässt schwach gestützte Fälle offen. Für die Technik verwenden wir das erste zuordenbare <a href="https://www.wipo.int/documents/2948119/3215563/ipc_technology.xlsx">IPC-Technikfeld der WIPO</a>.</p>
       <div class="scroll" id="vergleich"><table>
         <caption>Namensstichprobe im gewählten Zeitraum vor dem Filtern</caption>
         <thead><tr><th>Patentamt</th><th>Jahre</th><th>Dokumente</th><th>Nennungen</th><th>Mit Ortsland</th></tr></thead>
         <tbody id="bestände"></tbody>
       </table></div>
       <p id="abdeckung"></p>
-      <p><strong>Zweitprüfung der offenen Namen.</strong> Von 440.320 Nennungen ohne Hinweis (6,94 %) erhielten 64.607 eine Lesart. Bei 10.007 Einträgen haben wir zuvor die Reihenfolge der Namen korrigiert. Diese beiden Zahlen überschneiden sich. Die Zahl der Nennungen blieb gleich.</p>
+      <p><strong>Zweitprüfung der offenen Namen.</strong> Vor der Jun-Korrektur waren 440.320 Nennungen ohne Hinweis (6,94 %). Davon erhielten 64.607 eine Lesart. Bei 10.007 Einträgen haben wir zuvor die Reihenfolge der Namen korrigiert. Diese beiden Zahlen überschneiden sich. Die Zahl der Nennungen blieb gleich.</p>
       <p>Claude hat 209.997 einzelne Schreibweisen und Namensbestandteile anhand von Regeln geprüft. Für 31.285 Formen gab es einen sprachlichen Vorschlag. Wir haben die Vorschläge mit dem Namensatlas und mit Umschriften aus dem russischen <a href="https://opencorpora.org/dict.php">OpenCorpora-Wörterbuch</a> (<a href="https://pypi.org/project/pymorphy3-dicts-ru/">pymorphy3</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) abgeglichen. Bei zusammengesetzten Namen haben wir die Bestandteile gesondert geprüft. Ähnliche Endungen allein sind kein Beleg. Die strengere Zuordnung blendet diese vorläufigen Hinweise aus.</p>
       <p><a href="/erfinder/patentregister-1940">Zum vorigen Register 1940–1959 ↗</a></p>
     </section>

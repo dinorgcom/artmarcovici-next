@@ -1,4 +1,4 @@
-import {load,num,pct,csv,publications} from "./daten.js?v=19";
+import {load,num,pct,csv,publications} from "./daten.js?v=20";
 
 const el=id=>document.getElementById("est-"+id);
 const set=(id,value)=>{el(id).textContent=value};
@@ -28,7 +28,7 @@ export class Estimates {
       "Hauptreihe ab 1836. Die Auswertung nutzt Erfinderfelder aus PatentCity, CIPO, EPO, PatentsView und den historischen Ergänzungen aus Google Patents ab 1850. Ältere Zusatzregister mit uneinheitlichen Rollen fehlen hier. Die jüngsten Jahrgänge sind unvollständig.");
     this.fetchSeries();
     if(publications){
-      import("./pinyin.js?v=1").then(async({study})=>{
+      import("./pinyin.js?v=2").then(async({study})=>{
         this.check=await study(onYear);
         if(this.state)this.check(this.state.y);
       }).catch(error=>console.warn("Datenprüfung nicht geladen",error));
@@ -65,7 +65,7 @@ export class Estimates {
     el("content").hidden=false;
     this.draw();
     if(location.hash==="#geschlecht")this.root.scrollIntoView({behavior:"instant"});
-    if(location.hash==="#vornamencheck")document.getElementById("vornamencheck")?.scrollIntoView({behavior:"instant"});
+    if(["#vornamencheck","#schriftzeichen"].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
   }
   position(y){
     return 100*(y-this.first+.5)/(this.last-this.first+1)+"%";

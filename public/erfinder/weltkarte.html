@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="/erfinder/orte/karte.css?v=4">
   <link rel="stylesheet" href="/erfinder/orte/quellen.css?v=4">
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
-  <link rel="stylesheet" href="/erfinder/orte/geschlecht.css?v=2">
-  <script type="module" src="/erfinder/orte/karte.js?v=20"></script>
+  <link rel="stylesheet" href="/erfinder/orte/geschlecht.css?v=3">
+  <script type="module" src="/erfinder/orte/karte.js?v=21"></script>
   <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
   <script defer src="/erfinder/navigation.js?v=5"></script>
 </head>
@@ -209,6 +209,43 @@
           <div id="py-groups"></div>
           <p id="py-detail"></p>
           <div id="py-experiment">
+            <section id="schriftzeichen" aria-labelledby="hz-title" hidden>
+              <div class="py-top"><div class="hz-intro">
+                <p class="est-cap">China · Stichprobe 2024</p>
+                <h3 id="hz-title">Was bringen die Originalzeichen?</h3>
+              </div>
+              <label>Schwelle für beide Tests
+                <select id="hz-cutoff"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="97">97 %</option></select>
+              </label></div>
+              <p id="hz-size"></p>
+              <div class="hz-layout">
+                <div id="hz-chart" aria-label="Anteil der schätzbaren Nennungen"></div>
+                <div class="hz-result">
+                  <span>Zusätzliche Abdeckung gegenüber Pinyin</span>
+                  <strong id="hz-delta"></strong>
+                  <p id="hz-net"></p>
+                  <p id="hz-interval"></p>
+                </div>
+              </div>
+              <p id="hz-check"></p>
+              <div class="hz-jun">
+                <span lang="zh-Hans" aria-label="Drei Schreibweisen für Jun">军<span> · </span>俊<span> · </span>骏</span>
+                <div><h4>Ein Jun, mehrere Schreibweisen</h4>
+                <p id="hz-spellings"></p>
+                <a href="/erfinder/patentregister-1960?jahr=2024&amp;amt=CN&amp;suche=Xiong&amp;beleg=CN118282560A#familie">Beleg für Jun Xiong im Register ↗</a> · <a href="/erfinder/patentregister-1960#jun">Alle Jun-Ergänzungen ↗</a></div>
+              </div>
+              <details><summary>Stichprobenauswahl und Berechnung</summary>
+                <div class="est-method">
+                  <p id="hz-selection"></p>
+                  <p>Wir vergleichen die Erfinderfelder der chinesischen Veröffentlichungen auf Google Patents mit dem Register. Vor- und Nachname müssen in der Umschrift getrennt übereinstimmen. Wir erlauben belegte alternative Lesungen eines Zeichens. Nur eindeutige Treffer innerhalb desselben Dokuments zählen.</p>
+                  <p>Für Pinyin und Schriftzeichen verwenden wir die jeweiligen Häufigkeiten aus der <a href="https://doi.org/10.1038/s41597-025-06276-y">Studie von Shi und Tong</a>, soweit sie in der veröffentlichten Vergleichsdatei stehen. Eine Schreibweise braucht mindestens 50 Vorkommen. „Originalzeichen allein“ enthält nur Treffer aus chinesischen Zeichen. Der Nenner bleibt gleich.</p>
+                  <p>Für die Kombination haben Originalzeichen Vorrang. Bleiben sie trotz ausreichender Fallzahl uneindeutig oder widersprechen sie einer Pinyin-Zuordnung, bleibt der Fall offen. Bei fehlenden oder zu selten belegten Zeichen gilt der Pinyin-Test. Die Schwelle ist ein Mindestanteil in der Quelle und keine gemessene Trefferquote.</p>
+                  <p>Das 95-%-Intervall beruht auf 12.000 wiederholten Ziehungen ganzer Dokumente mit Zurücklegen. Es beschreibt die Streuung in dieser Stichprobe. Fehler in der Umschrift, fehlende Dokumente und die Übertragbarkeit der Vergleichsdaten bleiben darin unberücksichtigt.</p>
+                  <p>Gezielt nach Jun ausgewählte Zusatzbelege sind vom Methodenvergleich ausgeschlossen. Weder der Stichprobentest noch die Kontrolle an Forschenden ersetzt die Zeitreihe. Für einzelne Personen veröffentlichen wir keine Geschlechtszuordnung.</p>
+                </div>
+              </details>
+              <div class="hz-links"><a href="/erfinder/orte/publikationen/hanzi-vergleich.csv" download>Alle Schwellen ↓ CSV</a><a href="/erfinder/orte/publikationen/hanzi-belege.csv" download>Patentquellen ↓ CSV</a><a href="/erfinder/patentregister-1960/originalschrift.csv" download>Originalnamen ↓ CSV</a></div>
+            </section>
             <div class="py-top"><h3>Test mit Pinyin</h3>
               <label>Schwelle im Vergleichsdatensatz
                 <select id="py-cutoff"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="97">97 %</option></select>
@@ -333,7 +370,7 @@
 
     <section id="daten" class="methods" aria-labelledby="method-title">
       <h2 id="method-title">Daten und Methode</h2>
-      <p class="intro-note pub-only">Die internationale Stichprobe umfasst 6.347.605 bereinigte Nennungen in 2.252.477 Dokumenten. Für 2.599.121 Nennungen ist ein Land belegt. Die übrigen sind im <a href="/erfinder/patentregister-1960">Namensregister mit allen Amtsreihen</a> abrufbar. Die drei Karten nutzen teils dieselben Dokumente und werden getrennt ausgewertet.</p>
+      <p class="intro-note pub-only">Die internationale Stichprobe umfasst 6.364.159 bereinigte Nennungen in 2.253.757 Dokumenten. Für 2.599.382 Nennungen ist ein Land belegt. Die übrigen sind im <a href="/erfinder/patentregister-1960">Namensregister mit allen Amtsreihen</a> abrufbar. Die drei Karten nutzen teils dieselben Dokumente und werden getrennt ausgewertet.</p>
       <p class="intro-note base-only original-only">Von 52.299.059 Nennungen sind 47.839.717 einem Land oder Gebiet zugeordnet, 25.852.343 auch einer Stadt. Das <a href="/erfinder/fruehregister">Frühregister bis 1849</a>, die Ergänzungen für <a href="/erfinder/patentregister">1850–1899</a>, <a href="/erfinder/patentregister-1900">1900–1919</a>, <a href="/erfinder/patentregister-1920">1920–1939</a> und <a href="/erfinder/patentregister-1940">1940–1959</a> umfassen zusammen 2.073.168 Nennungen in 1.809.119 Dokumenten oder Dokumentgruppen. Diese Werte sind in der Karte enthalten. Die lange Vergleichsreihe im Namensatlas hat einen anderen Quellenstand.</p>
       <p class="intro-note intl-only">Die Vergleichsreihe umfasst 15.103.831 Erstanmeldungen von 1980 bis 2014. Für 7.944.900 ist mindestens ein Stadtpunkt belegt. Die Erfassung variiert nach Land, Amt und Jahr. Beide Karten überschneiden sich und werden getrennt ausgewertet. Im Filter „Datenabgleich“ lassen sich 11.315.539 Anmeldungen ohne Dokumenttreffer im Atlas auswählen.</p>
       <details id="completeness">

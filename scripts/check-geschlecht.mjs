@@ -43,7 +43,7 @@ for(const sample of [false,true]){
       }
     }
   }
-  assert.deepEqual(totals,sample?[6347605,362933,2782567,3202105]:[51423442,2950727,36820307,11652408]);
+  assert.deepEqual(totals,sample?[6364159,362933,2782567,3218659]:[51423442,2950727,36820307,11652408]);
   console.log(dir,Object.keys(bins).length,"Zeitreihen geprüft",totals);
 }
 const names=new Set(),countsByArea=new Map();
@@ -59,11 +59,11 @@ for(const lo of [1960,1980,2000,2010,2015,2020,2023]){
 }
 assert.equal(names.size,493905);
 assert.equal(countsByArea.get("open"),375713);
-assert.equal(countsByArea.get("multi")+countsByArea.get("transregional"),1970907);
-assert.equal([...countsByArea.values()].reduce((a,b)=>a+b,0),6347605);
+assert.equal(countsByArea.get("multi")+countsByArea.get("transregional"),1978613);
+assert.equal([...countsByArea.values()].reduce((a,b)=>a+b,0),6364159);
 console.log("Namensräume geprüft",Object.fromEntries(countsByArea),"Angezeigte Schreibweisen",names.size);
 const dir="orte/publikationen/";
-const {reference,years}=JSON.parse(await readFile(new URL(dir+"pinyin.json",root),"utf8"));
+const {reference,years,hanzi}=JSON.parse(await readFile(new URL(dir+"pinyin.json",root),"utf8"));
 const all=(await data(dir+"geschlecht")).bins.alle_welt;
 assert.equal(Object.keys(years).length,all.length);
 for(const [year,n,f,m] of all){
@@ -91,7 +91,21 @@ for(const [year,n,f,m] of all){
     prev=U;
   }
 }
-assert.deepEqual(years[2024].groups.amt,[277388,236535,277388,236535]);
-assert.deepEqual(years[2024].rules[95],[17190,136596,266280,51928,19619,416]);
+assert.deepEqual(years[2024].groups.amt,[279375,238522,279375,238522]);
+assert.deepEqual(years[2024].rules[95],[17190,136596,268267,51928,19619,416]);
+const manifest=(await readFile(new URL(dir+"hanzi-belege.csv",root),"utf8")).trim().split(/\r?\n/).slice(1).map(s=>s.split(";"));
+assert.equal(new Set(manifest.map(r=>r[0])).size,manifest.length);
+for(const [title,stats] of [["Zufallsstichprobe",hanzi.random],["Jun-Zusatzprüfung",hanzi.extra]]){
+  const subset=manifest.filter(r=>r[1]===title);
+  assert.deepEqual([subset.length,...[2,3].map(i=>subset.reduce((sum,r)=>sum+Number(r[i]),0))],stats);
+}
+for(const t of [90,95,97]){
+  const trial=hanzi.methods[t];
+  assert.equal(trial.pyhit+trial.gain-trial.loss,trial.revised);
+  assert.ok(trial.revised<=hanzi.random[1]&&trial.hhit<=hanzi.random[2]);
+  assert.equal(trial.check[0],reference[t][2]+reference[t][4]);
+  assert.equal(trial.check[1],reference[t][3]+reference[t][5]);
+  assert.ok(trial.check[3]<=trial.check[2]&&trial.check[2]<=reference[t][0]);
+}
 assert.deepEqual(reference[95],[50720,10306,1289,1210,14363,14002]);
 console.log("Alle 66 Jahrgänge und 54 Pinyin-Vergleiche geprüft.");

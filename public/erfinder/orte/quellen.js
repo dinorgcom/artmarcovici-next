@@ -1,4 +1,4 @@
-import {num,pct,publications as pubs} from "./daten.js?v=19";
+import {num,pct,publications as pubs} from "./daten.js?v=20";
 const get=id=>document.getElementById(id);
 function tag(t,text){
   const n=document.createElement(t);

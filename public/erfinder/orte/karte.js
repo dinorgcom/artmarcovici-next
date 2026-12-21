@@ -1,9 +1,9 @@
-import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl,publications as pubs} from "./daten.js?v=19";
-import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=14";
+import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl,publications as pubs} from "./daten.js?v=20";
+import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=15";
 import {Earth,ramp} from "./erde.js?v=2";
-import {Curves} from "./verlauf.js?v=16";
-import {Estimates} from "./geschlecht.js?v=2";
-import {Leaders} from "./personen.js?v=17";
+import {Curves} from "./verlauf.js?v=17";
+import {Estimates} from "./geschlecht.js?v=3";
+import {Leaders} from "./personen.js?v=18";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
   const node=document.createElement(tag);
