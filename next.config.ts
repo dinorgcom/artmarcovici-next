@@ -127,6 +127,10 @@ const nextConfig: NextConfig = {
           destination: "/erfinder/patentregister.html",
         },
         {
+          source: "/erfinder/patentregister-1960",
+          destination: "/erfinder/patentregister-1960.html",
+        },
+        {
           source: "/erfinder/patentregister-1940",
           destination: "/erfinder/patentregister-1940.html",
         },

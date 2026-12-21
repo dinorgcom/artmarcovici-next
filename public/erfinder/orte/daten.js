@@ -2,6 +2,7 @@
 // Scrubbing never has to scan all of their yearly files.
 const base=new URL("./",import.meta.url);
 export const international=new URLSearchParams(location.search).get("quelle")==="international";
+export const publications=new URLSearchParams(location.search).get("quelle")==="publikationen";
 const inflight=new Map(), ready=new Map();
 // The atlas and the AI register only read static files. Retry one interrupted
 // transfer, including a reset while reading the body. Never retry a cancelled
@@ -26,11 +27,11 @@ export async function fetchBytes(url,signal){
 }
 export async function read(path,signal){
   const shared=path==="welt"||path==="staedte";
-  const prefix=international&&!shared?"international/":"";
+  const prefix=international&&!shared?"international/":publications&&!shared&&path!=="masken"?"publikationen/":"";
   const year=Number(path.split("/")[1]);
   // The historical extension updates topic curves, towns and rankings through 1959.
   const changed=path==="staedte"||(!international&&(path==="index"||path.startsWith("themen/")||year<=1959));
-  const version=changed?13:path==="welt"||path==="masken"?1:path.startsWith("top/")?year<1900?3:year>=1975?2:1:path.startsWith("jahre/")&&year>=1900?1:2;
+  const version=prefix==="publikationen/"?1:changed?13:path==="welt"||path==="masken"?1:path.startsWith("top/")?year<1900?3:year>=1975?2:1:path.startsWith("jahre/")&&year>=1900?1:2;
   let b=await fetchBytes(new URL(prefix+path+".bin?v="+version,base),signal);
   if(new Uint8Array(b)[0]===31){
     if(!globalThis.DecompressionStream)throw new Error("Bitte einen aktuellen Browser mit Gzip-Unterstützung verwenden.");
@@ -105,7 +106,7 @@ const de=(a,b)=>a.label.localeCompare(b.label,"de");
 export function choices(m){
   const topic=[],origin=[],focus=[],named=m.names.meta;
   for(const [k,l,sub] of m.topics){
-    if(m.international&&k==="design")continue;
+    if((m.international||m.publications)&&k==="design")continue;
     const g=m.groups.find(group=>group[0]===k);
     const order=m.groups.findIndex(group=>group[0]===k);
     const labels=g?sub.map(i=>m.labels[i]).join(" "):"";

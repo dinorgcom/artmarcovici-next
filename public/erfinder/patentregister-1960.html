@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internationale Patentakten 1960–2025 · BIEST.COM</title>
+  <meta name="description" content="Internationale Veröffentlichungen von 1960 bis 2025. Familiennamen, belegte Orte und Quellen nach Patentamt und Jahr durchsuchen.">
+  <link rel="canonical" href="https://biest.com/erfinder/patentregister-1960">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/patentregister/register.css?v=4">
+  <script type="module" src="/erfinder/patentregister/register.js?v=6"></script>
+  <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
+  <script defer src="/erfinder/navigation.js?v=5"></script>
+</head>
+<body>
+  <a class="skip-main" href="#suche">Zur Namenssuche</a>
+  <header class="project-bar" data-section="patentregister-1960">
+    <div class="wrap project-row">
+      <a class="project-home" href="/">BIEST.COM</a>
+      <a class="project-map" href="/erfinder/weltkarte?quelle=publikationen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Weltkarte</a>
+      <nav class="project-links" aria-label="Erfinderprojekt">
+        <a href="/erfinder/namensatlas">Namensatlas</a><a href="/erfinder/patentregister-1960">1960–2025</a><a href="#quellen">Quellen und Methode</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="reg-heading">
+      <div>
+        <p class="eyebrow">Weltkarte der Erfinder · Internationale Stichprobe</p>
+        <h1>Patentakten <em>1960–2025</em></h1>
+      </div>
+      <a class="map-link" id="zur-karte" href="/erfinder/weltkarte?quelle=publikationen&amp;jahr=2025">Zur Weltkarte ↗</a>
+    </div>
+    <p class="lead-11">82 Patentämter und Organisationen · Stand 23. Oktober 2025. Das letzte Jahr ist unvollständig. <a href="#nachsuche">Nachsuche für Japan und Italien ↓</a></p>
+    <section class="volumes" aria-labelledby="volume-title">
+      <div class="series-head">
+        <h2 id="volume-title">Veröffentlichungen pro Jahr</h2>
+        <select id="volume-office" aria-label="Patentamt für die gesamte Reihe"><option value="">Alle 82 Ämter</option></select>
+      </div>
+      <p id="volume-stat" aria-live="polite">79.590.135 Veröffentlichungen · 72.508.622 mit Erfindereintrag</p>
+      <div id="volume" aria-label="Jahr und Patentamt in der Namensstichprobe öffnen"></div>
+      <div class="ticks" aria-hidden="true"><span>1960</span><span>1970</span><span>1980</span><span>1990</span><span>2000</span><span>2010</span><span>2020</span><span>2025*</span></div>
+      <div class="legend-11"><span>Alle Veröffentlichungen</span><span>Mit Erfindereintrag</span><a href="/erfinder/patentregister-1960/amtsreihen.csv" download>Alle Jahreszahlen ↓ CSV</a></div>
+    </section>
+    <section id="zeitraum">
+      <h2>Familiennamen in der Stichprobe</h2>
+      <p>6.347.605 Nennungen aus 2.252.477 Dokumenten. Die Stichprobe umfasst rund jede 32. Veröffentlichung mit Erfindereintrag. Ein Balken oben öffnet das gewählte Jahr und Amt. Für mehrere Jahre einen Zeitraum wählen.</p>
+      <nav id="spans" aria-label="Zeitraum der Namenssuche"></nav>
+    </section>
+    <p id="umfang" aria-live="polite">Das Register wird geladen …</p>
+    <noscript>Die Suche benötigt JavaScript.</noscript>
+    <section id="auswahl" hidden aria-label="Suche in der Stichprobe">
+      <div class="focus-line">
+        <fieldset id="fokus"><legend>Direktauswahl</legend>
+          <select aria-label="Land auswählen nach" id="bezug"><option value="land">Ortsland</option><option value="amt">Patentamt</option></select>
+        </fieldset>
+        <a href="#vergleich">Ämter vergleichen ↓</a>
+      </div>
+      <form id="filter" class="recent-search" role="search">
+        <label>Familienname<input type="search" id="suche" name="suche" autocomplete="off" placeholder="z. B. Tanaka"></label>
+        <label>Jahr<select id="jahr"><option value="">Alle Jahre</option></select></label>
+        <label>Patentamt<select id="amt"><option value="">Alle Ämter</option></select></label>
+        <label hidden>Rolle in der Akte<select id="rolle"><option value="">Alle Rollen</option></select></label>
+        <label>Ortsland<select id="land"></select></label>
+        <label>Namensraum<select id="gebiet"></select></label>
+        <label>Fachgebiet<select id="fach"></select></label>
+        <button type="reset">Zurücksetzen</button>
+      </form>
+      <p id="hinweis" hidden></p>
+      <div class="series">
+        <div class="series-head">
+          <h2 id="verlauf">Nennungen pro Jahr</h2>
+          <span id="wert">Jahr im Diagramm wählen</span>
+        </div>
+        <div id="balken" role="group" aria-label="Jahr auswählen"></div>
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+      <div class="results">
+        <section>
+          <h2 id="ergebnis" aria-live="polite">Familiennamen</h2>
+          <div class="toolbar">
+            <button type="button" class="link" id="csv">Namensliste ↓ CSV</button>
+            <button type="button" class="link" id="jahr-csv" hidden>Jahresbelege ↓ CSV</button>
+            <label><input id="streng" type="checkbox"> Strengere Zuordnung</label>
+          </div>
+          <div id="liste"></div>
+          <button type="button" id="weiter">Weitere Namen</button>
+        </section>
+        <section id="akte" aria-label="Quellennachweise">
+          <div class="detail-title">
+            <h2 id="familie" tabindex="-1">Belege</h2>
+            <button class="link" id="alle" hidden>Alle Jahre</button>
+          </div>
+          <div id="beleg"></div>
+          <div id="jahreswahl" aria-label="Jahre mit Belegen"></div>
+          <div id="info" role="status"></div>
+          <div id="dokumente"></div>
+          <button id="mehr" hidden>Weitere Akten</button>
+        </section>
+      </div>
+    </section>
+    <details id="nachsuche">
+      <summary>Japan und Italien ab 1960 · 31.990 zusätzliche Nennungen</summary>
+      <p>In den frühen japanischen und italienischen Reihen fehlen fast alle Erfindernamen. Die gezielte Nachsuche in allen ausgewählten Reihen ergab 22.027 weitere Nennungen mit Ortsland Japan bis 1973 und 9.963 mit Ortsland Italien bis 1970. Sie stammen aus 15.381 Veröffentlichungen außerhalb der Stichprobe, oft aus der Schweiz. Sie bleiben getrennt von Karte und Jahresvergleich.</p>
+      <p>In den hier ausgewählten Reihen enthält zwischen 1960 und 1970 nur eine italienische Veröffentlichung einen Erfindernamen. In Japan gilt das für eine Veröffentlichung zwischen 1960 und 1973. Die beiden Belege <a href="https://patents.google.com/patent/IT818711B/en">Pasquale Jaselli · IT818711B, 1968</a> und <a href="https://patents.google.com/patent/JPS4859908A/en">Josef Haefele · JPS4859908A, 1973</a> haben keine Länderangabe im Erfinderfeld. Sie stehen deshalb außerhalb der Ortstabelle.</p>
+      <div class="extra-filter">
+        <label>Ortsland<select id="extra-country"><option value="">Beide Länder</option><option value="JP">Japan</option><option value="IT">Italien</option></select></label>
+        <label>Jahr<select id="extra-year"><option value="">Alle Jahre</option></select></label>
+        <label>Erfinder oder Patentnummer<input type="search" id="extra-name" placeholder="z. B. Natta oder AT220388B"></label>
+      </div>
+      <p id="extra-count" role="status"></p>
+      <div class="scroll"><table>
+        <thead><tr><th>Jahr</th><th>Ortsland</th><th>Publikation</th><th>Erfinderfeld</th><th>Nachname</th><th>Namensraum</th></tr></thead>
+        <tbody id="extra-rows"></tbody>
+      </table></div>
+      <button class="link" id="extra-more" hidden>Weitere Belege</button>
+      <a href="/erfinder/patentregister-1960/fruehe-orte.csv" download>Alle Belege der Nachsuche ↓ CSV</a>
+    </details>
+    <section id="quellen">
+      <h2>Was die Zahlen bedeuten</h2>
+      <p>Die obere Grafik zählt alle Veröffentlichungen der <a href="/erfinder/patentregister-1960/amtsreihen.csv">ausgewählten Dokumentarten nach Amt und Jahr</a> im <a href="https://huggingface.co/datasets/labofsahil/patents-publications-dataset/tree/4b67cee3bc34ec78f7d2173c227b6c827d038f20">Datenabzug von Google Patents</a>. Die Zeitachse folgt dem Veröffentlichungsdatum. *2025 endet am 23. Oktober. Fehlende Einträge und stark wechselnde Abdeckung können wie Einbrüche oder Wachstum aussehen.</p>
+      <p>Die <a href="https://www.wipo.int/en/web/patentscope/data/kind_codes">Dokumentarten</a> variieren zwischen Ämtern und Jahren. Für die USA verwenden wir A bis 2000 und A1 ab 2001, für Italien B bis 1987 und A1 ab 1988, für Japan A. Erteilungen und veröffentlichte Anmeldungen sind nur bedingt vergleichbar. Mehrere Ämter können dieselbe Erfindung veröffentlichen. Die Zahlen messen weder einzigartige Erfindungen noch einzelne Personen.</p>
+      <p>Für die Namenssuche wählen wir über alle Jahre mit demselben Verfahren rund ein Zweiunddreißigstel der Publikationsnummern mit 1 bis 150 Erfindereinträgen aus. Wir verwenden DuckDB 2.0.1 und den Rest 0 bei Division des Hashwerts aus Amt und Nummer durch 32. Je Amt und Nummer bleibt die früheste ausgewählte Fassung. Innerhalb eines Dokuments werden gleiche Namen zusammengefasst. Firmen, Platzhalter und unlesbare Einträge werden so weit wie möglich entfernt.</p>
+      <p>Im <a href="https://github.com/google/patents-public-data/blob/master/tables/dataset_Google%20Patents%20Public%20Datasets.md">Erfinderfeld</a> muss der Ländercode zu einem passenden Namenseintrag gehören. Das Patentamt allein liefert keinen Ort. Die Karte zeigt 2.599.121 Nennungen mit Land. Fehlende Ortsangaben betreffen besonders Japan und China. Alle 6.347.605 bereinigten Nennungen sind im Register verfügbar. Die Karte und die historischen Bestände können sich überschneiden und werden getrennt gezählt.</p>
+      <p>491.312 Schreibweisen wurden mit dem <a href="/erfinder/namensatlas">Namensatlas</a> abgeglichen. Für 3.937.970 Nennungen gibt es einen regionalen Hinweis, 1.969.315 sind mehrdeutig oder gebietsübergreifend und 440.320 bleiben offen. Der Namensraum ist ein sprachlicher Hinweis zur Schreibweise. Er belegt weder Abstammung noch Staatsangehörigkeit. Reihenfolge, Initialen und Umschrift können die Lesart verfälschen. Die strengere Zuordnung lässt schwach gestützte Fälle offen. Für die Technik verwenden wir das erste zuordenbare <a href="https://www.wipo.int/documents/2948119/3215563/ipc_technology.xlsx">IPC-Technikfeld der WIPO</a>.</p>
+      <div class="scroll" id="vergleich"><table>
+        <caption>Namensstichprobe im gewählten Zeitraum vor dem Filtern</caption>
+        <thead><tr><th>Patentamt</th><th>Jahre</th><th>Dokumente</th><th>Nennungen</th><th>Mit Ortsland</th></tr></thead>
+        <tbody id="bestände"></tbody>
+      </table></div>
+      <p id="abdeckung"></p>
+      <p><a href="/erfinder/patentregister-1940">Zum vorigen Register 1940–1959 ↗</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,8 +1,8 @@
-import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl} from "./daten.js?v=17";
-import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=12";
+import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl,publications as pubs} from "./daten.js?v=18";
+import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=13";
 import {Earth,ramp} from "./erde.js?v=2";
-import {Curves} from "./verlauf.js?v=14";
-import {Leaders} from "./personen.js?v=15";
+import {Curves} from "./verlauf.js?v=15";
+import {Leaders} from "./personen.js?v=16";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
   const node=document.createElement(tag);
@@ -16,14 +16,14 @@ function button(label,fn){
 const nearest=(rows,y)=>rows.reduce((best,row,k)=>Math.abs(y-row[0])<Math.abs(y-rows[best][0])?k:best,0);
 const url=new URL(location.href),query=url.searchParams;
 const color=["#ffc371","#58decf","#b4a1f7","#89bfff","#ff9477"];
-const scopeNames={gp22:"Google Patents · Erfinderfeld",gp22r:"Google Patents · Anmelder oder Rechteinhaber",ja22:"Japan · Erfindungspreise JIII",na22:"Italien · Archiv Giulio Natta",gp21:"Google Patents · Erfinderfeld",gp21r:"Google Patents · Anmelder oder Rechteinhaber",jm21:"Japan · Register Miyagi",jp21:"Japan · Einzelbelege",na21:"Italien · Archiv Giulio Natta",it21:"Italien · Archiv D’Ascanio",gp20:"Google Patents · Erfinderfeld",gp20r:"Google Patents · Rechteinhaber",it20:"Italien · Gazzetta Ufficiale",jp20:"Japan · Einzelbelege",fr19:"Frankreich · Anmeldungen INPI",br19:"Brasilien · Begünstigte NUPEP",gp19:"Google Patents · Erfinderfeld",gp19r:"Google Patents · Rechteinhaber",usstate:"Nordamerika · Kolonien und Einzelstaaten",privilege:"Europa · frühe Privilegien",gbroll:"England · Privilegien und Lizenzen",espriv:"Spanien · Privilegien",usnara:"USA · Nationalarchiv",usscan:"USA · Historische Patentblätter",frinpi:"Frankreich · Archives INPI",usregular:"USA · nummerierte Patente",usdigest:"USA · Digest und Burke",gpfrueh:"Finnland und Frankreich · Google Patents",brpriv:"Brasilien · Urhebervermerke",holland:"Staten van Holland",gbarchiv:"Großbritannien · Archiv",usindex:"USA · IP Mall",congress:"USA · Kongresslisten",tuwien:"TU Wien · Privilegien",brasil:"Brasilien · NUPEP",ort1:"Erstanmeldung",ort2:"Direktes Äquivalent",ort3:"Weitere Folgeanmeldung","historische-gb-patente":"Britische Einzelakten",patentcity:"PatentCity",epo:"Europäisches Patentamt",cipo:"Kanadisches Patentamt",patentsview:"US-Patente · PatentsView"};
+const scopeNames={gpwelt:"Google Patents · Stichprobe",gp22:"Google Patents · Erfinderfeld",gp22r:"Google Patents · Anmelder oder Rechteinhaber",ja22:"Japan · Erfindungspreise JIII",na22:"Italien · Archiv Giulio Natta",gp21:"Google Patents · Erfinderfeld",gp21r:"Google Patents · Anmelder oder Rechteinhaber",jm21:"Japan · Register Miyagi",jp21:"Japan · Einzelbelege",na21:"Italien · Archiv Giulio Natta",it21:"Italien · Archiv D’Ascanio",gp20:"Google Patents · Erfinderfeld",gp20r:"Google Patents · Rechteinhaber",it20:"Italien · Gazzetta Ufficiale",jp20:"Japan · Einzelbelege",fr19:"Frankreich · Anmeldungen INPI",br19:"Brasilien · Begünstigte NUPEP",gp19:"Google Patents · Erfinderfeld",gp19r:"Google Patents · Rechteinhaber",usstate:"Nordamerika · Kolonien und Einzelstaaten",privilege:"Europa · frühe Privilegien",gbroll:"England · Privilegien und Lizenzen",espriv:"Spanien · Privilegien",usnara:"USA · Nationalarchiv",usscan:"USA · Historische Patentblätter",frinpi:"Frankreich · Archives INPI",usregular:"USA · nummerierte Patente",usdigest:"USA · Digest und Burke",gpfrueh:"Finnland und Frankreich · Google Patents",brpriv:"Brasilien · Urhebervermerke",holland:"Staten van Holland",gbarchiv:"Großbritannien · Archiv",usindex:"USA · IP Mall",congress:"USA · Kongresslisten",tuwien:"TU Wien · Privilegien",brasil:"Brasilien · NUPEP",ort1:"Erstanmeldung",ort2:"Direktes Äquivalent",ort3:"Weitere Folgeanmeldung","historische-gb-patente":"Britische Einzelakten",patentcity:"PatentCity",epo:"Europäisches Patentamt",cipo:"Kanadisches Patentamt",patentsview:"US-Patente · PatentsView"};
 const sourceNames={wipoIn:"WIPO · PATSTAT",ipc:"IPC",wipo:"PatentsView / WIPO",cpc:"CPC · angenähert",historisch:"Beschreibung · geschätzt",design:"US-Designpatent",offen:"Ohne Fachzuordnung"};
 function grouped(id,key){
   for(const b of get(id).querySelectorAll("[data-value]"))b.setAttribute("aria-pressed",String(key===b.dataset.value));
 }
 function csvLabel(v){return intl?(v==="n"?"Länderfälle":"Erstanmeldungen"):(v==="n"?"Nennungen":"Patentanteile")}
 const filterLabel=intl?"Datenabgleich":"Namensraum";
-const exportKey=intl?"biest-erstanmeldungen-":"biest-";
+const exportKey=pubs?"biest-publikationen-":intl?"biest-erstanmeldungen-":"biest-";
 function init(m,geometry,firstData,firstTopic){
   configure(m);
   const options=choices(m),byId={};
@@ -32,8 +32,8 @@ function init(m,geometry,firstData,firstTopic){
   const state={
     topic:firstTopic,origin:valid("origin",query.get(intl?"bestand":"name"),"alle"),
     focus:valid("focus",query.get("land"),"welt"),metric:intl?(query.get("einheit")==="faelle"?"n":"w"):(query.get("einheit")==="patente"?"w":"n"),
-    dots:query.get("punkte")!=="0",period:nearest(m.annual,Number(query.get("jahr"))||(intl?2005:2019)),
-    list:query.get("liste")==="orte"?"cities":"countries",curve:query.get("kurve")==="zahl"?"count":"percent",
+    dots:!pubs&&query.get("punkte")!=="0",period:nearest(m.annual,Number(query.get("jahr"))||(intl?2005:pubs?2024:2019)),
+    list:!pubs&&query.get("liste")==="orte"?"cities":"countries",curve:query.get("kurve")==="zahl"?"count":"percent",
     roots:intl&&["direkt","gleich","folge"].includes(query.get("bestand"))?"lang":"region",view:query.get("karte")==="welt"?"welt":"europa",
     color:query.get("farbe")==="anteil"?"share":"count"
   };
@@ -98,7 +98,7 @@ function init(m,geometry,firstData,firstTopic){
         else u.searchParams.delete(k);
       }
       if(u.href!==location.href)history.replaceState(null,"",u);
-      get(intl?"global-source":"local-source").href=u.href;
+      get(pubs?"pub-source":intl?"global-source":"local-source").href=u.href;
     };
     if(force)apply();else lastSync=setTimeout(apply,135);
     for(const a of document.querySelectorAll("[data-back]")){
@@ -350,12 +350,12 @@ function init(m,geometry,firstData,firstTopic){
     }
     get("coverage").replaceChildren(
       element("b",a===-1?year()+" · "+quantity(total):area().label+" · "+quantity(country)),
-      " · "+num(city)+" mit Stadt · "+num(Math.max(0,country-city))+" nur mit Land"+(a===-1&&!intl?" · "+num(Math.max(0,total-country))+" ohne Land":"")
+      (pubs?(a===-1?" · "+num(country)+" mit Land":""):" · "+num(city)+" mit Stadt · "+num(Math.max(0,country-city))+" nur mit Land")+(a===-1&&!intl?" · "+num(Math.max(0,total-country))+" ohne Land":"")
     );
     baseQuality();
     const warning=get("warning");
     const v=year();
-    const message=intl?
+    const message=pubs?(v===2025?"Nur bis 23. Oktober 2025. ":"")+"Viele Publikationen aus Japan und China enthalten kein Ortsland. Die Länderanteile beziehen sich nur auf verortete Einträge.":intl?
       (state.focus==="US"?"Für die USA sind hier nur Länderwerte verfügbar. Die Ortsspalte enthält häufig das County. ":"")+
       "China ist stark untererfasst."+(v>=2012?" Ab 2012 fehlen viele japanische Adressen. Ein Rückgang kann an der Datenlage liegen.":" Die Anteile beziehen sich auf die ausgewertete Stichprobe."):
       v<1616?"Historische Einzelbelege. Wohnorte sind vor 1616 nur für 1469 und 1594 belegt.":
@@ -364,7 +364,7 @@ function init(m,geometry,firstData,firstTopic){
       v<1940?"Internationale Auswahl mit Erfindern und Rechteinhabern. Italien und Japan sind in ihren eigenen Registern nur durch Stichproben vertreten.":
       v>=2023?"Unvollständiger Jahrgang. Rückgänge am Ende der Reihe können durch fehlende Patentdaten entstehen.":"";
     warning.hidden=!message;warning.textContent=message;
-    get("vintage").textContent=intl?(v>=2012?"Lücken · Japan & China":state.focus==="CN"?"Stark lückenhaft":"Stichprobe"):v<1960?"Register":v>=2023?"Unvollständig":"";
+    get("vintage").textContent=pubs?(v===2025?"Teiljahr":"Stichprobe"):intl?(v>=2012?"Lücken · Japan & China":state.focus==="CN"?"Stark lückenhaft":"Stichprobe"):v<1960?"Register":v>=2023?"Unvollständig":"";
     get("csv-cities").disabled=city<=0;
     get("dots").setAttribute("aria-pressed",String(state.dots));
     get("dot-label").textContent=city?"Stadtpunkte":"Keine Stadtpunkte";
@@ -734,7 +734,8 @@ function init(m,geometry,firstData,firstTopic){
 async function boot(){
   try{
     const [geometry,m]=await Promise.all([load("welt"),load("index")]);
-    const topic=m.topics.some(t=>t[0]===query.get("fach")&&(!intl||t[0]!=="design"))?query.get("fach"):"alle";
+    m.publications=pubs;
+    const topic=m.topics.some(t=>t[0]===query.get("fach")&&(!(intl||pubs)||t[0]!=="design"))?query.get("fach"):"alle";
     const data=await load("themen/"+topic);
     init(m,geometry,data,topic);
   }catch(e){

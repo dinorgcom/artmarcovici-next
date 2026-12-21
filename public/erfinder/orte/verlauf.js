@@ -1,4 +1,4 @@
-import {num,short,pct} from "./daten.js?v=17";
+import {num,short,pct,publications as pubs} from "./daten.js?v=18";
 const colors=["#ffc371","#58decf","#a5afff","#fc957b","#8bc9fb","#d7dd94"];
 const get=id=>document.getElementById(id);
 function context(el){
@@ -12,6 +12,7 @@ function context(el){
   return {c,w,h};
 }
 function ticksFor(w,intl){
+  if(pubs)return w<300?[1960,1990,2025]:w<560?[1960,1980,2000,2025]:[1960,1970,1980,1990,2000,2010,2025];
   if(intl)return w<300?[1980,2000,2014]:w<560?[1980,1990,2000,2014]:[1980,1985,1990,1995,2000,2005,2010,2014];
   if(w<300)return [1416,1836,2025];
   if(w<475)return [1416,1750,1836,1950,2025];
@@ -79,7 +80,7 @@ export class Curves{
       b.onclick=()=>this.focus(s.k===focus?"welt":s.cc);return b;
     });
     get("legends").replaceChildren(...buttons);
-    get("change-note").textContent=buttons.length?this.m.international?"Die Kurven zeigen führende Länder der Stichprobe und das ausgewählte Gebiet. Ab 2012 sind weniger japanische Adressen erfasst. Der gestrichelte Teil eignet sich nur eingeschränkt für Vergleiche.":"Die Linien zeigen die führenden Länder im Gesamtzeitraum und einen weiteren Spitzenreiter von 2010 bis 2022. Ein ausgewähltes Land kommt hinzu. Frühe Einzelbelege stehen als Punkte, die Jahre ab 2023 sind gestrichelt.":"Für diese Kombination sind keine Länderwerte vorhanden.";
+    get("change-note").textContent=buttons.length?pubs?"Die Linien zeigen die führenden Länder der Stichprobe für die verfügbaren Ortsangaben. 2025 ist unvollständig. Sprünge können durch Veränderungen der Quellen entstehen.":this.m.international?"Die Kurven zeigen führende Länder der Stichprobe und das ausgewählte Gebiet. Ab 2012 sind weniger japanische Adressen erfasst. Der gestrichelte Teil eignet sich nur eingeschränkt für Vergleiche.":"Die Linien zeigen die führenden Länder im Gesamtzeitraum und einen weiteren Spitzenreiter von 2010 bis 2022. Ein ausgewähltes Land kommt hinzu. Frühe Einzelbelege stehen als Punkte, die Jahre ab 2023 sind gestrichelt.":"Für diese Kombination sind keine Länderwerte vorhanden.";
   }
   draw(i=this.i){
     this.i=i;if(!this.data||i===undefined)return;
@@ -105,10 +106,10 @@ export class Curves{
     this.left=left;this.dx=dx;
     const x=i=>left+dx*i;
     const y=v=>h-bottom-v/this.max*height;
-    const end=this.years.indexOf(this.m.international?2011:2022),begin=this.m.international?0:this.years.indexOf(1837);
+    const end=this.years.indexOf(this.m.international?2011:pubs?2024:2022),begin=pubs||this.m.international?0:this.years.indexOf(1837);
     c.font=`${w>430?11:10}px Consolas, monospace`;c.lineWidth=.75;
     if(begin){c.fillStyle="#68808f12";c.fillRect(left,top,dx*(begin-.5),height)}
-    c.fillStyle="#fdb66612";c.fillRect(x(end+.5),top,dx*2.5,height);
+    c.fillStyle="#fdb66612";c.fillRect(x(end+.5),top,dx*(pubs ? 0.5 : 2.5),height);
     c.fillStyle="#9fadb7";c.textAlign="right";c.textBaseline="middle";
     for(let j=0;j<=4;j++){
       const v=this.max*j/4;

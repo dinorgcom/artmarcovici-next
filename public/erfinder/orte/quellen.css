@@ -60,3 +60,14 @@ body:not(.is-intl) .intl-only,body.is-intl .base-only{display:none!important}
 #register-year{white-space:nowrap}
 @media(max-width:1050px){body:not(.is-intl) .archive-bar #archive-jump{display:none}}
 @media(max-width:760px){.is-intl .archive-bar #archive-jump{display:flex}.archive-bar #register-link{font-size:.77rem}}
+
+body:not(.is-pubs) .pub-only,body.is-pubs .original-only,body.is-pubs #dots,body.is-pubs [data-value=cities],body.is-pubs #csv-cities{display:none!important}
+.archive-bar{flex-wrap:wrap}
+@media(min-width:761px) and (max-width:1260px){
+  .archive-bar a{font-size:.8rem;padding:6px 8px;gap:5px}
+  .archive-bar #archive-jump{display:none}
+}
+@media(max-width:760px){
+  .archive-bar #register-link{overflow-wrap:anywhere;white-space:normal}
+  .archive-bar #actions{grid-column:1/-1}
+}

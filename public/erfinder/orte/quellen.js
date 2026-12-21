@@ -1,4 +1,4 @@
-import {num,pct} from "./daten.js?v=17";
+import {num,pct,publications as pubs} from "./daten.js?v=18";
 const get=id=>document.getElementById(id);
 function tag(t,text){
   const n=document.createElement(t);
@@ -7,6 +7,17 @@ function tag(t,text){
 }
 export function configure(m){
   document.body.classList.toggle("is-intl",!!m.international);
+  if(pubs){
+    document.body.classList.add("is-pubs");
+    get("local-source").removeAttribute("aria-current");
+    get("pub-source").setAttribute("aria-current","page");
+    get("archive-jump").textContent="Amtsreihen ↗";
+    get("archive-jump").href="/erfinder/patentregister-1960";
+    document.querySelector(".mast-stamp").replaceChildren(tag("span",num(m.counts[0])+" Nennungen"),tag("span","1960–2025"));
+    get("track-note").textContent="Stichprobe nach Veröffentlichungsjahr · etwa 1 von 32 Dokumenten. Das Land stammt aus dem Erfinderfeld. Der Namensraum beschreibt die Schreibweise.";
+    get("historical-roles").firstChild.textContent="Gleicher Name im selben Land und Jahr zählt zusammen. ";
+    get("zuordnung").querySelector("summary").textContent="Wie entstehen die Top 10 der Namen?";
+  }
   if(!m.international)return;
   get("local-source").removeAttribute("aria-current");
   get("global-source").setAttribute("aria-current","page");
@@ -36,8 +47,30 @@ export function sourceLinks(intl,y,focus,topic,origin){
   const target=intl?get("local-source"):get("global-source");
   if(!intl)args.set("quelle","international");
   target.href="/erfinder/weltkarte?"+args;
-  const active=get(intl?"global-source":"local-source");
+  const alternate=new URLSearchParams(args);
+  alternate.set("jahr",y<1960?2024:y);
+  if(!intl&&origin!=="alle")alternate.set("name",origin);
+  if(!pubs)alternate.set("quelle","publikationen");
+  else alternate.delete("quelle");
+  get(pubs?"local-source":"pub-source").href="/erfinder/weltkarte?"+alternate;
+  const active=get(pubs?"pub-source":intl?"global-source":"local-source");
   active.onclick=e=>{if(!e.metaKey&&!e.ctrlKey)e.preventDefault()};
+  if(pubs){
+    alternate.delete("name");
+    if(origin!=="alle")alternate.set("gebiet",origin);
+    for(const id of ["register-link","register-year"]){
+      get(id).hidden=false;
+      get(id).href="/erfinder/patentregister-1960?"+alternate+"#zeitraum";
+      get(id).textContent="Namen "+y+" ↗";
+    }
+    get("historical-roles").hidden=false;
+    get("quick-title").textContent="Top 10 Namen";
+    get("top-title").replaceChildren("Top 10 ",tag("em","der Namen"));
+    get("names-tab").textContent="Namen";
+    get("quick-list").setAttribute("aria-label","Namensformen nach Nennungen");
+    get("leaders-list").setAttribute("aria-label","Meistgenannte Namensformen");
+    return;
+  }
   if(!intl){
     get("archive-jump").href="/erfinder/weltkarte?jahr="+(y<1900?"1469":"1835");
     get("archive-jump").textContent=y<1900?"Erster Ort · 1469":"Karte 1835";

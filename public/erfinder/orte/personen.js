@@ -1,9 +1,9 @@
-import {read,num,pct,csv} from "./daten.js?v=17";
+import {read,num,pct,csv} from "./daten.js?v=18";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];
 const explanations=["","Erfinderkennung von PatentsView","Namens- und Adresseintrag beim Europäischen Patentamt",
-  "Übereinstimmender Name oder Schreibvariante mit gemeinsamen Miterfindern","Vollständiger Name mit demselben Ort","Keine weitergehende Zusammenführung","Personenkennung aus dem britischen Quellenregister"];
+  "Übereinstimmender Name oder Schreibvariante mit gemeinsamen Miterfindern","Vollständiger Name mit demselben Ort","Keine weitergehende Zusammenführung","Personenkennung aus dem britischen Quellenregister","Gleiche Namensform im selben Land und Jahr. Mehrere Personen können denselben Namen tragen."];
 function role(doc){
   if(doc==="ES1H3")return "Urhebervermerk";
   if(/^ES\d+H[1-3]$/.test(doc))return "Anmelder oder Rechteinhaber";
