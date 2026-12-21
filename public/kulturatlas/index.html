@@ -11,6 +11,8 @@
   <link rel="preload" href="/kulturatlas/static/serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/kulturatlas/static/sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/kulturatlas/atlas.css">
+  <link rel="stylesheet" href="/kulturatlas/niveau.css">
+  <link rel="modulepreload" href="/kulturatlas/niveau.js">
   <script defer src="/kulturatlas/static/d3.min.js"></script>
   <script type="module" src="/kulturatlas/app.js"></script>
 </head>
@@ -40,10 +42,30 @@
    <label class="find"><i data-i="search"></i><input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Werk, Ort, Kultur oder Name suchen" placeholder="Werk, Ort, Thema oder Name"><kbd>/</kbd></label>
    <div class="field"><i data-i="map-pin"></i><select id="where" aria-label="Region oder heutiges Land auswählen"></select><i data-i="chevron-down"></i></div>
    <div class="field topic"><i data-i="route"></i><select id="topic" aria-label="Themenreihe auswählen"></select><i data-i="chevron-down"></i></div>
-   <div class="field"><i data-i="stack-2"></i><select id="source" aria-label="Datenbestand"><option value="alle">Alle Bestände</option><option value="haupt">Grundauswahl &amp; Museum</option><option value="a">Grundauswahl</option><option value="m">Museumsobjekte</option><option value="b">Baukatalog</option><option value="star">Höhepunkte</option><option value="mess">Vergleiche</option><option value="paare">Verwandte Werke</option><option value="audio">Mit Hörbeispiel</option><optgroup label="Sammlungen"><option value="met">The Met, New York</option><option value="cma">Cleveland Museum of Art</option></optgroup><optgroup label="Zeugnisse und Werke"><option value="bezug-werk">Entstehung</option><option value="bezug-druck">Druckausgaben</option><option value="bezug-fassung">Überlieferung</option><option value="bezug-auffuehrung">Aufführungen</option><option value="bezug-kontext">Zeitlicher Bezug</option></optgroup></select><i data-i="chevron-down"></i></div>
+   <div class="field"><i data-i="stack-2"></i><select id="source" aria-label="Datenbestand"><option value="alle">Alle Bestände</option><option value="haupt">Grundauswahl &amp; Museum</option><option value="a">Grundauswahl</option><option value="m">Museumsobjekte</option><option value="b">Baukatalog</option><option value="star">Favoriten der Redaktion</option><optgroup label="Zeitvergleich"><option value="vorher">Merkmal früher belegt</option><option value="tausend">Mind. 1.000 Jahre früher</option><option value="offen">Einordnung offen</option><option value="wirkung">Spätere Wirkung belegt</option></optgroup><option value="mess">Vergleiche</option><option value="paare">Verwandte Werke</option><option value="audio">Mit Hörbeispiel</option><optgroup label="Sammlungen"><option value="met">The Met, New York</option><option value="cma">Cleveland Museum of Art</option></optgroup><optgroup label="Zeugnisse und Werke"><option value="bezug-werk">Entstehung</option><option value="bezug-druck">Druckausgaben</option><option value="bezug-fassung">Überlieferung</option><option value="bezug-auffuehrung">Aufführungen</option><option value="bezug-kontext">Zeitlicher Bezug</option></optgroup></select><i data-i="chevron-down"></i></div>
    <button type="button" class="clear quiet" id="clear" title="Alle Filter zurücksetzen" hidden><i data-i="x"></i>Zurücksetzen</button>
    <div class="total" id="total" aria-live="polite"></div>
    <button class="toolbtn" id="share" type="button" title="Ansicht verlinken" aria-label="Link zur Ansicht kopieren"><i data-i="link"></i></button>
+  </section>
+  <section id="selection" aria-label="Werke nach zeitgenössischer Leistung auswählen">
+   <div class="scope-tabs" role="group" aria-label="Werkauswahl">
+    <button id="mode-all" aria-pressed="true">Alle Werke <b></b></button>
+    <button id="mode-peak" aria-pressed="false"><i data-i="crown"></i>Spitze der Zeit <b></b></button>
+   </div>
+   <div id="criterion-field" class="field small">
+    <select id="criterion" aria-label="Kriterium für die Spitze der Zeit">
+     <option value="alle">Alle Spitzenkriterien</option>
+     <option value="technik">Technik und Wissen</option>
+     <option value="kern">Messwerte und neue Ansätze</option>
+     <option value="R">Messbare Spitze</option>
+     <option value="T">Neues Verfahren oder Erkenntnis</option>
+     <option value="P">Technische Meisterleistung</option>
+     <option value="G">Gestaltung oder Argument</option>
+    </select><i data-i="chevron-down"></i>
+   </div>
+   <button id="limits" aria-pressed="false" class="quiet" title="Nur Werke mit regionalem Bezug und vollständig im Zeitfenster liegender Datierung"><i data-i="focus-2"></i>Ort &amp; Zeit eingrenzen</button>
+   <button id="example" class="quiet" title="Zeitfenster von 950 bis 1049 anzeigen"><i data-i="calendar-time"></i>Um 1000</button>
+   <button data-criteria class="quiet"><i data-i="info-circle"></i>Maßstäbe</button>
   </section>
   <div id="trail-bar" hidden>
    <div><b id="trail-title"></b><span id="trail-explain">Die Abfolge zeigt Belege. Ein Wissenstransfer muss gesondert nachgewiesen sein.</span></div>
@@ -54,6 +76,8 @@
    <div class="map-col">
     <section id="map" aria-label="Interaktive Weltkarte">
      <canvas id="earth" tabindex="0" aria-label="Weltkarte. Mit Pfeiltasten verschieben, mit Plus und Minus zoomen, mit Pos1 zurücksetzen. Die Einträge sind auch in der Chronik zugänglich."></canvas>
+     <div id="regional-pins" hidden aria-label="Regionale Summen"></div>
+     <div id="map-mode" role="group" aria-label="Darstellung der Karte"><button id="points-mode" aria-pressed="true"><i data-i="map-pin"></i>Orte</button><button id="areas-mode" aria-pressed="false"><i data-i="globe"></i>Regionen</button></div>
      <div id="tiptile" hidden></div>
      <div class="map-buttons">
       <button id="plus" class="toolbtn" title="Vergrößern" aria-label="Vergrößern"><i data-i="plus"></i></button>
@@ -68,6 +92,15 @@
     </section>
    </div>
    <aside id="feature" aria-label="Ausgewählter Eintrag"></aside>
+   <aside id="regions" hidden aria-label="Regionale Verteilung im Zeitfenster">
+    <div class="r-heading"><p class="kicker" id="r-time"></p><h2 id="r-name">Spitze nach Region</h2></div>
+    <div id="r-summary"></div>
+    <div id="r-bars"></div>
+    <div class="r-footer">
+     <div id="r-caveat"></div>
+     <div class="r-links"><button id="r-more" class="under">Bereiche<i data-i="arrow-right"></i></button><button id="r-epochs" class="under">Zeitverlauf<i data-i="arrow-right"></i></button><button id="r-shift" class="under">Schwerpunkte<i data-i="arrow-right"></i></button></div>
+    </div>
+   </aside>
    <div class="legend" id="legend" role="group" aria-label="Kategorien ein- oder ausblenden"></div>
    <section id="timeline" class="timeline" aria-label="Interaktiver Zeitstrahl">
     <div class="time-head">
@@ -75,9 +108,13 @@
       <button type="button" id="play" class="play" aria-label="Zeitreise starten" title="Zeitreise starten"><i data-i="player-play-filled"></i></button>
       <button id="year-open" aria-label="Jahresgrenzen eintippen"><span id="year-label"></span><i data-i="chevron-down"></i></button>
      </div>
+     <div class="window-steps" role="group" aria-label="Zeitfenster verschieben">
+      <button class="toolbtn" id="earlier" aria-label="Ein Zeitfenster früher" title="Ein Zeitfenster früher"><i data-i="chevron-left"></i></button>
+      <button class="toolbtn" id="later" aria-label="Ein Zeitfenster später" title="Ein Zeitfenster später"><i data-i="chevron-right"></i></button>
+     </div>
      <div class="time-tools">
       <div class="field small"><select id="preset" aria-label="Zeitfenster wählen">
-       <option value="custom" hidden>Eigener Zeitraum</option><option value="all">Gesamte Zeit</option><option value="early">Vor 3000 v. Chr.</option><option value="bronze">3000–1000 v. Chr.</option><option value="ancient">1000–1 v. Chr.</option><option value="roman">1–500</option><option value="med">501–1000</option><option value="hi">1001–1400</option><option value="late">1401–1500</option><option value="earlynew">1501–1800</option>
+       <option value="custom" hidden>Eigener Zeitraum</option><option value="all">Gesamte Zeit</option><option value="early">Vor 3000 v. Chr.</option><option value="bronze">3000–1000 v. Chr.</option><option value="ancient">1000–1 v. Chr.</option><option value="roman">1–500</option><option value="med">501–1000</option><option value="um1000">Um 1000</option><option value="hi">1001–1400</option><option value="late">1401–1500</option><option value="earlynew">1501–1800</option>
       </select><i data-i="chevron-down"></i></div>
       <div class="field small"><select id="walk" aria-label="Wiedergabemodus"><option value="fenster">Zeitfenster</option><option value="bis">Bis zum Jahr</option></select><i data-i="chevron-down"></i></div>
       <button id="scale" class="quiet" title="Zwischen gedehnter und linearer Zeitachse wechseln"><i data-i="arrows-horizontal"></i><span>Gedehnt</span></button>
@@ -90,6 +127,7 @@
       <div id="ticks"></div>
       <div id="sel-time">
        <div role="slider" aria-label="Erstes Jahr" tabindex="0" data-grip="start"></div>
+       <div id="time-pan" aria-hidden="true" title="Ganzes Zeitfenster verschieben"><i data-i="arrows-horizontal"></i></div>
        <div role="slider" aria-label="Letztes Jahr" tabindex="0" data-grip="end"></div>
       </div>
       <span class="time-tip" id="time-tip" hidden></span>
@@ -98,6 +136,9 @@
     <div class="time-help">
      <span id="series-time" hidden>Bezugsjahr der Messung</span><label class="date-mode"><i data-i="calendar"></i><select id="date-kind" title="Wie soll das Zeitfenster die Einträge auswählen?" aria-label="Zeitbezug der Treffer">
       <option value="alle">Auch Zeitspannen</option>
+      <option value="innen">Ganz im Fenster</option>
+      <option value="ohne">Ohne „um“-Angaben</option>
+      <option value="innen-ohne">Im Fenster ohne „um“</option>
       <option value="jahr">Nur Jahresangaben</option>
       <option value="bau">Nur Bauabschlüsse</option>
       <option value="ereignis">Beginn oder Vollendung</option>
@@ -105,6 +146,10 @@
      </select><i data-i="chevron-down"></i></label>
      <label class="date-mode geo-mode"><i data-i="map-pin"></i><select id="geo-kind" aria-label="Welche Ortsangabe liegt vor?" title="Welche Orte sollen in Karte und Chronik erscheinen?">
       <option value="alle">Alle Ortsbezüge</option>
+      <option value="regional">Ort oder Region</option>
+      <option value="erweitert">Ergänzte Zuordnung</option>
+      <option value="eindeutig">Lokalisierter Ort</option>
+      <option value="indirekt">Nur Bezugspunkte</option>
       <option value="entstehung">Bau &amp; Entstehung</option>
       <option value="standort">Nur Standorte</option>
       <option value="werk">Entstehungsort</option>
@@ -117,7 +162,53 @@
      <span id="axes"></span><span id="bar-info"></span><button class="under" id="asof">Stichtag <i data-i="arrow-right"></i></button></div>
    </section>
   </div>
+  <section id="landscape" hidden aria-labelledby="land-title">
+   <div class="land-head">
+    <div><p class="kicker" id="land-period"></p><h2 id="land-title" tabindex="-1">Regionen und Bereiche</h2></div>
+    <div class="land-controls">
+     <button id="broader" class="quiet" aria-pressed="false" hidden>Überschneidungen mitzählen</button>
+     <button id="land-save" class="toolbtn" aria-label="Regionale Auswertung als CSV-Datei speichern" title="Regionale Auswertung als CSV-Datei speichern"><i data-i="download"></i></button>
+     <button id="r-map" class="under">Zur Karte<i data-i="world"></i></button>
+    </div>
+   </div>
+   <div class="land-filters">
+    <div class="land-tabs" role="group" aria-label="Regionale Auswertung">
+     <button id="by-field" aria-pressed="true"><i data-i="table"></i>Nach Bereichen</button>
+     <button id="by-epoch" aria-pressed="false"><i data-i="timeline"></i>Im Zeitverlauf</button>
+     <button id="by-shift" aria-pressed="false"><i data-i="layout-grid"></i>Schwerpunkte</button>
+    </div>
+    <div class="field small">
+     <select id="land-field" aria-label="Bereich auf der Karte und in der Tabelle"></select><i data-i="chevron-down"></i>
+    </div>
+    <div class="field small" id="land-length" hidden>
+     <select id="land-preset" aria-label="Abschnitte im Zeitverlauf">
+      <option value="auto">Passend zum Zeitfenster</option>
+      <option value="100">100 Jahre · ab 1</option>
+      <option value="300">300 Jahre · ab 3000 v. Chr.</option>
+      <option value="1000">1.000 Jahre · gesamte Zeit</option>
+     </select><i data-i="chevron-down"></i>
+    </div>
+    <label class="basis-switch" title="Bei einem Fund- oder Druckort können weitere Quellen den größeren Arbeitsraum belegen"><input id="include-area" type="checkbox" checked> Ergänzte Regionen einbeziehen</label>
+    <label class="basis-switch" title="Gilt für Karte, Chronik und Auswertung. Nur Datierungen mit dem ausdrücklichen Zusatz „um“ lassen sich so ausblenden."><input id="include-circa" type="checkbox" checked> „um“-Angaben einbeziehen</label>
+   </div>
+   <div id="land-reading"></div>
+   <div id="land-scale"></div>
+   <div id="land-table" tabindex="0" role="region" aria-label="Anzahl der ausgewählten Spitzenwerke nach Bereich und Region"></div>
+   <p class="land-note" id="land-note"></p>
+  </section>
   <section id="results" aria-labelledby="listing-title">
+   <div id="precedents" hidden>
+    <div class="prior-controls">
+     <h3><i data-i="history"></i>Ältere Parallelen</h3>
+     <div class="prior-options" role="group" aria-label="Zeitabstand zum älteren Vergleichswerk">
+      <button data-previous="vorher" aria-pressed="false">Früher belegt <b></b></button>
+      <button data-previous="tausend" aria-pressed="false">Ab 1.000 Jahren <b></b></button>
+     </div>
+     <div id="precedent-type" class="field small" hidden><select id="shared-feature" aria-label="Gemeinsames Merkmal oder geprüfter Bezug"></select><i data-i="chevron-down"></i></div>
+     <button class="quiet" data-previous="alle" hidden><i data-i="x"></i>Filter lösen</button>
+    </div>
+    <p id="prior-note" hidden>Der Filter gilt für das jüngere Werk. Das ältere darf außerhalb der gewählten Zeit und Region liegen. Der Abstand folgt aus den Datierungen. Ein gemeinsames Merkmal allein belegt keine Übernahme. Wo ein Bezug geprüft ist, öffnet der Hinweis beim Werktitel die Quellen. * Eine oder beide Jahresangaben sind Näherungen.</p>
+   </div>
    <div class="result-head">
     <div><p class="kicker" id="listing-sub"></p><h2 id="listing-title">Im Zeitfenster</h2></div>
     <div class="result-actions">
@@ -134,6 +225,8 @@
  <section id="sources" hidden></section>
  <footer><span>BIEST.COM &nbsp; / &nbsp; Kulturatlas</span><a href="?ansicht=quellen" data-nav="quellen">Zur Auswahl und den Bildnachweisen<i data-i="arrow-up-right"></i></a></footer>
 </main>
+<dialog id="standards" aria-labelledby="standards-title"></dialog>
+<dialog id="members" aria-labelledby="members-title"></dialog>
 <dialog id="detail" aria-labelledby="detail-title"></dialog>
 <dialog id="lightbox" aria-label="Bild in Großansicht"></dialog>
 <dialog id="year-dialog" aria-labelledby="years-title">

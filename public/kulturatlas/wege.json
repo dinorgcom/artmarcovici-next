@@ -1612,5 +1612,61 @@
     "https://www.musee-unterlinden.com/de/oeuvres/die-melancholie/"
    ]
   ]
+ },
+ {
+  "key": "durchlass",
+  "kind": "offen",
+  "title": "Wohin mit dem Hochwasser?",
+  "ids": [
+   "anji-brucke-von-zhaozhou",
+   "wd-q1460090"
+  ],
+  "fact": "Freier Querschnitt an unterschiedlichen Stellen",
+  "text": "Schon bei der Anji-Brücke in Hebei lassen kleinere Bögen oberhalb des Hauptbogens Wasser passieren. Mehr als tausend Jahre später bleiben am Pont Neuf in Toulouse große Öffnungen in den Strompfeilern frei. Die Baumeister schaffen in beiden Fällen zusätzlichen Raum für den Fluss, an unterschiedlichen Stellen der Brücke.",
+  "scope": "Die Lage der Durchlässe und ihre Funktion sind belegt. Ein Übertragungsweg zwischen China und Frankreich lässt sich aus diesen Quellen nicht ableiten.",
+  "sources": [
+   [
+    "American Society of Civil Engineers · Anji-Brücke",
+    "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge"
+   ],
+   [
+    "Toulouse Métropole · Öffnungen in den Strompfeilern",
+    "https://metropole.toulouse.fr/annuaire/pont-neuf"
+   ],
+   [
+    "Stadtarchiv Toulouse · Bau der Brücke",
+    "https://archives.toulouse.fr/mise-en-oeuvre-de-la-construction-du-pont-neuf/"
+   ]
+  ]
+ },
+ {
+  "key": "rimini",
+  "kind": "direkt",
+  "title": "Eine römische Brücke als Vorbild für Kilkenny",
+  "ids": [
+   "tiberiusbrucke-von-rimini",
+   "wd-q24514224"
+  ],
+  "fact": "Fünf Flussbögen in Rimini und am Nore",
+  "text": "Die Brücke in Rimini hat fünf Rundbögen. Das irische Denkmalinventar führt die Gestaltung der Green’s Bridge auf die Abbildung der römischen Brücke in Andrea Palladios Buch von 1570 zurück. In Kilkenny spannen sich fünf flachere Bögen über den Fluss. Weitere Öffnungen nehmen unter anderem Hochwasser auf.",
+  "scope": "Der Bezug über die gedruckte Darstellung ist im Inventar ausdrücklich benannt. Daraus folgen weder gleiche Abmessungen noch die Verwendung eines bestimmten Buchexemplars. Die Linie verbindet die Bauorte.",
+  "sources": [
+   [
+    "Visit Rimini · Tiberiusbrücke",
+    "https://www.visitrimini.com/en/point-of-interest/tiberius-bridge/"
+   ],
+   [
+    "Palladio Museum · Buchausgabe von 1570",
+    "https://mediateca.palladiomuseum.org/palladio/oggetto.php?id=3"
+   ],
+   [
+    "National Inventory of Architectural Heritage · Green’s Bridge",
+    "https://www.buildingsofireland.ie/buildings-search/building/12004007/greens-bridge-gardens-st-canice-par-kilkenny-kilkenny"
+   ],
+   [
+    "Kilkenny County Council · Fünf Flussbögen und Seitenöffnungen",
+    "https://kilkennycoco.ie/eng/services/planning/conservation/record-of-protected-structures/2024-kilkenny-city-rps1.pdf#page=5"
+   ]
+  ]
  }
 ]

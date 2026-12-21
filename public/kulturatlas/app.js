@@ -1,4 +1,5 @@
 import {$,$$,cat,categories,clamp,fmt,year,date,span,ord,yr,lo,hi,esc,icon,art,tag,place,point,count,caption,sets,wiki,norm,external,at,csv,dateInfo,placeType} from './shared.js'
+import {assessment,geographyPanel,badge,geoMatch,levelSource,qualifies,dated,areaOf,configurePast,priorView,priorMatch,juxtaposed} from './niveau.js'
 import {area,globe} from './map.js'
 import {timeControl} from './time.js'
 import {comparison} from './compare.js'
@@ -7,14 +8,15 @@ import {magnify} from './gallery.js'
 
 for(const el of $$('[data-i]'))el.outerHTML=icon(el.dataset.i)
 const base='/kulturatlas/'
-const defaults=()=>({tab:'karte',a:lo,b:hi,q:'',region:'',source:'alle',geoKind:'alle',topic:'',reference:0,dating:'alle',linear:false,walk:'fenster',g:new Set(),scope:null,borders:false,list:false,sort:'asc',s:'kuppeln',id:'',subject:'',focus:'machu-picchu'})
+const wide={feature:'',periods:'',shifts:false,areas:false,peak:false,loose:false,direct:false,criterion:'alle'}
+const defaults=()=>({...wide,tab:'karte',a:lo,b:hi,q:'',region:'',source:'alle',geoKind:'alle',topic:'',reference:0,dating:'alle',linear:false,walk:'fenster',g:new Set(),scope:null,borders:false,list:false,sort:'asc',s:'kuppeln',id:'',subject:'',focus:'machu-picchu'})
 let trails=[],routes=[],trip=0,stages=[],backtrack=[]
 const series=()=>routes.find(t=>t.code===state.topic)
-let state=defaults(),lookup=new Map(),entries=[],data=[],filtered=[],ordered=[],selected=null,chart,map,compare,years,modal=$('#detail'),loaded=false
+let state=defaults(),lookup=new Map(),entries=[],unrestricted=[],past,basePool=[],data=[],filtered=[],guide,regionsView,ordered=[],selected=null,chart,map,compare,years,modal=$('#detail'),loaded=false
 let cap=24,activeRows=null,renderKey='',toastId,previous
 const byId=id=>lookup.get(id)
 const option=(v,label)=>`<option value="${esc(v)}">${esc(label)}</option>`
-const subtitle=(x)=>x.set==='m'?x.note||[x.collection,x.objectNo,x.by].filter(Boolean).join(' · '):x.set==='b'?'Datierung aus dem Baukatalog. Sie kann eine Gründung oder eine frühere Bauphase bezeichnen.':x.note
+const subtitle=(x)=>x.set==='m'?x.note||[x.collection,x.objectNo,x.by].filter(Boolean).join(' · '):x.set==='b'?x.note||(x.time.startsWith('Katalog')?'Datierung aus dem Baukatalog. Sie kann eine Gründung oder eine frühere Bauphase bezeichnen.':x.level.reason):x.note
 function msg(t){clearTimeout(toastId);(modal.open?modal:document.body).append($('#toast'));$('#toast').textContent=t;$('#toast').hidden=false;toastId=setTimeout(()=>$('#toast').hidden=true,3400)}
 function urlParams(){
  const s=state,p=new URLSearchParams(),put=(k,v)=>{if(v!==''&&v!=null)p.set(k,v)}
@@ -24,8 +26,18 @@ function urlParams(){
   if(s.q)put('suche',s.q)
   if(s.g.size)put('kategorien',[...s.g].join(''))
   if(s.source!=='alle')put('bestand',s.source)
+  if(priorView(s)&&s.feature)put('merkmal',s.feature)
   if(s.geoKind!=='alle')put('ortstyp',s.geoKind)
- if(s.dating!=='alle')put('zeitbezug',s.dating)
+  if(s.dating!=='alle')put('zeitbezug',s.dating)
+  if(s.areas)put('karte','regionen')
+  if((s.areas||s.peak)&&s.direct)put('raum','eng')
+  if((s.areas||s.peak)&&s.periods)put('verlauf',s.periods)
+  if((s.areas||s.peak)&&s.periods&&s.shifts)put('schwerpunkte','ja')
+  if(s.peak){
+   put('auswahl','spitze')
+   if(s.criterion!=='alle')put('kriterium',s.criterion)
+  }
+  if((s.areas||s.peak)&&s.loose)put('regionen','ueberlappend')
   if(s.topic)put('reihe',s.topic)
   if(series()&&s.reference)put('jahre',s.reference)
   if(s.region)put('ort',s.region)
@@ -34,7 +46,7 @@ function urlParams(){
   if(s.sort!=='asc')put('folge',s.sort)
   if(s.list)put('liste','ja')
   if(s.borders)put('grenzen','ja')
-  if(s.focus&&s.focus!=='machu-picchu'&&s.tab==='karte')put('punkt',s.focus)
+  if(!s.peak&&!s.areas&&s.focus&&s.focus!=='machu-picchu'&&s.tab==='karte')put('punkt',s.focus)
   if(s.scope&&s.box)put(s.box.includes(',')?'ausschnitt':'bereich',s.box)
  }
  if(s.tab==='vergleich')compare?.params(p)
@@ -63,7 +75,15 @@ function restore(){
  s.walk=p.get('modus')==='bis'?'bis':'fenster';if(s.walk==='bis')s.a=lo
  s.linear=p.get('achse')==='linear';s.list=p.get('liste')==='ja'
  s.borders=p.get('grenzen')==='ja'
+ s.peak=p.get('auswahl')==='spitze'
+ if(s.peak&&[...$('#criterion').options].some(o=>o.value===p.get('kriterium')))s.criterion=p.get('kriterium')
+ s.areas=p.get('karte')==='regionen'
+ s.direct=(s.areas||s.peak)&&p.get('raum')==='eng'
+ if((s.areas||s.peak)&&[...$('#land-preset').options].some(o=>o.value===p.get('verlauf')))s.periods=p.get('verlauf')
+ s.shifts=!!s.periods&&p.get('schwerpunkte')==='ja'
+ s.loose=(s.peak||s.areas)&&p.get('regionen')==='ueberlappend'
  for(const [k,select,val]of [['region','where','ort'],['source','source','bestand'],['sort','sort','folge'],['geoKind','geo-kind','ortstyp'],['dating','date-kind','zeitbezug']])if([...$('#'+select).options].some(o=>o.value===p.get(val)))s[k]=p.get(val)
+ if(priorView(s)&&[...$('#shared-feature').options].some(o=>o.value===p.get('merkmal')))s.feature=p.get('merkmal')
  if(byId(p.get('objekt')))s.id=p.get('objekt')
  s.focus=byId(p.get('punkt'))?.id||s.id||'machu-picchu'
  selected=byId(s.focus)
@@ -89,19 +109,19 @@ function fields(){
 function initControls(){
  const regions=[...new Set(entries.map(x=>x.reg))].sort((a,b)=>a.localeCompare(b,'de'))
  const countries=[...new Map(entries.map(x=>[x.cc,x.country]))].sort((a,b)=>a[1].localeCompare(b[1],'de'))
- $('#where').innerHTML=option('','Alle Regionen')+`<optgroup label="Regionen">${regions.map(k=>option(k,k)).join('')}</optgroup><optgroup label="Heutige Länder und Gebiete">${countries.map(([cc,name])=>option(cc,name)).join('')}</optgroup>`
+ $('#where').innerHTML=option('','Alle Regionen')+`<optgroup label="Regionen">${regions.map(k=>option(k,k)).join('')}</optgroup><optgroup label="Heutige Länder und Gebiete am Kartenpunkt">${countries.map(([cc,name])=>option(cc,name)).join('')}</optgroup>`
  $('#query').oninput=e=>{state.q=e.target.value;changed(true)}
  $('#topic').innerHTML=option('','Alle Themen')+'<optgroup label="Themenreihen">'+trails.map(t=>option(t.code,t.name)).join('')+'</optgroup><optgroup label="Technische Messreihen">'+routes.map(t=>option(t.code,t.name)).join('')+'</optgroup>'
  $('#topic').onchange=e=>{state.topic=e.target.value;state.reference=0;selected=null;changed();if(series()&&filtered.length)map.frame(filtered);else map.back()}
  $('#asof').onclick=()=>{compare.until(yr(state.b));go('vergleich')}
  $('#trail-play').onclick=()=>{if(trip)stopTrip();else startTrip()}
  $('#where').onchange=e=>{state.region=e.target.value;state.scope=null;changed(true);if(!state.region)map.back()}
- $('#source').onchange=e=>{state.source=e.target.value;changed()}
- $('#geo-kind').onchange=e=>{state.geoKind=e.target.value;changed()}
+ $('#source').onchange=e=>{state.source=e.target.value;state.feature='';changed()}
+ $('#geo-kind').onchange=e=>{state.geoKind=e.target.value;if(state.geoKind==='erweitert')state.direct=false;changed()}
  $('#date-kind').onchange=e=>{state.dating=e.target.value;changed()}
  $('#sort').onchange=e=>{state.sort=e.target.value;cap=24;catalog();sync()}
  $('#list-mode').onclick=()=>{state.list=!state.list;catalog();sync()}
- $('#export').onclick=()=>csv(ordered,compare.review)
+ $('#export').onclick=()=>{chart.stop(true);csv(ordered,compare.review,guide)}
  $('#share').onclick=share
  $('#clear').onclick=reset
  $('#next-page').onclick=()=>{cap+=36;catalog(true)}
@@ -131,6 +151,7 @@ function filter(){
  const route=series(),topic=route||trails.find(t=>t.code===s.topic)
  if(route)s.dating='alle'
  else s.reference=0
+ if(route||s.dating.startsWith('innen'))s.loose=false
  $('#trail-measure').dataset.years=String(s.reference)
  $('#series-time').textContent=s.reference?'Vergleich je Werk · '+fmt(s.reference)+' Jahre':'Bezugsjahr der Messung'
  $('#date-kind').closest('label').hidden=!!route
@@ -142,19 +163,22 @@ function filter(){
  if(!route)$('#date-kind').value=s.dating
  $('#trail-bar').hidden=!topic
  if(topic)$('#trail-title').textContent=topic.name
- data=entries.filter(x=>
-  (!s.scope||s.scope(x))&&(!s.region||x.cc===s.region||x.reg===s.region)
-  &&(s.geoKind==='alle'||placeType(x)===s.geoKind||s.geoKind==='entstehung'&&['werk','standort'].includes(placeType(x)))
+ basePool=entries.filter(x=>
+  (!s.scope||s.scope(x))&&(!s.region||x.cc===s.region||areaOf(x)===s.region)
+  &&(s.geoKind==='alle'||geoMatch(x,s.geoKind,s)||placeType(x)===s.geoKind||s.geoKind==='entstehung'&&['werk','standort'].includes(placeType(x)))
   &&(!topic||topic.ids.includes(x.id))
   &&(!s.g.size||s.g.has(x.g))
-  &&(['alle','ereignis','ende'].includes(s.dating)||s.dating==='bau'&&x.time==='Bauzeit'&&'BSI'.includes(x.g)||s.dating==='jahr'&&(x.time==='Bauzeit'||x.start===x.end&&x.time!=='Näherung'&&x.set!=='b'))
-  &&(s.source==='alle'||x.set===s.source||s.source==='haupt'&&x.set!=='b'||s.source==='star'&&x.star||s.source==='audio'&&x.audio||s.source==='paare'&&x.connections?.length||s.source==='mess'&&compare.has(x)||s.source==='cma'&&x.id.startsWith('cma-')||s.source==='met'&&x.id.startsWith('met-')||s.source.startsWith('bezug-')&&x.eventGroup===s.source.slice(6)||compare.review.match(x,s.source))
+  &&(['alle','innen','ereignis','ende'].includes(s.dating)||s.dating.endsWith('ohne')&&x.time!=='Näherung'||s.dating==='bau'&&x.time==='Bauzeit'&&'BSI'.includes(x.g)||s.dating==='jahr'&&(x.time==='Bauzeit'||x.start===x.end&&x.time!=='Näherung'&&!x.time.startsWith('Katalog')))
+  &&(s.source==='alle'||priorView(s)||x.set===s.source||s.source==='haupt'&&x.set!=='b'||s.source==='star'&&x.star||s.source==='audio'&&x.audio||s.source==='paare'&&x.connections?.length||s.source==='mess'&&compare.has(x)||s.source==='cma'&&x.id.startsWith('cma-')||s.source==='met'&&x.id.startsWith('met-')||s.source.startsWith('bezug-')&&x.eventGroup===s.source.slice(6)||levelSource(x,s.source,compare.review)||compare.review.match(x,s.source))
   &&terms.every(test=>test(x.search))
  )
  if(route){
   const values=route.points(s.reference)
-  data=data.map(x=>values.get(x.id)).sort((a,b)=>a.to-b.to)
+  basePool=basePool.map(x=>values.get(x.id)).sort((a,b)=>a.to-b.to)
  }
+ unrestricted=basePool
+ if(priorView(s))basePool=basePool.filter(x=>priorMatch(x,s))
+ data=s.peak?basePool.filter(x=>qualifies(x,s)):basePool
  if(selected)selected=data.find(x=>x.id===selected.id)||null
  for(const b of $$('[data-cat]')){
   const g=b.dataset.cat
@@ -172,10 +196,13 @@ function stopTrip(){
  trip=0;$('#trail-play').innerHTML=icon('player-play-filled',16)+'Stationen zeigen'
 }
 function startTrip(){
- chart.stop()
+ chart.stop(true)
  stages=filtered.slice().sort((a,b)=>a.to-b.to||a.from-b.from)
  if(!stages.length)return
- if(state.tab==='chronik')go('karte')
+ if(state.areas||state.tab==='chronik'){
+  state.areas=false;if(!state.peak){state.direct=false;state.loose=false}
+  go('karte')
+ }
  if(series())map.frame(stages)
  else map.back()
  let j=0
@@ -197,21 +224,24 @@ function changed(fit=false){
 function update(filters=false,commit=true){
  const s=state
  if(filters){filter();chart.invalidate()}
- filtered=data.filter(x=>s.dating==='alle'?x.from<=s.b&&x.to>=s.a:s.dating==='ende'?x.to>=s.a&&x.to<=s.b:at(x)>=s.a&&at(x)<=s.b)
+ const windowItems=basePool.filter(x=>dated(x,s))
+ const now=windowItems.filter(x=>qualifies(x,s))
+ filtered=s.peak?now:windowItems
+ regionsView.refresh(windowItems,now,chart.active()&&!commit,basePool)
  if(!filtered.includes(selected)){
   selected=filtered.find(x=>x.star&&x.pic)||filtered.find(x=>x.pic)||filtered[0]||null
  }
  s.focus=selected?.id||''
  $('.time-title').dataset.total=count(filtered.length)
  $('#total').innerHTML=`<strong>${fmt(filtered.length)}</strong>${filtered.length===entries.length?' Einträge':' von '+fmt(entries.length)}`
- $('#clear').hidden=!(s.q||s.region||s.g.size||s.source!=='alle'||s.a!==lo||s.b!==hi||s.scope||s.dating!=='alle'||s.geoKind!=='alle'||s.topic)
+ $('#clear').hidden=!(s.areas||s.peak||s.q||s.region||s.g.size||s.source!=='alle'||s.a!==lo||s.b!==hi||s.scope||s.dating!=='alle'||s.geoKind!=='alle'||s.topic)
  $('#asof').title='Kultur und Technik bis '+year(yr(s.b))
  $('#trail-play').disabled=!filtered.length
  chart.update(data)
- if(s.tab==='karte'){map.update(filtered,selected);feature()}
+ if(s.tab==='karte'){map.update(filtered,s.peak||s.areas?null:selected);feature()}
  $('#export').disabled=!filtered.length
  if(!chart.active()||commit||s.tab==='chronik'){
-  cap=24;catalog()
+  past(unrestricted);cap=24;catalog()
  }
  if(commit)sync()
 }
@@ -226,6 +256,7 @@ const geoHint=x=>x.where==='Ungefähre Zuordnung'?'Ungefähre Region':x.where===
 function feature(){
  const el=$('#feature'),x=selected
  if(series())$('#trail-measure').dataset.measure=x?.id||series().default
+ if(state.peak||state.areas)return
  if(!x){el.innerHTML=`<div class="no"><b>Dieser Ausschnitt ist leer.</b><p>Verschiebe die Zeitgrenzen oder löse einen Filter.</p><button class="under" data-reset>Alles zeigen</button></div>`;renderKey='';return}
  const review=!x.ms&&state.source.startsWith('profil')?compare.review.get(x):null
  const key=x.id+'|'+(x.ms?.text||'')+'|'+state.reference+'|'+(review?.key||'')
@@ -242,6 +273,7 @@ function feature(){
  <h2 class="${x.title.length>35?'long':''}"><button data-open="${x.id}">${esc(x.title)}</button></h2>
  <div class="location-line">${place(x)}${geoHint(x)?'<span class="time-kind">'+esc(geoHint(x))+'</span>':''}</div>
  <p>${x.ms?'<b>'+esc(x.ms.status)+'</b> · '+esc(x.ms.info):esc(review?.headline||subtitle(x))}</p>
+ <button class="feature-verdict" data-check="${x.id}" title="Zum Zeitvergleich">${badge(x,true)}${icon('arrow-right',14)}</button>
  <div class="feature-foot">${review?`<button class="under" data-profile="${review.key}">Was war neu?${icon('arrow-right',16)}</button>`:`<button class="under" data-open="${x.id}">${x.audio?icon('headset',16)+'Anhören':'Details'}${icon('arrow-right',16)}</button>`}
  <div class="pager"><span id="where-in">${fmt(filtered.indexOf(x)+1)} / ${fmt(filtered.length)}</span>
  <button class="toolbtn" title="Vorheriger Eintrag" aria-label="Vorheriger Eintrag" data-step="-1" ${filtered.length<2?'disabled':''}>${icon('chevron-left',17)}</button>
@@ -253,18 +285,18 @@ function catalog(more=false){
  ordered=filtered.slice().sort(x.sort==='asc'?asc:x.sort==='desc'?(a,b)=>asc(b,a):(a,b)=>a.title.localeCompare(b.title,'de'))
  const t=$('#catalog')
  const isChron=x.tab==='chronik'
- $('#listing-title').textContent=isChron?'Chronik':'Im Zeitfenster'
+ $('#listing-title').textContent=priorView(x)?'Werke im Zeitvergleich':isChron?'Chronik':'Im Zeitfenster'
  $('#listing-sub').textContent=count(ordered.length)+' · '+span(yr(x.a),yr(x.b))
  $('#list-mode').innerHTML=icon(listMode?'layout-grid':'list')
  $('#list-mode').setAttribute('aria-pressed',String(listMode))
  $('#list-mode').title=listMode?'Als Bildraster anzeigen':'Als Liste anzeigen'
- t.className=listMode?'rows':'tiles'
+ t.className=priorView(x)?listMode?'pair-index compact':'pair-index':listMode?'rows':'tiles'
  if(!ordered.length){
   $('#next-page').hidden=true;t.innerHTML='<div class="no"><b>Keine Treffer in diesem Zeitraum</b><button class="under" data-reset>Alle Einträge anzeigen</button></div>';return
  }
- const rowHtml=ordered.slice(more?Math.max(0,cap-36):0,cap).map(o=>`<button class="tile" data-open="${o.id}">
+ const rowHtml=ordered.slice(more?Math.max(0,cap-36):0,cap).map(o=>priorView(x)?juxtaposed(o,byId):`<button class="tile" data-open="${o.id}">
  <span class="thumb">${art(o)}${o.audio?' <span class="listen-badge" title="Mit Hörbeispiel">'+icon('headset',14)+'<span class="sr">Mit Hörbeispiel</span></span>':''}</span>
- <span class="tiletext"><span class="tiletime">${date(o)}${o.ms?' · '+esc(o.ms.text):dateInfo(o)?' · '+esc(dateInfo(o)):''}</span><b>${esc(o.title)}</b>${place(o)}${tag(o)}</span></button>`).join('')
+ <span class="tiletext"><span class="tiletime">${date(o)}${o.ms?' · '+esc(o.ms.text):dateInfo(o)?' · '+esc(dateInfo(o)):''}</span><b>${esc(o.title)}</b>${place(o)}<span class="tile-badges">${tag(o)}${badge(o,true)}</span></span></button>`).join('')
  if(more)t.insertAdjacentHTML('beforeend',rowHtml)
  else t.innerHTML=rowHtml
  $('#next-page').hidden=cap>=ordered.length
@@ -274,6 +306,7 @@ function go(tab,push=true,scroll=true) {
  stopTrip()
  if(!['karte','chronik','vergleich','quellen'].includes(tab))return
  chart.stop();state.tab=tab
+ for(const d of $$('dialog[open]:is(#members,#standards,#year-dialog)'))d.close()
  if(modal.open)close(false)
  document.body.dataset.tab=tab
  for(const a of $$('nav [data-nav]')){
@@ -286,7 +319,7 @@ function go(tab,push=true,scroll=true) {
  if(!$('#atlas').hidden){
   $('#explore').classList.remove('large-map');$('#big').setAttribute('aria-pressed','false');$('#big').innerHTML=icon('arrows-maximize')
   update(true,false)
-  if(tab==='karte'){map.fit();if(selected)map.show(selected)}
+  if(tab==='karte'){map.fit();if(selected&&!state.peak&&!state.areas)map.show(selected)}
  }
  sync(push)
  if(scroll)window.scrollTo(0,0)
@@ -315,6 +348,7 @@ function shortcuts(x){
  const profile=compare.review.get(x)
  const n=x.connections?new Set(x.connections.flatMap(g=>g.ids)).size-1:0
  return `<nav class="work-shortcuts" aria-label="Direkt zum Abschnitt">
+   <button data-jump="niveau">${x.level.peak?'Spitze der Zeit':'Zeitvergleich'}${icon('chevron-down',14)}</button>
    ${n?`<button data-jump="related">${n===1?'Verwandtes Werk':'Verwandte Werke ('+n+')'}${icon('chevron-down',14)}</button>`:''}
    ${profile?`<button data-profile="${profile.key}">Was war neu?${icon('arrow-up-right',14)}</button>`:''}
    <button data-jump="sources">Quellen${icon('chevron-down',14)}</button>
@@ -351,18 +385,19 @@ function detail(x,push=true,link=false){
  stopAudio()
  if(!x)return
  stopTrip()
- chart.stop()
+ chart.stop(true)
  const isOpen=modal.open
  if(!isOpen)previous=document.activeElement
  if(modal.contains($('#toast')))document.body.append($('#toast'))
  state.id=x.id
- const isArch=x.set==='b',met=x.set==='m'
+ const isArch=x.set==='b'&&x.time.startsWith('Katalog'),met=x.set==='m'
  const related=compare.summary(x,series()?state.reference:0)
  const clickMap=x.where==='Standort'?'Standort':x.where
  const attr=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`
  const position=`${fmt(Math.abs(x.lat),3)}° ${x.lat<0?'S':'N'} · ${fmt(Math.abs(x.lon),3)}° ${x.lon<0?'W':'O'}`
  const times=x.event?x.event:x.time==='Bauzeit'?'Bauzeit bis zur Vollendung':isArch?'Gründung oder frühe Bauphase':x.time==='Näherung'?'Ungefähre Datierung':x.start===x.end?'Jahr des Eintrags':'Datierungszeitraum'
- const active=state.tab==='vergleich'?entries:ordered.map(item=>byId(item.id))
+ const group=regionsView.openGroup()
+ const active=state.tab==='vergleich'?entries:(group||ordered).map(item=>byId(item.id))
  activeRows=active.includes(x)?active:entries
  const index=activeRows.indexOf(x)
  modal.innerHTML=`<div class="detail-body">
@@ -379,7 +414,7 @@ function detail(x,push=true,link=false){
   ${['zahlenquadrat-von-khajuraho','melencolia-i'].includes(x.id)?`<button class="square-entry" data-duo="zahlenquadrat-von-khajuraho" data-with="melencolia-i">${icon('scale',17)}Khajuraho und Dürer · Rechenprobe ${icon('arrow-right',15)}</button>`:''}
   ${met&&!x.note?'':`<p>${esc(subtitle(x))}</p>`}
   ${sample(x.audio)}
-  <dl>${attr(clickMap,point(x))}${attr('Region',x.reg)}
+  <dl>${attr(clickMap,point(x))}${attr(x.level.region?'Region des Kartenpunkts':'Region',x.reg)}${x.level.region?attr('Region im Vergleich',x.level.region):''}
   ${attr(times,date(x))}${attr(isArch?'Architektur':'Beteiligte',x.by||'Keine gesicherte Angabe im Eintrag')}
   ${met?attr('Originaltitel',x.origTitle)+attr('Katalogdatum',x.original)+(x.medium?attr('Material laut Museum',x.medium):'')+(x.dimensions?attr('Maße laut Museum',x.dimensions):'')+(x.culture?attr('Katalogzuordnung',x.culture):'')+attr('Sammlung',x.collection+' · '+x.objectNo):''}
   </dl>
@@ -389,6 +424,7 @@ function detail(x,push=true,link=false){
    <button class="primary" data-locate="${x.id}">${icon('focus-2',17)}Auf der Karte</button>
    <button class="secondary" data-around="${x.id}">${icon('timeline',17)}Zur selben Zeit</button>
   </div>
+  ${guide.postscript(x)}
   ${compare.review.link(x)}
   ${related}
   ${relations(x)}
@@ -427,7 +463,7 @@ function advance(i){
  if(modal.open)detail(x,false);else pick(x)
 }
 async function share(){
- sync()
+ chart.stop(true);sync()
  const uri=location.href
  try{await navigator.clipboard.writeText(uri);msg('Link kopiert')}catch{window.prompt('Link zur Ansicht',uri)}
 }
@@ -439,7 +475,7 @@ function nearby(x){
 function gotoMap(x,around=false){
  if(!x)return
  close(false);state.tab='karte'
- Object.assign(state,{geoKind:'alle',a:lo,b:hi,q:'',region:'',source:'alle',topic:'',dating:'alle',g:new Set(),scope:null,walk:'fenster',focus:x.id})
+ Object.assign(state,{...wide,geoKind:'alle',a:lo,b:hi,q:'',region:'',source:'alle',topic:'',dating:'alle',g:new Set(),scope:null,walk:'fenster',focus:x.id})
  if(around)[state.a,state.b]=nearby(x)
  selected=x;fields();chart.reset();go('karte')
  if(around)map.back()
@@ -454,8 +490,9 @@ function listeners(){
   if(p.nav){e.preventDefault();go(p.nav)}
   if(p.open)detail(byId(p.open))
   if(p.magnify)magnify(byId(p.magnify))
-  if(p.jump){
-   const section=modal.querySelector(p.jump==='related'?'.related':'.source-list')
+  if(p.check)detail(byId(p.check))
+  if(p.jump||p.check){
+   const section=modal.querySelector(p.check||p.jump==='niveau'?'.study':p.jump==='related'?'.related':'.source-list')
    section?.scrollIntoView({block:'start'})
    section?.querySelector('button,a')?.focus({preventScroll:true})
   }
@@ -489,7 +526,7 @@ function listeners(){
    const route=routes.find(t=>t.key===p.series)
    if(route){
     const reference=compare.scope(+p.years)
-    Object.assign(state,{geoKind:'alle',a:ord(+p.since||-20000),b:ord(+p.until||1800),topic:route.code,source:'alle',q:'',region:'',g:new Set(),scope:null,walk:reference?'fenster':'bis',dating:'alle',reference})
+    Object.assign(state,{...wide,geoKind:'alle',a:ord(+p.since||-20000),b:ord(+p.until||1800),topic:route.code,source:'alle',q:'',region:'',g:new Set(),scope:null,walk:reference?'fenster':'bis',dating:'alle',reference})
     selected=byId(p.at)||byId(route.default);fields();chart.reset();go('karte')
     if(filtered.length)map.frame(filtered)
    }
@@ -497,17 +534,17 @@ function listeners(){
   if('trail'in p){
    const route=trails[+p.trail]
    const start=ord(+p.since||-20000)
-   Object.assign(state,{geoKind:'alle',a:start,b:ord(+p.until),topic:route.code,source:'alle',q:'',region:p.region||'',g:new Set(),scope:null,walk:start===lo?'bis':'fenster',dating:'ende'})
+   Object.assign(state,{...wide,geoKind:'alle',a:start,b:ord(+p.until),topic:route.code,source:'alle',q:'',region:p.region||'',g:new Set(),scope:null,walk:start===lo?'bis':'fenster',dating:'ende'})
    selected=byId(p.at)||route.ids.map(byId).filter(x=>x.to>=state.a&&x.to<=state.b&&(!p.region||x.reg===p.region)).sort((a,b)=>b.to-a.to)[0]
    chart.reset();fields();go('karte');if(p.region&&filtered.length)map.frame(filtered);else map.back()
   }
   if(p.viewset){
-   Object.assign(state,{geoKind:'alle',source:p.viewset,q:'',region:'',scope:null,a:lo,b:hi,g:new Set(),dating:'alle',topic:''})
+   Object.assign(state,{...wide,geoKind:'alle',source:p.viewset,q:'',region:'',scope:null,a:lo,b:hi,g:new Set(),dating:'alle',topic:''})
    fields();chart.reset();go('chronik')
   }
  })
  document.addEventListener('keydown',e=>{
-  if($('#lightbox').open||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA|AUDIO/.test(e.target.tagName))return
+  if($('#lightbox').open||$('#standards').open||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA|AUDIO/.test(e.target.tagName))return
   if(modal.open&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}
   if(e.key==='/'&&!$('dialog[open]')){
    e.preventDefault();if($('#atlas').hidden)go('karte')
@@ -515,7 +552,8 @@ function listeners(){
   }
  })
  window.addEventListener('popstate',()=>{
-  if(modal.open)close(false)
+  for(const d of $$('dialog[open]:is(#members,#standards,#year-dialog)'))d.close()
+ if(modal.open)close(false)
   chart.reset();restore();const id=state.id
   go(state.tab,false,false)
   if(id)detail(byId(id),false)
@@ -581,14 +619,16 @@ const topicKeywords={
  'Schifffahrt und Navigation':'Seefahrt Schifffahrt Navigation'
 }
 async function start(){
- const [db,geo,measures,topics,links,profiles,related]=await Promise.all(['werke','welt','messwerte','themen','wege','einordnung','bezug'].map(async name=>{
+ const [db,geo,measures,topics,links,profiles,related,ratings]=await Promise.all(['werke','welt','messwerte','themen','wege','einordnung','bezug','pruefung'].map(async name=>{
   const res=await fetch(base+name+'.json');if(!res.ok)throw Error('Fehlende Datei '+name);return res.json()
  }))
  entries=db.entries
  for(const x of entries){
   x.from=ord(x.start);x.to=ord(x.end)
+  x.level=ratings[x.id]
+  if(!x.level)throw Error('Fehlender Zeitvergleich '+x.id)
   for(const key of (x.by||'').match(/\p{Lu}[\p{L}\p{M}]{2,}/gu)||[])exactWords.add(norm(key))
-  x.search=norm([x.title,x.wiki,x.de,x.place,x.country,x.reg,x.by,x.origTitle,x.note,x.keywords,x.culture,x.collection,x.objectNo,x.medium,x.audio?.title,x.audio?.artist,x.audio?'Hörbeispiel Musik hören Audio':'',x.event,x.where,dateInfo(x),cat[x.g].name,cat[x.g].label,aliases(x)].filter(Boolean).join(' '))
+  x.search=norm([x.title,x.wiki,x.de,x.place,x.country,x.reg,x.level.region,x.by,x.origTitle,x.note,x.keywords,x.culture,x.collection,x.objectNo,x.medium,x.audio?.title,x.audio?.artist,x.audio?'Hörbeispiel Musik hören Audio':'',x.event,x.where,dateInfo(x),cat[x.g].name,cat[x.g].label,aliases(x)].filter(Boolean).join(' '))
   lookup.set(x.id,x)
  }
  for(const g of related)for(const id of g.ids){
@@ -603,6 +643,7 @@ async function start(){
   if(words)for(const id of t.ids)byId(id).search+=' '+norm(words)
  }
  compare=comparison(entries,measures,byId,()=>sync(),trails,links,geo,profiles,searchTerms)
+ guide=assessment(entries,byId,compare.review,links)
  $('#source').insertAdjacentHTML('beforeend',compare.review.sourceOptions())
  for(const p of profiles){
   const x=byId(p.id)
@@ -622,18 +663,33 @@ async function start(){
   return {key:d.key,code:'messung-'+d.key,name:d.label,metric:d.metric,ids:d.rows.map(x=>x.id),points,default:d.default}
  })
  method(entries,measures,profiles,topics,links,related)
+ past=configurePast(state,changed)
  initControls();restore()
  $('#status').hidden=true
  $('#atlas').hidden=false
- map=globe(geo,state,pick,(limit,box)=>{
+ map=globe(geo,state,(x,show)=>{
+  if(state.peak||state.areas)detail(byId(x.id))
+  else pick(x,show)
+ },(limit,box)=>{
   state.scope=limit;state.box=limit?box:''
   changed()
  })
  chart=timeControl(state,update)
+ regionsView=geographyPanel(state,entries,compare.review,{
+  fields,changed,update,
+  stop:()=>{stopTrip();chart.stop(true)},
+  example:()=>{stopTrip();chart.select(950,1049)},
+  range:(a,b,k)=>{stopTrip();if(k&&categories.includes(k)){state.g=new Set([k]);chart.stop();filter();chart.invalidate()}chart.select(a,b);$('#selection').scrollIntoView({block:'start'})},
+  highlight:reg=>map.highlight(reg),
+  pins:(items,chosen)=>map.pins(items,chosen)
+ })
  listeners();loaded=true
- const id=state.id
+ const id=state.id,jump=location.hash
  go(state.tab,false,false)
  if(id)detail(byId(id),false)
+ else if(['#landscape','#results','#precedents'].includes(jump)&&!$(jump).hidden&&!$('#atlas').hidden){
+  requestAnimationFrame(()=>$(jump).scrollIntoView({block:'start'}))
+ }
  if(state.tab==='karte'&&(state.q||state.region||state.scope||series())&&filtered.length)map.frame(filtered)
 }
 start().catch(e=>{

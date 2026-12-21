@@ -1,4 +1,5 @@
 import {$,cat,icon,esc,fmt,clamp,art,point,date,count} from './shared.js'
+import {within,eligible,areaOf,extended,honours} from './niveau.js'
 // Store shared viewports in projection coordinates independent of screen size and catalogue order.
 export function area(box){
  const [x0,y0,x1,y1]=box
@@ -16,15 +17,52 @@ export function globe(geo,state,pick,restrict) {
  const trace=d3.geoPath(project,pencil),grid=d3.geoGraticule().step([20,20])(),sphere={type:'Sphere'}
  let trans=d3.zoomIdentity,w=0,h=0,ratio=1,scheduled=false,dirty=true,rows=[],focus=null,places=[],hover=null,hoverKey='',bounds=null,visible=false,auto=false
  const col='#163f42'
- const defaultSize=()=>Math.min(w/990,h/443)
+ let highlightRegion=null
+ const counted=x=>eligible(x,state)&&!extended(x)&&(state.loose||within(x,state))
+ const clue=x=>!state.peak?'':extended(x)?x.where+' · '+(state.direct?'Region ausgeblendet':'Vergleich für '+areaOf(x)):!eligible(x,state)?'Anderer Ortsbezug':!within(x,state)?'Überlappende Zeitspanne':honours[x.level.peak][0]
+ const legend=document.createElement('div')
+ legend.className='pin-key';legend.hidden=true;box.append(legend)
+
+ // Symbol positions are schematic and independent of the countries represented in a selection.
+ const anchors={
+  'Nordamerika':[-105,46],'Mittelamerika & Karibik':[-87,10],'Südamerika':[-59,-24],
+  'Europa':[5,56],'Nordafrika':[3,21],'Afrika südlich der Sahara':[21,-14],
+  'West- & Zentralasien':[49,41],'Südasien':[77,11],'Ostasien':[119,43],
+  'Südostasien':[117,-7],'Ozeanien':[151,-34]
+ }
+ const regional=$('#regional-pins')
+ let mode=false,distribution=[],leader=0
+ const shortName=name=>name.replace('Afrika südlich der Sahara','Subsahara-Afrika')
+ function placePins(){
+  for(const pin of regional.children){
+   const xy=anchors[pin.dataset.area]
+   if(!xy)continue
+   const [x,y]=project(xy)
+   pin.style.left=x+'px';pin.style.top=y+'px'
+  }
+ }
+ function pins(items,best){
+  distribution=items;leader=best
+  regional.innerHTML=items.map(({reg,works,core,n},index)=>{
+   const extra=works.length-n,only=!n,first=n&&n===best
+   const title=reg+' · '+count(n)+(extra?', '+extra+' weitere mit Zeitüberschneidung':'')
+   const height=21+3.1*Math.log2((n||extra)+1)
+   return `<button type="button" class="regional-point${first?' leading':''}${only?' uncertain':''}" data-area="${esc(reg)}" data-gather="r${index}" title="${esc(title)}" aria-label="${esc(title)}" style="--diameter:${height.toFixed(2)}px">
+    <strong>${only?'+'+fmt(extra):fmt(n)}</strong><span>${esc(shortName(reg))}${extra&&!only?` <em>+${fmt(extra)}</em>`:''}</span></button>`
+  }).join('')
+  placePins()
+ }
+ function colour(){
+  for(const node of regional.children)node.classList.toggle('dim',Boolean(highlightRegion&&highlightRegion!==node.dataset.area))
+ }
  const zoom=d3.zoom().scaleExtent([1,125]).clickDistance(5).duration(360)
-  .filter(e=>e.type==='wheel'?e.ctrlKey||document.fullscreenElement||box.closest('.large-map')||document.activeElement===canvas:!e.button)
+  .filter(e=>!state.areas&&(e.type==='wheel'?e.ctrlKey||document.fullscreenElement||box.closest('.large-map')||document.activeElement===canvas:!e.button))
   .on('start',()=>{canvas.classList.add('pan');hint(null);hideTray()})
   .on('zoom',e=>{
    trans=e.transform;dirty=true
-   if(!auto)inview.hidden=trans.k<1.01&&!state.scope
+   if(!auto)inview.hidden=(state.areas||trans.k<1.01)&&!state.scope
    render()
-  }).on('end',()=>{canvas.classList.remove('pan');auto=false;inview.hidden=trans.k<1.01&&!state.scope})
+  }).on('end',()=>{canvas.classList.remove('pan');auto=false;inview.hidden=(state.areas||trans.k<1.01)&&!state.scope})
  const ctrl=d3.select(canvas).call(zoom)
  function screen(pos){return trans.apply(project(pos))}
  function fit(){
@@ -32,6 +70,11 @@ export function globe(geo,state,pick,restrict) {
   if(!ww||!hh||ww===w&&hh===h)return
   const center=w?project.invert(trans.invert([w/2,h/2])):null
   w=ww;h=hh;visible=true
+  // On wide but shallow maps, the height limits label space as much as the width.
+  const extent=Math.min(w,2.1*h)
+  box.classList.toggle('tight-map',w<950&&h<430)
+  regional.style.setProperty('--pin-scale',clamp(extent/915,.72,1).toFixed(3))
+  regional.style.setProperty('--unit',(extent*.01).toFixed(3)+'px')
   ratio=Math.min(2.5,window.devicePixelRatio||1)
   for(const s of [canvas,layer]){s.width=Math.ceil(w*ratio);s.height=Math.ceil(h*ratio)}
   // Fit coastlines rather than the uninhabited polar caps.
@@ -47,10 +90,11 @@ export function globe(geo,state,pick,restrict) {
    t=t.translate(w/2,h/2).scale(trans.k).translate(-cx,-cy)
   }
   ctrl.interrupt().call(zoom.transform,t)
+  if(state.areas)placePins()
   dirty=true;render()
  }
  function paint(){
-  const t=trans,s=t.k
+  const t=state.areas?d3.zoomIdentity:trans,s=t.k
   pencil.setTransform(ratio,0,0,ratio,0,0)
   const bg=pencil.createLinearGradient(0,0,w*.5,h)
   bg.addColorStop(0,'#e1e9e5');bg.addColorStop(.58,'#dae5e3');bg.addColorStop(1,'#d4e0df')
@@ -73,7 +117,7 @@ export function globe(geo,state,pick,restrict) {
    pencil.setLineDash([])
   }
   pencil.restore()
-  if(s<3.1){
+  if(s<3.1&&!state.areas){
    pencil.textAlign='center'
    for(const [name,lon,lat,continental]of [
      ['NORDAMERIKA',-107,56,1],['SÜDAMERIKA',-57,-17,1],['AFRIKA',17,12,1],['ASIEN',85,53,1],['EUROPA',22,60,1],['OZEANIEN',138,-27,1],
@@ -141,6 +185,7 @@ export function globe(geo,state,pick,restrict) {
   for(const c of clusters){
    const n=c.values.length
    c.r=radius(n)
+   if(state.peak)c.included=c.values.reduce((t,x)=>t+Number(counted(x)),0)
    c.values.sort((a,b)=>a.start-b.start||a.end-b.end)
    c.key=c.values[0].id
    c.hot=c.selected?focus:c.values.find(r=>r.star&&r.pic)||c.values.find(r=>r.pic)||c.values[0]
@@ -172,14 +217,19 @@ export function globe(geo,state,pick,restrict) {
  }
  function marker(c){
   let x=c.x,y=c.y,r=c.r+(c.key===hoverKey?1.8:0),n=c.values.length
+  const open=state.peak&&c.included===0
   if(n>1){
    disc(x,y,r+2,'rgba(35,58,47,.11)')
-   disc(x,y,r,c.selected?'#a44229':col,'#fbf8ee',1.45)
-   ctx.fillStyle='#fffef9';ctx.font='650 '+(n>99?11.2:n>9?10.7:10.1)+'px AtlasSans'
+   disc(x,y,r,open?'#fffdf4':c.selected?'#a44229':col,open?col:'#fbf8ee',open?1.8:1.45)
+   if(state.peak&&!open&&c.included<n){
+    ctx.beginPath();ctx.arc(x,y,r+1.3,-Math.PI/2,Math.PI*(1.5-2*c.included/n))
+    ctx.lineWidth=2;ctx.strokeStyle='#ad5c2c';ctx.stroke()
+   }
+   ctx.fillStyle=open?col:'#fffef9';ctx.font='650 '+(n>99?11.2:n>9?10.7:10.1)+'px AtlasSans'
    ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(fmt(n),x,y+.4)
   }else{
    disc(x,y,r+1.6,'rgba(47,43,38,.10)')
-   disc(x,y,r,cat[c.hot.g].color,'#fffdf4',1.3)
+   disc(x,y,r,open?'#fffdf4':cat[c.hot.g].color,open?cat[c.hot.g].color:'#fffdf4',open?2:1.3)
   }
   if(c.selected){
    disc(x,y,r+3,'transparent','#a44229',1.8)
@@ -227,8 +277,11 @@ export function globe(geo,state,pick,restrict) {
    if(dirty)paint()
    ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(layer,0,0)
    ctx.setTransform(ratio,0,0,ratio,0,0)
-   places=groups()
-   for(const c of places)marker(c)
+   places=state.areas?[]:groups()
+   for(const c of places){
+    if(highlightRegion&&state.peak&&!c.values.some(x=>areaOf(x)===highlightRegion&&eligible(x,state)))ctx.globalAlpha=.16
+    marker(c);ctx.globalAlpha=1
+   }
   })
  }
  function hint(c,e){
@@ -237,7 +290,8 @@ export function globe(geo,state,pick,restrict) {
   if(hoverKey!==c.key||tool.hidden){
    const x=c.hot
    const set=new Set(c.values.map(v=>v.place))
-   tool.innerHTML=`${x.pic?art(x,true):''}<div><b>${esc(c.values.length>1?count(c.values.length):x.title)}</b><span>${c.values.length>1?esc([...set].slice(0,3).join(' · '))+(set.size>3?' …':''):esc(point(x))+' · '+date(x)+(x.ms?' · '+esc(x.ms.text):'')}</span></div>`
+   const context=state.peak?(c.values.length>1?fmt(c.included)+' mit direktem Ortsbezug im Zeitraum':clue(x)):''
+   tool.innerHTML=`${x.pic?art(x,true):''}<div><b>${esc(c.values.length>1?count(c.values.length):x.title)}</b><span>${c.values.length>1?esc([...set].slice(0,3).join(' · '))+(set.size>3?' …':''):esc(point(x))+' · '+date(x)+(x.ms?' · '+esc(x.ms.text):'')}</span>${context?'<small>'+esc(context)+'</small>':''}</div>`
   }
   hover=c;hoverKey=c.key;tool.hidden=false
   const tx=c.x+20+tool.offsetWidth<w?c.x+20:c.x-20-tool.offsetWidth
@@ -252,7 +306,7 @@ export function globe(geo,state,pick,restrict) {
  function showTray(c){
   const onePlace=new Set(c.values.map(x=>x.place)).size===1
   tray.innerHTML=`<div class="tray-head"><b>${onePlace?esc(c.hot.place):'Im Umkreis'} · ${fmt(c.values.length)}</b><button class="toolbtn" title="Schließen" aria-label="Schließen" data-dismiss>${icon('x')}</button></div>
-  <div class="tray-scroll">${c.values.map(x=>`<button data-choose="${x.id}">${art(x)}<span><b>${esc(x.title)}</b><small>${date(x)} · ${esc(x.place)}${x.ms?' · '+esc(x.ms.text):''}</small></span></button>`).join('')}</div>
+  <div class="tray-scroll">${c.values.map(x=>`<button data-choose="${x.id}">${art(x)}<span><b>${esc(x.title)}</b><small>${date(x)} · ${esc(x.place)}${x.ms?' · '+esc(x.ms.text):''}</small>${state.peak?'<small>'+esc(clue(x))+'</small>':''}</span></button>`).join('')}</div>
   ${trans.k<100&&!onePlace?' <button class="tray-zoom">'+icon('zoom-in',16)+'Orte vergrößern</button>':''}`
   tray.hidden=false
   const x=c.x+24+tray.offsetWidth<w?c.x+24:c.x-24-tray.offsetWidth
@@ -265,13 +319,13 @@ export function globe(geo,state,pick,restrict) {
   })
  }
  canvas.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch'||canvas.classList.contains('pan'))return
+  if(state.areas||e.pointerType==='touch'||canvas.classList.contains('pan'))return
   const p=hit(e);canvas.style.cursor=p?'pointer':'grab'
   if((p?.key||'')!==hoverKey){hint(p,e);render()}
  })
  canvas.addEventListener('pointerleave',()=>{hint(null);render()})
  canvas.addEventListener('click',e=>{
-  if(e.defaultPrevented)return
+  if(e.defaultPrevented||state.areas)return
   const c=hit(e);hint(null);hideTray()
   if(!c)return
   if(c.values.length===1){pick(c.hot,!!c.selected);return}
@@ -312,6 +366,7 @@ export function globe(geo,state,pick,restrict) {
   restrict(area(box),box.join(','))
  }
  canvas.onkeydown=e=>{
+  if(state.areas)return
   const d={ArrowLeft:[75,0],ArrowRight:[-75,0],ArrowUp:[0,75],ArrowDown:[0,-75]}[e.key]
   if(d){e.preventDefault();move(trans.translate(d[0]/trans.k,d[1]/trans.k))}
   if(e.key==='Home'){e.preventDefault();back()}
@@ -323,13 +378,29 @@ export function globe(geo,state,pick,restrict) {
  document.fonts.ready.then(()=>{dirty=true;render()})
  fit()
  return {update(r,f){
-  if(rows!==r||f!==focus){hint(null);hideTray()}
-  rows=r;focus=f
-  $('#map-empty').hidden=!!rows.length
+  if(rows!==r||f!==focus||mode!==state.areas){hint(null);hideTray()}
+  rows=r;focus=f;highlightRegion=null
+  if(mode!==state.areas){
+   mode=state.areas;dirty=true
+   box.classList.toggle('by-area',mode);regional.hidden=!mode;canvas.tabIndex=mode?-1:0
+   if(mode){canvas.setAttribute('aria-hidden','true');canvas.style.cursor='default'}
+   else{canvas.removeAttribute('aria-hidden');canvas.style.cursor='grab'}
+  }
+  if(mode){
+   const full=leader>0
+   const extra=distribution.some(x=>x.works.length>x.n)
+   legend.hidden=!full&&!extra
+   legend.innerHTML=(full?'<i class="lead"></i>Höchstwert':'')+(extra?'<em>+</em> Überlappend':'')
+  }else{
+   legend.hidden=!state.peak||!r.some(x=>!counted(x))
+   if(!legend.hidden)legend.innerHTML='<i></i>Direkt im Vergleich <i></i>Weitere Punkte'
+  }
+  $('#map-empty').hidden=mode?!!distribution.length:!!rows.length
+  $('#map-empty strong').textContent=mode&&rows.length?'Kein zuordenbarer Ort':'Keine Treffer'
   inview.setAttribute('aria-pressed',String(!!state.scope));inview.innerHTML=icon(state.scope?'x':'focus-2',15)+(state.scope?'Ausschnitt lösen':'Im Ausschnitt')
-  inview.hidden=trans.k<1.01&&!state.scope
+  inview.hidden=(state.areas||trans.k<1.01)&&!state.scope
   render()
- },frame,back,fit,show(f){
+ },pins,highlight(region=null){if(region!==highlightRegion){highlightRegion=region;colour();render()}},frame,back,fit,show(f){
   if(!w)return
   const [x,y]=screen([f.lon,f.lat])
   if(x<10||x>w-10||y<10||y>h-10)move(d3.zoomIdentity.translate(w/2,h/2).scale(trans.k).translate(...project([f.lon,f.lat]).map(v=>-v)))

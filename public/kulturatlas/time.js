@@ -1,5 +1,5 @@
 import {$,$$,fmt,lo,hi,year,span,clamp,yr,ord,cat,categories,icon,at,count} from './shared.js'
-export const ranges={all:[lo,hi],early:[lo,-3000],bronze:[-2999,-999],ancient:[-999,0],roman:[1,500],med:[501,1000],hi:[1001,1400],late:[1401,1500],earlynew:[1501,1800]}
+export const ranges={all:[lo,hi],early:[lo,-3000],bronze:[-2999,-999],ancient:[-999,0],roman:[1,500],med:[501,1000],um1000:[950,1049],hi:[1001,1400],late:[1401,1500],earlynew:[1501,1800]}
 const axis=[lo,-9999,-4999,-2999,-1999,-999,-499,1,500,1000,1250,1500,1600,1700,1800]
 const density=[0,.08,.157,.226,.277,.342,.397,.475,.55,.65,.713,.794,.85,.92,1]
 export function makeScale(start=lo,end=hi,linear=false) {
@@ -30,7 +30,16 @@ export function timeControl(state,refresh) {
   let [from,to]=[scale(state.a),scale(state.b)]
   sel.style.left=(100*from)+'%'
   sel.style.width=(100*(to-from))+'%'
-  sel.classList.toggle('tight',(to-from)*w<34)
+  sel.classList.toggle('tight',(to-from)*w<40)
+  sel.classList.toggle('movable',state.walk!=='bis'&&(from>0||to<1))
+  $('#earlier').disabled=state.walk==='bis'?state.b===lo:state.a===lo
+  $('#later').disabled=state.b===hi
+  const by=state.walk==='bis'?100:state.b-state.a+1
+  for(const [id,dir] of [['earlier','früher'],['later','später']]){
+   const b=$('#'+id)
+   b.title=fmt(by)+(by===1?' Jahr ':' Jahre ')+dir
+   b.setAttribute('aria-label',b.title)
+  }
   sel.classList.toggle('cumulative',state.walk==='bis')
   $('#year-label').textContent=span(yr(state.a),yr(state.b))
   grip[0].setAttribute('aria-valuemin',domain[0])
@@ -130,7 +139,7 @@ export function timeControl(state,refresh) {
   if(e.button!==0||!scale)return
   stop()
   const p=pixel(e),a=scale(state.a),b=scale(state.b)
-  let type=e.target.dataset.grip
+  let type=e.target.closest('#time-pan')?'move':e.target.dataset.grip
   if(state.walk==='bis')type='end'
   if(!type){
    const canMove=a>0||b<1
@@ -154,12 +163,13 @@ export function timeControl(state,refresh) {
   const to=e.key==='Home'?domain[0]:e.key==='End'?domain[1]:v+steps[e.key]*(e.shiftKey?10:1)
   if(handle)change(Math.min(state.b,to),state.b,true);else change(state.a,Math.max(state.a,to),true)
  })
- function stop(){
+ function stop(commit=false){
   if(!run)return
   cancelAnimationFrame(frame);run=0;button.innerHTML=icon('player-play-filled');button.title='Zeitreise starten';button.setAttribute('aria-label',button.title)
+  if(commit)refresh(false,true)
  }
  button.onclick=()=>{
-  if(run){stop();refresh(false,true);return}
+  if(run){stop(true);return}
   if(!items.length)return
   let full=state.a===domain[0]&&state.b===domain[1],cum=state.walk==='bis'
   const width=state.b-state.a
@@ -171,7 +181,7 @@ export function timeControl(state,refresh) {
    p=Math.min(1,initial+(now-first)/39000)
    const end=cum?toYear(p):full?toYear(Math.min(p+.106,1)):Math.min(domain[1],toYear(p)+width)
    if(now-lastPaint>95||end===domain[1]){lastPaint=now;change(cum?lo:full?toYear(p):end-width,end)}
-   if(end===domain[1]){stop();refresh(false,true)}else frame=requestAnimationFrame(step)
+   if(end===domain[1]){stop(true)}else frame=requestAnimationFrame(step)
   }
   frame=requestAnimationFrame(step)
  }
@@ -179,6 +189,16 @@ export function timeControl(state,refresh) {
   stop();domain=[lo,hi];state.walk='fenster'
   change(a,b,true)
  }
+ function shift(direction){
+  stop()
+  const width=state.b-state.a
+  const a=clamp(state.a+direction*(width+1),lo,hi-width)
+  const b=state.walk==='bis'?clamp(state.b+100*direction,lo,hi):a+width
+  if(domain[0]>a||domain[1]<b)domain=[lo,hi]
+  change(a,b,true)
+ }
+ $('#earlier').onclick=()=>shift(-1)
+ $('#later').onclick=()=>shift(1)
  preset.onchange=()=>select(...ranges[preset.value])
  sc.onclick=()=>{stop();state.linear=!state.linear;refresh(false,true)}
  mode.onchange=()=>{
@@ -188,7 +208,7 @@ export function timeControl(state,refresh) {
   refresh(false,true)
  }
  zoom.onclick=()=>{
-  stop()
+  stop(true)
   if(domain[0]!==lo||domain[1]!==hi)domain=[lo,hi]
   else if(state.b-state.a<40)domain=[state.walk==='bis'?lo:Math.max(lo,state.a-25),Math.min(hi,state.b+25)]
   else domain=[state.a,state.b]
@@ -197,7 +217,7 @@ export function timeControl(state,refresh) {
  }
  const dlg=$('#year-dialog')
  $('#year-open').onclick=()=>{
-  stop();$('#year-error').textContent=''
+  stop(true);$('#year-error').textContent=''
   $('#y1').value=yr(state.a);$('#y2').value=yr(state.b)
   dlg.showModal();$('#y1').focus();$('#y1').select()
  }

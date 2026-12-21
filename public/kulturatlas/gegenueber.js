@@ -1,4 +1,5 @@
 import {$,esc,fmt,icon,date,year,point,art,tag,cat,norm,external,caption} from './shared.js'
+import {badge,rationale} from './niveau.js'
 
 const india='zahlenquadrat-von-khajuraho',print='melencolia-i'
 const examples=[
@@ -82,6 +83,7 @@ const textCard=(x,review)=>{
  return `<div class="duo-text">
  <h4>${esc(x.event||(x.time==='Bauzeit'?'Bauzeit':cat[x.g].label))} · ${date(x)}</h4>
  <p>${esc(x.note||fallback(x))}</p>
+ <section class="duo-level">${badge(x)}<p>${esc(rationale(x,d))}</p></section>
  ${x.by?`<small>${esc(x.by)}</small>`:''}
  <div><button class="under" data-open="${x.id}">${x.audio?icon('headset',16)+'Anhören':'Zum Eintrag'}${icon('arrow-right',16)}</button>
  ${d?`<button class="under" data-profile="${d.key}">Was war neu?${icon('arrow-right',16)}</button>`:''}</div>
