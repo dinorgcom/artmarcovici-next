@@ -1,4 +1,4 @@
-import {num,short,pct} from "./daten.js?v=10";
+import {num,short,pct} from "./daten.js?v=11";
 const colors=["#ffc371","#58decf","#a5afff","#fc957b","#8bc9fb","#d7dd94"];
 const get=id=>document.getElementById(id);
 function context(el){

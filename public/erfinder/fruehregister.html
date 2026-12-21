@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
   <link rel="stylesheet" href="/erfinder/namensatlas/wege.css?v=3">
-  <link rel="stylesheet" href="/erfinder/fruehregister/register.css?v=3">
-  <link rel="preload" href="/erfinder/fruehregister/daten.bin?v=3" as="fetch" crossorigin>
-  <script type="module" src="/erfinder/fruehregister/register.js?v=3"></script>
+  <link rel="stylesheet" href="/erfinder/fruehregister/register.css?v=4">
+  <link rel="preload" href="/erfinder/fruehregister/daten.bin?v=4" as="fetch" crossorigin>
+  <script type="module" src="/erfinder/fruehregister/register.js?v=4"></script>
 </head>
 <body class="atlas early">
   <a href="#suche" class="skip-main">Zur Namenssuche</a>
@@ -30,10 +30,10 @@
   <main class="wrap">
     <div class="masthead">
       <h1>Frühregister <em>1416–1849</em></h1>
-      <div class="mast-stamp"><span>Patente und Privilegien</span><span>15 Bestände</span></div>
+      <div class="mast-stamp"><span>Patente und Privilegien</span><span>16 Bestände</span></div>
     </div>
     <div class="lead-early"><span>Finde Familiennamen und prüfe, wer als Erfinder, Inhaber oder Begünstigter genannt ist.</span>
-      <span class="entry-points"><a href="?quelle=vor1616">41 Nennungen vor 1616</a><a href="?quelle=espriv">Spanien ab 1826</a></span>
+      <span class="entry-points"><a href="?quelle=vor1616">49 Nennungen vor 1616</a><a href="?quelle=usstate">Nordamerika ab 1641</a><a href="?quelle=espriv">Spanien ab 1826</a></span>
     </div>
     <div class="loading" id="status" role="status">Die historischen Register werden geladen …</div>
     <noscript>Für die interaktive Auswahl ist JavaScript erforderlich. <a href="/erfinder/fruehregister/BIEST-Fruehregister.zip">Tabellen herunterladen</a></noscript>
@@ -59,7 +59,7 @@
           </div>
           <input id="schieber" type="range" min="1416" max="1849" step="1" value="1416" aria-label="Ein Jahr auswählen">
           <div id="ticks"></div>
-        <div class="series-guide"><span><span class="gap-key" aria-hidden="true"></span>Jahre ohne Beleg</span><span>− und + springen zum nächsten Trefferjahr.</span></div>
+        <div class="series-guide"><span><span class="gap-key" aria-hidden="true"></span>Jahre ohne Beleg</span><span id="abdeckung"></span><span>− und + springen zum nächsten Trefferjahr.</span></div>
         </div>
       </section>
       <section aria-label="Namen und Quellen filtern" class="criteria">
@@ -117,10 +117,15 @@
       <a href="?jahr=1469&amp;name=of+Speyer#akte">1469 · of Speyer</a>
       <a href="?jahr=1594&amp;name=Galilei#akte">1594 · Galilei</a>
       <a href="?jahr=1616&amp;name=de+Wildt#akte">1616 · de Wildt</a>
+        <a href="?jahr=1649&amp;name=Pascal#akte">1649 · Pascal</a>
+        <a href="?jahr=1653&amp;name=Calthoff#akte">1653 · Calthoff</a>
         <a href="?jahr=1657&amp;name=Huygens#akte">1657 · Huygens</a>
+        <a href="?jahr=1715&amp;name=Masters#akte">1715 · Masters</a>
+        <a href="?jahr=1769&amp;name=Watt#akte">1769 · Watt</a>
         <a href="?jahr=1782&amp;name=Watt#akte">1782 · Watt</a>
         <a href="?jahr=1790&amp;name=Hopkins#akte">1790 · Hopkins</a>
         <a href="?jahr=1791&amp;name=Ollivier#akte">1791 · Ollivier</a>
+        <a href="?jahr=1821&amp;name=Wiltse#akte">1821 · Wiltse</a>
         <a href="?jahr=1830&amp;quelle=usdigest">1830 · US-Verzeichnis</a>
       <a href="?jahr=1845&amp;name=Salaya#akte">1845 · Salaya</a>
       <a href="?jahr=1846&amp;name=Sagastizabal#akte">1846 · Sagastizabal</a>
@@ -129,25 +134,28 @@
     </div>
     <section id="methode">
       <h2>Was die Quellen zeigen</h2>
-      <p>Vor 1616 gibt es 41 Nennungen aus 23 Jahren. Von 1616 bis 1849 sind 226 von 234 Jahren belegt. Die Balken zeigen, wie viel in dieser Auswahl überliefert und ausgewertet ist. Um 1836 ändert sich unter anderem die Erfassung der US-Patente. Lücken sind Jahre ohne Beleg im Register.</p>
+      <p>Vor 1616 gibt es 49 Nennungen aus 30 Jahren. Für jedes Jahr von 1616 bis 1849 ist mindestens ein Eintrag belegt. Manche Jahre sind nur durch eine einzige Akte vertreten. Die Balken zeigen, wie viel in dieser Auswahl überliefert und ausgewertet ist. Um 1836 ändert sich unter anderem die Erfassung der US-Patente. Lücken sind Jahre ohne Beleg im Register.</p>
       <details>
         <summary>Rollen, Orte und Doppelzählungen</summary>
         <p>Wir zählen eine namentliche Nennung je Person und Dokument oder Registergruppe. Eine Person kann in mehreren Dokumenten vorkommen. Für den Filter „Erfinder oder Urheber“ braucht es ein Erfinderfeld oder einen ausdrücklichen Urhebervermerk. In anderen Registern sind auch Inhaber, Begünstigte und Vertreter genannt. Die Zuordnung kann bei frühen Akten unsicher bleiben.</p>
         <p>Je nach Quelle zählt das Jahr der Einreichung, Eintragung, Erteilung oder Veröffentlichung. Gleich datierte Einträge mit gleichem Titel werden in frühen US-Listen teilweise gruppiert. Wir gleichen Nummern, Titel, Daten und Namen ab. Ähnliche Titel und fehlerhafte Lesungen können zu falschen Trennungen oder Zusammenführungen führen. Erkennbare Neuausstellungen und weitere Blätter derselben Akte zählen einmal. Eigene Anmeldungen in mehreren Ländern bleiben getrennt. Das Register zählt daher keine weltweit eindeutigen Erfindungen.</p>
+        <p>Ein Beispiel ist <a href="?jahr=1715&amp;name=Masters#akte">Sybilla Masters</a>. Die Urkunde nennt sie als Erfinderin des Maisverfahrens. Die Rechte erhielt ihr Mann Thomas. Die spätere Registrierung in Pennsylvania erhöht die Zahl der Nennungen nicht. Ihr zweites Patent von 1716 behandelt die Verarbeitung von Stroh und zählt gesondert.</p>
         <p>Orte werden auf heutige Länder bezogen. Sie beschreiben eine belegte Ortsangabe der Person. Wo die Idee entstand, bleibt meist unbekannt. Gemeinsame Angaben ohne individuelle Zuordnung bleiben offen. Technikfelder beruhen auf Patentklassen oder einer gesondert bezeichneten Textschätzung.</p>
-        <p>Die <a href="/erfinder/weltkarte?jahr=1782">Weltkarte</a> verwendet dieselben Nennungen für die Jahre bis 1849. Die Personenranglisten der Karte setzen ein bekanntes Ortsland und einen Vornamen oder Initialen voraus. Die 5.935 Einträge mit bloßem Familiennamen zählen zur Namenshäufigkeit. Die lange Vergleichsreihe im <a href="/erfinder/namensatlas#daten">Namensatlas</a> verwendet teils andere Quellen und überschneidet sich mit dieser Auswahl.</p>
+        <p>Die <a href="/erfinder/weltkarte?jahr=1782">Weltkarte</a> verwendet dieselben Nennungen für die Jahre bis 1849. Die Personenranglisten der Karte setzen ein bekanntes Ortsland und einen Vornamen oder Initialen voraus. Die 5.933 Einträge mit bloßem Familiennamen zählen zur Namenshäufigkeit. Die lange Vergleichsreihe im <a href="/erfinder/namensatlas#daten">Namensatlas</a> verwendet teils andere Quellen und überschneidet sich mit dieser Auswahl.</p>
       </details>
       <details>
         <summary>Wie wir Familiennamen einordnen</summary>
         <p>Eine Namensform ist ein sprachlicher Hinweis. Sie belegt weder die Herkunft einer Person noch eine Verwandtschaft. Die Suche findet auch Varianten ohne Akzente. In der Zählung bleiben unterschiedliche Schreibweisen getrennt. Vornamen und Ortsland fließen nicht in die sprachliche Einordnung ein.</p>
         <p>Die Einträge verweisen unter anderem auf Wörterbücher, Namenregister und den <a href="/erfinder/namensatlas#daten">Namensatlas</a>. Bei zusammengesetzten Namen können auch nur ihre Bestandteile in der <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736177009&amp;idp=1254735572981&amp;menu=resultados">spanischen Namenstatistik</a> belegt sein. Solche Hinweise werden gesondert bezeichnet. Ein Register kann den Gebrauch einer Schreibweise belegen, auch wenn ihre sprachliche Entstehung ungeklärt bleibt. Die regional eingeordneten Namen in dieser frühen Auswahl verweisen derzeit alle auf Europa. Das hängt mit den erschlossenen Archiven und den verfügbaren Namenbelegen zusammen. Die Anteile lassen sich deshalb nicht auf die Weltbevölkerung oder alle Erfindungen übertragen.</p>
-        <p>Der Schalter „Strengere Namenszuordnung“ führt Hinweise aus Formvergleichen, Schreibvarianten, Endungen und reinem Registergebrauch als offen. Von 48.959 regional eingeordneten Nennungen bleiben so 36.921. Die Suche enthält weiterhin alle Belege. Für die zusätzliche Prüfung der Endung vergleichen wir mindestens vier letzte Buchstaben mit mindestens 25 anderen Schreibweisen. Mindestens 98 % davon müssen denselben regionalen Hinweis haben. Diese Übereinstimmung misst die Vergleichsgruppe, keine individuelle Wahrscheinlichkeit.</p>
+        <p>Der Schalter „Strengere Namenszuordnung“ führt Hinweise aus Formvergleichen, Schreibvarianten, Endungen und reinem Registergebrauch als offen. Von 49.430 regional eingeordneten Nennungen bleiben so 37.362. Die Suche enthält weiterhin alle Belege. Für die zusätzliche Prüfung der Endung vergleichen wir mindestens vier letzte Buchstaben mit mindestens 25 anderen Schreibweisen. Mindestens 98 % davon müssen denselben regionalen Hinweis haben. Diese Übereinstimmung misst die Vergleichsgruppe, keine individuelle Wahrscheinlichkeit.</p>
       </details>
       <details>
-        <summary>15 Bestände und der Abgleich mit Google Patents</summary>
-        <p>Im <a href="https://patents.google.com/sitemap/1790.html">frühen Sammelindex von Google Patents</a> stehen 10.813 Publikationsnummern. Davon sind 9.504 mit Namen im Register verknüpft. Weitere 153 Verknüpfungen stammen aus späteren Jahresverzeichnissen für spanische Anmeldungen bis 1849. Die 9.657 Nummern betreffen 9.614 Vorgänge. Der früheste verknüpfte Google-Eintrag ist <a href="https://patents.google.com/patent/GB178201321A/en">James Watt von 1782</a>. Die Namensangabe kann aus einer anderen Quelle stammen. Zu den übrigen Nummern können bereits historische Einträge ohne gesicherte Verknüpfung existieren.</p>
+        <summary>16 Bestände und der Abgleich mit Google Patents</summary>
+        <p>Im <a href="https://patents.google.com/sitemap/1790.html">frühen Sammelindex von Google Patents</a> stehen 10.813 Publikationsnummern. Davon sind 9.632 mit Namen im Register verknüpft. Weitere 153 Verknüpfungen stammen aus späteren Jahresverzeichnissen für spanische Anmeldungen bis 1849. Die 9.785 Nummern betreffen 9.732 Vorgänge. Der früheste verknüpfte Google-Eintrag ist <a href="https://patents.google.com/patent/GB178201321A/en">James Watt von 1782</a>. Die Namensangabe kann aus einer anderen Quelle stammen. Zu den übrigen Nummern können bereits historische Einträge ohne gesicherte Verknüpfung existieren.</p>
+        <p>Der Download enthält den Abgleich aller 10.227 US-Nummern aus dem Sammelindex und die Nachprüfung von 161 Zeilen aus dem frühen US-Register. 9.087 Nummern sind verknüpft. Designpatente, Zusatzverbesserungen, Neuausstellungen und ungeklärte Fälle sind gesondert ausgewiesen. Eine weitere Tabelle zeigt, welche britischen Akten wir verknüpft oder zurückgestellt haben.</p>
         <ul>
           <li><a href="?quelle=privilege">Frühe technische Privilegien in Europa</a> und <a href="?quelle=gbroll">englische Lizenzen</a> ab 1449. Manche erlaubten die Einführung bekannter Verfahren. Frühe Namensformen können auch Beinamen sein.</li>
+          <li><a href="?quelle=usstate">Nordamerika · Kolonien und Einzelstaaten von 1641 bis 1791</a>. 33 Nennungen aus 23 Vorgängen. Das <a href="https://msa.maryland.gov/megafile/msa/speccol/sc2900/sc2908/000001/000204/html/am204--215.html">Gesetz von Maryland für Oliver Evans</a> schützt drei Geräte gemeinsam. Wir zählen ihn darin einmal.</li>
           <li><a href="?quelle=espriv">Spanien 1826–1849</a>. Die Liste verknüpft 669 von 725 geprüften Nummern mit 655 Vorgängen und 749 Personennennungen. Maßgeblich ist das Anmeldejahr. Der <a href="https://www.oepm.es/comun/documentos_relacionados/Publicaciones/monografias/CatalogosPlanosArchivoHistoricoOEPM2021.pdf">Zeichnungskatalog des Patentamts</a> und die <a href="https://www.boe.es/buscar/gazeta.php">Gaceta de Madrid</a> ergänzen die <a href="https://huggingface.co/datasets/labofsahil/patents-publications-dataset">Publikationsdaten</a>. Gründe für den Ausschluss oder die Gruppierung einzelner Nummern stehen in Spanien.csv.</li>
           <li><a href="https://www.nationaalarchief.nl/onderzoeken/index/nt00315">Staten van Holland</a> und <a href="https://huggingface.co/datasets/matthewleechen/300YearsOfBritishPatents">britisches Patentarchiv</a> von Enrico Berkes, Matthew Lee Chen und Matteo Tranchero. Bereinigter Auszug mit Ortsabgleich, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
           <li><a href="https://www.tuwien.at/fileadmin/Assets/dienstleister/universitaetsarchiv/Erfindungsprivilegien_online_mit_Text.pdf">TU Wien</a> und <a href="https://nupep.com.br/base-de-dados/">NUPEP Brasilien, Buch 2</a>.</li>
@@ -158,7 +166,7 @@
           <li>Einzelne finnische und französische Dokumente mit Erfinderfeld bei <a href="https://patents.google.com/">Google Patents</a>. Für diese Rolle ist eine ausdrückliche Nennung als Erfinder erforderlich.</li>
         </ul>
       </details>
-      <a class="get-all" href="/erfinder/fruehregister/BIEST-Fruehregister.zip" download>Alle sieben Tabellen und Methodenhinweise herunterladen ↓ <span>ZIP · 7,2 MB</span></a>
+      <a class="get-all" href="/erfinder/fruehregister/BIEST-Fruehregister.zip" download>Alle zehn Tabellen und Methodenhinweise herunterladen ↓ <span>ZIP · 7,6 MB</span></a>
     </section>
   </main>
 </body>

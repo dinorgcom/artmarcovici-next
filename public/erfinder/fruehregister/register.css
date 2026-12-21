@@ -30,6 +30,8 @@
 .series-head,.operations,.basis,.hint,.samples{color:var(--muted);font-size:.8rem;line-height:1.55}
 .series-head>span{color:var(--light);font-weight:600}
 .series-head #peak{font-weight:400;color:var(--muted)}
+#abdeckung{font-variant-numeric:tabular-nums;color:var(--light)}
+#abdeckung.single-year{font-weight:600;color:var(--gold)}
 .early-plot{position:relative;cursor:crosshair;margin:6px 8px 0;background:repeating-linear-gradient(180deg,transparent 0,transparent calc(33.33% - 1px),#aecbdd10 calc(33.33% - 1px),#aecbdd10 33.33%)}
 #jahre{display:block;width:100%;height:clamp(78px,6.8vw,114px);overflow:visible}
 #jahre .early-bar{fill:#76d5c6}

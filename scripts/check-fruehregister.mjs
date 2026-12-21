@@ -10,10 +10,10 @@ const register = new URL("fruehregister/", root);
 const json = async url => JSON.parse(gunzipSync(await readFile(url)));
 const page = await readFile(new URL("fruehregister.html", root), "utf8");
 const {version, first, last, sources, reasons, countries, names, rows} = await json(new URL("daten.bin", register));
-assert.equal(version, 3);
+assert.equal(version, 4);
 assert.equal(first, 1416);
 assert.equal(last, 1849);
-assert.equal(Object.keys(sources).length,15);
+assert.equal(Object.keys(sources).length,16);
 const release = await readFile(new URL("register.js", register), "utf8");
 assert.ok(page.includes("daten.bin?v="+version) && release.includes("daten.bin?v="+version));
 assert.ok(page.includes("register.js?v="+version));
@@ -29,7 +29,7 @@ const meta = await load("index");
 const years = new Map(), docs = new Map(), byGoogle = new Map(), spellings = new Set();
 const hist = new Map(meta.annual.filter(r => r[0] <= last).map(r => [r[0],r]));
 const flat = new Map(meta.names.keys.map((tag,i)=>[JSON.stringify(tag),i]));
-const seen = new Set();
+const seen = new Set(), witnessRoles = new Map();
 const https = url => assert.ok(new URL(url).protocol==="https:" && !/undefined|[?&#]page=NaN/.test(url),url);
 const num = n=>n.toLocaleString("de-DE");
 const nameTag = names.map(([s,group,region,method,,refs,,tag]) => {
@@ -67,6 +67,8 @@ for(const r of rows){
     yr.locations++;
     if(!surnameOnly)yr.rankable.set(cc,(yr.rankable.get(cc)||0)+1);
   }
+  if(!witnessRoles.has(doc))witnessRoles.set(doc,new Set());
+  witnessRoles.get(doc).add(role==="Urhebervermerk"?role:sources[src][1]);
   if(surnameOnly)only++;
   if(role==="Urhebervermerk" || sources[src][1]==="Erfindernennung")authors++;
   if(!["open","multi","transregional","absent"].includes(names[k][7][0]))classified++;
@@ -93,14 +95,44 @@ for(const r of rows){
 }
 assert.equal(spellings.size,names.length);
 assert.equal(hist.size,years.size);
-assert.equal(years.size,249);
-assert.equal(rows.length,57401);
-assert.equal(authors,7878);
-assert.equal(docs.size,50458);
-assert.equal(names.length,20861);
-assert.equal(rows.filter(r=>r[0]<1616).length,41);
-assert.deepEqual(rows.filter(r=>r[0]<1616&&r[5]!=="ZZ").map(r=>[r[0],r[5]]),[[1469,"IT"],[1594,"IT"]]);
+assert.equal(years.size,264);
+assert.equal(rows.length,57944);
+assert.equal(authors,8219);
+assert.equal(docs.size,50934);
+assert.equal(names.length,21013);
+assert.equal(rows.filter(r=>r[0]<1616).length,49);
+assert.deepEqual(rows.filter(r=>r[0]<1616&&r[5]!=="ZZ").map(r=>[r[0],r[5]]),[[1469,"IT"],[1550,"ES"],[1572,"ES"],[1594,"IT"]]);
 assert.equal(rows[0][2],"Franciscus Petri");
+for(let y=1616;y<=1849;y++)assert.ok(years.has(y),"Year absent "+y);
+const states=rows.filter(r=>r[4]==="usstate");
+assert.equal(states.length,33);
+assert.equal(new Set(states.map(r=>r[3])).size,23);
+assert.equal(states.filter(r=>r[0]===1787&&r[2]==="Oliver Evans").length,1);
+for(const [id,nm,y,cc] of [
+  ["GB171500401A","Sybilla Masters",1715,"US"],
+  ["GB176900913A","James Watt",1769,"GB"],
+  ["GB178101306A","James Watt",1781,"GB"],
+  ["GB178901685A","Isaac Lascelles Winn",1789,"JM"],
+  ["GB179001766A","Francis Bailey",1790,"US"],
+  ["NLH631","Caspar Calthoff",1653,"ZZ"],
+  ["USX3333HI1","James Wiltse",1821,"US"]
+]){
+  const mentions=rows.filter(r=>r[3]===id);
+  assert.deepEqual(mentions.map(r=>[r[2],r[0],r[5]]),[[nm,y,cc]],id);
+}
+assert.equal(rows.find(r=>r[3]==="GB171500401A")[8],"Urhebervermerk");
+assert.equal(rows.find(r=>r[3]==="GB176900913A")[6],"Glasgow");
+assert.equal(rows.find(r=>r[3]==="GB178101306A")[6],"Birmingham");
+assert.equal(rows.find(r=>r[3]==="GB179001766A")[6],"Philadelphia, PA");
+assert.equal(rows.find(r=>r[3]==="GB166000149A")[0],1666);
+for(const id of ["GB169200305A","GB179201911A","GB180002437A","GB180202646A","GB184309784A"]){
+  assert.ok(!docs.has(id),"Duplicated filing "+id);
+  assert.ok(rows.some(r=>r[18].some(([label])=>label.endsWith(id))),"Lost reference "+id);
+}
+for(const id of ["USX2954I1","USX4464I1","USX2915I1"])assert.ok(!byGoogle.has(id));
+assert.equal(byGoogle.get("USX1400HI1"),byGoogle.get("US1400A"));
+assert.equal(byGoogle.get("USX1400HI1"),"USX1400HI1");
+assert.equal(byGoogle.get("USRE2116E"),byGoogle.get("US2116A"));
 assert.equal(rows.find(r=>r[13])[13],"GB178201321A");
 const spain=rows.filter(r=>r[4]==="espriv");
 assert.equal(new Set(spain.map(r=>r[3])).size,655);
@@ -113,7 +145,7 @@ assert.equal(docs.get("ES737H1")[3].size,3);
 assert.equal(new Set(spain.filter(r=>r[3]==="ES120H3").map(r=>r[6])).size,2);
 assert.ok(spain.some(r=>r[3]==="ES1H3" && r[8]==="Urhebervermerk"));
 assert.equal(byGoogle.get("ES799H3"),"ES796H3");
-assert.equal(byGoogle.size,9657);
+assert.equal(byGoogle.size,9785);
 assert.equal(byGoogle.get("USX5689I1"),byGoogle.get("USX8969I1"));
 assert.ok(byGoogle.has("USX8969I1"));
 assert.equal(byGoogle.get("GB178201321A"),"GB178201321A");
@@ -127,8 +159,10 @@ for(const [y,yr] of years){
     for(const entry of top?.rows??[]){
       assert.ok(yr.docs.has(entry.doc),entry.doc);
       https(entry.url);
+      assert.ok(witnessRoles.get(entry.doc).has(entry.sourceRole),entry.doc+" "+entry.sourceRole);
       if(/^ES\d+H[1-3]$/.test(entry.doc))assert.equal(entry.url,"https://patents.google.com/patent/"+entry.doc+"/en");
       if(y===1469)assert.ok(entry.url.startsWith("https://copyrighthistory.org/"));
+      if(y===1550||y===1572)assert.ok(entry.url.startsWith("https://ifc.dpz.es/"));
       if(y===1594)assert.ok(entry.url.startsWith("https://catalogue.museogalileo.it/"));
       if(/^FR1B/.test(entry.doc))assert.ok(entry.url.startsWith("https://archives.inpi.fr/"));
       if(/^GBE/.test(entry.doc))assert.ok(entry.url.includes("English_Patents_of_Inventions_1617.pdf#page="));

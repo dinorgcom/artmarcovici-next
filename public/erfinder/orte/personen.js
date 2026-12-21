@@ -1,4 +1,4 @@
-import {read,num,pct,csv} from "./daten.js?v=10";
+import {read,num,pct,csv} from "./daten.js?v=11";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];
@@ -11,7 +11,7 @@ function role(doc){
   if(/^FR1B[AB]/.test(doc))return "Anmeldung · Archives INPI";
   if(doc.startsWith("NARA"))return "US-Nationalarchiv";
   if(doc.startsWith("GBE"))return "In der Akte genannt";
-  if(/^USX\d+I1$/.test(doc))return "Im Patent genannt";
+  if(/^USX\d+H?I1$/.test(doc))return "Im Patent genannt";
   if(doc.startsWith("TUA"))return "Im Privilegienregister";
   if(doc==="NLH634"||doc.startsWith("BRP2N"))return "Urhebervermerk";
   if(/^(IPA|USDG|USBU)/.test(doc))return "Patentinhaber";
@@ -28,15 +28,15 @@ function make(tag,text,cls){
 }
 function source(doc,gb,google){
   if(/^[A-Z]{2}HIST\d{4}N/.test(doc)){
-    if(typeof gb==="string"&&/^https:\/\/(?:copyrighthistory\.org|catalogue\.museogalileo\.it)\//.test(gb))return gb;
-    return "/erfinder/fruehregister?q="+encodeURIComponent(doc)+"#akte";
+    if(typeof gb==="string"&&/^https:\/\/(?:copyrighthistory\.org|catalogue\.museogalileo\.it|ifc\.dpz\.es|msa\.maryland\.gov|ipmall\.info|en\.wikisource\.org|upload\.wikimedia\.org)\//.test(gb))return gb;
+    return new URL("/erfinder/fruehregister?q="+encodeURIComponent(doc)+"#akte",location.href).href;
   }
   if(/^ES\d+H[1-3]$/.test(doc))return "https://patents.google.com/patent/"+doc+"/en";
   if(google)return "https://patents.google.com/patent/"+encodeURIComponent(google)+"/en";
   if(/^FR1B[AB]/.test(doc))return "https://archives.inpi.fr/ark:55749/"+encodeURIComponent(gb);
   if(doc.startsWith("GBE"))return "https://archive.org/download/english-patents-of-inventions-1617/English_Patents_of_Inventions_1617.pdf#page="+Number(gb);
   if(doc.startsWith("NARA"))return "https://catalog.archives.gov/id/"+Number(gb);
-  if(/^USX\d+I1$/.test(doc))return "https://patents.google.com/patent/"+encodeURIComponent(doc)+"/en";
+  if(/^USX\d+H?I1$/.test(doc))return "https://patents.google.com/patent/"+encodeURIComponent(doc)+"/en";
   if(doc.startsWith("USDG"))return "https://archive.org/download/digestofpatentsi00unit/digestofpatentsi00unit.pdf#page="+Number(gb);
   if(doc.startsWith("USBU"))return "https://archive.org/download/listpatentsfori00burkgoog/listpatentsfori00burkgoog.pdf#page="+Number(gb);
   if(doc.startsWith("BRP2N"))return "https://nupep.com.br/base-de-dados/";
@@ -83,10 +83,10 @@ export function unpack(bytes,year){
     const rows=[];
     let rank=0;
     for(let i=start[lo];i<start[lo+1];i++){
-      const [name,doc,cc,method,gb,google]=records[refs[i]];
+      const [name,doc,cc,method,gb,google,sourceRole]=records[refs[i]];
       const n=votes[i];
       if(!rows.length||n!==votes[i-1])rank=rows.length+1;
-      rows.push({name,doc,cc,method,n,rank,url:source(doc,gb,google)});
+      rows.push({name,doc,cc,method,n,rank,sourceRole,url:source(doc,gb,google)});
     }
     return {rows,eligible:counts[lo],profiles:sizes[lo]&0x7fffffff,tied:!!(sizes[lo]>>>31)};
   };
@@ -257,11 +257,11 @@ export class Leaders{
     if(weighted)details.push("Die Karte zeigt Patentanteile. Hier zählen ganze Nennungen.");
     get("leaders-summary").textContent=details.join(" ");
   }
-  quickRow({name,doc,cc,n,rank,url},world){
+  quickRow({name,doc,cc,n,rank,url,sourceRole},world){
     const item=make("li"),link=make("a");
     item.value=rank;
     link.href=url;link.target="_blank";link.rel="noopener noreferrer";
-    const label=name+" · "+this.countryName(cc)+ " ("+(role(doc)||"Patentadresse")+") · "+num(n)+(n===1?" Nennung":" Nennungen");
+    const label=name+" · "+this.countryName(cc)+ " ("+(sourceRole||role(doc)||"Patentadresse")+") · "+num(n)+(n===1?" Nennung":" Nennungen");
     link.title=label+" · Beleg "+doc+" öffnen";
     link.setAttribute("aria-label","Platz "+rank+" · "+link.title+" (neuer Tab)");
     const title=make("strong",name);
@@ -274,7 +274,7 @@ export class Leaders{
     item.append(link);
     return item;
   }
-  row({name,doc,cc,method,n,rank,url}){
+  row({name,doc,cc,method,n,rank,url,sourceRole}){
     const item=make("li");
     item.value=rank;
     const place=make("span",rank+".","leader-rank");
@@ -282,7 +282,7 @@ export class Leaders{
     const person=make("div",null,"person");
     const label=make("strong",name);
     label.dir="auto";
-    const note=make("span",this.countryName(cc)+" · "+(role(doc)||methods[method]));
+    const note=make("span",this.countryName(cc)+" · "+(sourceRole||role(doc)||methods[method]));
     note.title=explanations[method];
     person.append(label,note);
     const link=make("a",doc);
@@ -299,7 +299,7 @@ export class Leaders{
     if(!this.result)return;
     const {y,country,topic,origin}=this.selection;
     const rows=this.result.rows.map(r=>[y,topic.label,origin.label,country.label,r.rank,r.name,this.countryName(r.cc),
-      r.n,role(r.doc)||"Erfindernennung",methods[r.method],r.doc,r.url]);
+      r.n,r.sourceRole||role(r.doc)||"Erfindernennung",methods[r.method],r.doc,r.url]);
     csv(["biest-erfinder",y,country.id,topic.id,origin.id].join("-"),
       ["Jahr","Fachgebiet","Namensfilter","Gebiet","Rang","Name","Land der Ortsangabe","Nennungen","Rolle","Zuordnung","Beispielbeleg","Quelle"],rows);
   }

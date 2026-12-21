@@ -1,4 +1,4 @@
-import {fetchBytes,csv} from "../orte/daten.js?v=10";
+import {fetchBytes,csv} from "../orte/daten.js?v=11";
 
 const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat("de-DE");
@@ -57,10 +57,11 @@ function start(data){
   }));
   const rows=data.rows.map(([y,k,full,id,src,cc,city,date,proof,field,how,url,alt,google,note,spelling,title,tech,extra=[],dateKind,associated=[],surnameOnly=false])=>{
     const f=names[k],sn=spelling||f.s;
+    const archiveIds=src==="gbarchiv"?extra.flatMap(([label])=>label.match(/\bGB\d{9}A(?:-[12])?\b/g)||[]):[];
     const role=proof==="Urhebervermerk"?proof:sources[src][1];
     const kind=dateKind||(google&&src==="gbarchiv"?"Veröffentlichung":sources[src][2]);
     return {y,k,f,full,id,src,cc,city,date,proof,field,how,url,alt,google,note,sn,title,tech,role,kind,extra,surnameOnly,associated,
-      search:fold([full,sn,city,id,google,...associated,alias(full),alias(sn)].join(" "))};
+      search:fold([full,sn,city,id,google,...associated,...archiveIds,alias(full),alias(sn)].join(" "))};
   });
   const calendar=Array.from({length:last-first+1},(_,i)=>i+first);
   const covered=new Set(rows.map(r=>r.y));
@@ -175,7 +176,13 @@ function start(data){
     $("zurueck").disabled=!nextYear(-1);$("vor").disabled=!nextYear(1);
     $("alle").setAttribute("aria-pressed",String(!year));
     $("schieber").value=year||first;
-    $("schieber").setAttribute("aria-valuetext",year?year+" · "+num(annual[year-first])+" Nennungen":"Gesamter Zeitraum");
+    const here=year?annual[year-first]:0;
+    const yearsWithHits=annual.reduce((n,v)=>n+(v>0),0);
+    const selection=year?year+" · "+(!covered.has(year)?"ohne Beleg":here?num(here)+(here===1?" Nennung":" Nennungen"):"keine Treffer"):
+      yearsWithHits===1?"1 Jahr mit Treffern":num(yearsWithHits)+" Jahre mit Treffern";
+    $("abdeckung").textContent=selection;
+    $("abdeckung").classList.toggle("single-year",Boolean(year));
+    $("schieber").setAttribute("aria-valuetext",year?selection:"Gesamter Zeitraum · "+selection);
     $("schieber").classList.toggle("inactive",!year);
     for(const item of $("ticks").children)item.classList.toggle("tick-now",+item.textContent===year);
   }
@@ -203,7 +210,9 @@ function start(data){
       hint.append(year&&year>=1830&&year<=1836?
         "Die frühen US-Listen sind lückenhaft. 1836 beginnt die neue Nummerierung.":
         (year&&year<1616)||$("quelle").value==="vor1616"?
-          "Vor 1616 liegen Einzelbelege aus 23 Jahren vor. Die ältesten Namen können Beinamen sein. Der erste belegte Wohnort ist Venedig 1469.":
+          "Vor 1616 liegen Einzelbelege aus 30 Jahren vor. Die ältesten Namen können Beinamen sein. Der erste belegte Wohnort ist Venedig 1469.":
+        $("quelle").value==="usstate"?
+        "Einzelne Privilegien der Kolonien und späterer US-Bundesstaaten. Das Schutzgebiet allein ergibt keinen Wohnort.":
         $("quelle").value==="espriv"?
           "In Spanien zählt das Anmeldejahr. Die Anmelderfelder nennen auch Rechteinhaber. Ergänzende Belege stehen bei den einzelnen Namen.":
         "Die Quellen stammen vor allem aus Europa und den USA. Namen geben sprachliche Hinweise. Die persönliche Herkunft bleibt offen.");
@@ -340,7 +349,7 @@ function start(data){
       if(r.surnameOnly)what.append(el("span","Nur Familienname"));
       body.append(what);
       const refs=el("div",undefined,"ref-links");
-      const firstLabel=r.src==="privilege"?"Historischer Beleg":r.src==="gbroll"?"Lizenzverzeichnis":r.src==="espriv"?"Google Patents · "+r.id:r.src==="brpriv"?"Buch 2 · Nr. "+r.id.slice(5):
+      const firstLabel=r.src==="privilege"?"Historischer Beleg":r.src==="usstate"?"Privileg oder Bericht":r.src==="gbroll"?"Historische Quelle":r.src==="espriv"?"Google Patents · "+r.id:r.src==="brpriv"?"Buch 2 · Nr. "+r.id.slice(5):
         r.src==="usindex"?"Register · "+r.id:r.src==="tuwien"?"TU Wien · "+r.id:
         r.src==="frinpi"?"Archives INPI · "+r.id.slice(2):
         r.id.startsWith("GBE")?"Britischer Band · "+r.id:r.id;
@@ -435,13 +444,13 @@ async function init(){
   const label=$("status");
   label.hidden=false;label.textContent="Die historischen Register werden geladen …";
   try{
-    let bytes=await fetchBytes(new URL("./daten.bin?v=3",import.meta.url));
+    let bytes=await fetchBytes(new URL("./daten.bin?v=4",import.meta.url));
     if(new Uint8Array(bytes)[0]===31){
       if(!globalThis.DecompressionStream)throw Error("Bitte einen aktuellen Browser mit Gzip-Unterstützung verwenden.");
       bytes=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
     }
     const data=JSON.parse(new TextDecoder().decode(bytes));
-    if(data.version!==3||!data.names.length||!data.rows.length)throw Error("Unvollständige Registerdaten.");
+    if(data.version!==4||!data.names.length||!data.rows.length)throw Error("Unvollständige Registerdaten.");
     start(data);
   }catch(e){
     console.error(e);
