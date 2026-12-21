@@ -89,7 +89,9 @@ export function timeBrief(s,lookup,review,ops){
    all:['Alle Werke',windowRows,'Alle Werke im gewählten Zeitraum mit den gesetzten Filtern.'],
    judged:['Werkurteile',windowRows.filter(assessed),'Einzelurteile bewerten den Beitrag des ganzen Werks. Nur diese Gruppe bildet die Grundlage der Spitzenauswahl.'],
    limited:['Teilurteile',windowRows.filter(limitedReview),'Belegt ist eine bestimmte Form, eine Technik oder ein Vorbild. Aus diesem Befund ergibt sich noch kein Rang des Werks.'],
-   round:['Nachprüfung',windowRows.filter(x=>x.level.scope26),'Alle überprüften Einträge der neuen Runde im Zeitfenster. Das Prüfverfahren steht bei jedem Werk.'],
+   objects:['Einzelprüfung · Objekte und Skulpturen',windowRows.filter(x=>x.level.scope27),'Die zuvor offenen Objekte und Skulpturen im Zeitfenster. Die Begründung erklärt, wie weit die Katalogangaben ein Urteil erlauben.'],
+   newPeaks:['Neue Spitzenwerke',selection.filter(x=>x.level.scope27),'Neu ausgewählte Werke aus der Einzelprüfung von 4.486 Objekten und Skulpturen. Zeitraum und Spitzenkriterium gelten auch hier.'],
+   round:['Vorherige Prüfung',windowRows.filter(x=>x.level.scope26),'Alle Einträge aus der Prüfung von 20.560 Werken im Zeitfenster. Die Liste zeigt das aktuelle Urteil.'],
    pending:['Urteil offen',windowRows.filter(undecided),'Die verfügbaren Belege reichen für ein Urteil nicht aus. Die Einträge erläutern die jeweilige Grenze.'],
    peaks:['Spitze der Zeit',selection,'Das jeweilige Werk erfüllt das gewählte Spitzenkriterium. Das Kriterium und die Begründung stehen beim Werk.'],
    places:['Mit Kartenpunkt',mapped,'Die Ortsangabe kann die Herstellung, den Fund, eine Aufführung oder eine Vorlage bezeichnen. Die Rangfolge zählt die Einträge je heutigem Gebiet.'],
@@ -115,7 +117,7 @@ export function timeBrief(s,lookup,review,ops){
  function select(){
   mode=selector.value;location='';page=0
   const [name,rows,note]=records[mode]
-  const followsMode=['visible','inside','partial','unknown','places','unplaced','earlier','peaks'].includes(mode)
+  const followsMode=['visible','inside','partial','unknown','places','unplaced','earlier','peaks','newPeaks'].includes(mode)
   $('#window-mode').textContent=(followsMode&&s.peak?'Spitzenauswahl':'Gesamtes Zeitfenster')+' · '+name
   $('#window-note').textContent=note
   group=rows.slice()
@@ -134,7 +136,7 @@ export function timeBrief(s,lookup,review,ops){
   const start=page*12
   list.innerHTML=matches.slice(start,start+12).map(x=>{
    const r=reference(x,lookup),a=!x.model&&x.level.other&&lookup(x.level.other)
-   const meaning=mode!=='earlier'&&(assessed(x)||undecided(x))?rationale(x,review.get(x))||x.note:r?r.key+' · '+r.label+' · '+r.when+' · '+r.gap:x.level.reason||x.note||'Urteil offen'
+   const meaning=mode!=='earlier'&&(x.level.scope27||assessed(x)||undecided(x))?rationale(x,review.get(x))||x.note:r?r.key+' · '+r.label+' · '+r.when+' · '+r.gap:x.level.reason||x.note||'Urteil offen'
    const label=assessed(x)?badge(x,true):'<span class="judgement">'+reviewStatus(x)+'</span>'
    return '<div class="read-row"><button data-open="'+x.id+'">'+art(x)+'<span><small>'+date(x)+' · '+esc(x.unplaced?'Ort offen':point(x))+' · '+esc(x.where)+'</small><b>'+esc(x.title)+'</b><span>'+esc(meaning)+'</span>'+label+'</span></button>'+(a&&(r||mode==='type'||mode==='remote')?'<button class="read-prior" data-open="'+a.id+'" title="Älteres Werk öffnen">'+art(a)+'<small>'+(x.level.relation==='hinweis'?'Suchhinweis':'Früher')+' · '+date(a)+'</small></button>':'')+'</div>'
   }).join('')||'<p class="read-empty">Keine passenden Werke in diesem Zeitraum.</p>'

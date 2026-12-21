@@ -9,7 +9,7 @@ export const honours={
 }
 const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip bereits belegt',v:'Variante oder Anpassung',s:'Entwicklungsschritt',g:'Gestaltung oder Gedanke',d:'Überlieferung oder Fortführung',o:'Einordnung offen'}
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
-const kindName=x=>x.level.scope26==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
+const kindName=x=>(x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
 const peakName=x=>honours[x.level.peak]?.[0]||''
 const criterionName=k=>honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Alle Spitzenkriterien')
 export const earlier=x=>x.level.relation==='gleich'
@@ -122,6 +122,7 @@ export function assessment(entries,find,review,links){
    <div class="study-verdict">${badge(x,true)}${e.peak&&e.type!=='g'?'<span> · '+kindName(x)+'</span>':!e.peak&&assessed(x)?'<span> · Außerhalb der Spitzenauswahl</span>':''}</div>
    ${x.note&&x.note===rationale(x,p)?'':'<p>'+esc(rationale(x,p))+'</p>'}
    ${e.scope26?`<small class="review-method">${esc(processName(x))}${limitedReview(x)?' · Kein Rangurteil über das Gesamtwerk.':''}</small>`:e.method?`<small class="review-method">${e.recheck?'KI-Einzelbewertung nach den Museumskatalogen · Luna, gegengeprüft mit Astra 6.3.'+(e.featureType==='m'?' Der automatische Vergleich unten betrifft nur den Werkstoff.':''):x.addition==='sammlung23'?'Einzelbewertung nach dem verlinkten Museums- oder Ausstellungsbeleg.':x.addition?'Einzelbewertung anhand der verlinkten Fachliteratur und Fundberichte.':'Einzelprüfung anhand der Museumsangaben'}</small>`:''}
+   ${e.group27?`<small class="review-method">Katalogzuordnung korrigiert · ${esc(cat[e.group27].name)} → ${esc(cat[x.g].name)}</small>`:''}
    ${e.cohort26?`<div class="geo-evidence"><strong>Vergleichsgruppe · ${esc(e.cohort26[0])}</strong><p>${fmt(e.cohort26[1])} weitere Katalogeinträge derselben Sparte im Prüflos mit gleicher Bezeichnung. Davon ${fmt(e.cohort26[2])} sicher früher und ${fmt(e.cohort26[3])} mit überlappender Datierung. Die Bezeichnung kann sehr weit gefasst sein.</p></div>`:''}
    ${y?`<div class="preceding">
     <strong>${connect}</strong>${e.feature?`<span class="common-feature">${esc(e.feature26||e.feature)}</span>`:''}
@@ -148,7 +149,7 @@ export function standards(rows){
  const peaks=rows.filter(x=>x.level.peak)
  const total=fmt(rows.length),n=fmt(peaks.length)
  const analogue=fmt(rows.filter(millennial).length)
- return `<p>Der Atlas enthält ${total} Einträge. ${fmt(rows.filter(assessed).length)} haben ein Werkurteil. Bei ${fmt(rows.filter(limitedReview).length)} ist ein einzelnes Merkmal oder eine Vorlage belegt. ${fmt(rows.filter(undecided).length)} bleiben offen. Nur Werkurteile zählen als Bewertungsgrundlage für die ${n} Werke der Auswahl „Spitze der Zeit“. Ein älteres Vergleichsstück schließt eine besondere Neuleistung in einem anderen Aspekt nicht aus.</p>
+ return `<p>Der Atlas enthält ${total} Einträge. ${fmt(rows.filter(assessed).length)} haben ein Werkurteil. Für ${fmt(rows.filter(limitedReview).length)} liegt ein Teilurteil zu Form, Technik, Material oder Vorlage vor. ${fmt(rows.filter(undecided).length)} bleiben offen. Nur Werkurteile zählen als Bewertungsgrundlage für die ${n} Werke der Auswahl „Spitze der Zeit“. Ein älteres Vergleichsstück schließt eine besondere Neuleistung in einem anderen Aspekt nicht aus.</p>
  <p>Der Schieber zählt Einträge. Teile eines größeren Werks können eigene Einträge haben. Die Kartenorte umfassen auch Fundorte, Aufführungen oder Verlagsorte. Für einen regionalen Vergleich gelten engere Kriterien. Besonders nach 1800 ist der Bestand lückenhaft.</p>
  <div class="standards-grid">${Object.entries(honours).map(([k,[name,why]])=>`<div data-merit="${k}"><strong>${name} <span>${fmt(peaks.filter(x=>x.level.peak===k).length)}</span></strong><p>${why}</p></div>`).join('')}</div>
  <p>Bei den 3.300 Museumsobjekten der Erweiterung unterscheiden wir Einzelprüfungen und automatische Vergleiche der Katalogangaben. Für 1.389 zuvor offene Werke wurde eine KI-Einzelbewertung mit einem zweiten Modell überprüft. Nur einzeln geprüfte Werke können in die Spitzenauswahl kommen. Die Prüfung ist noch ungleich verteilt. Aus der Anzahl der Spitzenwerke lässt sich deshalb keine Rangfolge der Kulturen ableiten.</p>
