@@ -925,5 +925,153 @@
    "met-2328",
    "met-2329"
   ]
+ },
+ {
+  "name": "Astrolabien und geografische Breite",
+  "ids": [
+   "met-444408",
+   "kugelastrolab-musa",
+   "astrolab-yazdi",
+   "astrolab-von-lahore",
+   "met-451699",
+   "astrolab-aimmah"
+  ]
+ },
+ {
+  "name": "Knotenschnüre und Rechenhilfen in den Anden",
+  "ids": [
+   "yupana-zentralanden",
+   "cma-119617",
+   "knotenschnure-von-chulpaca",
+   "khipu-berlin-37878",
+   "khipu-von-nazca"
+  ]
+ },
+ {
+  "name": "Unvollendete Webarbeiten aus Peru",
+  "ids": [
+   "webgeraet-pachacamac",
+   "met-308378"
+  ]
+ },
+ {
+  "name": "Bauen in Tiwanaku",
+  "ids": [
+   "zeremonialzentrum-von-tiwanaku",
+   "kupferklammer-tiwanaku"
+  ]
+ },
+ {
+  "name": "Die Bewegung der Sterne auf der Kugel",
+  "ids": [
+   "wassergetriebener-himmelsglobus",
+   "met-193606",
+   "himmelsglobus-tenmei"
+  ]
+ },
+ {
+  "name": "Mechanische Uhren im 17. Jahrhundert",
+  "ids": [
+   "pendeluhr-von-huygens",
+   "japanische-laternenuhr"
+  ]
+ },
+ {
+  "name": "Einbäume aus zwei Fundgebieten",
+  "ids": [
+   "einbaum-von-pesse",
+   "einbaum-von-dufuna"
+  ]
+ },
+ {
+  "name": "Felder am Hang und die Wege des Wassers",
+  "ids": [
+   "feldterrassen-und-wasserkanale-von-tiwanaku",
+   "honghe-hani",
+   "subak-bewasserung-auf-bali",
+   "bewaesserung-engaruka",
+   "viehwege-bokoni",
+   "terrassen-von-nyanga"
+  ]
+ },
+ {
+  "name": "Schlacken und Öfen in Westafrika",
+  "ids": [
+   "fruhe-eisenverhuttung-von-douroula",
+   "verhuettungsplatz-bassar",
+   "oefen-von-korsimoro"
+  ]
+ },
+ {
+  "name": "Öfen im ostafrikanischen Seengebiet",
+  "ids": [
+   "kemondo-km2",
+   "urewe-ofen-kabuye",
+   "ofen-von-mirongo"
+  ]
+ },
+ {
+  "name": "Stadt und Straßen auf dem Chaco-Plateau",
+  "ids": [
+   "pueblo-bonito",
+   "strassen-von-chaco"
+  ]
+ },
+ {
+  "name": "Grabenlinien und Einfriedungen",
+  "ids": [
+   "ringwalle-und-graben-von-benin",
+   "erdwerke-bigo"
+  ]
+ },
+ {
+  "name": "Glas und Messing aus Ile-Ife",
+  "ids": [
+   "glaswerkstatt-igbo-olokun",
+   "messingkopfe-von-ife"
+  ]
+ },
+ {
+  "name": "Bergbau und Kupfer im südlichen Afrika",
+  "ids": [
+   "kupferabbau-kansanshi",
+   "kreuzbarren-upemba"
+  ]
+ },
+ {
+  "name": "Schiffsladungen aus Kupfer",
+  "ids": [
+   "wrack-von-uluburun",
+   "wrack-oranjemund"
+  ]
+ },
+ {
+  "name": "Im Hafen von Mombasa",
+  "ids": [
+   "fort-jesus",
+   "fregatte-mombasa"
+  ]
+ },
+ {
+  "name": "Handel und Handwerk an der Swahili-Küste",
+  "ids": [
+   "schmiede-tumbe",
+   "grosse-moschee-von-kilwa-kisiwani",
+   "dammwege-songo-mnara"
+  ]
+ },
+ {
+  "name": "Das Hinterland des Hafens von Quanzhou",
+  "ids": [
+   "eisenwerk-xiacaopu",
+   "luoyang-brucke-bei-quanzhou"
+  ]
+ },
+ {
+  "name": "Silberreviere im 16. Jahrhundert",
+  "ids": [
+   "silber-zwischen-iwami-und-korea",
+   "bergbaustadt-potosi"
+  ]
  }
 ]
