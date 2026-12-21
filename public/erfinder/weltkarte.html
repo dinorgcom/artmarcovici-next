@@ -11,38 +11,27 @@
   <link rel="stylesheet" href="/erfinder/namensatlas/blick.css?v=1">
   <link rel="stylesheet" href="/erfinder/namensatlas/wege.css?v=1">
   <link rel="stylesheet" href="/erfinder/orte/karte.css?v=4">
-  <link rel="stylesheet" href="/erfinder/orte/quellen.css?v=2">
+  <link rel="stylesheet" href="/erfinder/orte/quellen.css?v=3">
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
-  <script type="module" src="/erfinder/orte/karte.js?v=13"></script>
+  <script type="module" src="/erfinder/orte/karte.js?v=14"></script>
+  <link rel="stylesheet" href="/erfinder/navigation.css?v=1">
+  <script defer src="/erfinder/navigation.js?v=1"></script>
 </head>
 <body class="atlas maps">
   <a href="#filter" class="skip-main">Zur Kartenauswahl</a>
-  <header class="top">
-    <div class="wrap nav">
-      <div class="brandline"><a href="/" class="brand">BIEST.COM</a><span aria-hidden="true">/</span><a href="/erfinder">Erfinder</a></div>
-      <nav aria-label="Weitere Auswertungen">
-        <a href="/erfinder/zeitreise?blick=worlds&amp;stufe=breit#zeit">3D-Zeitreise ↗</a>
-        <a href="/erfinder/berufsvergleich">Berufe</a>
-        <a href="#daten">Daten &amp; Methode</a>
+  <header class="project-bar" data-section="weltkarte">
+    <div class="wrap project-row">
+      <a class="project-home" href="/">BIEST.COM</a>
+      <a class="project-map" aria-current="page" href="/erfinder/weltkarte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Weltkarte</a>
+      <nav class="project-links" aria-label="Erfinderprojekt">
+        <a href="/erfinder/namensatlas">Namensatlas</a><a href="/erfinder/patentregister">1850–1899</a><a href="#daten">Daten &amp; Methode</a>
       </nav>
     </div>
   </header>
   <main class="wrap">
     <div class="masthead">
       <h1>Weltkarte <em>der Erfinder</em></h1>
-      <div class="mast-stamp"><span>50.444.044 Nennungen</span><span>1416–2025</span></div>
-    </div>
-    <div class="atlas-nav" id="atlas-nav">
-      <nav class="atlas-links" aria-label="Ansichten des Erfinderatlas" id="atlas-tabs">
-        <a data-back="uebersicht" href="/erfinder/namensatlas?ansicht=uebersicht"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19M4.6 6.4q7 3.2 14.8 0M4.6 17.6q7-3.2 14.8 0"/></svg><span class="long-tab">Gesamtübersicht</span><span class="short-tab">Übersicht</span></a>
-        <a data-back="zeitreihe" href="/erfinder/namensatlas?ansicht=zeitreihe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3v17h20M5.5 14.5l5-6 4 3.5L22 4"/></svg>Zeitreihe</a>
-        <a data-back="familien" href="/erfinder/namensatlas?ansicht=familien"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="3"/><path d="M12 9v3M5 15v-3h14v3"/><circle cx="5" cy="18.5" r="3"/><circle cx="19" cy="18.5" r="3"/></svg>Familien</a>
-        <a href="/erfinder/weltkarte" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Weltkarte</a>
-      </nav>
-      <div id="actions">
-        <button type="button" aria-label="Link zur Auswahl kopieren" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M11 6l1-1a5 5 0 0 1 7 7l-3 3M13 18l-1 1a5 5 0 0 1-7-7l3-3"/></svg><span>Link kopieren</span></button>
-        <a href="#export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Daten</a>
-      </div>
+      <div class="mast-stamp"><span>50.787.853 Nennungen</span><span>1416–2025</span></div>
     </div>
     <div id="load-status" role="status">Die Weltkarte wird geladen …</div>
     <noscript>Die Karte und die Filter benötigen JavaScript. <a href="#daten">Datenquellen ansehen</a></noscript>
@@ -52,7 +41,10 @@
         <a id="global-source" href="/erfinder/weltkarte?quelle=international&amp;jahr=2005">Weltweit &amp; Asien <small>1980–2014</small></a>
         <a id="archive-jump" href="/erfinder/weltkarte?jahr=1835">Karte 1835</a>
         <a id="register-link" class="base-only" href="/erfinder/fruehregister">Frühregister ↗</a>
-        <a id="ai-route" href="/erfinder/ki-register">KI-Register ↗</a>
+      <div id="actions">
+        <button type="button" aria-label="Link zur Auswahl kopieren" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M11 6l1-1a5 5 0 0 1 7 7l-3 3M13 18l-1 1a5 5 0 0 1-7-7l3-3"/></svg><span>Link kopieren</span></button>
+        <a href="#export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Daten</a>
+      </div>
       </nav>
       <div class="fields" id="filter">
         <button type="button" class="picker" id="topic" aria-controls="choices" aria-expanded="false"><span>Fachgebiet</span><b id="topic-label">Alle Fachgebiete</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -193,7 +185,7 @@
         <div class="leaders-foot">
           <div>
             <p id="leaders-summary" aria-live="polite" aria-atomic="true"></p>
-            <p id="leaders-note"><span id="historical-roles" hidden>Historische Register enthalten auch Patent- und Privilegieninhaber. <a id="register-year" href="/erfinder/fruehregister" hidden>Alle Belege ↗</a> </span>Mehrere Dokumente können dieselbe Erfindung betreffen. Personen können mehrfach erfasst oder verwechselt werden. <span id="leaders-origin" hidden>Der Namensfilter gilt allein für die Schreibweise des Nachnamens. </span><a href="#zuordnung">Wie wir die Erfinder zuordnen</a></p>
+            <p id="leaders-note"><span id="historical-roles" hidden>Historische Register enthalten auch Anmelder und Rechteinhaber. <a id="register-year" href="/erfinder/fruehregister" hidden>Alle Belege ↗</a> </span>Mehrere Dokumente können dieselbe Erfindung betreffen. Personen können mehrfach erfasst oder verwechselt werden. <span id="leaders-origin" hidden>Der Namensfilter gilt allein für die Schreibweise des Nachnamens. </span><a href="#zuordnung">Wie wir die Erfinder zuordnen</a></p>
           </div>
           <div class="leaders-actions">
             <button type="button" id="csv-leaders" disabled>Top 10 als CSV ↓</button>
@@ -236,7 +228,7 @@
 
     <section id="daten" class="methods" aria-labelledby="method-title">
       <h2 id="method-title">Daten und Methode</h2>
-      <p class="intro-note base-only">Von 50.444.044 Nennungen sind 47.309.014 einem Land oder Gebiet zugeordnet, 25.789.977 auch einer Stadt. Das <a href="/erfinder/fruehregister">Frühregister bis 1849</a> und die historischen Ergänzungen bis 1899 umfassen zusammen 218.153 Nennungen in 189.051 Dokumenten oder Dokumentgruppen. Diese Werte sind in der Karte enthalten. Die lange Vergleichsreihe im Namensatlas hat einen anderen Quellenstand.</p>
+      <p class="intro-note base-only">Von 50.787.853 Nennungen sind 47.395.531 einem Land oder Gebiet zugeordnet, 25.852.201 auch einer Stadt. Das <a href="/erfinder/fruehregister">Frühregister bis 1849</a> und die <a href="/erfinder/patentregister">historischen Ergänzungen bis 1899</a> umfassen zusammen 561.962 Nennungen in 486.204 Dokumenten oder Dokumentgruppen. Diese Werte sind in der Karte enthalten. Die lange Vergleichsreihe im Namensatlas hat einen anderen Quellenstand.</p>
       <p class="intro-note intl-only">Die Vergleichsreihe umfasst 15.103.831 Erstanmeldungen von 1980 bis 2014. Für 7.944.900 ist mindestens ein Stadtpunkt belegt. Die Erfassung variiert nach Land, Amt und Jahr. Beide Karten überschneiden sich und werden getrennt ausgewertet. Im Filter „Datenabgleich“ lassen sich 11.315.539 Anmeldungen ohne Dokumenttreffer im Atlas auswählen.</p>
       <details id="completeness">
         <summary>Abdeckung nach Land und Jahr</summary>
@@ -271,11 +263,12 @@
           <li>Frankreich, <a href="https://archives.inpi.fr/">Archives INPI</a>. 18.469 Akten von 1791 bis 1849 enthalten 21.700 Nennungen. Die Adresse beschreibt den Ort, den die antragstellende Person angegeben hat. Reine Firmeneinträge und ergänzende Eintragungen bleiben außen vor.</li>
           <li>Bei nummerierten US-Patenten ab 1836 vergleichen wir die Namensschreibweisen aus <a href="https://doi.org/10.7910/DVN/FQWKGF">HistPat</a>, <a href="https://doi.org/10.5281/zenodo.24132285">Breschi, Hellinga, Morrison, Nagar und Tarasconi</a> (bearbeitet, CC BY 4.0), PatentCity und gedruckten Registern. Einzeldokumente für Finnland und Frankreich wurden bei <a href="https://patents.google.com/sitemap/1790.html">Google Patents</a> mit Erfinderfeld nachgewiesen.</li>
           <li><a href="https://www.tuwien.at/tu-wien/organisation/zentrale-bereiche/archiv/universitaetssammlungen/privilegiensammlung">TU Wien · Erfindungsprivilegien</a> von 1800 bis 1849. 6.367 Nennungen nach Einreichung. Nur einzeln belegte Ortsangaben werden übernommen. Die Kennung „TUA“ verweist auf die laufende Archivnummer.</li>
-          <li><a href="https://nupep.com.br/base-de-dados/">NUPEP · Brasilien</a>. Elf ausdrückliche Urhebervermerke aus Buch 2 zwischen 1834 und 1849 ohne belegtes Ortsland sowie 1.285 Begünstigte aus Buch 4 und Anhang mit verwertbarem Wohnort von 1887 bis 1899. Eine nur für den Geltungsbereich genannte Provinz genügt nicht.</li>
+          <li><a href="/erfinder/patentregister#quellen">Internationale Ergänzungen 1850–1899</a>. Die Archives INPI liefern französische Anmeldungen, NUPEP brasilianische Privilegien und Google Patents weitere europäische Akten. Für die Karte zählen das Länderkürzel im passenden Erfinderfeld oder ein belastbarer Ortsbeleg. Das zuständige Patentamt und die Sprache eines Familiennamens sind keine Ortsbelege. Mehrere Landesakten können dieselbe Erfindung betreffen.</li>
+          <li><a href="https://nupep.com.br/base-de-dados/">NUPEP · Brasilien</a>. Im bisherigen Bestand sind elf ausdrückliche Urhebervermerke aus Buch 2 zwischen 1834 und 1849 ohne belegtes Ortsland sowie 1.285 Begünstigte aus Buch 4 und Anhang mit verwertbarem Wohnort von 1887 bis 1899 enthalten. Eine nur für den Geltungsbereich genannte Provinz genügt nicht.</li>
           <li><a href="https://doi.org/10.7910/DVN/PG6THV">PatentCity</a>. Historische Patenttexte mit maschinell erkannten Orten. Lesefehler, fehlerhafte Rollen und Ortszuordnungen sind möglich.</li>
           <li><a href="https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/canadian-intellectual-property-statistics/patent-data-bibliographic-and-full-text-csv-and-txt">Kanadisches Patentamt</a>, <a href="https://doi.org/10.5281/zenodo.15783125">PatentsView</a> für US-Patente und <a href="https://data.epo.org/linked-data/download">Europäisches Patentamt</a>. Die hier verwendeten europäischen Daten enthalten nur Länder.</li>
         </ul>
-        <p><a download href="/erfinder/orte/register.csv?v=6">Frühregister und Ergänzungen bis 1899 nach Jahr und Quelle ↓</a> · <a href="/erfinder/fruehregister#quelle">Namen und Einzelnachweise bis 1849 ↗</a></p>
+        <p><a download href="/erfinder/orte/register.csv?v=7">Frühregister und Ergänzungen bis 1899 nach Jahr und Quelle ↓</a> · <a href="/erfinder/fruehregister#quelle">Namen und Einzelnachweise bis 1849 ↗</a> · <a href="/erfinder/patentregister">Internationale Ergänzungen 1850–1899 ↗</a></p>
         <p>Die Karte zeigt den Ausschnitt, den diese Quellen gemeinsam abdecken. Länder mit vielen Anmeldungen im eigenen, hier fehlenden Patentregister können stark unterrepräsentiert sein. Zur <a href="/erfinder/bestand">Bestandsübersicht</a>.</p>
         </div>
       </details>
@@ -289,7 +282,7 @@
         </div>
         <div class="base-only">
         <p><b>Nennungen.</b> Jede bereinigte Personennennung je Dokument oder historischer Dokumentgruppe und Jahr zählt einmal. Wer auf mehreren Patenten steht, zählt entsprechend öfter.</p>
-        <p><b>Patentanteile.</b> Jedes Dokument mit mindestens einer verbliebenen Nennung zählt pro Jahr einmal. Bei vier Nennungen erhält jede ein Viertel. Dieser Anteil bleibt nach dem Filtern gleich. Dokumente derselben Erfindung in mehreren Ämtern können mehrfach vorkommen. Der Bestand umfasst 22.820.770 Dokumente oder Dokumentgruppen über alle Jahrgänge.</p>
+        <p><b>Patentanteile.</b> Jedes Dokument mit mindestens einer verbliebenen Nennung zählt pro Jahr einmal. Bei vier Nennungen erhält jede ein Viertel. Dieser Anteil bleibt nach dem Filtern gleich. Dokumente derselben Erfindung in mehreren Ämtern können mehrfach vorkommen. Der Bestand umfasst 23.117.923 Dokumente oder Dokumentgruppen über alle Jahrgänge.</p>
         <p><b>Jahre.</b> Im <a href="/erfinder/namensatlas#daten">Namensatlas</a> steht je nach Quelle das Jahr der Priorität, Anmeldung, Veröffentlichung oder Erteilung. Die zusätzlichen historischen Register verwenden das Jahr der Eintragung, der Anmeldung oder der Erteilung. Der genaue Tag der Erfindung bleibt meist unbekannt. Alle 425 belegten Jahrgänge haben gleich viel Platz auf dem Schieber. Die Balken zeigen verortete Werte auf logarithmischer Skala. Fehlende Jahre werden übersprungen.</p>
         <p><b>Abgleich.</b> Bis 1849 nutzen wir pro historischem Bestand eine bereinigte Fassung. Zusätzliche Verknüpfungen zu Google Patents belegen eine Nennung, sie erhöhen die Zählung nicht. Ab 1850 gleichen wir ergänzende britische Veröffentlichungsnummern ohne Beschränkung auf ein Jahr ab. Ein Dokument kann mehrere Personen nennen. Dieselbe Erfindung kann auch in verschiedenen Ländern dokumentiert sein.</p>
         </div>
@@ -300,7 +293,7 @@
       <details id="zuordnung" class="base-only"><summary>Wie entstehen die Top 10 der Erfinder?</summary>
         <p>Wir zählen die Nennungen einer Person im gewählten Jahr, Land, Fachgebiet und Namensfilter. Die Rangliste verwendet immer ganze Nennungen, auch wenn auf der Karte „Patentanteile“ ausgewählt ist. Der Link neben jedem Namen führt zu einem Beispiel aus der Auswahl. Bei historischen Dokumenten zeigt der Onlinekatalog teils nur die Registernummer. Die Namen stammen dann aus den unter <a href="#sources">Quellen</a> aufgeführten Abschriften.</p>
         <p>In der <a href="?jahr=2019#top10">weltweiten Rangliste 2019</a> entfallen auf Tao Luo 913 Nennungen. Davon stammen 551 aus Dokumenten des Europäischen Patentamts, 359 aus US-Patenten und drei aus kanadischen Dokumenten. Dieselbe Erfindung kann bei mehreren Patentämtern erscheinen. Die Länderwahl auf der Karte richtet sich nach dem Ort, der für den Erfinder angegeben wurde.</p>
-        <p>Für 400 der 465 Jahrgänge liegen Länderangaben vor. 46.504.292 der 47.309.014 verorteten Nennungen können in den Ranglisten erscheinen (98,3 %). Bis 1849 enthalten die Personenlisten nur Belege mit Vornamen oder Initialen. Wir fassen gleiche Namensangaben mit demselben Stadtpunkt innerhalb eines Jahres zusammen. Fehlt der Stadtpunkt, bleiben die Belege einzeln. Bei späteren britischen Archivdaten verwenden wir auch Kennungen der Quelle. Profile können mehrere Personen zusammenführen oder dieselbe Person trennen.</p>
+        <p>Für 400 der 465 Jahrgänge liegen Länderangaben vor. 46.550.571 der 47.395.531 verorteten Nennungen können in den Ranglisten erscheinen (98,2 %). Bis 1849 sowie bei den internationalen Ergänzungen bis 1899 enthalten die Ranglisten nur Belege mit Vornamen oder Initialen. Wir fassen gleiche Namensangaben mit demselben Stadtpunkt innerhalb eines Jahres zusammen. Fehlt der Stadtpunkt, bleiben die Belege einzeln. Bei späteren britischen Archivdaten verwenden wir auch Kennungen der Quelle. Profile können mehrere Personen zusammenführen oder dieselbe Person trennen.</p>
         <p>Wir werten Einträge mit bekanntem Land und lesbaren mehrteiligen Namen aus. Bei europäischen Patenten trennen wir die Namenszeile von nachfolgenden Angaben zum Arbeitgeber. Ein Filter entfernt erkennbare Firmennamen, Behörden, Amtsbezeichnungen, Adressreste und beschädigte Texte. Bei einzelnen Lesefehlern wie dem Namen von <a href="https://patents.google.com/patent/GB181704136A/en">David Brewster im Jahr 1817</a> haben wir die Schreibweise anhand des Patents berichtigt. Die Kartensummen bleiben dabei erhalten. Bei der maschinellen Prüfung können auch gültige Namen entfallen oder fehlerhafte Lesarten übrig bleiben.</p>
         <p>In historischen PatentCity-Abschriften prüfen wir zusätzlich, ob ein vermeintlicher Name einem mehrteiligen Ortsnamen im betreffenden Land entspricht. So steht „Murray Hill“ im <a href="https://patents.google.com/patent/US3591813A/en">Patent US3591813A</a> in der Anschrift der Bell Telephone Laboratories. Für mehrdeutige Schreibweisen wie „Robert Lee“ gibt es Ausnahmen.</p>
         <p>In deutschen Patentabschriften ab 1968 bringen wir Einträge wie „Schnell, Hermann“ in die Reihenfolge „Hermann Schnell“. Für die Zusammenführung suchen wir zusätzlich nach einer passenden Kennung, einem gemeinsamen Ort oder übereinstimmenden Miterfindern. Erkennbare Kanzleibezeichnungen aus dem Feld für Vertreter schließen wir aus. Als Belege dienen unter anderem die <a href="https://www.epo.org/bulletin/downloads/2001/bulletin0141.pdf#page=99">Vertretereinträge im Europäischen Patentblatt</a> und <a href="https://www.kronenpat.de/tradition/">Angaben der Kanzleien</a>.</p>

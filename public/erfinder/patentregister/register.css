@@ -1,0 +1,79 @@
+:root{--bg:#0e161c;--head:#f3f4ea;--ink:#d1dce0;--muted:#a2b5bf;--gold:#95dfcf;--line:#2c3e48;--panel:#17252e;--highlight:#f1c27d}
+[hidden]{display:none!important}
+.wrap{width:min(1360px,93%);margin:auto}
+.skip-main{position:absolute;top:-100px}
+.skip-main:focus{top:0;z-index:60;background:#000;padding:14px}
+h1,h2,h3,p{margin:0}
+.reg-heading,.toolbar,.detail-title,.series-head,#info,.links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reg-heading{margin:42px 0 15px;align-items:end}
+.reg-heading h1{font:400 clamp(38px,5vw,71px)/1.07 var(--serif);letter-spacing:-.043em}
+.reg-heading em{color:var(--highlight);font-weight:400}
+.map-link{color:var(--head);border-bottom:1px solid var(--gold);text-decoration:none;padding:6px 0}
+#umfang{color:var(--muted);max-width:90ch}
+#filter{margin:26px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 20px;align-items:end}
+#filter label{display:grid;gap:5px;font:550 13px/1.3 var(--sans);color:var(--muted)}
+#filter select,#filter input,main button{border:1px solid #37505e;color:var(--head);border-radius:5px;min-width:0;background:#14212a;padding:0 12px;font:500 14px/1.35 var(--sans);min-height:42px}
+#filter select,#filter input{width:100%;text-overflow:ellipsis}
+main button{cursor:pointer}
+main button:hover,main button[aria-pressed=true]{color:var(--gold);background:#193239}
+main button:focus-visible,main input:focus-visible,main select:focus-visible{outline:2px solid var(--highlight);outline-offset:3px}
+main button.link{color:var(--gold);padding:0;border:0;background:none;min-height:30px}
+main button.link:hover{text-decoration:underline}
+main button:disabled{opacity:.55}
+h2{font:400 clamp(23px,2.2vw,33px)/1.2 var(--serif);letter-spacing:-.02em;color:var(--head);overflow-wrap:anywhere}
+h3{font-size:17px;font-weight:600;letter-spacing:-.2px;color:var(--head)}
+.series{border-block:1px solid var(--line);padding:18px 0 11px}
+.series h2{font:550 15px var(--sans);letter-spacing:0}
+#wert,.ticks,small{font:400 12px/1.5 var(--mono);color:var(--muted)}
+#wert{color:var(--highlight)}
+#balken{margin-top:12px;display:grid;grid-template-columns:repeat(50,1fr);height:94px;align-items:end;border-bottom:1px solid var(--line)}
+.year-bar{background:transparent;padding:0 2px;height:100%;width:100%;border:0;display:flex;flex-direction:column;justify-content:flex-end}
+.year-bar span{display:block;width:100%;background:linear-gradient(to bottom,#88ccc4,#386d74);border-radius:2px 2px 0 0}
+.year-bar[aria-pressed=true] span,.year-bar:focus span,.year-bar:hover span{background:var(--highlight)}
+.ticks{display:flex;justify-content:space-between;padding-top:5px}
+.results{display:grid;grid-template-columns:2fr 3fr;gap:clamp(25px,4vw,70px);align-items:start;margin:28px 0}
+.results>section{min-width:0}
+.toolbar{font-size:13px;margin:12px 0}
+.toolbar label{flex-direction:row;align-items:center;gap:7px}.toolbar input{width:16px;min-height:16px;accent-color:var(--gold);vertical-align:middle}
+.ranking{display:grid;width:100%;grid-template-columns:35px 1fr auto;align-items:center;gap:2px 7px;text-align:left;background:none;border:0;border-radius:0;border-top:1px solid var(--line);padding:10px 12px;position:relative;font-size:16px}
+.ranking strong{overflow-wrap:anywhere;font-weight:550}
+.ranking small:last-child{grid-column:2/-1;font:400 13px/1.5 var(--sans)}
+.ranking span{font-variant-numeric:tabular-nums}
+.ranking:after{content:"";position:absolute;bottom:0;left:0;width:var(--amount);height:2px;background:#41646b}
+.ranking[aria-pressed=true]:after{background:var(--gold)}
+#akte{background:#121f28;border-top:2px solid #72afa8;padding:22px 26px;scroll-margin-top:12px}
+#familie:focus{outline:none}
+#familie{font-size:clamp(31px,3vw,44px)}
+.classification{margin:8px 0;color:var(--highlight)}
+.evidence,#info,.links,#dokumente p{font-size:14px}
+.evidence a{display:inline-block;margin-right:10px}
+#jahreswahl{display:flex;flex-wrap:wrap;gap:5px;margin:18px 0;max-height:160px;overflow:auto}
+.year-choice{min-height:32px;font-size:13px;padding:4px 8px;font-variant-numeric:tabular-nums}
+.year-choice[aria-pressed=true]{border-color:var(--gold)}
+#info{margin-bottom:10px}
+#dokumente article{padding:17px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#dokumente .doc-title{font:italic 18px/1.4 var(--serif);margin:7px 0}
+.locator{display:block;margin-top:3px;overflow-wrap:anywhere}.links{justify-content:flex-start;margin-top:8px}
+#quellen{border-top:1px solid var(--line);margin:46px 0 90px;padding-top:34px}
+#quellen p{max-width:92ch;margin:12px 0}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px 50px;margin:28px 0}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:18px 0}
+caption{text-align:left;color:var(--muted);font-size:14px}
+th,td{text-align:right;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--gold);font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+@media(min-width:840px){#akte{position:sticky;top:14px;max-height:calc(100dvh - 26px);overflow:auto}}
+@media(max-width:839px){
+ .reg-heading{margin-top:25px;align-items:start;gap:8px}
+ #filter{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #filter select,#filter input{font-size:16px;padding:0 6px}
+ .results,.notes{grid-template-columns:1fr}
+ .year-bar{padding:0 .6px}
+ #balken{height:74px}
+ #liste{max-height:470px;overflow:auto}
+ #akte{padding:16px}
+ .series-head{gap:4px}
+ #weiter{margin:10px 0}
+ th,td{font-size:13px}
+}

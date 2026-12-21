@@ -5,7 +5,13 @@ body:not(.is-intl) .intl-only,body.is-intl .base-only{display:none!important}
 .archive-bar a small{font:500 .78rem var(--mono);color:var(--muted)}
 .archive-bar a[aria-current]{background:#263b43;box-shadow:inset 0 -2px 0 var(--asia);color:var(--head)}
 .archive-bar a[aria-current] small{color:var(--asia)}
-.archive-bar #ai-route{margin-left:auto;color:var(--gold)}
+.archive-bar #actions{margin-left:auto}
+.archive-bar #actions a{flex-direction:row;align-items:center}
+@media(max-width:740px){
+  .archive-bar #actions{display:flex;justify-content:center;margin:0}
+  .archive-bar #actions button span{display:inline}
+  .archive-bar #actions>a{display:none}
+}
 .archive-bar #archive-jump{font-size:.82rem;color:#c0d0d5;font-weight:450}
 .proof-samples{margin:38px 0 46px;padding:28px 0 36px;border-block:1px solid var(--line)}
 .proof-samples>p{max-width:96ch;margin:16px 0 25px;color:var(--muted)}

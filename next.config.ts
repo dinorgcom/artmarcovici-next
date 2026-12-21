@@ -123,6 +123,22 @@ const nextConfig: NextConfig = {
           destination: "/erfinder/personen.html",
         },
         {
+          source: "/erfinder/patentregister",
+          destination: "/erfinder/patentregister.html",
+        },
+        {
+          source: "/erfinder/chronik",
+          destination: "/erfinder/index.html",
+        },
+        {
+          // Preserve links with filters from the original catalogue.
+          source: "/erfinder",
+          missing: ["query", "from", "to", "collection", "evidence", "country", "order"].map(
+            (key) => ({ type: "query" as const, key })
+          ),
+          destination: "/erfinder/weltkarte.html",
+        },
+        {
           source: "/erfinder",
           destination: "/erfinder/index.html",
         },

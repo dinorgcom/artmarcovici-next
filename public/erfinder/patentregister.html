@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internationale Patentakten 1850–1899 · BIEST.COM</title>
+  <meta name="description" content="Die Ergänzungen zur Weltkarte der Erfinder für 1850 bis 1899. Familiennamen, belegte Orte und Quellen nach Patentamt und Jahr durchsuchen.">
+  <link rel="canonical" href="https://biest.com/erfinder/patentregister">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/patentregister/register.css?v=1">
+  <script type="module" src="/erfinder/patentregister/register.js?v=1"></script>
+  <link rel="stylesheet" href="/erfinder/navigation.css?v=1">
+  <script defer src="/erfinder/navigation.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-main" href="#suche">Zur Namenssuche</a>
+  <header class="project-bar" data-section="patentregister">
+    <div class="wrap project-row">
+      <a class="project-home" href="/">BIEST.COM</a>
+      <a class="project-map" href="/erfinder/weltkarte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Weltkarte</a>
+      <nav class="project-links" aria-label="Erfinderprojekt">
+        <a href="/erfinder/namensatlas">Namensatlas</a><a href="/erfinder/patentregister">1850–1899</a><a href="#quellen">Quellen und Methode</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="reg-heading">
+      <div>
+        <p class="eyebrow">Weltkarte der Erfinder · Internationale Ergänzungen</p>
+        <h1>Patentakten <em>1850–1899</em></h1>
+      </div>
+      <a class="map-link" id="zur-karte" href="/erfinder/weltkarte?jahr=1899">Zur Weltkarte ↗</a>
+    </div>
+    <p id="umfang" aria-live="polite">Das Register wird geladen …</p>
+    <noscript>Die Suche benötigt JavaScript.</noscript>
+    <section id="auswahl" hidden aria-label="Suche in den zusätzlichen Patentakten">
+      <form id="filter" role="search">
+        <label>Familienname<input type="search" id="suche" name="suche" autocomplete="off" placeholder="z. B. Edison"></label>
+        <label>Jahr<select id="jahr"><option value="">Alle 50 Jahre</option></select></label>
+        <label>Patentamt<select id="amt"><option value="">Alle Ämter</option></select></label>
+        <label>Rolle in der Akte<select id="rolle"><option value="">Alle Rollen</option></select></label>
+        <label>Ortsland<select id="land"></select></label>
+        <label>Namensraum<select id="gebiet"></select></label>
+        <label>Fachgebiet<select id="fach"></select></label>
+        <button type="reset">Zurücksetzen</button>
+      </form>
+      <div class="series">
+        <div class="series-head">
+          <h2 id="verlauf">Nennungen pro Jahr</h2>
+          <span id="wert">Jahr im Diagramm wählen</span>
+        </div>
+        <div id="balken" role="group" aria-label="Jahr auswählen"></div>
+        <div class="ticks" aria-hidden="true"><span>1850</span><span>1860</span><span>1870</span><span>1880</span><span>1890</span><span>1899</span></div>
+      </div>
+      <div class="results">
+        <section>
+          <h2 id="ergebnis" aria-live="polite">Familiennamen</h2>
+          <div class="toolbar">
+            <button type="button" class="link" id="csv">Namensliste ↓ CSV</button>
+            <button type="button" class="link" id="jahr-csv" hidden>Jahresbelege ↓ CSV</button>
+            <label><input id="streng" type="checkbox"> Strengere Zuordnung</label>
+          </div>
+          <div id="liste"></div>
+          <button type="button" id="weiter">Weitere Namen</button>
+        </section>
+        <section id="akte" aria-label="Quellennachweise">
+          <div class="detail-title">
+            <h2 id="familie" tabindex="-1">Belege</h2>
+            <button class="link" id="alle" hidden>Alle Jahre</button>
+          </div>
+          <div id="beleg"></div>
+          <div id="jahreswahl" aria-label="Jahre mit Belegen"></div>
+          <div id="info" role="status"></div>
+          <div id="dokumente"></div>
+          <button id="mehr" hidden>Weitere Akten</button>
+        </section>
+      </div>
+    </section>
+    <section id="quellen">
+      <p class="eyebrow">Abdeckung und Methode</p>
+      <h2>Welche Akten sind hier erfasst?</h2>
+      <p>Das Register zeigt die neu erschlossenen Quellen für 1850–1899. Die Weltkarte enthält zusätzlich den früheren Bestand, darunter Großbritannien, Kanada und die USA. Beide Ansichten zählen Nennungen. Ein Familienname kann zu vielen Menschen gehören und dieselbe Person kann in mehreren Akten stehen.</p>
+      <div class="scroll"><table>
+        <caption>Gesamter Zusatzbestand nach Patentamt, unabhängig von der Auswahl</caption>
+        <thead><tr><th>Patentamt</th><th>Jahre</th><th>Akten</th><th>Nennungen</th><th>Mit Ortsland</th><th>Mit Stadt</th></tr></thead>
+        <tbody id="bestände"></tbody>
+      </table></div>
+      <p id="abdeckung"></p>
+      <div class="notes">
+        <section><h3>Frankreich</h3><p>Die verlinkten Akten stammen aus den <a href="https://archives.inpi.fr/">Archives INPI</a>. Die Anmeldungen im Bestand 1BB wurden mit den Beschreibungen bei <a href="https://francearchives.gouv.fr/">FranceArchives</a> abgeglichen. Zusatzurkunden und Verweise auf ausländische Patente bleiben außen vor. Bei Vertretung, Zustelladressen und häufig wiederkehrenden Anschriften bleibt der Ort offen. Ein Anmeldeort kann auch ein Geschäftssitz sein. Das Fachgebiet ist eine Schätzung aus dem französischen Titel.</p></section>
+        <section><h3>Weitere europäische Ämter</h3><p>Der <a href="https://huggingface.co/datasets/labofsahil/patents-publications-dataset/tree/4b67cee3bc34ec78f7d2173c227b6c827d038f20">Datenstand von Google Patents</a> enthält je nach Amt Erfinder oder Rechteinhaber. Wir bevorzugen das Erfinderfeld. Ländercodes übernehmen wir nur bei passendem Namenseintrag. Bei deutschen Akten verwenden wir zusätzlich eindeutige Ortsangaben im Inhaberfeld. Wir berücksichtigen Veröffentlichungen von 1850 bis 1899, bei fehlendem Veröffentlichungsdatum die Anmeldung. Die spanischen Akten dieser Auswahl sind nach Anmeldejahr sortiert, die übrigen nach Veröffentlichung oder ersatzweise Anmeldung. Der Link führt zur Patentschrift. In der heutigen Webansicht steht bei Inhabern teils nur „Individual“. Die angegebene Datei und die ab eins gezählte Zeile bezeichnen den zugrunde liegenden Datenstand. Die Namensreihenfolge wurde je nach Register aufbereitet. Lesefehler sind möglich.</p></section>
+        <section><h3>Brasilien</h3><p>Quelle ist <a href="https://nupep.com.br/base-de-dados/">NUPEP · Inventiva Brasileira</a>, Bücher II–IV und Anhang. Die Auswahl umfasst technische Privilegien mit namentlich genannten Begünstigten. Bereits erfasste Nummern aus Buch IV sind ausgenommen. Eine Provinz als Geltungsbereich genügt nicht für einen Ort. Jahresangaben beziehen sich auf das Dekret.</p></section>
+        <section><h3>Was die Zuordnung bedeutet</h3><p>Das Patentamt bezeichnet das Register. Das Ortsland folgt der Ortsangabe, soweit möglich in heutigen Grenzen. Der Namensraum beschreibt die Schreibweise des Familiennamens. Abstammung, Verwandtschaft und persönliche Herkunft lassen sich daraus nicht ableiten. Die strengere Ansicht lässt reine Register-, Form- und Variantenhinweise offen. Die Weltkarte nutzt die reguläre Zuordnung. Die <a href="/erfinder/namensatlas#daten">Belegquellen des Namensatlas</a> umfassen unter anderem Wikidata, Wiktionary über Kaikki und Wiktextract (CC BY-SA 4.0), INSEE, das niederländische Namenregister und historische Wörterbücher.</p></section>
+      </div>
+      <p>Die Quellen sind unterschiedlich vollständig. Ein Anstieg kann den Beginn einer neuen Reihe zeigen. Eine technische Entwicklung kann in mehreren Ländern angemeldet sein. Für den Vergleich zählen wir jedes aufgenommene Dokument innerhalb seines Registers einmal und jeden bereinigten Namenseintrag darin höchstens einmal. Wo nur ein Familienname überliefert ist, erscheint er in der Namensliste und bei Ortsbeleg auf der Karte. Für die Personenrangliste braucht es zusätzlich einen Vornamen oder Initialen.</p>
+      <a href="/erfinder/weltkarte#daten">Zur Methodik der gesamten Weltkarte ↗</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -6,11 +6,11 @@ import type { ProjectNavItem } from "@/data/projects";
 export const dataItems: ProjectNavItem[] = [
   {
     slug: "erfinder",
-    title: "WER HAT WAS ERFUNDEN?",
+    title: "WELTKARTE DER ERFINDER",
     image_count: 1,
-    href: "/erfinder/personen",
-    image: "/erfinder/cover.png",
-    meta: "Personenregister · Antike bis 2025 · Deutsch",
+    href: "/erfinder/weltkarte",
+    image: "/erfinder/atlas-home.jpg",
+    meta: "Orte, Patente und Familiennamen · 1416–2025 · Deutsch",
   },
   {
     slug: "paris",

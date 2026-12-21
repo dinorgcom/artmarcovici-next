@@ -1,4 +1,4 @@
-import {read,num,pct,csv} from "./daten.js?v=13";
+import {read,num,pct,csv} from "./daten.js?v=14";
 
 const get=id=>document.getElementById(id);
 const methods=["","Erfinder-ID","EPA-Eintrag","Teamabgleich","Name und Ort","Einzelbeleg","Archiv-ID"];
@@ -39,7 +39,7 @@ function source(doc,gb,google){
   if(/^USX\d+H?I1$/.test(doc))return "https://patents.google.com/patent/"+encodeURIComponent(doc)+"/en";
   if(doc.startsWith("USDG"))return "https://archive.org/download/digestofpatentsi00unit/digestofpatentsi00unit.pdf#page="+Number(gb);
   if(doc.startsWith("USBU"))return "https://archive.org/download/listpatentsfori00burkgoog/listpatentsfori00burkgoog.pdf#page="+Number(gb);
-  if(doc.startsWith("BRP2N"))return "https://nupep.com.br/base-de-dados/";
+  if(/^BRP[234]N/.test(doc))return "https://nupep.com.br/base-de-dados/";
   if(doc.startsWith("TUA"))return "https://www.tuwien.at/fileadmin/Assets/dienstleister/universitaetsarchiv/Erfindungsprivilegien_online_mit_Text.pdf#page="+Number(gb);
   if(doc.startsWith("NLH"))return "https://www.nationaalarchief.nl/onderzoeken/index/nt00315/"+encodeURIComponent(gb);
   if(doc.startsWith("BRH"))return "https://nupep.com.br/base-de-dados/";

@@ -666,65 +666,241 @@
 1849;gpfrueh;Google Patents FI und FR;3;3;0;0;0
 1849;tuwien;Privilegien TU Wien;82;87;70;70;29
 1849;usregular;US-Patente ab Nr. 1;984;1108;1105;963;1090
+1850;br19;Brasilien · NUPEP (Begünstigte);4;4;0;0;0
+1850;fr19;Frankreich · Archives INPI (Anmeldung);1495;1714;935;890;595
 1850;gbarchiv;Britisches Register;239;253;253;137;100
+1850;gp19;Google Patents · Erfinderfeld;2;2;2;0;0
+1850;gp19r;Google Patents · Rechteinhaber;65;75;0;0;0
+1851;br19;Brasilien · NUPEP (Begünstigte);3;4;1;1;0
+1851;fr19;Frankreich · Archives INPI (Anmeldung);1615;1873;987;934;703
 1851;gbarchiv;Britisches Register;218;228;228;119;97
+1851;gp19;Google Patents · Erfinderfeld;2;2;2;0;0
+1851;gp19r;Google Patents · Rechteinhaber;71;77;0;0;0
+1852;br19;Brasilien · NUPEP (Begünstigte);4;5;0;0;0
+1852;fr19;Frankreich · Archives INPI (Anmeldung);2204;2584;1316;1253;1006
 1852;gbarchiv;Britisches Register;925;1012;1012;566;335
+1852;gp19;Google Patents · Erfinderfeld;1;1;1;0;0
+1852;gp19r;Google Patents · Rechteinhaber;70;76;0;0;0
+1853;br19;Brasilien · NUPEP (Begünstigte);4;4;0;0;0
+1853;fr19;Frankreich · Archives INPI (Anmeldung);2688;3124;1602;1533;1192
 1853;gbarchiv;Britisches Register;1698;1880;1880;1003;764
+1853;gp19r;Google Patents · Rechteinhaber;106;118;0;0;0
+1854;fr19;Frankreich · Archives INPI (Anmeldung);3038;3521;1792;1702;1263
 1854;gbarchiv;Britisches Register;1531;1691;1691;976;657
+1854;gp19r;Google Patents · Rechteinhaber;87;99;0;0;0
+1855;fr19;Frankreich · Archives INPI (Anmeldung);3568;4146;1886;1779;1544
 1855;gbarchiv;Britisches Register;1655;1853;1853;1132;733
+1855;gp19;Google Patents · Erfinderfeld;1;1;1;0;0
+1855;gp19r;Google Patents · Rechteinhaber;108;118;0;0;0
+1856;fr19;Frankreich · Archives INPI (Anmeldung);3846;4494;1763;1658;1609
 1856;gbarchiv;Britisches Register;1716;1923;1923;1218;772
+1856;gp19r;Google Patents · Rechteinhaber;125;142;0;0;0
+1857;fr19;Frankreich · Archives INPI (Anmeldung);4066;4787;2002;1875;1766
 1857;gbarchiv;Britisches Register;1771;2009;2009;1221;796
+1857;gp19;Google Patents · Erfinderfeld;2;2;2;0;0
+1857;gp19r;Google Patents · Rechteinhaber;108;120;0;0;0
+1858;fr19;Frankreich · Archives INPI (Anmeldung);3952;4624;1925;1822;1642
 1858;gbarchiv;Britisches Register;1641;1845;1845;1097;734
+1858;gp19r;Google Patents · Rechteinhaber;113;128;0;0;0
+1859;fr19;Frankreich · Archives INPI (Anmeldung);3585;4166;1635;1546;1446
 1859;gbarchiv;Britisches Register;1562;1731;1731;1025;677
+1859;gp19r;Google Patents · Rechteinhaber;132;146;0;0;0
+1860;br19;Brasilien · NUPEP (Begünstigte);2;2;0;0;0
+1860;fr19;Frankreich · Archives INPI (Anmeldung);4116;4842;1791;1728;1787
 1860;gbarchiv;Britisches Register;1694;1903;1903;1077;760
+1860;gp19r;Google Patents · Rechteinhaber;167;186;0;0;0
+1861;fr19;Frankreich · Archives INPI (Anmeldung);3983;4597;1641;1585;1687
 1861;gbarchiv;Britisches Register;1715;1920;1920;1111;780
+1861;gp19r;Google Patents · Rechteinhaber;161;172;0;0;0
+1862;fr19;Frankreich · Archives INPI (Anmeldung);3937;4593;1587;1536;1718
 1862;gbarchiv;Britisches Register;1882;2084;2084;1182;822
+1862;gp19;Google Patents · Erfinderfeld;1;1;1;0;0
+1862;gp19r;Google Patents · Rechteinhaber;158;176;0;0;0
+1863;fr19;Frankreich · Archives INPI (Anmeldung);4030;4674;1601;1529;1719
 1863;gbarchiv;Britisches Register;1698;1907;1907;1120;777
+1863;gp19r;Google Patents · Rechteinhaber;168;186;0;0;0
+1864;br19;Brasilien · NUPEP (Begünstigte);9;9;0;0;0
+1864;fr19;Frankreich · Archives INPI (Anmeldung);3829;4445;1529;1443;1573
 1864;gbarchiv;Britisches Register;1714;1925;1925;1056;745
+1864;gp19r;Google Patents · Rechteinhaber;177;196;0;0;0
+1865;br19;Brasilien · NUPEP (Begünstigte);1;1;0;0;0
+1865;fr19;Frankreich · Archives INPI (Anmeldung);3674;4264;1314;1250;1562
 1865;gbarchiv;Britisches Register;1732;1979;1979;1113;751
+1865;gp19;Google Patents · Erfinderfeld;2;2;2;0;0
+1865;gp19r;Google Patents · Rechteinhaber;142;151;0;0;0
+1866;fr19;Frankreich · Archives INPI (Anmeldung);3876;4516;1296;1234;1656
 1866;gbarchiv;Britisches Register;1746;1978;1978;1102;807
+1866;gp19;Google Patents · Erfinderfeld;1;1;1;0;0
+1866;gp19r;Google Patents · Rechteinhaber;126;139;0;0;0
+1867;br19;Brasilien · NUPEP (Begünstigte);3;3;0;0;0
+1867;fr19;Frankreich · Archives INPI (Anmeldung);4137;4770;1325;1270;1673
 1867;gbarchiv;Britisches Register;1906;2169;2169;1256;844
+1867;gp19r;Google Patents · Rechteinhaber;140;159;0;0;0
+1868;br19;Brasilien · NUPEP (Begünstigte);7;8;0;0;0
+1868;fr19;Frankreich · Archives INPI (Anmeldung);4191;4852;1373;1305;1855
 1868;gbarchiv;Britisches Register;2112;2418;2418;1359;986
+1868;gp19;Google Patents · Erfinderfeld;1;1;1;0;0
+1868;gp19r;Google Patents · Rechteinhaber;123;127;0;0;0
+1869;br19;Brasilien · NUPEP (Begünstigte);4;4;0;0;0
+1869;fr19;Frankreich · Archives INPI (Anmeldung);4051;4665;1181;1111;1829
 1869;gbarchiv;Britisches Register;2014;2328;2328;1405;975
+1869;gp19;Google Patents · Erfinderfeld;1;1;1;0;0
+1869;gp19r;Google Patents · Rechteinhaber;72;79;0;0;0
+1870;br19;Brasilien · NUPEP (Begünstigte);10;11;0;0;0
+1870;fr19;Frankreich · Archives INPI (Anmeldung);2715;3164;896;858;1064
 1870;gbarchiv;Britisches Register;1796;2056;2056;1233;810
+1870;gp19;Google Patents · Erfinderfeld;2;2;2;0;0
+1870;gp19r;Google Patents · Rechteinhaber;71;78;0;0;0
+1871;br19;Brasilien · NUPEP (Begünstigte);2;3;0;0;0
+1871;fr19;Frankreich · Archives INPI (Anmeldung);2026;2362;622;598;847
 1871;gbarchiv;Britisches Register;1824;2065;2065;1256;845
+1871;gp19;Google Patents · Erfinderfeld;1;1;1;0;0
+1871;gp19r;Google Patents · Rechteinhaber;89;97;0;0;0
+1872;br19;Brasilien · NUPEP (Begünstigte);8;8;0;0;0
+1872;fr19;Frankreich · Archives INPI (Anmeldung);3479;4075;1054;993;1481
 1872;gbarchiv;Britisches Register;2053;2306;2306;1357;894
+1872;gp19r;Google Patents · Rechteinhaber;116;127;0;0;0
+1873;br19;Brasilien · NUPEP (Begünstigte);20;21;0;0;0
+1873;fr19;Frankreich · Archives INPI (Anmeldung);3512;4122;1039;968;1520
 1873;gbarchiv;Britisches Register;2284;2592;2592;1523;999
+1873;gp19r;Google Patents · Rechteinhaber;91;99;0;0;0
+1874;br19;Brasilien · NUPEP (Begünstigte);17;18;0;0;0
+1874;fr19;Frankreich · Archives INPI (Anmeldung);3996;4633;1201;1145;1667
 1874;gbarchiv;Britisches Register;2351;2689;2689;1630;1053
+1874;gp19;Google Patents · Erfinderfeld;11;12;12;0;0
+1874;gp19r;Google Patents · Rechteinhaber;77;84;0;0;0
+1875;br19;Brasilien · NUPEP (Begünstigte);2;2;0;0;0
+1875;fr19;Frankreich · Archives INPI (Anmeldung);4091;4710;1094;1032;1719
 1875;gbarchiv;Britisches Register;2453;2776;2776;1673;1049
+1875;gp19;Google Patents · Erfinderfeld;3;3;3;0;0
+1875;gp19r;Google Patents · Rechteinhaber;111;121;0;0;0
+1876;fr19;Frankreich · Archives INPI (Anmeldung);4751;5484;1229;1162;1973
 1876;gbarchiv;Britisches Register;2687;3040;3040;1861;1144
+1876;gp19;Google Patents · Erfinderfeld;2;2;2;0;0
+1876;gp19r;Google Patents · Rechteinhaber;164;174;0;0;0
+1877;br19;Brasilien · NUPEP (Begünstigte);64;71;0;0;0
+1877;fr19;Frankreich · Archives INPI (Anmeldung);5034;5753;1316;1250;2009
 1877;gbarchiv;Britisches Register;2626;3016;3016;1945;1248
+1877;gp19;Google Patents · Erfinderfeld;6;8;6;0;0
+1877;gp19r;Google Patents · Rechteinhaber;1383;1397;659;659;0
+1878;br19;Brasilien · NUPEP (Begünstigte);29;31;0;0;0
+1878;fr19;Frankreich · Archives INPI (Anmeldung);5721;6605;1323;1236;2354
 1878;gbarchiv;Britisches Register;2755;3155;3155;1932;1220
+1878;gp19;Google Patents · Erfinderfeld;2;2;2;0;0
+1878;gp19r;Google Patents · Rechteinhaber;258;285;32;32;0
+1879;br19;Brasilien · NUPEP (Begünstigte);55;63;0;0;0
+1879;fr19;Frankreich · Archives INPI (Anmeldung);5512;6367;1241;1139;2228
 1879;gbarchiv;Britisches Register;2630;3026;3026;1847;1161
+1879;gp19;Google Patents · Erfinderfeld;9;9;6;0;0
+1879;gp19r;Google Patents · Rechteinhaber;473;526;52;52;0
+1880;br19;Brasilien · NUPEP (Begünstigte);79;93;0;0;0
+1880;fr19;Frankreich · Archives INPI (Anmeldung);5375;6164;1131;1039;2239
 1880;gbarchiv;Britisches Register;2715;3072;3072;1844;1177
+1880;gp19;Google Patents · Erfinderfeld;9;9;4;0;0
+1880;gp19r;Google Patents · Rechteinhaber;551;623;42;42;0
+1881;br19;Brasilien · NUPEP (Begünstigte);75;81;0;0;0
+1881;fr19;Frankreich · Archives INPI (Anmeldung);5436;6187;1220;1121;2235
 1881;gbarchiv;Britisches Register;2718;3095;3095;1872;1299
+1881;gp19;Google Patents · Erfinderfeld;25;26;24;0;0
+1881;gp19r;Google Patents · Rechteinhaber;660;739;44;44;0
+1882;br19;Brasilien · NUPEP (Begünstigte);60;68;0;0;0
+1882;fr19;Frankreich · Archives INPI (Anmeldung);5507;6279;1128;1044;2167
 1882;gbarchiv;Britisches Register;3010;3423;3423;2002;1396
+1882;gp19;Google Patents · Erfinderfeld;27;28;26;0;0
+1882;gp19r;Google Patents · Rechteinhaber;798;883;44;44;0
+1883;br19;Brasilien · NUPEP (Begünstigte);90;98;0;0;0
+1883;fr19;Frankreich · Archives INPI (Anmeldung);5783;6623;1131;1063;2375
 1883;gbarchiv;Britisches Register;2752;3165;3165;1890;1257
+1883;gp19;Google Patents · Erfinderfeld;15;17;16;0;0
+1883;gp19r;Google Patents · Rechteinhaber;761;850;40;40;0
+1884;br19;Brasilien · NUPEP (Begünstigte);65;76;0;0;0
+1884;fr19;Frankreich · Archives INPI (Anmeldung);5843;6614;1159;1066;2304
 1884;gbarchiv;Britisches Register;5964;6872;6872;4475;2423
+1884;gp19;Google Patents · Erfinderfeld;14;14;9;0;0
+1884;gp19r;Google Patents · Rechteinhaber;726;805;47;47;0
+1885;br19;Brasilien · NUPEP (Begünstigte);96;113;0;0;0
+1885;fr19;Frankreich · Archives INPI (Anmeldung);6203;7065;1151;1084;2484
 1885;gbarchiv;Britisches Register;5255;6198;6198;4138;1830
+1885;gp19;Google Patents · Erfinderfeld;23;24;22;0;0
+1885;gp19r;Google Patents · Rechteinhaber;708;769;43;43;0
+1886;br19;Brasilien · NUPEP (Begünstigte);105;112;0;0;0
+1886;fr19;Frankreich · Archives INPI (Anmeldung);6484;7436;1297;1195;2523
 1886;gbarchiv;Britisches Register;5675;6785;6785;4602;1279
+1886;gp19;Google Patents · Erfinderfeld;19;22;18;0;0
+1886;gp19r;Google Patents · Rechteinhaber;779;879;40;40;0
+1887;br19;Brasilien · NUPEP (Begünstigte);41;60;6;1;0
 1887;brasil;Brasilien NUPEP;72;72;72;10;0
+1887;fr19;Frankreich · Archives INPI (Anmeldung);6433;7467;1218;1124;2525
 1887;gbarchiv;Britisches Register;5867;7131;7131;4926;1246
+1887;gp19;Google Patents · Erfinderfeld;40;41;39;0;0
+1887;gp19r;Google Patents · Rechteinhaber;901;1015;28;28;0
+1888;br19;Brasilien · NUPEP (Begünstigte);53;69;8;6;0
 1888;brasil;Brasilien NUPEP;55;55;55;19;0
+1888;fr19;Frankreich · Archives INPI (Anmeldung);6412;7410;1156;1058;2521
 1888;gbarchiv;Britisches Register;6369;7614;7614;5201;1772
+1888;gp19;Google Patents · Erfinderfeld;62;69;64;0;0
+1888;gp19r;Google Patents · Rechteinhaber;1075;1244;27;27;0
+1889;fr19;Frankreich · Archives INPI (Anmeldung);6943;8001;1101;1013;2766
 1889;gbarchiv;Britisches Register;6970;8322;8322;5766;2877
+1889;gp19;Google Patents · Erfinderfeld;1154;1287;1270;0;0
+1889;gp19r;Google Patents · Rechteinhaber;1057;1202;50;50;0
+1890;br19;Brasilien · NUPEP (Begünstigte);60;86;12;7;0
 1890;brasil;Brasilien NUPEP;152;152;152;108;0
+1890;fr19;Frankreich · Archives INPI (Anmeldung);6703;7810;1134;1048;2625
 1890;gbarchiv;Britisches Register;6865;8180;8180;5712;2932
+1890;gp19;Google Patents · Erfinderfeld;991;1115;1097;0;0
+1890;gp19r;Google Patents · Rechteinhaber;1092;1262;43;43;0
+1891;br19;Brasilien · NUPEP (Begünstigte);98;152;18;6;0
 1891;brasil;Brasilien NUPEP;216;216;216;150;0
+1891;fr19;Frankreich · Archives INPI (Anmeldung);6909;8073;1135;1035;2766
 1891;gbarchiv;Britisches Register;7188;8625;8625;6085;3180
+1891;gp19;Google Patents · Erfinderfeld;1126;1279;1253;0;0
+1891;gp19r;Google Patents · Rechteinhaber;1030;1189;35;35;0
+1892;br19;Brasilien · NUPEP (Begünstigte);44;71;9;5;0
 1892;brasil;Brasilien NUPEP;111;111;111;70;0
+1892;fr19;Frankreich · Archives INPI (Anmeldung);7398;8542;1192;1092;2928
 1892;gbarchiv;Britisches Register;7795;9409;9409;6687;3560
+1892;gp19;Google Patents · Erfinderfeld;1334;1497;1469;0;0
+1892;gp19r;Google Patents · Rechteinhaber;1125;1266;53;53;0
+1893;br19;Brasilien · NUPEP (Begünstigte);50;63;8;3;0
 1893;brasil;Brasilien NUPEP;72;72;72;35;0
+1893;fr19;Frankreich · Archives INPI (Anmeldung);7361;8487;1151;1049;2905
 1893;gbarchiv;Britisches Register;4037;4831;4831;3443;1769
+1893;gp19;Google Patents · Erfinderfeld;1369;1569;1548;0;0
+1893;gp19r;Google Patents · Rechteinhaber;997;1114;49;49;0
+1894;br19;Brasilien · NUPEP (Begünstigte);59;75;4;2;0
 1894;brasil;Brasilien NUPEP;43;43;43;28;0
+1894;fr19;Frankreich · Archives INPI (Anmeldung);7777;9070;1184;1075;3124
 1894;gbarchiv;Britisches Register;1444;1685;1685;1164;581
+1894;gp19;Google Patents · Erfinderfeld;1492;1683;1661;0;0
+1894;gp19r;Google Patents · Rechteinhaber;1116;1273;39;39;0
+1895;br19;Brasilien · NUPEP (Begünstigte);60;70;3;3;0
 1895;brasil;Brasilien NUPEP;96;96;96;76;0
+1895;fr19;Frankreich · Archives INPI (Anmeldung);7708;9040;1106;1009;3033
 1895;gbarchiv;Britisches Register;1632;1923;1923;1406;657
+1895;gp19;Google Patents · Erfinderfeld;1862;2102;1979;0;0
+1895;gp19r;Google Patents · Rechteinhaber;1149;1300;0;0;0
+1896;br19;Brasilien · NUPEP (Begünstigte);71;88;7;6;0
 1896;brasil;Brasilien NUPEP;96;96;96;77;0
+1896;fr19;Frankreich · Archives INPI (Anmeldung);8600;10176;1129;1048;3451
 1896;gbarchiv;Britisches Register;1093;1241;1241;894;468
+1896;gp19;Google Patents · Erfinderfeld;2137;2457;2266;0;0
+1896;gp19r;Google Patents · Rechteinhaber;1209;1384;0;0;0
+1897;br19;Brasilien · NUPEP (Begünstigte);105;139;25;21;0
 1897;brasil;Brasilien NUPEP;118;118;118;97;0
+1897;fr19;Frankreich · Archives INPI (Anmeldung);9454;11186;1229;1137;3917
 1897;gbarchiv;Britisches Register;1220;1394;1394;983;488
+1897;gp19;Google Patents · Erfinderfeld;2221;2587;2398;0;0
+1897;gp19r;Google Patents · Rechteinhaber;1255;1456;0;0;0
+1898;br19;Brasilien · NUPEP (Begünstigte);114;144;6;5;0
 1898;brasil;Brasilien NUPEP;103;103;103;95;0
+1898;fr19;Frankreich · Archives INPI (Anmeldung);9419;11087;1161;1074;3780
 1898;gbarchiv;Britisches Register;1189;1387;1387;1031;487
+1898;gp19;Google Patents · Erfinderfeld;2306;2694;2502;0;0
+1898;gp19r;Google Patents · Rechteinhaber;1098;1286;0;0;0
+1899;br19;Brasilien · NUPEP (Begünstigte);48;71;13;6;0
 1899;brasil;Brasilien NUPEP;151;151;151;44;0
+1899;fr19;Frankreich · Archives INPI (Anmeldung);9541;11252;1137;1046;3642
 1899;gbarchiv;Britisches Register;1082;1249;1249;902;424
+1899;gp19;Google Patents · Erfinderfeld;2834;3339;2570;0;0
+1899;gp19r;Google Patents · Rechteinhaber;1076;1204;1;1;0

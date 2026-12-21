@@ -1,4 +1,4 @@
-import {num,pct} from "./daten.js?v=13";
+import {num,pct} from "./daten.js?v=14";
 const get=id=>document.getElementById(id);
 function tag(t,text){
   const n=document.createElement(t);
@@ -42,18 +42,19 @@ export function sourceLinks(intl,y,focus,topic,origin){
     get("archive-jump").href="/erfinder/weltkarte?jahr="+(y<1900?"1469":"1835");
     get("archive-jump").textContent=y<1900?"Erster Ort · 1469":"Karte 1835";
     const reg=new URLSearchParams();
-    if(y<=1849){
+    if(y<1900){
       reg.set("jahr",y);
       if(focus!=="welt")reg.set("land",focus);
       if(topic!=="alle")reg.set("fach",topic);
       if(origin!=="alle")reg.set("gebiet",origin);
     }
-    const registerURL="/erfinder/fruehregister"+(reg.size?"?"+reg:"");
+    const extension=y>=1850&&y<1900;
+    const registerURL=(extension?"/erfinder/patentregister":"/erfinder/fruehregister")+(reg.size?"?"+reg:"");
     get("register-link").href=registerURL;
-    get("register-link").textContent=y<=1849?"Namen "+y+" ↗":"Frühregister ↗";
-    get("register-year").hidden=y>1849;
+    get("register-link").textContent=extension?"Neue Akten "+y+" ↗":y<=1849?"Namen "+y+" ↗":"Frühregister ↗";
+    get("register-year").hidden=y>=1900;
     get("register-year").href=registerURL;
-    get("register-year").textContent="Alle Belege "+y+" ↗";
+    get("register-year").textContent=(extension?"Neue Belege ":"Alle Belege ")+y+" ↗";
     const historic=y<1900;
     get("historical-roles").hidden=!historic;
     get("quick-title").textContent=historic?"Top 10 Namen":"Top 10 Erfinder";

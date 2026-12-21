@@ -10,15 +10,16 @@
   <link rel="stylesheet" href="/erfinder/atlas.css">
   <link rel="stylesheet" href="/erfinder/namensatlas/vornamen.css?v=2">
   <script type="module" src="/erfinder/namensatlas/vornamen.js?v=2"></script>
+  <link rel="stylesheet" href="/erfinder/navigation.css?v=1">
+  <script defer src="/erfinder/navigation.js?v=1"></script>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap nav">
-      <a class="brand" href="/">BIEST.COM</a>
-      <nav aria-label="Navigation">
-        <a class="to-atlas" href="/erfinder/namensatlas?jahr=alle&amp;stufe=breit#regionen">Namensatlas</a>
-        <a href="#pruefung">Gegenprobe</a>
-        <a href="#daten">Daten ↓</a>
+  <header class="project-bar" data-section="vornamen">
+    <div class="wrap project-row">
+      <a class="project-home" href="/">BIEST.COM</a>
+      <a class="project-map" href="/erfinder/weltkarte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Weltkarte</a>
+      <nav class="project-links" aria-label="Erfinderprojekt">
+        <a href="/erfinder/namensatlas">Namensatlas</a><a href="/erfinder/patentregister">1850–1899</a><a href="#pruefung">Gegenprobe</a><a href="#daten">Daten ↓</a>
       </nav>
     </div>
   </header>

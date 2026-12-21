@@ -1,8 +1,8 @@
-import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl} from "./daten.js?v=13";
-import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=8";
+import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,csv,international as intl} from "./daten.js?v=14";
+import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=9";
 import {Earth,ramp} from "./erde.js?v=2";
-import {Curves} from "./verlauf.js?v=10";
-import {Leaders} from "./personen.js?v=11";
+import {Curves} from "./verlauf.js?v=11";
+import {Leaders} from "./personen.js?v=12";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
   const node=document.createElement(tag);
@@ -16,7 +16,7 @@ function button(label,fn){
 const nearest=(rows,y)=>rows.reduce((best,row,k)=>Math.abs(y-row[0])<Math.abs(y-rows[best][0])?k:best,0);
 const url=new URL(location.href),query=url.searchParams;
 const color=["#ffc371","#58decf","#b4a1f7","#89bfff","#ff9477"];
-const scopeNames={usstate:"Nordamerika · Kolonien und Einzelstaaten",privilege:"Europa · frühe Privilegien",gbroll:"England · Privilegien und Lizenzen",espriv:"Spanien · Privilegien",usnara:"USA · Nationalarchiv",usscan:"USA · Historische Patentblätter",frinpi:"Frankreich · Archives INPI",usregular:"USA · nummerierte Patente",usdigest:"USA · Digest und Burke",gpfrueh:"Finnland und Frankreich · Google Patents",brpriv:"Brasilien · Urhebervermerke",holland:"Staten van Holland",gbarchiv:"Großbritannien · Archiv",usindex:"USA · IP Mall",congress:"USA · Kongresslisten",tuwien:"TU Wien · Privilegien",brasil:"Brasilien · NUPEP",ort1:"Erstanmeldung",ort2:"Direktes Äquivalent",ort3:"Weitere Folgeanmeldung","historische-gb-patente":"Britische Einzelakten",patentcity:"PatentCity",epo:"Europäisches Patentamt",cipo:"Kanadisches Patentamt",patentsview:"US-Patente · PatentsView"};
+const scopeNames={fr19:"Frankreich · Anmeldungen INPI",br19:"Brasilien · Begünstigte NUPEP",gp19:"Google Patents · Erfinderfeld",gp19r:"Google Patents · Rechteinhaber",usstate:"Nordamerika · Kolonien und Einzelstaaten",privilege:"Europa · frühe Privilegien",gbroll:"England · Privilegien und Lizenzen",espriv:"Spanien · Privilegien",usnara:"USA · Nationalarchiv",usscan:"USA · Historische Patentblätter",frinpi:"Frankreich · Archives INPI",usregular:"USA · nummerierte Patente",usdigest:"USA · Digest und Burke",gpfrueh:"Finnland und Frankreich · Google Patents",brpriv:"Brasilien · Urhebervermerke",holland:"Staten van Holland",gbarchiv:"Großbritannien · Archiv",usindex:"USA · IP Mall",congress:"USA · Kongresslisten",tuwien:"TU Wien · Privilegien",brasil:"Brasilien · NUPEP",ort1:"Erstanmeldung",ort2:"Direktes Äquivalent",ort3:"Weitere Folgeanmeldung","historische-gb-patente":"Britische Einzelakten",patentcity:"PatentCity",epo:"Europäisches Patentamt",cipo:"Kanadisches Patentamt",patentsview:"US-Patente · PatentsView"};
 const sourceNames={wipoIn:"WIPO · PATSTAT",ipc:"IPC",wipo:"PatentsView / WIPO",cpc:"CPC · angenähert",historisch:"Beschreibung · geschätzt",design:"US-Designpatent",offen:"Ohne Fachzuordnung"};
 function grouped(id,key){
   for(const b of get(id).querySelectorAll("[data-value]"))b.setAttribute("aria-pressed",String(key===b.dataset.value));
