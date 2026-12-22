@@ -1,4 +1,5 @@
 import Image from "next/image";
+import cover from "./KulturatlasCover.module.css";
 import type { ReactNode } from "react";
 
 // Datendossiers auf der Startseite. Die Karten werden nach `updated` sortiert (neuestes oben)
@@ -14,7 +15,41 @@ type Dossier = {
   background: ReactNode;
 };
 
+const portraits = [
+  { src: "b776d32a9c4c3500.jpg", alt: "Goldmaske des Tutanchamun", place: "Ägypten", date: "um 1323 v. Chr." },
+  { src: "e68e345da474a936.webp", alt: "Kopf des Buddha", place: "China", date: "550–590" },
+  { src: "580233719c34b79a.jpg", alt: "Leonardo da Vincis Mona Lisa", place: "Florenz", date: "1503–1519" },
+];
+
+function KulturatlasCover() {
+  return (
+    <div className={cover.portraits}>
+      {portraits.map(({ src, alt, place, date }) => (
+        <figure key={src} className={cover.panel}>
+          <div className={cover.crop}>
+            <Image src={`/kulturatlas/bilder/${src}`} alt={alt} fill loading="eager" unoptimized />
+          </div>
+          <figcaption className={cover.caption}>
+            <span>{place}</span>
+            {date}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 const dossiers: Dossier[] = [
+  {
+    href: "/kulturatlas",
+    updated: "2026-12-22",
+    kicker: "Weltkarte · 20.000 v. Chr. bis 2000",
+    title: "KULTURATLAS",
+    body: <>Was entstand zur selben Zeit in Ägypten, China oder Peru? Wähle ein Jahr auf der Weltkarte. Der Atlas zeigt alle 24.339 Werke oder nur die Spitzenleistungen ihrer Zeit.</>,
+    cta: "Atlas öffnen",
+    wide: true,
+    background: <KulturatlasCover />,
+  },
   {
     href: "/erfinder/weltkarte",
     updated: "2026-12-21",
@@ -233,10 +268,10 @@ export default function DossierCards() {
           <section key={d.href} className="max-w-7xl mx-auto px-4 pt-6">
             <a
               href={d.href}
-              className="art-card group relative block overflow-hidden rounded-lg border border-accent/30 hover:border-accent transition-colors duration-300 bg-black"
+              className={`art-card group relative block overflow-hidden rounded-lg border border-accent/30 hover:border-accent transition-colors duration-300 bg-black ${d.href === "/kulturatlas" ? cover.card : ""}`}
             >
               <div className="absolute inset-0">{d.background}</div>
-              <div className={`relative px-8 py-12 md:px-14 md:py-16 ${d.wide ? "max-w-2xl" : "max-w-xl"}`}>
+              <div className={`relative px-8 py-12 md:px-14 md:py-16 ${d.wide ? "max-w-2xl" : "max-w-xl"} ${d.href === "/kulturatlas" ? cover.copy : ""}`}>
                 <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs uppercase tracking-[0.3em]">
                   <span className="text-accent">{d.kicker}</span>
                   <time
