@@ -1,5 +1,7 @@
 import {load,num,pct,csv,publications} from "./daten.js?v=20";
 
+import {compare} from "./schrift.js?v=1";
+
 const el=id=>document.getElementById("est-"+id);
 const set=(id,value)=>{el(id).textContent=value};
 const source=publications?"Internationale Stichprobe":"Hauptreihe";
@@ -8,6 +10,8 @@ export class Estimates {
   constructor(onYear){
     this.root=document.getElementById("geschlecht");
     this.root.hidden=false;
+    this.onYear=onYear;
+    el("open").hidden=publications;
     this.slider=el("slider");
     this.slider.oninput=()=>onYear(+this.slider.value);
     this.slider.onpointermove=e=>this.preview(e);
@@ -28,7 +32,7 @@ export class Estimates {
       "Hauptreihe ab 1836. Die Auswertung nutzt Erfinderfelder aus PatentCity, CIPO, EPO, PatentsView und den historischen Ergänzungen aus Google Patents ab 1850. Ältere Zusatzregister mit uneinheitlichen Rollen fehlen hier. Die jüngsten Jahrgänge sind unvollständig.");
     this.fetchSeries();
     if(publications){
-      import("./pinyin.js?v=2").then(async({study})=>{
+      import("./pinyin.js?v=3").then(async({study})=>{
         this.check=await study(onYear);
         if(this.state)this.check(this.state.y);
       }).catch(error=>console.warn("Datenprüfung nicht geladen",error));
@@ -43,6 +47,25 @@ export class Estimates {
       retry.onclick=()=>this.fetchSeries();
       el("wait").replaceChildren("Die Vornamenschätzung ist gerade nicht verfügbar. ",retry);
       return;
+    }
+    if(publications){
+      try{
+        const layer=await load("schrift");
+        this.compare=compare(layer,this.onYear);
+        this.adjusted=layer.bins;
+        this.plus=true;
+        el("study").hidden=false;
+        for(const mode of ["plus","wipo"])el(mode).onclick=()=>{
+          this.plus=mode==="plus";
+          el("plus").setAttribute("aria-pressed",String(this.plus));
+          el("wipo").setAttribute("aria-pressed",String(!this.plus));
+          this.key=null;
+          this.draw();
+        };
+      }catch(error){
+        console.warn("Originalzeichen",error);
+        el("fallback").hidden=false;
+      }
     }
     const all=this.data.bins.alle_welt;
     this.first=all[0][0];
@@ -78,6 +101,8 @@ export class Estimates {
   draw(){
     if(!this.data||!this.state)return;
     const {y,cc,place,topic,field}=this.state;
+    this.compare?.(y);
+    if(!publications)el("open").href="?quelle=publikationen&jahr="+(y<1985?2024:y)+"#schriftzeichen";
     const scope=cc==="welt"&&el("only").checked?"ort":cc;
     const key=topic+"_"+scope;
     if(this.key!==key){
@@ -85,7 +110,13 @@ export class Estimates {
       this.place=cc!=="welt"?place:scope==="ort"?"Weltweit mit Ortsland":"Weltweit, auch ohne Ortsland";
       el("loc").hidden=cc!=="welt";
       set("scope",this.place+" · "+field+" · Alle Nennungen vor Namensfilter und Patentgewichtung");
-      this.rows=this.data.bins[key]||[];
+      const base=this.data.bins[key]||[];
+      this.base=new Map(base.map(row=>[row[0],row]));
+      const updates=new Map((this.adjusted?.[key]||[]).map(row=>[row[0],row]));
+      this.rows=base.map(row=>{
+        const [year,n]=row,update=updates.get(year);
+        return this.plus&&update?[year,n,...update.slice(1)]:row;
+      });
       this.byYear=new Map(this.rows.map(row=>[row[0],row]));
       el("csv").disabled=!this.rows.length;
       const bars=document.createDocumentFragment();
@@ -111,13 +142,20 @@ export class Estimates {
     this.current?.classList.add("est-current");
     set("year",y);
     set("total",row?num(row[1])+" Nennungen":"Keine Auswertung");
-    const [,n,f,m,d]=row||[y,0,0,0,0];
+    const [,n,f,m,d,combined=0,linked=0]=row||[y,0,0,0,0];
+    if(this.adjusted){
+      const before=this.base.get(y);
+      const old=before?n-before[2]-before[3]:0;
+      set("impact",!row?"":!this.plus?"WIPO-Vergleich ohne chinesische Originalzeichen.":linked?
+        num(linked)+" Nennungen mit Originalzeichen · Unklar mit WIPO "+pct(old,n)+" · Mit Originalzeichen "+pct(n-f-m,n)+" · Schwelle 95 %":
+        "Für diese Auswahl gibt es keine verknüpften Originalzeichen. Es gelten die WIPO-Werte.");
+    }
     for(const [id,count] of [["f",f],["m",m],["u",n-f-m]]){
       set(id,row?pct(count,n):"–");
       set(id+"n",row?num(count):"");
     }
     const known=f+m;
-    set("method-count",row?y+" · "+num(d)+" Nennungen mit Ländereintrag und "+num(known-d)+" mit länderübergreifender Zuordnung.":"");
+    set("method-count",row?y+" · "+num(d)+" Nennungen mit Ländereintrag und "+num(known-d-combined)+" mit länderübergreifender Zuordnung."+(linked?" Weitere "+num(combined)+" mit der Kombination für chinesische Namen.":""):"");
     if(!row){
       set("ratio",y<this.first?"Die Zeitreihe beginnt "+this.first+". Wähle im Diagramm ein späteres Jahr.":
         "Für diese Auswahl gibt es "+y+" keine Daten oder weniger als "+this.data.cutoff+" Nennungen.");
@@ -133,6 +171,9 @@ export class Estimates {
     if(!publications&&y>=2023)warning="Dieser Jahrgang der Hauptreihe ist lückenhaft. "+warning;
     if(publications&&y===2025)warning="Teiljahr bis 23. Oktober 2025. "+warning;
     if(this.knownOnly&&known<this.data.cutoff)warning="Für dieses Jahr sind weniger als "+this.data.cutoff+" Nennungen schätzbar. "+warning;
+    if(this.plus&&linked)warning+=" Im Kontrolltest bleiben Frauen häufiger unklar als Männer.";
+    if(this.plus&&y===2025)warning="Originalzeichen nur bis Februar 2025. "+warning;
+    if(this.plus&&(y===2006||y===2007))warning="Unvollständige Namen erschweren den Abgleich. "+warning;
     set("caveat",warning);
   }
   description(y,row){
@@ -153,8 +194,8 @@ export class Estimates {
     tip.hidden=false;
   }
   download(){
-    csv("vornamenschaetzung-"+(publications?"stichprobe":"hauptreihe")+"-"+this.key,
-      ["Jahr","Reihe","Gebiet","Fachgebiet","Nennungen","Frauen (Schätzung)","Männer (Schätzung)","Unklar","Mit Ländereintrag geschätzt","Länderübergreifend geschätzt","Frauen unter schätzbaren Nennungen (%)","Abdeckung (%)","Datenstand"],
-      this.rows.map(([y,n,f,m,d])=>[y,source,this.place,this.state.field,n,f,m,n-f-m,d,f+m-d,f+m?100*f/(f+m):"",100*(f+m)/n,publications&&y===2025?"bis 23.10.2025":!publications&&y>=2023?"lückenhaft":""]));
+    csv("vornamenschaetzung-"+(this.plus?"originalzeichen-":publications?"wipo-":"")+(publications?"stichprobe":"hauptreihe")+"-"+this.key,
+      ["Jahr","Reihe","Gebiet","Fachgebiet","Nennungen","Frauen (Schätzung)","Männer (Schätzung)","Unklar","Mit Ländereintrag geschätzt","Länderübergreifend geschätzt",...(publications?["Chinesische Namen kombiniert geschätzt","Mit Originalzeichen geprüft","Verfahren"]:[]),"Frauen unter schätzbaren Nennungen (%)","Abdeckung (%)","Datenstand"],
+      this.rows.map(([y,n,f,m,d,combined=0,linked=0])=>[y,source,this.place,this.state.field,n,f,m,n-f-m,d,f+m-d-combined,...(publications?[combined,linked,this.plus?"WIPO und Originalzeichen (95 %) · Hongwei Liu 2025, Shi und Tong":"WIPO"]:[]),f+m?100*f/(f+m):"",100*(f+m)/n,publications&&y===2025?(this.plus?"bis 23.10.2025, CN-Originale bis Februar":"bis 23.10.2025"):!publications&&y>=2023?"lückenhaft":""]));
   }
 }

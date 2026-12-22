@@ -14,7 +14,7 @@ function originalNames(data,level){
   setHz("size","In "+num(docs)+" Veröffentlichungen des chinesischen Patentamts stehen "+num(n)+" Nennungen im Register. Bei "+num(found)+" davon ist der Originalname eindeutig verknüpft. Die Balken zeigen, welcher Anteil aller "+num(n)+" Nennungen jeweils schätzbar ist.");
   const chart=document.getElementById("hz-chart");
   chart.replaceChildren();
-  for(const [key,label] of [["prev","Bisherige Zeitreihe"],["pyhit","Pinyin-Test"],["hhit","Originalzeichen allein"],["revised","Kombination"]]){
+  for(const [key,label] of [["prev","WIPO-Ausgangswert"],["pyhit","Pinyin-Test"],["hhit","Originalzeichen allein"],["revised","Kombination"]]){
     const count=result[key],row=document.createElement("div"),bar=span("","i");
     bar.style.width=count*100/n+"%";
     row.append(span(label),span(num(count)+" · "+pct(count,n),"b"),span("","div"));
@@ -40,7 +40,7 @@ export async function study(onYear){
   const panel=document.getElementById("vornamencheck");
   const select=get("year"),cutoff=get("cutoff");
   for(const year of Object.keys(years).reverse())select.add(new Option(year,year));
-  const hz=document.getElementById("schriftzeichen");
+  const hz=document.getElementById("hz-pilot");
   const hzLevel=document.getElementById("hz-cutoff");
   select.onchange=()=>onYear(+select.value);
   hzLevel.onchange=()=>{cutoff.value=hzLevel.value;cutoff.onchange()};
@@ -56,7 +56,7 @@ export async function study(onYear){
     const [n,u]=all;
     const [total,unassigned,,raw,adjusted]=matched;
     const [,,left,added,withdrawn,changed]=rules[cutoff.value];
-    set("prev","Bisher unklar · "+pct(u,n));
+    set("prev","WIPO · unklar · "+pct(u,n));
     set("next","Im Test unklar · "+pct(left,n));
     get("old").style.width=u*100/n+"%";
     get("new").style.width=left*100/n+"%";
@@ -70,9 +70,9 @@ export async function study(onYear){
   cutoff.onchange=()=>showTrial(years[select.value]);
   let last;
   panel.hidden=false;
-  if(location.hash==="#vornamencheck"||location.hash==="#schriftzeichen"){
+  if(location.hash==="#vornamencheck"||location.hash==="#hz-pilot"){
     panel.open=true;
-    requestAnimationFrame(()=>(location.hash==="#schriftzeichen"&&!hz.hidden?hz:panel).scrollIntoView({behavior:"instant"}));
+    requestAnimationFrame(()=>(location.hash==="#hz-pilot"&&!hz.hidden?hz:panel).scrollIntoView({behavior:"instant"}));
   }
   return y=>{
     if(last===y)return;

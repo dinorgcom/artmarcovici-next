@@ -14,7 +14,7 @@
     #jun p{max-width:100ch;margin:12px 0 0}
     #jun a{display:inline-block}
   </style>
-  <script type="module" src="/erfinder/patentregister/register.js?v=8"></script>
+  <script type="module" src="/erfinder/patentregister/register.js?v=9"></script>
   <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
   <script defer src="/erfinder/navigation.js?v=5"></script>
 </head>
@@ -51,12 +51,14 @@
     <section id="zeitraum">
       <h2>Familiennamen in der Stichprobe</h2>
       <p>6.364.159 Nennungen aus 2.253.757 Dokumenten. Die Stichprobe umfasst rund jede 32. Veröffentlichung mit Erfindereintrag. Ein Balken oben öffnet das gewählte Jahr und Amt. Für mehrere Jahre einen Zeitraum wählen.</p>
+      <p id="schrift-warning" role="status" hidden>Die zusätzlichen Originalzeichen konnten für mindestens einen Jahrgang nicht geladen werden. Die lateinischen Namen bleiben verfügbar.</p>
       <details id="jun">
         <summary>Jun und chinesische Originalnamen · 16.554 Ergänzungen</summary>
         <p>Von 2008 bis 2025 hatte die Bereinigung den Vornamen Jun als Abkürzung für „Junior“ entfernt. Wir haben die Erfinderfelder chinesischer Veröffentlichungen erneut geprüft und 16.554 Nennungen in 16.176 Dokumenten wieder aufgenommen. Damit sind 1.280 Dokumente erstmals im Namensregister vertreten. Für 261 Nennungen ist ein Ortsland vermerkt.</p>
-        <p>Wir haben nur zuvor fehlende, zweiteilige Einträge mit einem passenden Familiennamen und dem letzten Wort JUN übernommen. Mehrfachnennungen im selben Dokument zählen einmal. Die Zuordnung zu einem Geschlecht bleibt in der Hauptauswertung offen.</p>
+        <p>Wir haben nur zuvor fehlende, zweiteilige Einträge mit einem passenden Familiennamen und dem letzten Wort JUN übernommen. Mehrfachnennungen im selben Dokument zählen einmal.</p>
+        <p>Für 1985–2025 zeigen wir bei eindeutig zugeordneten Namen die Originalschrift im jeweiligen Beleg. Die Einträge stammen aus <a href="https://huggingface.co/datasets/LiuHongwei1992/ChinesePatentsFrom1985to2025">Hongwei Liu (2025), Chinese Patents from 1985 to 2025</a> und aus Einzelprüfungen in Google Patents. Der Massendatensatz endet im Februar 2025. Die Schreibweise im Register und die Anzahl der Nennungen bleiben erhalten. Die statistische Schätzung aus Vornamen erscheint nur für Gruppen.</p>
         <p><a href="?jahr=2024&amp;amt=CN&amp;suche=Xiong&amp;beleg=CN118282560A#familie">Beispiel Jun Xiong · <span lang="zh-Hans">熊骏</span> ↗</a> · <a href="/erfinder/weltkarte?quelle=publikationen&amp;jahr=2024#schriftzeichen">Schriftzeichen im Vergleich ↗</a></p>
-        <p><a href="/erfinder/patentregister-1960/jun.csv" download>Alle Jun-Ergänzungen ↓ CSV</a> · <a href="/erfinder/patentregister-1960/originalschrift.csv" download>Verknüpfte Originalnamen ↓ CSV</a></p>
+        <p><a href="/erfinder/patentregister-1960/jun.csv?v=2" download>Alle Jun-Ergänzungen ↓ CSV</a> · <a href="/erfinder/patentregister-1960/originalschrift.csv" download>Einzelprüfung 2024 ↓ CSV</a></p>
       </details>
       <nav id="spans" aria-label="Zeitraum der Namenssuche"></nav>
     </section>

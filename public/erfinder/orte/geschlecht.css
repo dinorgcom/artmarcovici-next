@@ -1,7 +1,47 @@
-#schriftzeichen{scroll-margin-top:14px;border-block:1px solid var(--fine);margin:24px 0;padding:0 0 20px}
+#geschlecht #est-impact,#est-fallback{margin:10px 0 16px;color:var(--sky);font-size:.84rem}
+#schriftzeichen{scroll-margin-top:12px;border-top:1px solid var(--fine);margin-top:24px;padding:26px 0 22px;color:var(--sky);font-size:.88rem;line-height:1.55}
+#schriftzeichen h3{margin:0;color:var(--head);font:normal clamp(1.7rem,2.4vw,2.5rem)/1.15 var(--serif);letter-spacing:-.03em}
+#schriftzeichen h4{margin:0;color:var(--head);font-size:1.01rem}
+#schriftzeichen select{padding:7px 10px;width:auto;font-size:.95rem;margin-left:6px;border:1px solid #536574;border-radius:4px}
+#schriftzeichen #cn-total,#cn-before{margin-top:12px;color:var(--head);font-size:1rem}
+.cn-trend{position:relative;margin:23px 0 6px}
+#cn-bars{display:flex;gap:clamp(2px,.32vw,6px);height:clamp(72px,8vw,132px)}
+#cn-bars i{display:block;flex:1;background:linear-gradient(to top,var(--em) var(--share),var(--sea) var(--share))}
+#cn-bars .current{outline:2px solid #fff3d8;outline-offset:1px;background:linear-gradient(to top,var(--ef) var(--share),var(--sea) var(--share))}
+#geschlecht #cn-slider{display:block;appearance:none;position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;opacity:0;cursor:crosshair;touch-action:pan-y}
+#cn-slider::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#cn-slider::-moz-range-thumb{width:1px;border:0}
+.cn-trend:focus-within #cn-bars{outline:1px solid var(--sky);outline-offset:5px}
+.cn-scale{display:flex;justify-content:space-between;font:normal .78rem/1.6 var(--mono)}
+.cn-links,.cn-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,3vw,56px);align-items:center;margin:14px 0 20px}
+.cn-links{padding:9px 0 20px;border-bottom:1px solid var(--fine)}
+#cn-coverage{color:var(--ef);font:normal clamp(1.9rem,3vw,3rem)/1.1 var(--serif)}
+#cn-count,#cn-unknown{color:var(--head)}
+#cn-gap{color:var(--gold)}
+.cn-layout{grid-template-columns:1.32fr 1fr}
+#cn-chart{display:grid;gap:11px}
+#cn-chart>div{display:grid;grid-template-columns:1fr auto;align-items:end;gap:3px 6px}
+#cn-chart>div>div{grid-column:1/-1;background:var(--fine)}
+#cn-chart b{font:500 .9rem var(--mono);color:var(--head)}
+#cn-chart i{display:block;height:10px;background:#a3b6c1}
+#cn-chart>div:nth-child(2) i{background:var(--em)}
+#cn-chart>div:nth-child(3) i{background:#96cdbd}
+#cn-chart>div:last-child i{background:var(--ef)}
+#cn-chart>div:last-child,#cn-chart>div:last-child b{color:var(--ef)}
+#geschlecht #cn-world{background:var(--sea);padding:14px 18px;font-size:.94rem;color:var(--head)}
+#schriftzeichen .cn-info{margin:12px 0 0;max-width:118ch;font-size:.83rem}
+#schriftzeichen details{margin-top:10px}
+@media(max-width:780px){
+  .cn-links,.cn-layout{grid-template-columns:1fr;gap:13px}
+  #cn-chart>div,#cn-chart b{font-size:.8rem}
+  #schriftzeichen select{font-size:1rem}
+  #geschlecht #est-study button{padding:8px 10px}
+  #cn-bars .current{outline-offset:0}
+}
+#hz-pilot{scroll-margin-top:14px;border-block:1px solid var(--fine);margin:24px 0;padding:0 0 20px}
 #vornamencheck .py-top>.hz-intro{display:block;width:auto}
 #vornamencheck .hz-intro p{margin:0 0 6px}
-#schriftzeichen .hz-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(22px,4vw,86px);align-items:center;margin:24px 0 20px}
+#hz-pilot .hz-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(22px,4vw,86px);align-items:center;margin:24px 0 20px}
 #hz-chart{display:grid;gap:16px}
 #hz-chart>div{display:grid;grid-template-columns:1fr auto;align-items:end;gap:5px 10px}
 #hz-chart>div>div{grid-column:1/-1;background:var(--fine)}
@@ -20,7 +60,7 @@
 .hz-jun>div{flex:1 1 400px}
 .hz-links{display:flex;gap:6px 20px;flex-wrap:wrap;margin:15px 0 0;font-size:.83rem}
 @media(max-width:780px){
-  #schriftzeichen .hz-layout{grid-template-columns:1fr;gap:18px}
+  #hz-pilot .hz-layout{grid-template-columns:1fr;gap:18px}
   .hz-result{padding:10px 0 0;border-left:none;border-top:1px solid var(--fine)}
   #hz-chart>div{font-size:.8rem}
   #hz-chart b{font-size:.82rem}

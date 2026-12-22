@@ -26,6 +26,23 @@ const segment=ranges.find(([lo,hi])=>lo<=point&&point<=hi)||ranges.at(-1);
 const startYear=recent?segment[0]:modern?Number(section.slice(-4)):1850;
 const endYear=recent?segment[1]:startYear+(modern?19:49);
 const fileCache=new Map();
+const liu="https://huggingface.co/datasets/LiuHongwei1992/ChinesePatentsFrom1985to2025";
+async function annotate(bytes,rows,year){
+  // The parallel array is only meaningful for this exact revision of the register.
+  const hash=crypto.subtle.digest("SHA-256",bytes);
+  const input=await fetchBytes(new URL("../patentregister-1960/schrift/"+year+".bin?v=1",import.meta.url));
+  const [signature,labels]=await new Response(new Blob([input]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+  const actual=Array.from(new Uint8Array(await hash),x=>x.toString(16).padStart(2,"0")).join("");
+  if(actual!==signature||labels.length!==rows.length)throw Error("Falscher Stand der Originalnamen");
+  labels.forEach((value,i)=>{
+    if(!value)return;
+    const repaired=value.startsWith("~"),reversed=value.includes("+"),direct=value.includes("*");
+    rows[i][6]=value.slice(Number(repaired)+Number(reversed)+Number(direct));
+    rows[i][8]=reversed;
+    rows[i][10]=repaired;
+    rows[i][9]=direct?"Google Patents":"Hongwei Liu (2025)";
+  });
+}
 async function load(path) {
   if(fileCache.has(path))return fileCache.get(path);
   const bytes=await fetchBytes(new URL((modern?"../"+section+"/":"")+(recent&&!["reihen","fruehe-orte"].includes(path)?startYear+"/":"")+path+".bin?v="+(recent?3:1),import.meta.url));
@@ -33,6 +50,14 @@ async function load(path) {
   const result=data[0]===31
     ?await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
     :JSON.parse(new TextDecoder().decode(bytes));
+  if(recent&&path.startsWith("jahre/")&&+path.slice(6)>=1985){
+    try{
+      await annotate(bytes,result[1],+path.slice(6));
+    }catch(error){
+      console.warn("Originalzeichen",error);
+      $("schrift-warning").hidden=false;
+    }
+  }
   if(fileCache.size>=8)fileCache.delete(fileCache.keys().next().value);
   if(recent&&path.startsWith("jahre/"))for(const key of fileCache.keys())if(key.startsWith("jahre/"))fileCache.delete(key);
   if(path.includes("/"))fileCache.set(path,result);
@@ -338,13 +363,13 @@ async function init(){
         const [docs,rows,whys]=await load("jahre/"+year);
         if(token!==version||request!==slot)return;
         records=[];
-        for(const [doc,sid,full,cc,town,why,original,restored] of rows){
+        for(const [doc,sid,full,cc,town,why,original,restored,reversed,credit,repaired] of rows){
           if(sid!==id)continue;
           const [pub,date,title,ref,fac,role,field]=docs[doc];
           if(!filterRow(pub.slice(0,2),role,cc,field))continue;
           const office=pub.slice(0,2);
           const url=sourceURL(pub,ref);
-          records.push({pub,date,title,ref,fac,role,field,full,original,restored,cc,town,why:whys[why],url,office});
+          records.push({pub,date,title,ref,fac,role,field,full,original,restored,reversed,credit,repaired,cc,town,why:whys[why],url,office});
         }
         if(recent){
           const focus=requested.get("beleg");
@@ -359,7 +384,7 @@ async function init(){
         let cursor=0;
         function more(){
           for(const row of records.slice(cursor,cursor+10)){
-            const {pub,date,title,ref,fac,role,field,full,original,restored,cc,town,why,url,office}=row;
+            const {pub,date,title,ref,fac,role,field,full,original,restored,reversed,credit,repaired,cc,town,why,url,office}=row;
             const doc=create("article");
             doc.append(create("h3",full||names[id][0]+" · nur Familienname"));
             doc.append(create("p",m.role[role]+" · "+[town,cn(cc)].filter(Boolean).join(", ")));
@@ -367,13 +392,19 @@ async function init(){
               const chars=create("p","Originalschrift · ");
               const spelling=create("strong",original);
               spelling.lang="zh-Hans";
-              chars.append(spelling);doc.append(chars);
+              chars.append(spelling);
+              if(credit)chars.append(" · ",credit);
+              doc.append(chars);
+              if(repaired)doc.append(create("p","Die Umschrift enthält einen zusätzlichen Familiennamen aus demselben Team. Der Abgleich verwendet nur den eindeutig passenden Vor- und Familiennamen.","doc-title"));
+              if(reversed)doc.append(create("p","Im Register stehen Vor- und Familienname in umgekehrter Reihenfolge. Die Vornamenschätzung berücksichtigt das.","doc-title"));
             }
             if(restored)doc.append(create("p","Nachprüfung · Der Vorname Jun wurde aus dem Erfinderfeld wieder aufgenommen.","doc-title"));
             if(title)doc.append(create("p",title,"doc-title"));
             doc.append(create("small",[date,why,field?m.labels[field]:null].filter(Boolean).join(" · ")));
             const links=create("div","","links");
             links.append(link(officeName(office)+" · "+(!recent&&office==="BR"?ref:pub),url));
+            if(pub==="CN1651443A"&&original)links.append(link("Namensbeleg in der Patentschrift","https://patents.google.com/patent/CN1304403C/zh"));
+            if(credit==="Hongwei Liu (2025)")links.append(link("Namensquelle",liu));
             if(original||restored)links.append(link("Chinesische Fassung","https://patents.google.com/patent/"+pub+"/zh"));
             if(startYear===1940&&office==="JP"&&role===3)links.append(link("Registerjahr prüfen","https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000031429640#page=1"));
             if(fac)links.append(link("FranceArchives","https://francearchives.gouv.fr/facomponent/"+fac));
@@ -403,14 +434,14 @@ async function init(){
       const [docs,rows,whys]=await load("jahre/"+year);
       if(versionAtClick!==version)return;
       const records=[];
-      for(const [di,i,full,cc,town,wi,original,restored] of rows){
+      for(const [di,i,full,cc,town,wi,original,restored,reversed,credit,repaired] of rows){
         const [pub,date,title,ref,fac,role,field]=docs[di];
         if(!filterName(i)||!filterRow(pub.slice(0,2),role,cc,field))continue;
         records.push([year,date,officeName(pub.slice(0,2)),pub,full,names[i][0],m.role[role],label(i),reason(i),cn(cc),town,whys[wi],
-          field?m.labels[field]:"Ohne Fachzuordnung",title,sourceURL(pub,ref),ref,fac?"https://francearchives.gouv.fr/facomponent/"+fac:"",strict?"ja":"nein",...(recent?[original||"",restored?"ja":"nein"]:[])]);
+          field?m.labels[field]:"Ohne Fachzuordnung",title,sourceURL(pub,ref),ref,fac?"https://francearchives.gouv.fr/facomponent/"+fac:"",strict?"ja":"nein",...(recent?[original||"",restored?"ja":"nein",reversed?"ja":"",credit||"",repaired?"ja":""]:[])]);
       }
       csv("Patentakten-"+year,
-        ["Jahr","Datum","Amt","Kennung","Name mit Vorname oder Initialen","Familienname","Rolle","Namensraum","Hinweis","Ortsland","Stadt","Belegart","Fachgebiet","Titel oder Textauszug","Quelle","Fundstelle","FranceArchives","Strenger Modus",...(recent?["Originalschrift","Jun ergänzt"]:[])],records);
+        ["Jahr","Datum","Amt","Kennung","Name mit Vorname oder Initialen","Familienname","Rolle","Namensraum","Hinweis","Ortsland","Stadt","Belegart","Fachgebiet","Titel oder Textauszug","Quelle","Fundstelle","FranceArchives","Strenger Modus",...(recent?["Originalschrift","Jun ergänzt","Umgekehrte Namensfolge","Quelle der Originalschrift","Zusatzname bei Prüfung entfernt"]:[])],records);
     }catch(e){$("info").textContent=error(e)}
     finally{btn.disabled=false}
   };
