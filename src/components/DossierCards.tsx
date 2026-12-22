@@ -51,6 +51,16 @@ const dossiers: Dossier[] = [
     background: <KulturatlasCover />,
   },
   {
+    href: "/erfinder/weltkarte?quelle=publikationen&jahr=2024#frauenanteil",
+    updated: "2026-12-22",
+    kicker: "Erfinderatlas · Jahresvergleich 1960–2025",
+    title: <>FRAUENANTEIL BEI PATENTEN</>,
+    body: <>Wie verändert sich die Schätzung, wenn auch mehrdeutige Vornamen einfließen? Vergleiche beide Verfahren am Beispiel des chinesischen Patentamts.</>,
+    cta: "Jahresvergleich öffnen",
+    wide: true,
+    background: <><Image src="/erfinder/orte/frauenanteil.svg" alt="" fill className="object-cover object-right opacity-95 transition-transform duration-700 group-hover:scale-105" unoptimized /><div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/35 md:to-transparent" /></>,
+  },
+  {
     href: "/erfinder/weltkarte",
     updated: "2026-12-21",
     kicker: "Interaktiver Atlas · 1416–2025",

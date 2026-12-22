@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="/erfinder/orte/quellen.css?v=4">
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
   <link rel="stylesheet" href="/erfinder/orte/geschlecht.css?v=4">
-  <script type="module" src="/erfinder/orte/karte.js?v=22"></script>
+  <link rel="stylesheet" href="/erfinder/orte/anteil.css?v=1">
+  <script type="module" src="/erfinder/orte/karte.js?v=23"></script>
   <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
   <script defer src="/erfinder/navigation.js?v=5"></script>
 </head>
@@ -161,6 +162,7 @@
             <h2 id="est-title">Frauen und Männer im Zeitverlauf</h2>
           </div>
           <div class="est-tools">
+            <a id="est-new" href="?quelle=publikationen&amp;jahr=2024#frauenanteil">Frauenanteil im Vergleich ↗</a>
             <a id="est-open" href="?quelle=publikationen&amp;jahr=2024#schriftzeichen" hidden>Chinesische Originalnamen 1985–2025 ↗</a>
             <label id="est-loc"><input type="checkbox" id="est-only"> Nur mit Ortsland</label>
             <button type="button" id="est-csv" disabled>Jahreswerte ↓ CSV</button>
@@ -211,6 +213,63 @@
           </div>
           <p id="est-caveat"></p>
         </div>
+        <section id="frauenanteil" aria-labelledby="fa-title" hidden>
+          <div class="est-heading">
+            <div>
+              <p class="est-cap">Chinesisches Patentamt · Jahresvergleich</p>
+              <h3 id="fa-title">Wie hoch ist der Frauenanteil?</h3>
+            </div>
+            <div class="est-tools">
+              <label>Jahr <select id="fa-year"></select></label>
+              <a href="/erfinder/orte/publikationen/frauenanteil.csv" download>Alle Jahre ↓ CSV</a>
+            </div>
+          </div>
+          <p class="fa-intro">Für das chinesische Patentamt vergleichen wir zwei Schätzungen. Das Modell berücksichtigt auch mehrdeutige Vornamen. Beide Anteile beziehen sich auf die jeweils auswertbaren Nennungen. Wer in mehreren Patenten steht, zählt mehrfach.</p>
+          <div class="fa-pair" aria-live="polite" aria-atomic="true">
+            <div><h4><i class="fa-dot"></i>Bisherige Schätzung</h4><strong id="fa-old"></strong><p id="fa-before"></p></div>
+            <div><h4><i class="fa-dot"></i>Statistisch korrigiert</h4><strong id="fa-new"></strong><p id="fa-after"></p></div>
+          </div>
+          <p id="fa-status"></p>
+          <div class="fa-plot">
+            <div class="fa-legend">
+              <span><i class="fa-dot"></i>China · bisher</span>
+              <span><i class="fa-dot"></i>China · Modell</span>
+              <span><i class="fa-dash"></i>International · bisher</span>
+              <small>Jahr im Diagramm wählen · 2025 ist ein Teiljahr</small>
+            </div>
+            <div class="fa-frame">
+              <div id="fa-graph" aria-hidden="true"></div>
+              <input id="fa-range" type="range" min="1960" max="2025" step="1" aria-label="Jahr für den Frauenanteil und die Karte" aria-describedby="fa-status">
+            </div>
+            <div class="fa-foot"><span id="fa-world"></span><label><input id="fa-band" type="checkbox"> Modellszenarien zeigen</label></div>
+            <p id="fa-scenario" hidden></p>
+          </div>
+          <p class="fa-note">Alle Fachgebiete und Orte, unabhängig von den Kartenfiltern. Der internationale Vergleich umfasst auch China. Die Korrektur beruht auf chinesischen Forschungsdaten. Ob sie auf Patente übertragbar ist, bleibt offen. Deshalb gibt es keine korrigierte Weltquote.</p>
+          <details id="fa-years">
+            <summary>Alle 66 Jahre in Zahlen</summary>
+            <div tabindex="0" role="region" aria-label="Jahrestabelle zum Frauenanteil">
+              <table>
+                <thead><tr><th>Jahr</th><th>International<br>bisher</th><th>China<br>gesamt</th><th>China<br>bisher</th><th>Basis<br>bisher</th><th>China<br>korrigiert</th><th>Basis<br>Modell</th><th>Abdeckung<br>Modell</th></tr></thead>
+                <tbody id="fa-rows"></tbody>
+              </table>
+            </div>
+            <p>Die Basis zählt die auswertbaren Nennungen. Die Abdeckung bezieht sich auf alle Nennungen beim chinesischen Patentamt. Ein Strich kennzeichnet fehlende Daten oder eine zu kleine Basis. 2025 ist ein Teiljahr.</p>
+          </details>
+          <details id="fa-method">
+            <summary>Wie funktioniert die Korrektur? Was zeigen die 4.865 Prüfungen?</summary>
+            <div class="fa-copy">
+              <h4>Was sich zwischen den Spalten ändert</h4>
+              <p>Für China zählen in beiden Spalten nur Einträge mit eindeutig verknüpfter Originalschreibweise. Bisher flossen nur Vornamen mit mindestens 95 % Übereinstimmung in der Referenz und ohne widersprüchliches Signal ein. International verwenden wir diese Kombination und für die übrigen Nennungen die WIPO-Methode. Den bisherigen Anteil zeigen wir ab 30 auswertbaren Nennungen.</p>
+              <p>Das Modell ordnet Vornamen nach ihrer Verteilung in der Referenz in 20 Intervalle von je fünf Prozentpunkten ein. Wir nutzen die Schriftzeichen, bei weniger als 50 Belegen die Pinyin-Umschrift mit mindestens 50 Belegen. Für beide Schreibweisen getrennt berechnen wir je Intervall den dokumentierten Frauenanteil unter insgesamt 96.967 Forschenden. Diese Anteile gewichten wir nach der Zahl der Patentnennungen im jeweiligen Intervall. Ab 100 auswertbaren Nennungen zeigen wir den Jahreswert.</p>
+              <h4>Welche Unsicherheit bleibt?</h4>
+              <p>Bei einem internen Test mit getrennten Vornamensgruppen ergab das Modell für 49.393 Forschende 20,42 %. Dokumentiert waren 20,58 %. Die Forschungsgruppe kann sich nach Alter, Beruf und Zeitraum erheblich von der Patentstichprobe unterscheiden. Die Szenarien verändern in jeder Gruppe das Verhältnis Frauen zu Männern um ±25 %. Das Band zeigt die Folgen dieser Annahme und ist kein Konfidenzintervall.</p>
+              <h4>Prüfstichprobe am chinesischen Patentamt 2024</h4>
+              <p>Wir haben 4.865 zufällig gezogene Nennungen aus 4.633 Veröffentlichungen mit den Registerdaten abgeglichen. In 4.857 Fällen stimmte der Name nach Vereinheitlichung überein. Acht Namensformen waren verkürzt und liegen außerhalb der Modellbasis. Bei 3.720 Nennungen ließ sich die Originalschreibweise verknüpfen, bei 82 blieb der Treffer mehrdeutig, bei 1.063 fehlte ein passender Originaldatensatz.</p>
+              <p>Die Stichprobe umfasst 1.715 Nennungen mit Schriftzeichen als Modellgrundlage, 1.145 mit Pinyin, 860 ohne ausreichende Referenz und 1.145 ohne eindeutige Verknüpfung. Nach Gewichtung der ersten beiden Gruppen mit ihren Bestandsgrößen ergeben sich 20,91 % gegenüber 21,19 % im auswertbaren Jahresbestand. Diese Prüfung kontrolliert Daten und Rechenweg. Unabhängige Geschlechtsangaben für die Stichprobe fehlen.</p>
+              <p>Quellen und Datengrundlage · <a href="https://huggingface.co/datasets/LiuHongwei1992/ChinesePatentsFrom1985to2025">Hongwei Liu (2025), chinesische Patente</a> · <a href="https://doi.org/10.1038/s41597-025-06276-y">Shi und Tong, Vornamen und Forschungsdaten</a> · <a href="#schriftzeichen">Abgleich der Originalschrift</a></p>
+            </div>
+          </details>
+        </section>
         <section id="schriftzeichen" aria-labelledby="cn-title" hidden>
           <div class="est-heading">
             <div>

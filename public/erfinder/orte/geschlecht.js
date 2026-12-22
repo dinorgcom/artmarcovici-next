@@ -1,5 +1,6 @@
 import {load,num,pct,csv,publications} from "./daten.js?v=20";
 
+import {vergleich} from "./anteil.js?v=1";
 import {compare} from "./schrift.js?v=1";
 
 const el=id=>document.getElementById("est-"+id);
@@ -12,6 +13,10 @@ export class Estimates {
     this.root.hidden=false;
     this.onYear=onYear;
     el("open").hidden=publications;
+    if(publications){
+      this.share=vergleich(onYear);
+      el("new").href="#frauenanteil";
+    }
     this.slider=el("slider");
     this.slider.oninput=()=>onYear(+this.slider.value);
     this.slider.onpointermove=e=>this.preview(e);
@@ -88,7 +93,7 @@ export class Estimates {
     el("content").hidden=false;
     this.draw();
     if(location.hash==="#geschlecht")this.root.scrollIntoView({behavior:"instant"});
-    if(["#vornamencheck","#schriftzeichen"].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
+    if(["#vornamencheck","#schriftzeichen","#frauenanteil"].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
   }
   position(y){
     return 100*(y-this.first+.5)/(this.last-this.first+1)+"%";
@@ -96,6 +101,8 @@ export class Estimates {
   update(y,cc,place,topic,field){
     this.state={y,cc,place,topic,field};
     this.check?.(y);
+    if(publications)this.share(y);
+    else el("new").href="?quelle=publikationen&jahr="+(y<1960?2024:y)+"#frauenanteil";
     this.draw();
   }
   draw(){
