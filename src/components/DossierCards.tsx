@@ -1,5 +1,4 @@
 import Image from "next/image";
-import cover from "./KulturatlasCover.module.css";
 import type { ReactNode } from "react";
 
 // Datendossiers auf der Startseite. Die Karten werden nach `updated` sortiert (neuestes oben)
@@ -15,40 +14,31 @@ type Dossier = {
   background: ReactNode;
 };
 
-const portraits = [
-  { src: "b776d32a9c4c3500.jpg", alt: "Goldmaske des Tutanchamun", place: "Ägypten", date: "um 1323 v. Chr." },
-  { src: "e68e345da474a936.webp", alt: "Kopf des Buddha", place: "China", date: "550–590" },
-  { src: "580233719c34b79a.jpg", alt: "Leonardo da Vincis Mona Lisa", place: "Florenz", date: "1503–1519" },
-];
-
-function KulturatlasCover() {
-  return (
-    <div className={cover.portraits}>
-      {portraits.map(({ src, alt, place, date }) => (
-        <figure key={src} className={cover.panel}>
-          <div className={cover.crop}>
-            <Image src={`/kulturatlas/bilder/${src}`} alt={alt} fill loading="eager" unoptimized />
-          </div>
-          <figcaption className={cover.caption}>
-            <span>{place}</span>
-            {date}
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  );
-}
-
 const dossiers: Dossier[] = [
   {
     href: "/kulturatlas",
     updated: "2026-12-22",
-    kicker: "Weltkarte · 20.000 v. Chr. bis 2000",
+    kicker: "20.000 v. Chr. bis 2000",
     title: "KULTURATLAS",
     body: <>Was entstand zur selben Zeit in Ägypten, China oder Peru? Wähle ein Jahr auf der Weltkarte. Der Atlas zeigt alle 24.339 Werke oder nur die Spitzenleistungen ihrer Zeit.</>,
     cta: "Atlas öffnen",
     wide: true,
-    background: <KulturatlasCover />,
+    background: (
+      <>
+        <div className="absolute inset-y-0 right-0 w-full md:w-[78%]">
+          <Image
+            src="/kulturatlas/bilder/c4302c7798fa078e.jpg"
+            alt="Mykerinos-Pyramide und kleinere Pyramiden in Gizeh"
+            fill
+            unoptimized
+            loading="eager"
+            className="scale-105 object-cover object-[62%_29%] opacity-90 blur-[2px] sepia-[.23] transition-transform duration-700 motion-safe:group-hover:scale-110"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-black/45 lg:from-25% lg:via-black/70 lg:via-45% lg:to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15" />
+      </>
+    ),
   },
   {
     href: "/erfinder/weltkarte",
@@ -268,10 +258,10 @@ export default function DossierCards() {
           <section key={d.href} className="max-w-7xl mx-auto px-4 pt-6">
             <a
               href={d.href}
-              className={`art-card group relative block overflow-hidden rounded-lg border border-accent/30 hover:border-accent transition-colors duration-300 bg-black ${d.href === "/kulturatlas" ? cover.card : ""}`}
+              className="art-card group relative block overflow-hidden rounded-lg border border-accent/30 hover:border-accent transition-colors duration-300 bg-black"
             >
               <div className="absolute inset-0">{d.background}</div>
-              <div className={`relative px-8 py-12 md:px-14 md:py-16 ${d.wide ? "max-w-2xl" : "max-w-xl"} ${d.href === "/kulturatlas" ? cover.copy : ""}`}>
+              <div className={`relative px-8 py-12 md:px-14 md:py-16 ${d.wide ? "max-w-2xl" : "max-w-xl"}`}>
                 <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs uppercase tracking-[0.3em]">
                   <span className="text-accent">{d.kicker}</span>
                   <time
