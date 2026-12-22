@@ -8,6 +8,7 @@ type Dossier = {
   updated: string; // ISO-Datum der letzten inhaltlichen Aktualisierung
   kicker: string;
   title: ReactNode;
+  subtitle?: string;
   body: ReactNode;
   cta: string;
   wide?: boolean;
@@ -20,7 +21,8 @@ const dossiers: Dossier[] = [
     updated: "2026-12-22",
     kicker: "20.000 v. Chr. bis 2000",
     title: "KULTURATLAS",
-    body: <>Was entstand zur selben Zeit in Ägypten, China oder Peru? Wähle ein Jahr auf der Weltkarte. Der Atlas zeigt alle 24.339 Werke oder nur die Spitzenleistungen ihrer Zeit.</>,
+    subtitle: "Gibt es nur eine Zivilisation?",
+    body: <>Entdecke auf der Weltkarte, was zur selben Zeit in Ägypten, China oder Peru entstand. Wähle zwischen allen 24.339 Werken und den Spitzenleistungen jeder Epoche.</>,
     cta: "Atlas öffnen",
     wide: true,
     background: (
@@ -275,6 +277,11 @@ export default function DossierCards() {
                   </time>
                 </p>
                 <h2 className="font-serif text-3xl md:text-5xl tracking-wide mb-4">{d.title}</h2>
+                {d.subtitle && (
+                  <p className="-mt-2 mb-5 font-serif text-xl leading-snug text-balance italic text-amber-100 md:text-2xl">
+                    {d.subtitle}
+                  </p>
+                )}
                 <p className={`text-gray-300 mb-8 leading-relaxed ${d.wide ? "max-w-xl" : ""}`}>{d.body}</p>
                 <span className="inline-block px-8 py-3 border border-accent text-accent group-hover:bg-accent group-hover:text-black transition-all duration-300 tracking-widest text-sm uppercase">
                   {d.cta}
