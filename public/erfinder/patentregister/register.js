@@ -141,7 +141,9 @@ async function init(){
   const cn=cc=>cc==="ZZ"?"Ort offen":m.cc[cc]?.[0]||cc;
   const nameKeys=names.map(([sn])=>normalize(sn));
   const [unique,regional,unknown]=m.stats;
-  $("umfang").textContent=(recent?startYear+"–"+endYear+" · "+num(entries)+" Nennungen in ":num(entries)+" zusätzliche Nennungen in ")+num(docs)+" Akten aus "+m.offices.length+" Patentämtern. Die Karte zeigt davon "+num(m.years.reduce((s,v)=>s+v[3],0))+" mit Ortsland.";
+  $("umfang").textContent=document.documentElement.lang==="en"?
+    (recent?startYear+"–"+endYear+" · ":"")+num(entries)+(recent?" mentions in ":" additional mentions in ")+num(docs)+" records from "+m.offices.length+" patent offices. The map shows "+num(m.years.reduce((s,v)=>s+v[3],0))+" mentions with a recorded country.":
+    (recent?startYear+"–"+endYear+" · "+num(entries)+" Nennungen in ":num(entries)+" zusätzliche Nennungen in ")+num(docs)+" Akten aus "+m.offices.length+" Patentämtern. Die Karte zeigt davon "+num(m.years.reduce((s,v)=>s+v[3],0))+" mit Ortsland.";
   $("abdeckung").textContent=num(unique)+" verschiedene Schreibweisen. Bei "+num(regional)+" Nennungen gibt es einen regionalen Hinweis zum Familiennamen. "+num(entries-regional-unknown)+" sind mehrdeutig oder gebietsübergreifend, "+num(unknown)+" bleiben offen.";
   if(recent){
     m.publications=true;
@@ -210,6 +212,7 @@ async function init(){
   function sync(){
     const url=new URL(location.href);
     url.search="";
+    if(document.documentElement.lang==="en")url.searchParams.set("lang","en");
     if(recent)url.searchParams.set("ab",startYear);
     for(const id of selectors)if($(id).value!==defaults[id])url.searchParams.set(id,$(id).value);
     if($("suche").value)url.searchParams.set("suche",$("suche").value);

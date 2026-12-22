@@ -45,18 +45,18 @@ const countries=await table("frauenanteil-kontrollen");
 const all=(await read("geschlecht")).bins;
 const show=v=>(100*v).toFixed(6).replace(".",",");
 assert.equal(internationalCsv.length,66);
-assert.equal(countries.length,20);
+assert.equal(countries.length,22);
 assert.equal(Object.keys(locations).length,45);
 let total=0;
 for(const [cc,name,...a] of countries){
-  const [f,fm,fu,mf,m,mu,n,count]=a.map(Number);
+  const [f,fm,fu,mf,m,mu,n,count]=a.map(x=>Number(x.replace(",",".")));
   assert.deepEqual(controls[cc],[name,f,fm,fu,mf,m,mu]);
-  assert.equal(f+fm+fu+mf+m+mu,n);
+  assert.equal(Math.round(f+fm+fu+mf+m+mu),n);
   assert.ok(n>=1000&&f+fm+fu>=100&&mf+m+mu>=100&&(fu+mu)<=.30*n);
   assert.equal(count,Object.values(locations).filter(cells=>cc in cells).length);
   total+=n;
 }
-assert.equal(total,123966);
+assert.equal(total,142079);
 for(const [i,r] of series.entries()){
   const [y,n,f,m,,,,prior,priorF,cn,cnRate]=r,v=international(r),row=internationalCsv[i];
   assert.equal(row.length,15);
@@ -67,14 +67,27 @@ for(const [i,r] of series.entries()){
   assert.equal(v.unadjusted+v.extended+v.corrected,v.mass);
   assert.equal(v.mass+v.uncovered,n);
   assert.ok(v.unadjusted>=0&&v.uncovered>=0);
-  assert.equal(v.mass,f+m+(cnRate==null?0:cn-prior));
-  assert.ok(Math.abs((v.fixed*(f+m)+(v.mass-f-m)*(cnRate||0))/v.mass-v.plus)<1e-10);
+  const extra=v.groups.reduce((n,g)=>n+g.base-g.size,0);
+  assert.equal(v.mass,f+m+(cnRate==null?0:cn-prior)+extra);
+  assert.ok(Math.abs((v.fixed*(f+m)+(v.mass-f-m-extra)*(cnRate||0)+v.groups.reduce((n,g)=>n+(g.base-g.size)*g.rate,0))/v.mass-v.plus)<1e-10);
   assert.deepEqual(row.slice(4,-1),[show(v.fixed),show(v.plus),v.mass,v.extended,v.corrected,v.unadjusted,v.uncovered,v.groups.length,show(v.impact),show((v.extended+v.corrected)/v.mass)].map(String));
   const eligible=[];
   for(const [code,ref] of Object.entries(controls)){
     const year=all["alle_"+code]?.find(z=>z[0]===y);
     if(!year)continue;
     const [,base,w,b]=year,[,a,h,u,d,e,o]=ref;
+    if(code==="JP"||code==="IN"){
+      const cell=locations[y][code];
+      if(!cell)continue;
+      const [oldF,oldM,baseCount,score]=cell;
+      assert.deepEqual([oldF,oldM],[w,b]);
+      assert.ok(w+b>=100&&baseCount>=w+b&&baseCount<=base&&baseCount/base>=.7);
+      assert.ok(Math.abs(baseCount/base-(a+h+d+e)/(a+h+u+d+e+o))<=.15);
+      const rate=estimate(ref,score/baseCount);
+      assert.ok(rate>=0&&rate<=1);
+      eligible.push(code);
+      continue;
+    }
     if(w+b<100||Math.abs((w+b)/base-(a+h+d+e)/(a+h+u+d+e+o))>.15)continue;
     const value=estimate(ref,w/(w+b));
     if(value<0||value>1)continue;
@@ -87,4 +100,15 @@ for(const [i,r] of series.entries()){
   }
   assert.deepEqual(eligible.sort(),Object.keys(locations[y]).sort());
 }
-console.log("OK 20 controls, 45 international comparisons, 66 annual CSV rows, missing years and control frequencies.");
+console.log("OK 22 controls, 45 international comparisons, 66 annual CSV rows, missing years and control frequencies.");
+const english=async name=>(await file("inventors-"+name+".csv")).toString("utf8").trim().split(/\r?\n/).slice(1).map(s=>s.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/));
+for(const [kind,german] of [["world",internationalCsv],["china",csv.map(s=>s.split(";"))],["controls",countries],["countries",await table("frauenanteil-laender")]]){
+  const en=await english(kind);
+  assert.equal(en.length,german.length);
+  for(const [i,row] of en.entries()){
+    const last=kind==="world"||kind==="china";
+    const clean=r=>r.slice(0,last?-1:undefined).filter((_,j)=>last||j!==1);
+    assert.deepEqual(clean(row),clean(german[i]).map(v=>v.replace(",",".")));
+  }
+}
+console.log("German and English exports agree.");

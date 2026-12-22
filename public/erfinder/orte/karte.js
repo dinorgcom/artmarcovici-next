@@ -2,7 +2,7 @@ import {load,num,pct,plain,maskTest,choices,chooseTags,trend,origins,rankCities,
 import {configure,sourceLinks,matchPanel,topPlaces} from "./quellen.js?v=15";
 import {Earth,ramp} from "./erde.js?v=2";
 import {Curves} from "./verlauf.js?v=17";
-import {Estimates} from "./geschlecht.js?v=6";
+import {Estimates} from "./geschlecht.js?v=7";
 import {Leaders} from "./personen.js?v=18";
 const get=id=>document.getElementById(id);
 function element(tag,text,cls){
@@ -100,6 +100,8 @@ function init(m,geometry,firstData,firstTopic){
         else u.searchParams.delete(k);
       }
       if(u.href!==location.href)history.replaceState(null,"",u);
+      const english=document.querySelector(".en-switch");
+      if(english)english.href="/erfinder/inventors-en.html"+u.search;
       get(pubs?"pub-source":intl?"global-source":"local-source").href=u.href;
     };
     if(force)apply();else lastSync=setTimeout(apply,135);

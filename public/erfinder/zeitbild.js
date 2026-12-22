@@ -140,7 +140,7 @@ function paint(){
   const col=years.indexOf(year);
   points=[];
   function label(txt,x,y,align="left",ink="#dbcdb9",max=300){
-    ctx.textAlign=align;ctx.fillStyle=ink;ctx.fillText(txt,x,y,max);
+    ctx.textAlign=align;ctx.fillStyle=ink;ctx.fillText(window.inventorText?.(txt) ?? txt,x,y,max);
   }
   if(!depth){
     const l=compact?99:Math.min(188,width*.22), r=compact?50:76, dx=(width-l-r)/years.length;

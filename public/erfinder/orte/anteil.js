@@ -1,4 +1,4 @@
-import {international,controls} from "./kontrollen.js?v=1";
+import {international,controls} from "./kontrollen.js?v=3";
 
 // Annual counts for the international publication sample. CN refers to the issuing office.
 // Year, all, F, M, unclear, CN, linked, previous base, previous F, model base,
@@ -72,8 +72,11 @@ export const series = [
   [2025,296081,18538,76596,200947,189573,33975,11527,1805,30840,0.20943883,0.18264343,0.23276659]
 ];
 
-const fmt=new Intl.NumberFormat("de-DE");
-const share=new Intl.NumberFormat("de-DE",{style:"percent",minimumFractionDigits:2,maximumFractionDigits:2});
+const en=typeof document!=="undefined"&&document.documentElement.lang==="en";
+const locale=en?"en-US":"de-DE";
+const countriesEn=new Intl.DisplayNames(["en"],{type:"region"});
+const fmt=new Intl.NumberFormat(locale);
+const share=new Intl.NumberFormat(locale,{style:"percent",minimumFractionDigits:2,maximumFractionDigits:2});
 const n=v=>fmt.format(v);
 const pct=v=>v==null?"–":share.format(v);
 const world=r=>r[2]+r[3]>=30?r[2]/(r[2]+r[3]):null;
@@ -89,7 +92,7 @@ export function vergleich(onYear){
   const expanded=r=>data.get(r[0])?.plus;
   const fixed=r=>data.get(r[0])?.fixed;
   const chinaHead=el("titles").innerHTML,chinaCaption=el("caption").textContent,chinaIntro=el("intro").textContent;
-  const signed=x=>(x*100).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"exceptZero"});
+  const signed=x=>(x*100).toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"exceptZero"});
   for(const r of series.slice().reverse()){
     const [y]=r;
     year.add(new Option(y,y));
@@ -98,7 +101,7 @@ export function vergleich(onYear){
     const button=document.createElement("button");
     button.type="button";
     button.textContent=y;
-    button.setAttribute("aria-label","Jahr "+y+" auswählen");
+    button.setAttribute("aria-label",en?"Select "+y:"Jahr "+y+" auswählen");
     button.onclick=()=>{onYear(y);document.getElementById("frauenanteil").scrollIntoView()};
     th.append(button);
     tr.append(th);
@@ -115,17 +118,28 @@ export function vergleich(onYear){
     el("cn").setAttribute("aria-pressed",String(!global));
     for(const id of ["test","controls"])el(id).hidden=!global;
     el("band-label").hidden=global;
-    el("download").href="/erfinder/orte/publikationen/frauenanteil"+(global?"-welt":"")+".csv";
-    put("intro",global?"Die Schätzung gilt für die auswertbare internationale Stichprobe. Wir können das chinesische Patentamt und bis zu 19 weitere Länder berücksichtigen. Wer in mehreren Patenten steht, zählt mehrfach.":chinaIntro);
+    el("download").href=en?"/erfinder/orte/publikationen/inventors-"+(global?"world":"china")+".csv":"/erfinder/orte/publikationen/frauenanteil"+(global?"-welt":"")+".csv";
+    if(en){
+      put("intro",global?"The adjustment covers the Chinese patent office and up to 21 other countries in the international sample. We count each appearance on a patent separately.":chinaIntro);
+      put("new-label",global?"Partially adjusted":"Adjusted estimate");
+      put("legend-old",global?"Previous":"China · previous");
+      put("legend-new",global?"Expanded sample":"China · model");
+      put("legend-fixed",global?"Model at previous weights":"International · previous");
+      put("note","All fields and locations, independent of map filters. "+(global?"The larger sample adds mentions from the Chinese patent office, Japan and India. The dashed line holds each group’s weight at its previous value for that year. Both model estimates are exploratory.":"The Chinese reference group consists of researchers. It remains uncertain how well it represents patent inventors."));
+      put("caption",global?"The model adjusts eligible country and year combinations. Other classifiable mentions retain their earlier estimates. A dash indicates insufficient coverage. The 2025 sample is incomplete.":chinaCaption);
+      el("titles").innerHTML=global?"<th>Year</th><th>Total</th><th>Previous<br>base</th><th>Previous</th><th>Previous<br>weights</th><th>Expanded<br>share</th><th>Expanded<br>base</th><th>Modelled</th>":chinaHead;
+    }else{
+    put("intro",global?"Die Schätzung gilt für die auswertbare internationale Stichprobe. Wir können das chinesische Patentamt und bis zu 21 weitere Länder berücksichtigen. Wer in mehreren Patenten steht, zählt mehrfach.":chinaIntro);
     put("new-label",global?"Statistisch teilkorrigiert":"Statistisch korrigiert");
     put("legend-old",global?"Bisher":"China · bisher");
     put("legend-new",global?"Erweiterte Basis":"China · Modell");
     put("legend-fixed",global?"Modell mit bisherigen Gewichten":"International · bisher");
     put("note","Alle Fachgebiete und Orte, unabhängig von den Kartenfiltern. "+(global?
-      "Die erweiterte Basis umfasst mehr chinesische Nennungen. Die gestrichelte Linie hält die bisherigen Gewichte des jeweiligen Jahres fest. Beide Modellwerte sind explorativ und gelten nur für die auswertbare Stichprobe.":
+      "Die erweiterte Basis berücksichtigt zusätzliche Nennungen für das chinesische Patentamt, Japan und Indien. Die gestrichelte Linie hält die bisherigen Gewichte des jeweiligen Jahres fest. Beide Modellwerte sind explorativ und gelten nur für die auswertbare Stichprobe.":
       "Die chinesische Referenz beruht auf Forschungsdaten. Ob die Ergebnisse auf Patente übertragbar sind, bleibt offen."));
     put("caption",global?"Die Teilkorrektur umfasst nur geeignete Länderjahre. Die übrigen schätzbaren Nennungen gehen unverändert ein. Bei unzureichender Modellabdeckung steht ein Strich. 2025 ist unvollständig.":chinaCaption);
     el("titles").innerHTML=global?"<th>Jahr</th><th>Gesamt</th><th>Basis<br>bisher</th><th>Bisher</th><th>Bisherige<br>Gewichte</th><th>Erweiterte<br>Basis · Anteil</th><th>Erweiterte<br>Basis · Anzahl</th><th>Davon<br>modelliert</th>":chinaHead;
+    }
     for(const r of series){
       const [y,total,f,m,,cn,,old,,base]=r,v=data.get(y),tr=rows.get(y);
       tr.replaceChildren(tr.firstElementChild);
@@ -137,15 +151,16 @@ export function vergleich(onYear){
     if(active)render(active[0],true);
   }
   function countries(y,v){
-    put("source",v?y+" · "+v.groups.length+" Ortsländer mit "+n(v.corrected)+" Nennungen. "+(v.extended?n(v.extended)+" weitere Nennungen stammen aus dem Modell für das chinesische Patentamt.":"Für das chinesische Patentamt liegt noch kein Modellwert vor."):"Für "+y+" reicht die Abdeckung der Kontrollgruppen nicht aus.");
+    if(en)put("source",v?y+" · "+v.groups.length+" countries of record with "+n(v.corrected)+" mentions. "+(v.extended?n(v.extended)+" additional mentions come from the Chinese patent office model.":"The Chinese patent office model is unavailable for this year."):"Reference coverage is too low for "+y+".");
+    else put("source",v?y+" · "+v.groups.length+" Ortsländer mit "+n(v.corrected)+" Nennungen. "+(v.extended?n(v.extended)+" weitere Nennungen stammen aus dem Modell für das chinesische Patentamt.":"Für das chinesische Patentamt liegt noch kein Modellwert vor."):"Für "+y+" reicht die Abdeckung der Kontrollgruppen nicht aus.");
     const body=el("countries");
     body.replaceChildren();
     const groups=new Map(v?.groups.map(g=>[g.cc,g]));
     const all=Object.entries(controls).sort(([a],[b])=>(groups.get(b)?.size||0)-(groups.get(a)?.size||0)||controls[a][0].localeCompare(controls[b][0],"de"));
     for(const [cc,[name,...counts]] of all){
       const g=groups.get(cc),tr=body.insertRow(),th=document.createElement("th");
-      th.scope="row";th.textContent=name;tr.append(th);
-      for(const t of [n(counts.reduce((a,b)=>a+b)),g?n(g.size):"–",pct(g?.raw),pct(g?.rate)])tr.insertCell().textContent=t;
+      th.scope="row";th.textContent=en?countriesEn.of(cc):name;tr.append(th);
+      for(const t of [n(Math.round(counts.reduce((a,b)=>a+b))),g?n(g.size):"–",pct(g?.raw),g?n(g.base):"–",pct(g?.rate)])tr.insertCell().textContent=t;
     }
   }
   el("int").onclick=()=>switchSeries(true);
@@ -197,7 +212,8 @@ export function vergleich(onYear){
     el("scenario").hidden=!enabled;
     if(enabled&&active){
       const [, , , , , , , , , ,v,lo,hi]=active;
-      put("scenario",v==null?"Für dieses Jahr gibt es keine Modellschätzung.":"Szenarien für "+active[0]+" bei ±25 % im Verhältnis Frauen zu Männern je Gruppe ergeben "+pct(lo)+" bis "+pct(hi)+". Das ist kein Konfidenzintervall.");
+      if(en)put("scenario",v==null?"There is no model estimate for this year.":"Changing the odds of a female mention by ±25% in each group gives "+pct(lo)+" to "+pct(hi)+" for "+active[0]+". This range is not a confidence interval.");
+      else put("scenario",v==null?"Für dieses Jahr gibt es keine Modellschätzung.":"Szenarien für "+active[0]+" bei ±25 % im Verhältnis Frauen zu Männern je Gruppe ergeben "+pct(lo)+" bis "+pct(hi)+". Das ist kein Konfidenzintervall.");
     }
     plot();
   }
@@ -209,9 +225,31 @@ export function vergleich(onYear){
     if(active)rows.get(active[0]).removeAttribute("aria-current");
     rows.get(y).setAttribute("aria-current","true");
     active=r;
+    if(!en)el("english").href="/erfinder/inventors-en.html?quelle=publikationen&jahr="+y+"#study";
     year.value=range.value=String(y);
     range.setAttribute("aria-valuetext",String(y));
     const [,total,f,m,,cn,,old,,base]=r;
+    if(en){
+      const v=data.get(y);
+      const basis=(count,all)=>n(count)+" of "+n(all)+" mentions · "+pct(count/all)+" covered";
+      put("old",pct(global?world(r):initial(r)));
+      put("before",global?basis(f+m,total):cn?basis(old,cn):"No Chinese office data");
+      put("new",pct(global?v?.plus:model(r)));
+      put("after",global?(v?basis(v.mass,total):"Insufficient reference coverage"):cn?basis(base,cn):"No Chinese office data");
+      let note;
+      if(global){
+        note=v?y+" · At the previous weights, the model gives "+pct(v.fixed)+". "+n(v.unadjusted)+" mentions retain the original estimate. "+n(v.uncovered)+" remain unresolved.":y+" · Fewer than three eligible countries or less than 10% model coverage.";
+        put("world",v?n(v.corrected+v.extended)+" mentions modelled · Adjusting "+v.groups.length+(v.extended?" other countries":" countries")+" changes the share by "+signed(v.impact)+" percentage points.":"Adjustments are available for 1979, 1980 and every year from 1983.");
+        if(el("controls").open)countries(y,v);
+      }else{
+        note=!cn?"Only the international series is available for "+y+". The Chinese office series begins in 1985.":model(r)==null?y+" · The previous estimate requires 30 eligible mentions and the model requires 100.":y+" · "+signed(model(r)-initial(r))+" percentage points with a different sample size. "+n(cn-base)+" mentions remain outside the model.";
+        put("world","International "+y+" · "+pct(world(r))+" across "+n(f+m)+" of "+n(total)+" mentions");
+      }
+      if(y===2025)note+=" Partial year through 23 October. Chinese originals are available only through February.";
+      put("status",note);
+      sensitivity();
+      return;
+    }
     if(global){
       const v=data.get(y);
       put("old",pct(world(r)));
@@ -236,7 +274,7 @@ export function vergleich(onYear){
     if(cn&&model(r)==null)note="Für "+y+" ist die Basis zu klein. Die bisherige Schätzung benötigt 30, das Modell 100 auswertbare Nennungen.";
     if(model(r)!=null){
       const gap=(model(r)-initial(r))*100;
-      const diff=gap.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"always"});
+      const diff=gap.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"always"});
       note=y+" · "+diff+" Prozentpunkte bei veränderter Basis. "+n(cn-base)+" Nennungen bleiben außerhalb des Modells.";
     }
     if(y===2025)note+=" Teiljahr bis 23. Oktober, chinesische Originaldaten nur bis Februar.";

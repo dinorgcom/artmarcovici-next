@@ -14,10 +14,11 @@
   <link rel="stylesheet" href="/erfinder/orte/quellen.css?v=4">
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
   <link rel="stylesheet" href="/erfinder/orte/geschlecht.css?v=4">
-  <link rel="stylesheet" href="/erfinder/orte/anteil.css?v=2">
-  <script type="module" src="/erfinder/orte/karte.js?v=24"></script>
-  <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
+  <link rel="stylesheet" href="/erfinder/orte/anteil.css?v=3">
+  <script type="module" src="/erfinder/orte/karte.js?v=25"></script>
+  <link rel="stylesheet" href="/erfinder/navigation.css?v=6">
   <script defer src="/erfinder/navigation.js?v=5"></script>
+  <script src="/erfinder/edition.js?v=1"></script>
 </head>
 <body class="atlas maps">
   <a href="#filter" class="skip-main">Zur Kartenauswahl</a>
@@ -32,6 +33,7 @@
   </header>
   <main class="wrap">
     <div class="masthead">
+      <a class="en-switch" hreflang="en" lang="en" href="/erfinder/inventors-en.html">English ↗</a>
       <h1>Weltkarte <em>der Erfinder</em></h1>
       <div class="mast-stamp"><span>52.299.059 Nennungen</span><span>1416–2025</span></div>
     </div>
@@ -221,6 +223,7 @@
             </div>
             <div class="est-tools">
               <label>Jahr <select id="fa-year"></select></label>
+              <a lang="en" id="fa-english" hreflang="en" href="/erfinder/inventors-en.html?quelle=publikationen&amp;jahr=2024#study">English ↗</a>
               <a id="fa-download" href="/erfinder/orte/publikationen/frauenanteil-welt.csv" download>Alle Jahre ↓ CSV</a>
             </div>
           </div>
@@ -264,24 +267,40 @@
             <p id="fa-source"></p>
             <div class="fa-scroll" tabindex="0" role="region" aria-label="Empirische Vergleichsgruppen nach Land">
               <table>
-                <thead><tr><th>Ortsland</th><th>Referenz<br>Personen</th><th>Patentbasis<br>Nennungen</th><th>Bisher</th><th>Modell</th></tr></thead>
+                <thead><tr><th>Ortsland</th><th>Referenz<br>Personen</th><th>Basis<br>bisher</th><th>Bisher</th><th>Basis<br>Modell</th><th>Modell</th></tr></thead>
                 <tbody id="fa-countries"></tbody>
               </table>
             </div>
-            <p>Die Tabelle zeigt alle 20 Vergleichsgruppen. Striche markieren ausgesparte Länderjahre. Japan, Indien, Südkorea und Taiwan erfüllen die Kriterien für die Referenzgruppe noch nicht. Argentinien hat eine geeignete Referenz, erreicht jedoch in keinem Jahr die Schwelle für die Patentauswertung. Die gesonderte Auswertung des chinesischen Patentamts beruht auf Originalschriftzeichen.</p>
-            <p><a download href="/erfinder/orte/publikationen/frauenanteil-kontrollen.csv">Referenzzahlen je Land ↓ CSV</a></p>
+            <p>Die Tabelle zeigt 22 Vergleichsgruppen. Striche markieren ausgesparte Länderjahre. Japan und Indien nutzen zusätzlich gewichtete Namenshäufigkeiten. Die Tests für Südkorea und Taiwan waren zu instabil für eine Korrektur. Argentinien hat eine geeignete Referenz, erreicht jedoch in keinem Jahr die Schwelle für die Patentauswertung. Die gesonderte Auswertung des chinesischen Patentamts beruht auf Originalschriftzeichen.</p>
+            <p><a download href="/erfinder/orte/publikationen/frauenanteil-kontrollen.csv">Referenzzahlen je Land ↓ CSV</a> · <a download href="/erfinder/orte/publikationen/frauenanteil-laender.csv">Alle Länderjahre ↓ CSV</a></p>
           </details>
           <details id="fa-test">
             <summary>Wie zuverlässig ist die internationale Teilkorrektur?</summary>
             <div class="fa-copy">
               <h4>Was die drei Linien zeigen</h4>
-              <p>Die bisherige Schätzung zählt den Frauenanteil unter den schätzbaren Erfindernennungen. Die gestrichelte Linie ändert nur die geschätzten Anteile der einzelnen Gruppen. Die bisherigen Gewichte bleiben für jedes Jahr erhalten. Die türkisfarbene Linie gewichtet zusätzlich die größere auswertbare Stichprobe des chinesischen Patentamts. Ein Anstieg kann daher auch durch bessere Erfassung entstehen.</p>
+              <p>Die bisherige Schätzung zählt den Frauenanteil unter den schätzbaren Erfindernennungen. Die gestrichelte Linie ändert nur die geschätzten Anteile der einzelnen Gruppen. Die bisherigen Gewichte bleiben für jedes Jahr erhalten. Die türkisfarbene Linie berücksichtigt zusätzliche Nennungen beim chinesischen Patentamt sowie in Japan und Indien. Ein Anstieg kann daher auch durch bessere Erfassung entstehen.</p>
               <h4>Wie wir die Länder auswählen</h4>
-              <p>Für 20 Länder stehen insgesamt 123.966 Biografien aus Wissenschaft und Erfindungsgeschichte mit Geburtsjahren von 1900 bis 1995 zur Verfügung. Die Angaben zum Geschlecht stammen aus Wikidata und teilweise aus Pronomen in biografischen Texten. Bekannte Persönlichkeiten sind eine Auswahl. Staatsangehörigkeit in der Referenz und Ortsland im Patent können voneinander abweichen.</p>
+              <p>Für die ersten 20 Länder stehen insgesamt 123.966 Biografien aus Wissenschaft und Erfindungsgeschichte mit Geburtsjahren von 1900 bis 1995 zur Verfügung. Die Angaben zum Geschlecht stammen aus Wikidata und teilweise aus Pronomen in biografischen Texten. Bekannte Persönlichkeiten sind eine Auswahl. Staatsangehörigkeit in der Referenz und Ortsland im Patent können voneinander abweichen.</p>
               <p>Die Referenz braucht mindestens 1.000 Personen pro Land, davon mindestens 100 je Geschlechtsgruppe, und mindestens 70 % schätzbare Vornamen. Für jedes Land messen wir getrennt für Frauen und Männer, wie oft das bisherige Verfahren weiblich, männlich oder unklar ergibt. Wir berechnen, welcher Frauenanteil bei diesen Raten den beobachteten Anteil unter den schätzbaren Patentnennungen ergeben würde.</p>
               <p>Wir verwenden das Ortsland aus dem Patent, sofern es vorliegt. Pro Land und Jahr brauchen wir mindestens 100 schätzbare Nennungen. Ihre Abdeckung darf höchstens 15 Prozentpunkte von der Referenz abweichen. Unplausible Ergebnisse außerhalb von 0 bis 100 % entfallen. Unverknüpfte Angaben ohne Ortsland behalten ihre bisherige Schätzung. Das chinesische Modell hat Vorrang, damit keine Nennung doppelt zählt.</p>
               <p>Für die internationale Teilkorrektur müssen mindestens drei Ortsländer die Kriterien erfüllen und mindestens 10 % der erweiterten Basis durch Modelle abgedeckt sein. Das trifft auf 1979 und 1980 sowie durchgehend ab 1983 zu. Diese Schwellen sind redaktionelle Entscheidungen. Ein Strich steht für fehlende Modellabdeckung.</p>
-              <h4>Gegenproben außerhalb der jeweiligen Modellgruppe</h4>
+              <h4>Zusätzliche Kontrollen für vier Länder</h4>
+              <p>Wir haben englisch geschriebene Namen mit dokumentierter Geschlechtsangabe aus <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service">Wikidata</a> ausgewertet. Für die Auswahl zählen Staatsangehörigkeit und ein wissenschaftlicher Beruf oder eine Forschungskennung wie ORCID. Doppelte Kennungen und uneindeutige Einträge wurden entfernt. Diese Gruppen sind keine repräsentative Stichprobe der Patentbevölkerung.</p>
+              <div class="fa-scroll" tabindex="0" role="region" aria-label="Prüfergebnisse der vier zusätzlichen Referenzgruppen">
+                <table>
+                  <thead><tr><th>Referenz</th><th>Personen</th><th>Davon Frauen</th><th>Ergebnis</th></tr></thead>
+                  <tbody>
+                    <tr><th>Japan</th><td>13.045</td><td>1.124</td><td>41 Modelljahre</td></tr>
+                    <tr><th>Indien</th><td>5.068</td><td>1.854</td><td>21 Modelljahre</td></tr>
+                    <tr><th>Südkorea</th><td>4.010</td><td>1.092</td><td>Nur Prüfung</td></tr>
+                    <tr><th>Taiwan</th><td>1.135</td><td>217</td><td>Nur Prüfung</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Für Japan vereinheitlichen wir Längenzeichen wie ō und o. Beide Modelle nutzen die relativen weiblichen und männlichen Namensgewichte im WIPO-Verzeichnis, wenn sie zusammen mindestens 0,5 erreichen. Für Indien haben die <a href="https://appeler.github.io/naampy/">Naampy-Häufigkeiten</a> aus <a href="https://doi.org/10.7910/DVN/WZGJBM">Wahlregistern</a> Vorrang. Die Tabelle umfasst 40.581 Vornamensformen mit jeweils mindestens 1.000 Belegen. Fehlen diese Gewichte, greifen wir auf die bisherige Schätzung zurück. Wir kalibrieren die mittleren Gewichte für beide Referenzgruppen. Deshalb können die Gewichtssummen im CSV Nachkommastellen enthalten. Das Modell benötigt zusätzlich mindestens 70 % auswertbare Patentnennungen im Länderjahr.</p>
+              <p>Bei einem Test an Personen mit Forschungskennung, die bei der Kalibrierung ausgelassen wurden, lag der Anteil für Japan bei 9,18 % laut Referenz, 10,62 % bisher und 8,15 % im Modell. Für Indien waren es 37,38 %, 42,04 % und 34,84 %. Der Test prüft die Übertragbarkeit zwischen Forschungsgruppen. Für Patente bleibt sie ungewiss.</p>
+              <p>Für Südkorea und Taiwan haben wir zusätzlich Anfang und Ende umgeschriebener Vornamen anhand getrennter Biografien geprüft. In Südkorea ergaben sich je nach Testgruppe Abweichungen bis rund zehn Prozentpunkte. Für Taiwan ergaben sich in mehreren Patentjahren rechnerisch negative Anteile. Beide Länder behalten die bisherige Methode. Ungeklärte Fälle bleiben offen.</p>
+              <h4>Gegenproben für die ersten 20 Vergleichsgruppen</h4>
               <div class="fa-scroll" tabindex="0" role="region" aria-label="Ergebnisse der Gegenproben">
                 <table>
                   <thead><tr><th>Vergleich</th><th>Personen</th><th>Referenz</th><th>Bisher</th><th>Modell</th></tr></thead>

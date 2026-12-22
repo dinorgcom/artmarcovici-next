@@ -157,6 +157,7 @@ function more() {
 }
 function download() {
   const rows=[["US-Zensus","Kohorte","Wissenschaft","Mindestfälle","Name oder Gruppe","US-Anzahl","US-Bevölkerung","Über 1x ab Minimum",...fields.flatMap(f=>["Umfang","Beobachtet","Erwartet","Faktor"].map(s=>f+" "+s))]];
+  if(document.documentElement.lang==="en")rows[0]=["US census","Cohort","Research","Minimum cases","Surname or group","US count","US population","Above 1x at minimum",...["Inventors","Researchers","CEOs","Authors"].flatMap(f=>["Size","Observed","Expected","Ratio"].map(s=>f+" "+s))];
   const csvNumber=x=>x.toFixed(6).replace(".",",");
   for (const r of list) rows.push([el("census").value,cohort(),field(),min(),mode()==="groups"?data.labels[r.key]:r.key,r.base,population,r.above,...r.ratios.flatMap((f,i)=>[totals[i],r.obs[i],csvNumber(r.expected[i]),csvNumber(f)])]);
   const link=el("download");

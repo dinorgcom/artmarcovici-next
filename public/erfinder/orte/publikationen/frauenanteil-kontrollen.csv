@@ -1,4 +1,4 @@
-﻿Kürzel;Ortsland für Patentvergleich;Referenz Frauen als F;Referenz Frauen als M;Referenz Frauen offen;Referenz Männer als F;Referenz Männer als M;Referenz Männer offen;Referenz gesamt;Verwendete Jahre
+﻿Kürzel;Ortsland für Patentvergleich;Referenz Frauen F-Gewicht;Referenz Frauen M-Gewicht;Referenz Frauen offen;Referenz Männer F-Gewicht;Referenz Männer M-Gewicht;Referenz Männer offen;Referenz gesamt;Verwendete Jahre
 DE;Deutschland;3518;4;299;10;27427;1337;32595;45
 US;USA;4661;30;593;86;23212;2532;31114;45
 GB;Vereinigtes Königreich;1749;18;151;32;8941;792;11683;45
@@ -19,3 +19,5 @@ IL;Israel;164;3;34;7;903;146;1257;29
 BE;Belgien;109;0;14;1;972;59;1155;32
 AR;Argentinien;275;0;35;1;731;103;1145;0
 FI;Finnland;164;0;22;0;814;87;1087;35
+JP;Japan;1023,7472219237518;53,25277807624809;47,000000000000114;383,1527802450771;9462,847219754956;2074,9999999999673;13045;41
+IN;Indien;1357,7368738857215;129,26312611427687;367,00000000000165;241,3212282786244;2224,6787717213815;747,9999999999941;5068;21

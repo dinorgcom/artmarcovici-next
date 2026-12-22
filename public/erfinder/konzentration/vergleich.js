@@ -104,6 +104,7 @@ export async function makeUS({params,change,stop,colors}){
     stop()
     const {dates,raw,u,keys,label}=current
     const rows=['Fenster ab;Fenster bis;Gruppe;Lesarten;Aktive Kennungen;Alle aktiven Kennungen;Patentanteile;Alle Patente;Anteil an Patenten in Prozent;Anteil an der gesamten Top-1-%-Gruppe in Prozent;Schreibweisen;Patentanteil der oberen 1 % in Prozent;Patentanteil der oberen 10 % in Prozent;Kennungen Hauptzuordnung;Kennungen mit weiteren Lesarten']
+    if(document.documentElement.lang==="en")rows[0]='Window start;Window end;Group;Interpretations;Active IDs;All active IDs;Patent credit;All patents;Share of patents (%);Share of the top 1% (%);Spellings;Share of patent credit held by the top 1% (%);Share held by the top 10% (%);IDs with primary classification;IDs with additional interpretations'
     for(const y of dates)for(const k of keys){
       const v=raw[k][u+y],all=picker.totals[u+y]
       const [primary,combined]=picker.info(k).values

@@ -416,6 +416,7 @@ function picker(side) {
 }
 function download() {
   const head=['Nachname oder Gruppe','Zeitraum','Messung','Einheit',...labels,'Hinweis','Mit klarem Muster','Offen zusammen','Offen in Prozent von Gesamt',...labels.slice(1,4).map(n=>n+' in Prozent von Gesamt'),...labels.slice(1,4).map(n=>n+' in Prozent mit klarem Muster')]
+  if(document.documentElement.lang==="en")head.forEach((s,i)=>{head[i]=window.inventorText?.(s)??s})
   const ratio=(n,d)=>d?(n*100/d).toFixed(8).replace('.',','):''
   const rows=[head]
   for(const z of pair()) {

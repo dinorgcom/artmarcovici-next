@@ -175,7 +175,7 @@ function model(parent,w,h,data,flat,angle,tilt){
       let s=data.label(k)
       if(small)s=s.length>5?s.slice(0,3).toUpperCase():s
       else if(c.measureText(s).width>left-9)s=s.slice(0,9)+'…'
-      c.fillText(s,x-7,y,Math.max(26,x-9))
+      c.fillText(window.inventorText?.(s) ?? s,x-7,y,Math.max(26,x-9))
     }
     const u=i/count
     const front=P(u,0,1),back=P(u,0,0)

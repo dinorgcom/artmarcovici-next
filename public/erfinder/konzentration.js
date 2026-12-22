@@ -1,5 +1,5 @@
 import {createChart} from './zeitreise/relief.js?v=2'
-import {makeUS} from './konzentration/vergleich.js?v=1'
+import {makeUS} from './konzentration/vergleich.js?v=2'
 
 const $=id=>document.getElementById(id)
 const num=(n,d=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})

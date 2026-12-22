@@ -432,6 +432,7 @@ export function installAudit({annual,regional,totals,stand,file,query,onRule,onN
   get('audit-export').onclick=()=>{
     const quote=s=>'"'+String(s).replace(/^([+=@\-\t\r])/,"'$1").replaceAll('"','""')+'"'
     const lines=[['Zeitraum','Datenstand','Namensliste','Rangliste','Rang','Schreibweise','Nennungen','Gruppe gesamt','Nennungen gesamt','Erweiterte Belege','Breite Schätzung','Verfahren','Einzelprüfung','Begründung','Quellen','Prüfrang 1.000','Vor dem Einzelcheck','Sprachhinweise','Prüfhinweis','Filter Ausgangsgruppe','Filter mindestens ein Hinweis','Filter Ergebnis','Lesung als Nachname gestützt']]
+    if(document.documentElement.lang==="en")lines[0]='Period;Data version;Surname list;Ranking;Rank;Spelling;Mentions;Overall group;Total mentions;Expanded evidence;Broad estimate;Method;Individual review;Rationale;Sources;Review rank (1000);Before review;Linguistic evidence;Review note;Initial group filter;At least one clue filter;Result filter;Supported as a surname'.split(';')
     const filters=round.check()?round.filters():['','','']
     for(const [r,rank] of filtered){
       const [k,n,,,a,b,c]=r

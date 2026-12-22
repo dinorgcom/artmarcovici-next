@@ -354,6 +354,7 @@ export async function makeComparison({stand,params,change,stop}){
     stop()
     const v=current
     const lines=['Fenster ab;Fenster bis;Datenstand;Lesarten;Erfassung;Gruppe;Nennungen;Alle Nennungen;Anteil in Prozent;Nachname lesbar im Bestand;Davon gestützt im Bestand;Nennungen Hauptzuordnung;Nennungen mit weiteren Lesarten']
+    if(document.documentElement.lang==="en")lines[0]='Window start;Window end;Data version;Interpretations;Coverage;Group;Mentions;All mentions;Share (%);Readable surname;Of these with evidence;Primary classification;Additional interpretations'
     for(const y of v.dates)for(const k of chosen){
       const j=y-first
       lines.push([Math.max(first,y-v.length+1),y,$('stand').selectedOptions[0].textContent,extra?'Weitere':'Hauptzuordnung',verified?'Nur gestützt':'Alle',label(k),v.counts[k][j],v.all[j],v.share[k][j].toFixed(7).replace('.',','),quality(j,v.length).n,quality(j,v.length).s,...bounds(k,j,v.length)].join(';'))

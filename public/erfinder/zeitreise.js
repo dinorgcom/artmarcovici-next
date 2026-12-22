@@ -1,7 +1,7 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2"
-import {makeComparison} from './zeitreise/vergleich.js?v=1'
+import {makeComparison} from './zeitreise/vergleich.js?v=2'
 let showRepair,compare
-import {createChart} from './zeitreise/relief.js?v=1'
+import {createChart} from './zeitreise/relief.js?v=2'
 import {profiles} from './zeitreise/profile.js?v=1'
 
 const $=id=>document.getElementById(id)
@@ -147,7 +147,14 @@ function render(year){
   const unit=us?'unter den 225 Namen':mode==='names'?'unter den Nachnamen':mode==='worlds'?'bei den regionalen Namensgruppen':'bei den Namensräumen'
   const text=v.custom?'':!recent.keys.length?'Für das letzte Zeitfenster liegen keine Nennungen vor.':recent.start===start?`${last} liegt ${unit} im gesamten Ausschnitt vorn.`:
     `${last} ${recent.keys.length>1?'liegen':'liegt'} ${unit} seit ${recent.start} vorn.${runs.length>1&&runs.at(-2).keys.length?' Davor führte '+label(runs.at(-2).keys[0])+' '+(runs.at(-2).end-runs.at(-2).start+1)+' Jahre lang.':''}`
-  $('lead').textContent=text+' '+(length>1?`Maßgeblich sind jeweils die letzten ${length} Jahre bis zum markierten Jahr.`:'Jedes Jahr zählt einzeln.')
+  if(document.documentElement.lang==="en"){
+    const prev=runs.at(-2);
+    const groupLabel=us?'the 225 surnames':mode==='names'?'surnames':mode==='worlds'?'world regions':'surname groups';
+    const lead=v.custom?'':!recent.keys.length?'No mentions in the last period. ':
+      'Leading '+groupLabel+(recent.start===start?' throughout this period':' since '+recent.start)+' · '+recent.keys.map(label).join(" and ")+'. '+
+      (prev?.keys.length?'The previous leader was '+label(prev.keys[0])+' for '+(prev.end-prev.start+1)+' year'+(prev.end===prev.start?'':'s')+'. ':'');
+    $('lead').textContent=lead+(length>1?'Each value covers the '+length+' years ending in the selected year.':'Each year is shown separately.');
+  }else $('lead').textContent=text+' '+(length>1?`Maßgeblich sind jeweils die letzten ${length} Jahre bis zum markierten Jahr.`:'Jedes Jahr zählt einzeln.')
   const title=r=>r.keys.map(label).join(' / ')||'Keine Nennungen'
   const years=r=>r.start===r.end?String(r.start):r.start+'–'+r.end
   $('leaders-title').textContent='Jahre an der Spitze'

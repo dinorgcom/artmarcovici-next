@@ -124,6 +124,7 @@ function applyFilters() {
     bar.setAttribute("aria-pressed", String(periods[index].from === from && periods[index].to === to));
   }
   const params = new URLSearchParams();
+  if (document.documentElement.lang === "en") params.set("lang", "en");
   for (const id of filterIds) if (get(id).value && !(id === "order" && get(id).value === "recent")) params.set(id, get(id).value);
   const query = params.toString();
   history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);

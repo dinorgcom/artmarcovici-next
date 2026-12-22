@@ -1,3 +1,7 @@
+.maps .masthead .en-switch{order:3;flex:0 0 auto;font:500 .85rem var(--sans);color:var(--gold);text-decoration:none;padding:7px 11px;border:1px solid var(--fine);border-radius:4px}
+.maps .masthead .en-switch:hover{border-color:var(--gold)}
+.maps .masthead .mast-stamp{margin-left:auto}
+@media(max-width:680px){.maps .masthead{flex-flow:row wrap;align-items:center}.maps .masthead .mast-stamp{order:4;flex-basis:100%}.maps .masthead .en-switch{font-size:.76rem;padding:5px 7px}}
 #frauenanteil{--fa-mint:#72e4ce;scroll-margin-top:12px;margin:26px 0 34px;border-top:1px solid var(--fine);padding-top:25px;color:var(--sky);font-size:.92rem;line-height:1.55}
 #frauenanteil h3{margin:0;color:var(--head);font:normal clamp(1.75rem,3vw,3rem)/1.1 var(--serif);letter-spacing:-.03em}
 #frauenanteil h4{margin:0;font-weight:600;line-height:1.35;color:var(--head);font-size:1rem}

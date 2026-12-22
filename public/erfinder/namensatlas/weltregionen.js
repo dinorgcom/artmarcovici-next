@@ -122,7 +122,7 @@ export function installWorlds({annual,regions,years,stand,groups,omitted,onPerio
       const value=node('span',null,'area-value')
       const at=text.indexOf(',')
       if(!total())value.textContent='–'
-      else if(at>0&&!text.startsWith('<'))value.append(text.slice(0,at),node('span',text.slice(at).replace(/\s*%$/,'')),node('small',' %'))
+      else if(at>0&&!text.startsWith('<'))value.append(text.slice(0,at),node('span',text.slice(at).replace(/\s*%$/,'').replace(',',document.documentElement.lang==='en'?'.':',')),node('small',document.documentElement.lang==='en'?'%':' %'))
       else value.textContent=text
       const arrow=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'})
       arrow.append(svg('path',{d:'M4 12h16m-7-7 7 7-7 7'}))
@@ -232,14 +232,14 @@ export function installWorlds({annual,regions,years,stand,groups,omitted,onPerio
   }
   get('world-download').onclick=()=>{
     const fields=['Zeitraum','Erfasste Jahre','Datenstand','Belegstufe','Namensliste','Dokumente im Ausgangsbestand','Alle Nennungen','Einer Region zugeordnet','Gruppe','Nennungen','Anteil an allen in Prozent','Anteil an zugeordneten in Prozent','Verschiedene ungeklärte Nachnamen der Auswahl']
-    const lines=[fields.join(';')]
+    const lines=[fields.map(s=>window.inventorText?.(s)??s).join(';')]
     const decimal=(n,d)=>d?(n*100/d).toFixed(8).replace('.',','):''
     for(const y of [0,...allYears]){
       const r=rows[y]
       const head=[y||span,y?1:allYears.length,datasets[stand],controls.selectedOptions[0].textContent,get('limit').selectedOptions[0].textContent,annual[y].d,r.all,r.assigned]
       for(const k of [...groups,...unresolved]){
         if(k==='outside'&&state.limit==='alle')continue
-        lines.push([...head,labels[k],r[k],decimal(r[k],r.all),groups.includes(k)?decimal(r[k],r.assigned):'',r.forms??''].join(';'))
+        lines.push([...head.map(t=>window.inventorText?.(t)??t),window.inventorText?.(labels[k])??labels[k],r[k],decimal(r[k],r.all),groups.includes(k)?decimal(r[k],r.assigned):'',r.forms??''].join(';'))
       }
     }
     const a=node('a')

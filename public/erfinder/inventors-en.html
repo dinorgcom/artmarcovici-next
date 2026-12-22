@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World map of inventors · BIEST.COM</title>
+  <meta name="description" content="Explore patent locations since 1416. Compare estimates of women’s share of inventor mentions in the international patent sample from 1960 to 2025.">
+  <link rel="canonical" href="https://biest.com/erfinder/inventors-en.html">
+  <link rel="alternate" hreflang="de" href="https://biest.com/erfinder/weltkarte">
+  <link rel="stylesheet" href="/erfinder/atlas.css">
+  <link rel="stylesheet" href="/erfinder/orte/geschlecht.css?v=4">
+  <link rel="stylesheet" href="/erfinder/orte/anteil.css?v=3">
+  <link rel="stylesheet" href="/erfinder/orte/english.css?v=2">
+  <meta name="theme-color" content="#0e151b">
+  <script type="module" src="/erfinder/orte/english.js?v=1"></script>
+</head>
+<body class="edition">
+  <header class="en-nav"><div><a class="en-brand" href="/">BIEST.COM</a><nav aria-label="Inventor research"><a href="#map">Map</a><a href="/erfinder/namensatlas?lang=en">Surname atlas</a><a href="/erfinder/namensatlas?ansicht=familien&amp;lang=en">Families</a><a href="#study">Women inventors</a><a href="#fa-test">Methods</a><a href="#research">All sections ↓</a><a class="switch" id="de" lang="de" hreflang="de" href="/erfinder/weltkarte">Deutsch</a></nav></div></header>
+  <main>
+    <section id="map" aria-labelledby="en-title">
+      <div class="en-lead">
+        <div><p class="eyebrow">Patent history · 1416–2025</p><h1 id="en-title">World map of inventors</h1></div>
+        <p>Where did inventors work and live? Explore locations recorded in patents, then compare technology fields and patterns in family names.</p>
+      </div>
+      <noscript>Turn on JavaScript for the interactive map. <a href="/erfinder/orte/publikationen/inventors-world.csv">Download the international estimates</a>.</noscript>
+      <nav class="en-series" aria-label="Patent series">
+        <a id="local" href="?jahr=2019">Patent records <span>1416–2025</span></a>
+        <a id="pubs" href="?quelle=publikationen&amp;jahr=2024">International sample <span>1960–2025</span></a>
+        <a id="intl" href="?quelle=international&amp;jahr=2005">First filings <span>1980–2014</span></a>
+      </nav>
+      <p id="en-loading" role="status">Loading the map…</p>
+      <div id="en-explore" hidden>
+        <div class="filters">
+          <label>Technology<select id="topic"></select></label>
+          <label><span id="origin-label">Surname group</span><select id="origin"></select></label>
+          <label>Country or territory<select id="focus"></select></label>
+          <label>Count by<select id="metric"></select></label>
+        </div>
+        <div class="en-line">
+          <button type="button" id="play">Play</button>
+          <select id="year" aria-label="Map year"></select>
+          <input type="range" id="slide" step="1" min="0" aria-label="Map timeline">
+          <button type="button" id="previous" aria-label="Previous year">←</button>
+          <button type="button" id="next" aria-label="Next year">→</button>
+        </div>
+        <div class="en-stage">
+          <div class="en-earth">
+            <canvas tabindex="0" id="earth" aria-label="Map of recorded patent locations. Use the country selector for keyboard navigation."></canvas>
+            <div class="en-zoom"><button type="button" id="zoom-plus" aria-label="Zoom in">+</button><button type="button" id="zoom-minus" aria-label="Zoom out">−</button><button type="button" id="reset">Reset</button></div>
+            <div class="en-stamp"><b id="stamp"></b><span id="located"></span></div>
+            <div id="hover" role="status" hidden></div>
+          </div>
+          <div class="en-rank"><h2>By location</h2><p id="rank-label"></p><ol id="countries"></ol></div>
+          <div class="en-rank"><h2 id="who">Most mentioned</h2><p id="who-label"></p><ol id="people"></ol></div>
+        </div>
+        <div class="en-tools">
+          <label><input id="city" type="checkbox"> City markers</label>
+          <label><input id="projection" type="checkbox"> Enlarge Europe</label>
+          <label><input id="share" type="checkbox"> Colour by share</label>
+          <span id="colour"></span>
+          <button id="en-export" type="button">Countries ↓ CSV</button>
+        </div>
+        <p id="en-context"></p>
+        <p id="en-warning"></p>
+        <details><summary>How to read the map</summary>
+          <p>Choose a year, select a country or zoom and drag to explore. Only locations with records are coloured. The count scale is logarithmic so that a few mentions remain distinguishable from hundreds of thousands. Shares use all geographically located mentions in the selected year and field. Country shares exclude records without a location.</p>
+          <p>In the first two series, an inventor mention is one name attached to one document. Fractional counts divide a document among its credited names. The ranking of names uses mention counts even if the map shows fractions. Where identifiers are missing, identical names may refer to different people. A surname group describes a spelling and cannot establish nationality, ancestry or family relationships.</p>
+          <p>The historical series includes early privileges and sometimes applicants or rights holders. Coverage changes with the source, particularly in 1836, and the most recent years are incomplete. The international sample uses publication years. The first-filings series uses priority years and counts countries associated with an application. A location can be a home or company address and does not establish where an invention was made.</p>
+          <p>The series overlap and should be viewed separately. The international sample is not a census of all patents. It includes records without addresses, which contribute to the study below. <a href="/erfinder/weltkarte#daten">Detailed source register in German ↗</a></p>
+        </details>
+      </div>
+    </section>
+    <div id="study">
+      <section id="geschlecht">
+        <section id="frauenanteil" aria-labelledby="fa-title" hidden>
+          <div class="est-heading">
+            <div>
+              <p class="est-cap">Inventor mentions · Annual comparison 1960–2025</p>
+              <h3 id="fa-title">How often are women credited as inventors?</h3>
+            </div>
+            <div class="est-tools">
+              <label>Year <select id="fa-year"></select></label>
+              <a lang="de" hreflang="de" id="study-de" href="/erfinder/weltkarte?quelle=publikationen&amp;jahr=2024#frauenanteil">Deutsch ↗</a>
+              <a id="fa-download" href="/erfinder/orte/publikationen/inventors-world.csv" download>All years ↓ CSV</a>
+            </div>
+          </div>
+          <div class="fa-modes est-modes" role="group" aria-label="Comparison series">
+            <button type="button" id="fa-int" aria-pressed="true">International</button>
+            <button type="button" id="fa-cn" aria-pressed="false">Chinese patent office</button>
+          </div>
+          <p class="fa-intro" id="fa-intro">The Chinese patent office model includes ambiguous given names. Each percentage refers to the mentions covered by the corresponding method. The same person can appear on multiple patents.</p>
+          <div class="fa-pair" aria-live="polite" aria-atomic="true">
+            <div><h4><i class="fa-dot"></i>Previous estimate</h4><strong id="fa-old"></strong><p id="fa-before"></p></div>
+            <div><h4><i class="fa-dot"></i><span id="fa-new-label">Partially adjusted</span></h4><strong id="fa-new"></strong><p id="fa-after"></p></div>
+          </div>
+          <p id="fa-status"></p>
+          <div class="fa-plot">
+            <div class="fa-legend">
+              <span><i class="fa-dot"></i><span id="fa-legend-old">Previous</span></span>
+              <span><i class="fa-dot"></i><span id="fa-legend-new">Expanded sample</span></span>
+              <span><i class="fa-dash"></i><span id="fa-legend-fixed">Previous weights</span></span>
+              <small>Drag to select a year · 2025 is incomplete</small>
+            </div>
+            <div class="fa-frame">
+              <div id="fa-graph" aria-hidden="true"></div>
+              <input id="fa-range" type="range" min="1960" max="2025" step="1" aria-label="Study year" aria-describedby="fa-status">
+            </div>
+            <div class="fa-foot"><span id="fa-world"></span><label id="fa-band-label"><input id="fa-band" type="checkbox"> Show model scenarios</label></div>
+            <p id="fa-scenario" hidden></p>
+          </div>
+          <p class="fa-note" id="fa-note"></p>
+          <details id="fa-years">
+            <summary>All 66 years in numbers</summary>
+            <div tabindex="0" role="region" aria-label="Annual estimates">
+              <table>
+                <thead><tr id="fa-titles"><th>Year</th><th>International<br>previous</th><th>China<br>total</th><th>China<br>previous</th><th>Previous<br>base</th><th>China<br>model</th><th>Model<br>base</th><th>Model<br>coverage</th></tr></thead>
+                <tbody id="fa-rows"></tbody>
+              </table>
+            </div>
+            <p id="fa-caption">The base counts eligible mentions. Model coverage uses all mentions at the Chinese patent office as its denominator. A dash indicates missing or insufficient data. 2025 is incomplete.</p>
+          </details>
+          <details id="fa-controls">
+            <summary>Which countries are included in the selected year?</summary>
+            <p id="fa-source"></p>
+            <div class="fa-scroll" tabindex="0" role="region" aria-label="Reference groups by country">
+              <table>
+                <thead><tr><th>Location</th><th>Reference<br>people</th><th>Previous<br>base</th><th>Previous</th><th>Model<br>base</th><th>Model</th></tr></thead>
+                <tbody id="fa-countries"></tbody>
+              </table>
+            </div>
+            <p>These are the 22 reference groups. Dashes mark ineligible years. Argentina has enough reference data but does not meet the patent sample threshold in any year. The separate Chinese model uses original character matches. South Korea and Taiwan remain outside the adjustment.</p>
+            <p><a download href="/erfinder/orte/publikationen/inventors-controls.csv">Reference weights ↓ CSV</a> · <a download href="/erfinder/orte/publikationen/inventors-countries.csv">Countries by year ↓ CSV</a></p>
+          </details>
+          <details id="fa-test">
+            <summary>How reliable is the international adjustment?</summary>
+            <div class="fa-copy">
+              <h4>Separating a change in estimates from a change in coverage</h4>
+              <p>The previous method divides the estimated female count by the sum of estimated female and male mentions. Unresolved mentions stay outside that denominator. The dashed line adjusts the proportions within each eligible group while retaining its previous weight. The turquoise line also counts additional eligible mentions from the Chinese patent office, Japan and India. Changes in coverage can shift the result even within one year.</p>
+              <h4>Country selection</h4>
+              <p>For the first 20 countries, the reference consists of 123,966 biographies in academia and invention, with birth years from 1900 to 1995. Reference labels come from Wikidata and, in some cases, from pronouns in biographical texts. Notable people are a selective sample. Citizenship in the reference may differ from the address recorded in a patent.</p>
+              <p>Each country needs at least 1,000 people, at least 100 in each recorded sex group and coverage of at least 70% in the reference. For each group we measure the proportion classified as female, male or unresolved. We then calculate which underlying share of women would yield the observed patent ratio at those rates. This relies on the reference rates applying to patent mentions.</p>
+              <p>We use the country of the inventor’s recorded address. Each country and year needs at least 100 previously classifiable mentions. Coverage must be within 15 percentage points of the reference. Values outside 0–100% are rejected. Unlinked mentions without a country retain their previous estimate. Linked Chinese records are removed from the other groups to avoid counting them twice.</p>
+              <p>We display the international adjustment when at least three location countries qualify and the models cover at least 10% of the expanded base. These are study design choices. They admit 1979 and 1980 and every year since 1983.</p>
+              <h4>Four additional reference groups</h4>
+              <p>We compared English-language name forms with recorded sex or gender in <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service">Wikidata</a>. Selection used citizenship and either an academic occupation or a research identifier such as ORCID. We removed duplicate identifiers and ambiguous records. The samples do not represent all inventors.</p>
+              <div class="fa-scroll" tabindex="0" role="region" aria-label="Four additional reference groups"><table>
+                <thead><tr><th>Reference</th><th>People</th><th>Women</th><th>Outcome</th></tr></thead>
+                <tbody>
+                  <tr><th>Japan</th><td>13,045</td><td>1,124</td><td>41 years</td></tr>
+                  <tr><th>India</th><td>5,068</td><td>1,854</td><td>21 years</td></tr>
+                  <tr><th>South Korea</th><td>4,010</td><td>1,092</td><td>Test only</td></tr>
+                  <tr><th>Taiwan</th><td>1,135</td><td>217</td><td>Test only</td></tr>
+                </tbody></table>
+              </div>
+              <p>For Japan we standardise long vowels, for example ō and o. Both models use the relative female and male weights in the WIPO dictionary if the sum of the two weights is at least 0.5. For India, <a href="https://appeler.github.io/naampy/">Naampy</a> takes precedence. Its <a href="https://doi.org/10.7910/DVN/WZGJBM">electoral roll data</a> cover 40,581 given-name forms with at least 1,000 observations each. Where these weights are unavailable we retain the previous estimate. We calibrate the mean weights for each reference group, so the control CSV includes fractional totals. The new method also requires at least 70% coverage of patent mentions in the country and year.</p>
+              <p>When we held out people with research identifiers, the Japanese reference share was 9.18%, the previous estimate 10.62% and the adjusted estimate 8.15%. The corresponding figures for India were 37.38%, 42.04% and 34.84%. These tests assess transfer between research groups. Inventors may differ from both.</p>
+              <p>For South Korea and Taiwan, we also tested initial and final letter patterns in romanised given names using separate biographies. The Korean estimates missed the reference by up to about ten percentage points in some tests. The Taiwanese model implied negative shares in several patent years. We kept both previous estimates and left unresolved cases open.</p>
+              <h4>Checks on the first 20 groups</h4>
+              <div class="fa-scroll" tabindex="0" role="region" aria-label="Validation results"><table>
+                <thead><tr><th>Test group</th><th>People</th><th>Reference</th><th>Previous</th><th>Model</th></tr></thead>
+                <tbody>
+                  <tr><th>Born from 1960</th><td>20,556</td><td>24.62%</td><td>23.89%</td><td>24.39%</td></tr>
+                  <tr><th>Science and technology¹</th><td>44,498</td><td>11.67%</td><td>11.63%</td><td>11.82%</td></tr>
+                  <tr><th>US physician register</th><td>710,411</td><td>37.06%</td><td>34.87%</td><td>35.21%</td></tr>
+                  <tr><th>France · recorded title</th><td>401,839</td><td>49.70%</td><td>48.81%</td><td>49.45%</td></tr>
+                </tbody></table>
+              </div>
+              <p>¹ Includes medicine and invention history. We excluded each of the first two test groups from its own calibration and weighted the country estimates by test group size. The previous estimate was closer for the science and technology group. The two professional registers test transfer to other occupations. The French title is an indirect indicator. Independent verification for the global patent population remains unavailable.</p>
+              <p>Sources · <a href="https://doi.org/10.1038/s41597-022-01369-4">Laouénan et al. (2022)</a> · <a href="https://doi.org/10.21410/7E4/RDAG3O">Biographical data</a> · <a href="https://data.cms.gov/provider-data/dataset/mj5m-pzi6">US Centers for Medicare &amp; Medicaid Services</a> · <a href="https://www.data.gouv.fr/datasets/annuaire-sante-extractions-des-donnees-en-libre-acces-des-professionnels-intervenant-dans-le-systeme-de-sante-rpps">Annuaire Santé, France</a></p>
+            </div>
+          </details>
+          <details id="fa-method">
+            <summary>China · How does the model work and what did the 4,865 checks establish?</summary>
+            <div class="fa-copy">
+              <h4>Which records enter the comparison?</h4>
+              <p>Both Chinese estimates use only mentions linked unambiguously to the original script. The previous method accepted given names with at least 95% agreement in the reference and no conflicting signal. The international baseline combines this method with the WIPO dictionary for the remaining mentions. We show the previous proportion from 30 classifiable mentions.</p>
+              <p>The model sorts given names into 20 five-percentage-point intervals by their distribution in the reference. It uses the Chinese characters when supported by at least 50 observations. Otherwise it uses the Pinyin spelling if that has at least 50. For each script and interval, we calculate the recorded share of women in a reference of 96,967 researchers and weight the rates by the number of patent mentions in each group. At least 100 eligible mentions are required per year.</p>
+              <h4>How uncertain is the result?</h4>
+              <p>In a held-out test with separate given-name groups, the model estimated 20.42% for 49,393 researchers. The recorded share was 20.58%. Age, occupation and historical period can differ from patent records. The scenarios multiply the female-to-male odds within each group by 0.75 or 1.25. The band illustrates those assumptions and is not a confidence interval.</p>
+              <h4>2024 Chinese patent office audit</h4>
+              <p>We checked 4,865 randomly drawn mentions in 4,633 publications against the register. After normalisation 4,857 names matched. Eight were shortened and fell outside the model. We linked 3,720 original spellings, found 82 ambiguous matches and lacked an additional original record in 1,063 cases.</p>
+              <p>The sample included 1,715 mentions supported by characters, 1,145 by Pinyin, 860 without enough reference data and 1,145 without an unambiguous link. Weighting the first two strata by their population sizes produced 20.91%, compared with 21.19% in the eligible annual sample. These checks cover data linkage and the calculation. The inventors’ gender was not independently verified.</p>
+              <p>Sources · <a href="https://huggingface.co/datasets/LiuHongwei1992/ChinesePatentsFrom1985to2025">Hongwei Liu (2025), Chinese patents</a> · <a href="https://doi.org/10.1038/s41597-025-06276-y">Shi and Tong, given names and research data</a></p>
+            </div>
+          </details>
+        </section>
+      </section>
+    </div>
+    <section id="research" aria-labelledby="research-title">
+      <p class="eyebrow">Inventor database</p>
+      <h2 id="research-title">Explore the research</h2>
+      <div class="research-grid">
+        <div><h3>Surnames and places</h3>
+          <a href="/erfinder/namensatlas?lang=en">Surname atlas</a>
+          <a href="/erfinder/namensatlas?ansicht=zeitreihe&amp;lang=en">Time series</a>
+          <a href="/erfinder/namensatlas?ansicht=familien&amp;lang=en">Families</a>
+          <a href="/erfinder/zeitreise?lang=en">3D timeline</a>
+          <a href="/erfinder/herkunft?lang=en">Surname groups over time</a>
+          <a href="/erfinder/jahresnamen?lang=en">Most frequent surnames by year</a>
+          <a href="/erfinder/weltkarte?lang=en">Detailed map and location methods</a>
+        </div>
+        <div><h3>Comparisons</h3>
+          <a href="/erfinder/namensvergleich?lang=en">Surnames and census data</a>
+          <a href="/erfinder/berufsvergleich?lang=en">Occupational comparison</a>
+          <a href="/erfinder/konzentration?lang=en">Concentration and citations</a>
+          <a href="/erfinder/vornamen?lang=en">Given names</a>
+          <a href="/erfinder/niederlande-1947?lang=en">Netherlands in 1947</a>
+          <a href="/erfinder/pruefung-1905.html?lang=en">1905 name audit</a>
+        </div>
+        <div><h3>People and records</h3>
+          <a href="/erfinder/personen?lang=en">People index</a>
+          <a href="/erfinder/chronik?lang=en">Inventions since antiquity</a>
+          <a href="/erfinder/bestand?lang=en">Patent collection</a>
+          <a href="/erfinder/ki-register?lang=en">AI register</a>
+        </div>
+        <div><h3>Patent records</h3>
+          <a href="/erfinder/fruehregister?lang=en">1416–1849</a>
+          <a href="/erfinder/patentregister?lang=en">1850–1899</a>
+          <a href="/erfinder/patentregister-1900?lang=en">1900–1919</a>
+          <a href="/erfinder/patentregister-1920?lang=en">1920–1939</a>
+          <a href="/erfinder/patentregister-1940?lang=en">1940–1959</a>
+          <a href="/erfinder/patentregister-1960?lang=en">1960–2025</a>
+        </div>
+      </div>
+      <p class="edition-note">Some explanations and source notes in the English edition use machine translation. Original records retain their spelling. A shared surname alone does not establish kinship or personal origin.</p>
+    </section>
+    <footer id="methods"><a href="#map">Back to map ↑</a><a href="/erfinder/weltkarte" lang="de">Deutsche Fassung</a></footer>
+  </main>
+</body>
+</html>

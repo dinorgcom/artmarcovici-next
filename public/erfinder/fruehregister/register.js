@@ -125,6 +125,7 @@ function start(data){
   function updateURL(){
     const mapYear=year&&covered.has(year)?year:universe.find(r=>r.cc!=="ZZ")?.y||firstPlace;
     const args=new URLSearchParams(),map=new URLSearchParams({jahr:mapYear});
+    if(document.documentElement.lang==="en")args.set("lang","en");
     if(year)args.set("jahr",year);
     for(const id of controls){
       const v=$(id).value;

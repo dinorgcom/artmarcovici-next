@@ -1,6 +1,6 @@
 import {stand,adjusted,root,install} from "./bereinigung.js?v=2";
-import {installWorlds} from "./namensatlas/weltregionen.js?v=6";
-import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=7";
+import {installWorlds} from "./namensatlas/weltregionen.js?v=7";
+import {installAudit,attachEstimates} from "./namensatlas/lesarten.js?v=8";
 import {installCatalog} from "./namensatlas/namensraeume.js?v=1";
 import {installFamilies} from "./namensatlas/familien.js?v=1";
 let showRepair,profileCache,rare,original,revisions,worlds,inspection;
