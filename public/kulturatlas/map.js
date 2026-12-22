@@ -1,4 +1,4 @@
-import {$,cat,icon,esc,fmt,clamp,art,point,date,count} from './shared.js'
+import {$,cat,icon,esc,fmt,clamp,art,point,date,count,broadInfo} from './shared.js'
 import {within,eligible,areaOf,extended,honours} from './niveau.js'
 // Store shared viewports in projection coordinates independent of screen size and catalogue order.
 export function area(box){
@@ -20,7 +20,7 @@ export function globe(geo,state,pick,restrict) {
  const col='#163f42'
  let highlightRegion=null
  const counted=x=>eligible(x,state)&&!extended(x)&&(state.loose||within(x,state))
- const clue=x=>!state.peak?'':extended(x)?x.where+' · '+(state.direct?'Region ausgeblendet':'Vergleich für '+areaOf(x)):!eligible(x,state)?'Anderer Ortsbezug':!within(x,state)?'Überlappende Zeitspanne':honours[x.level.peak][0]
+ const clue=x=>!state.peak?'':extended(x)?x.where+' · '+(state.direct?'Region ausgeblendet':'Vergleich für '+areaOf(x)):!eligible(x,state)?'Anderer Ortsbezug':!within(x,state)?'Überlappende Zeitspanne':honours[x.level.peak]?.[0]||''
  const legend=document.createElement('div')
  legend.className='pin-key';legend.hidden=true;box.append(legend)
 
@@ -292,7 +292,7 @@ export function globe(geo,state,pick,restrict) {
    const x=c.hot
    const set=new Set(c.values.map(v=>v.place))
    const context=state.peak?(c.values.length>1?fmt(c.included)+' mit direktem Ortsbezug im Zeitraum':clue(x)):''
-   tool.innerHTML=`${x.pic?art(x,true):''}<div><b>${esc(c.values.length>1?count(c.values.length):x.title)}</b><span>${c.values.length>1?esc([...set].slice(0,3).join(' · '))+(set.size>3?' …':''):esc(point(x))+' · '+date(x)+(x.ms?' · '+esc(x.ms.text):'')}</span>${context?'<small>'+esc(context)+'</small>':''}</div>`
+   tool.innerHTML=`${x.pic?art(x,true):''}<div><b>${esc(c.values.length>1?count(c.values.length):x.title)}</b><span>${c.values.length>1?esc([...set].slice(0,3).join(' · '))+(set.size>3?' …':''):esc(point(x))+' · '+date(x)+(broadInfo(x)?' · '+esc(broadInfo(x)):'')+(x.ms?' · '+esc(x.ms.text):'')}</span>${context?'<small>'+esc(context)+'</small>':''}${state.peak&&c.values.length===1&&x.level.global32?'<span class="why-short">'+esc(x.level.global32.reason)+'</span>':''}</div>`
   }
   hover=c;hoverKey=c.key;tool.hidden=false
   const tx=c.x+20+tool.offsetWidth<w?c.x+20:c.x-20-tool.offsetWidth
@@ -307,7 +307,7 @@ export function globe(geo,state,pick,restrict) {
  function showTray(c){
   const onePlace=new Set(c.values.map(x=>x.place)).size===1
   tray.innerHTML=`<div class="tray-head"><b>${onePlace?esc(c.hot.place):'Im Umkreis'} · ${fmt(c.values.length)}</b><button class="toolbtn" title="Schließen" aria-label="Schließen" data-dismiss>${icon('x')}</button></div>
-  <div class="tray-scroll">${c.values.map(x=>`<button data-choose="${x.id}">${art(x)}<span><b>${esc(x.title)}</b><small>${date(x)} · ${esc(x.place)}${x.ms?' · '+esc(x.ms.text):''}</small>${state.peak?'<small>'+esc(clue(x))+'</small>':''}</span></button>`).join('')}</div>
+  <div class="tray-scroll">${c.values.map(x=>`<button data-choose="${x.id}">${art(x)}<span><b>${esc(x.title)}</b><small>${date(x)}${broadInfo(x)?' · '+esc(broadInfo(x)):''} · ${esc(x.place)}${x.ms?' · '+esc(x.ms.text):''}</small>${state.peak?'<small>'+esc(clue(x))+'</small>'+(x.level.global32?'<span class="why-short">'+esc(x.level.global32.reason)+'</span>':''):''}</span></button>`).join('')}</div>
   ${trans.k<100&&!onePlace?' <button class="tray-zoom">'+icon('zoom-in',16)+'Orte vergrößern</button>':''}`
   tray.hidden=false
   const x=c.x+24+tray.offsetWidth<w?c.x+24:c.x-24-tray.offsetWidth

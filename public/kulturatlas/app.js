@@ -1,7 +1,7 @@
-import {$,$$,cat,categories,clamp,fmt,year,date,span,ord,yr,lo,hi,esc,icon,art,tag,place,point,count,caption,sets,wiki,norm,external,at,csv,dateInfo,placeType,assessed,limitedReview,undecided,reviewStatus,visualLabel} from './shared.js'
-import {assessment,geographyPanel,badge,geoMatch,levelSource,qualifies,dated,areaOf,configurePast,priorView,priorMatch,juxtaposed,rationale} from './niveau.js'
+import {$,$$,cat,categories,clamp,fmt,year,date,span,ord,yr,lo,hi,esc,icon,art,tag,place,point,count,caption,sets,wiki,norm,external,at,csv,dateInfo,placeType,assessed,limitedReview,undecided,reviewStatus,visualLabel,verdicts,broadInfo} from './shared.js'
+import {assessment,geographyPanel,badge,geoMatch,levelSource,qualifies,dated,areaOf,configurePast,priorView,priorMatch,juxtaposed,rationale,verdictBrief,awardSources} from './niveau.js'
 import {area,globe} from './map.js'
-import {timeControl} from './time.js'
+import {timeControl} from './time.js?v=32'
 import {comparison} from './compare.js'
 import {method} from './method.js'
 import {magnify} from './gallery.js'
@@ -53,11 +53,24 @@ function urlParams(){
  put('objekt',s.id)
  return p
 }
+const language=document.querySelector('.lang-link')
+function syncLanguage(){
+ const url=new URL(language.href)
+ url.search=location.search
+ url.hash=location.hash
+ language.href=url.pathname+url.search+url.hash
+ const local=document.querySelector('#detail .edition-link')
+ if(local)local.href=language.href
+}
+syncLanguage()
+window.addEventListener('hashchange',syncLanguage)
+language.addEventListener('click',syncLanguage)
 function sync(push=false){
  if(!loaded)return
  const q=urlParams().toString()
  const url=location.pathname+(q?'?'+q:'')
  if(location.pathname+location.search!==url)history[push?'pushState':'replaceState']({},'',url)
+ syncLanguage()
 }
 function restore(){
  const p=new URLSearchParams(location.search),readYear=(k,fallback)=>{
@@ -111,7 +124,7 @@ const typesView=s=>s.source==='typ'||s.source==='fern'
 const expeditions=[
  ['vorbild','Vorbild & Werk'],['typ','Typen im Zeitvergleich'],['nil','Ägypten'],['hellas','Griechenland'],['rom','Rom'],['umfeld','Nachbarregionen'],['malerei','Malerei ab 1801'],['klang','Musik ab 1801'],['denken','Philosophie ab 1801']
 ]
-const member=(x,k)=>k==='runde31'?!!x.level.scope31:k==='werk31'?x.level.scope31==='werk':k==='bezug31'?x.level.scope31==='bezug':k==='runde30'?!!x.level.scope30:k==='kern30'?!!x.level.peak&&!x.level.add30:k==='neu30'?!!x.level.add30:k.endsWith('29')?k==='datum29'?!!x.level.redated29:fitsTrail(x,k):k==='bild28'?!!x.level.scope28:k==='paar28'?!!x.level.peer28:k==='werk28'?x.level.scope28==='werk':k==='bezug28'?x.level.scope28==='bezug':k==='ungeklaert28'?x.level.scope28==='offen':k==='spitze28'?!!(x.level.scope28&&x.level.peak&&!x.level.add30):k==='kontext28'?['umfeld','schema','beispiel','gesperrt'].includes(x.level.visual28):k==='wechsel28'?!!x.level.group28:k==='einzel27'?!!x.level.scope27:k==='werk27'?x.level.scope27==='werk':k==='bezug27'?x.level.scope27==='bezug':k==='ungeklaert27'?x.level.scope27==='offen':k==='spitze27'?!!(x.level.scope27==='werk'&&x.level.peak&&!x.level.add30):k==='wechsel27'?!!x.level.group27:k==='offenstand26'?x.level.scope26==='offen':k==='teilstand26'?x.level.scope26==='bezug':k==='neuwerk26'?x.level.scope26==='werk':k==='werkurteil'?assessed(x):k==='bezug26'?limitedReview(x):k==='ungeklaert26'?undecided(x):k==='runde26'?!!x.level.scope26:k==='einzel26'?x.level.route26==='einzeln':k==='spitze26'?!!(x.level.scope26==='werk'&&x.level.peak&&!x.level.add30):k==='zugang'?!!x.wave:k==='vorbild'?!!x.model:k==='tausendvorbild'?x.model?.gap?.[0]>=1000:k==='ohnekopie'?x.model&&!['Faksimile','Reproduktion'].includes(x.model.kind):k==='tradition'?['Stilzitat','Formzitat'].includes(x.model?.kind):k==='nachbau'?['Faksimile','Reproduktion'].includes(x.model?.kind):k==='fassung'?x.model?.kind==='Römische Fassung':k==='unlokal'?x.unplaced:k==='katalog'?x.level.old26==='k':k==='typ'||k==='fern'?x.level.method==='typ'&&(k!=='fern'||(!x.unplaced&&!byId(x.level.other).unplaced&&x.reg!==byId(x.level.other).reg)):['klang','denken','malerei'].includes(k)?x.start>1800&&x.g===({klang:'M',denken:'H',malerei:'P'})[k]&&!x.model:['nil','hellas','rom','umfeld'].includes(k)&&x.focus===k
+const member=(x,k)=>k==='runde32'?!!x.level.scope32:k==='werk32'?x.level.scope32==='werk':k==='bezug32'?x.level.scope32==='bezug':k==='runde31'?!!x.level.scope31:k==='werk31'?x.level.scope31==='werk':k==='bezug31'?x.level.scope31==='bezug':k==='runde30'?!!x.level.scope30:k==='spitze31'?!!x.level.peak31:k==='kern30'?!!x.level.peak31&&!x.level.add31:k==='neu30'?!!x.level.add31:k.endsWith('29')?k==='datum29'?!!x.level.redated29:fitsTrail(x,k):k==='bild28'?!!x.level.scope28:k==='paar28'?!!x.level.peer28:k==='werk28'?x.level.scope28==='werk':k==='bezug28'?x.level.scope28==='bezug':k==='ungeklaert28'?x.level.scope28==='offen':k==='spitze28'?!!(x.level.scope28&&x.level.peak31&&!x.level.add31):k==='kontext28'?['umfeld','schema','beispiel','gesperrt'].includes(x.level.visual28):k==='wechsel28'?!!x.level.group28:k==='einzel27'?!!x.level.scope27:k==='werk27'?x.level.scope27==='werk':k==='bezug27'?x.level.scope27==='bezug':k==='ungeklaert27'?x.level.scope27==='offen':k==='spitze27'?!!(x.level.scope27==='werk'&&x.level.peak31&&!x.level.add31):k==='wechsel27'?!!x.level.group27:k==='offenstand26'?x.level.scope26==='offen':k==='teilstand26'?x.level.scope26==='bezug':k==='neuwerk26'?x.level.scope26==='werk':k==='werkurteil'?assessed(x):k==='bezug26'?limitedReview(x):k==='ungeklaert26'?undecided(x):k==='runde26'?!!x.level.scope26:k==='einzel26'?x.level.route26==='einzeln':k==='spitze26'?!!(x.level.scope26==='werk'&&x.level.peak31&&!x.level.add31):k==='zugang'?!!x.wave:k==='vorbild'?!!x.model:k==='tausendvorbild'?x.model?.gap?.[0]>=1000:k==='ohnekopie'?x.model&&!['Faksimile','Reproduktion'].includes(x.model.kind):k==='tradition'?['Stilzitat','Formzitat'].includes(x.model?.kind):k==='nachbau'?['Faksimile','Reproduktion'].includes(x.model?.kind):k==='fassung'?x.model?.kind==='Römische Fassung':k==='unlokal'?x.unplaced:k==='katalog'?x.level.old26==='k':k==='typ'||k==='fern'?x.level.method==='typ'&&(k!=='fern'||(!x.unplaced&&!byId(x.level.other).unplaced&&x.reg!==byId(x.level.other).reg)):['klang','denken','malerei'].includes(k)?x.start>1800&&x.g===({klang:'M',denken:'H',malerei:'P'})[k]&&!x.model:['nil','hellas','rom','umfeld'].includes(k)&&x.focus===k
 const lag=x=>x.model?.gap?.[0]??x.level.gap?.[0]??-1
 const modelSpan=m=>m.start?span(m.start,m.end):'Datierung offen'
 const duration=m=>m.gap?(m.gap[0]===m.gap[1]?'ca. '+fmt(m.gap[0]):fmt(m.gap[0])+'–'+fmt(m.gap[1]))+' Jahre':'Abstand offen'
@@ -130,8 +143,8 @@ function expUpdate(s){
  const hint=$('#exp-hint'),hintText=hints[s.source]
  const related=s.source==='vorbild'?['fassung','tradition','nachbau','tausendvorbild']:s.source==='typ'?['fern']:s.source==='fern'?['typ']:['fassung','tradition','nachbau','tausendvorbild','ohnekopie'].includes(s.source)?['vorbild']:[]
  const linkNames={tausendvorbild:'Ab 1.000 Jahren',fassung:'Römische Fassungen',tradition:'Stil & Form',nachbau:'Nachbildungen',fern:'Nur über Regionen hinweg',typ:'Alle Typvergleiche',vorbild:'Alle Vorbilder'}
- const scopeNote=s.tab==='chronik'&&s.peak?'Die Spitzenauswahl setzt ein Einzelurteil zum Werk voraus. Ein nachgewiesenes Merkmal allein genügt dafür nicht.':''
- const content=(scopeNote?'<span>'+scopeNote+'</span>':'')+(hintText?'<span>'+hintText+'</span>':'')+related.map(k=>'<button data-exp="'+k+'">'+linkNames[k]+'</button>').join('')
+ const formerNote=!awardSources.includes(s.source)?'':s.peak?'Von dieser früheren Auswahl erscheinen unter „Weltspitze“ nur die bestätigten Werke.':'Frühere Auswahl nach weiter gefassten Maßstäben. Eine Krone steht nur bei Werken, die auch die strenge Prüfung bestätigt hat.'
+ const content=(formerNote?'<span>'+formerNote+'</span>':'')+(hintText?'<span>'+hintText+'</span>':'')+related.map(k=>'<button data-exp="'+k+'">'+linkNames[k]+'</button>').join('')
  hint.hidden=!content
  if(hint.innerHTML!==content)hint.innerHTML=content
 }
@@ -146,9 +159,11 @@ function initControls(){
  $('#asof').onclick=()=>{compare.until(yr(state.b));go('vergleich')}
  $('#trail-play').onclick=()=>{if(trip)stopTrip();else startTrip()}
  $('#where').onchange=e=>{state.region=e.target.value;state.scope=null;changed(true);if(!state.region)map.back()}
- $('#source').onchange=e=>{state.source=e.target.value;state.feature='';changed()}
+ $('#source').onchange=e=>{state.source=e.target.value;state.feature='';if(state.source==='spitze31')state.peak=false;changed()}
+ $('#source option[value="spitze31"]').append(' · '+fmt(entries.filter(x=>member(x,'spitze31')).length))
  $('#geo-kind').onchange=e=>{state.geoKind=e.target.value;if(state.geoKind==='erweitert')state.direct=false;changed()}
  $('#date-kind').onchange=e=>{state.dating=e.target.value;changed()}
+ $('#date-tight').onclick=()=>{state.dating=({innen:'alle','innen-ohne':'ohne',ohne:'innen-ohne'})[state.dating]||'innen';fields();changed()}
  $('#sort').onchange=e=>{state.sort=e.target.value;cap=24;catalog();sync()}
  $('#list-mode').onclick=()=>{state.list=!state.list;catalog();sync()}
  $('#export').onclick=()=>{chart.stop(true);csv(ordered,compare.review,guide)}
@@ -329,26 +344,28 @@ function feature(){
  }
  renderKey=key
  const prior=reference(x,byId,state.source)
- const desc=state.peak||x.level.before31||x.level.add30||x.level.scope30||x.level.scope26&&!prior?rationale(x,compare.review.get(x)):review?.headline||x.note||x.medium||subtitle(x)
+ const desc=state.peak||x.level.before32||x.level.before31||x.level.add31||x.level.scope30||x.level.scope26&&!prior?rationale(x,compare.review.get(x)):review?.headline||x.note||x.medium||subtitle(x)
  const status=assessed(x)?'':reviewStatus(x)
+ const why=state.peak||awardSources.includes(state.source)?verdictBrief(x):''
  const detail=[x.by,x.wave==='werke'?x.event:x.culture].filter(Boolean).join(' · ')
  el.innerHTML=`<button class="hero-photo" data-open="${x.id}" aria-label="${esc(x.title)} öffnen">${art(x,true)}
  ${x.level.visual28?'<span class="visual-proof">'+(x.level.visual28==='foto'?'Bildprüfung':visualLabel(x))+'</span>':''}<span class="hero-caption">${icon('arrows-maximize',16)}</span></button>
  <div class="feature-text">
- <div class="intro">${x.ms?'<button class="map-read" data-years="'+state.reference+'" data-measure="'+x.id+'">'+esc(x.ms.text)+icon('arrow-up-right',15)+'</button>':tag(x)}<span>${date(x)}${dateInfo(x)?' · '+esc(dateInfo(x)):''}</span></div>
+ <div class="intro">${x.ms?'<button class="map-read" data-years="'+state.reference+'" data-measure="'+x.id+'">'+esc(x.ms.text)+icon('arrow-up-right',15)+'</button>':tag(x)}<span>${date(x)}${dateInfo(x)?' · '+esc(dateInfo(x)):''}${broadInfo(x)?' · <span class="wide-date">'+esc(broadInfo(x))+'</span>':''}</span></div>
  <h2 class="${x.title.length>35?'long':''}"><button data-open="${x.id}">${esc(x.title)}</button></h2>
  <div class="location-line">${x.unplaced?'<span class="place">Ort offen</span>':place(x)}${geoHint(x)&&!x.unplaced?'<span class="time-kind">'+esc(x.model?x.where:geoHint(x))+'</span>':''}</div>
  ${detail?'<div class="work-by" title="'+esc(detail)+'">'+esc(detail)+'</div>':''}
- ${x.ms?'<p><b>'+esc(x.ms.status)+'</b> · '+esc(x.ms.info)+'</p>':prior&&!state.peak?'':'<p title="'+esc(desc)+'">'+esc(desc)+'</p>'}
- ${prior?'<button class="feature-before" data-check="'+x.id+'" title="'+esc(prior.key+' · '+prior.label)+'"><span>'+esc(prior.key)+' · '+esc(prior.label)+'</span><b>'+esc(prior.when)+' <i>·</i> '+esc(prior.gap)+'</b></button>':''}
- <button class="feature-verdict" data-check="${x.id}" title="Zum Zeitvergleich">${status?esc(status):badge(x,true)}${icon('arrow-right',14)}</button>
+ ${x.ms?'<p><b>'+esc(x.ms.status)+'</b> · '+esc(x.ms.info)+'</p>':why||prior&&!state.peak?'':'<p title="'+esc(desc)+'">'+esc(desc)+'</p>'}
+ ${why}
+ ${prior&&!why?'<button class="feature-before" data-check="'+x.id+'" title="'+esc(prior.key+' · '+prior.label)+'"><span>'+esc(prior.key)+' · '+esc(prior.label)+'</span><b>'+esc(prior.when)+' <i>·</i> '+esc(prior.gap)+'</b></button>':''}
+ <button class="feature-verdict" data-check="${x.id}" ${why?'data-part="verdict" title="Zur strengen Prüfung"':'title="Zum Zeitvergleich"'}>${status?esc(status):badge(x,true)}${icon('arrow-right',14)}</button>
  <div class="feature-foot">${review?`<button class="under" data-profile="${review.key}">Was war neu?${icon('arrow-right',16)}</button>`:`<button class="under" data-open="${x.id}">${x.audio?icon('headset',16)+'Anhören':'Details'}${icon('arrow-right',16)}</button>`}
  <div class="pager"><span id="where-in">${fmt(filtered.indexOf(x)+1)} / ${fmt(filtered.length)}</span>
  <button class="toolbtn" title="Vorheriger Eintrag" aria-label="Vorheriger Eintrag" data-step="-1" ${filtered.length<2?'disabled':''}>${icon('chevron-left',17)}</button>
  <button class="toolbtn" title="Nächster Eintrag" aria-label="Nächster Eintrag" data-step="1" ${filtered.length<2?'disabled':''}>${icon('chevron-right',17)}</button></div></div></div>`
 }
 const asc=(a,b)=>(state.dating==='ende'?a.to-b.to:at(a)-at(b))||a.to-b.to||a.title.localeCompare(b.title,'de')
-const sTitle=k=>expeditions.find(([key])=>key===k)?.[1]||({tausendvorbild:'Mindestens 1.000 Jahre Abstand',fassung:'Römische Fassungen',tradition:'Stil und Form',nachbau:'Nachbildungen',fern:'Typvergleich über Regionen'})[k]
+const sTitle=k=>expeditions.find(([key])=>key===k)?.[1]||({tausendvorbild:'Mindestens 1.000 Jahre Abstand',fassung:'Römische Fassungen',tradition:'Stil und Form',nachbau:'Nachbildungen',fern:'Typvergleich über Regionen',spitze31:'Frühere Spitzenauswahl'})[k]
 function echoChart(rows,s){
  const box=$('#ages'),typ=typesView(s)
  if(s.tab!=='chronik'||!(typ||['vorbild','tradition','nachbau','fassung','tausendvorbild','ohnekopie'].includes(s.source))||!rows.length){box.hidden=true;return}
@@ -391,11 +408,11 @@ function catalog(more=false){
  $('#list-mode').title=listMode?'Als Bildraster anzeigen':'Als Liste anzeigen'
  t.className=priorView(x)?listMode?'pair-index compact':'pair-index':listMode?'rows':'tiles'
  if(!ordered.length){
-  $('#next-page').hidden=true;t.innerHTML='<div class="no"><b>Keine Treffer in diesem Zeitraum</b><button class="under" data-reset>Alle Einträge anzeigen</button></div>';return
+  $('#next-page').hidden=true;const info=brief.empty();t.innerHTML='<div class="no"><b>'+(info?info.title:'Keine Treffer in diesem Zeitraum')+'</b>'+(info?'<p>'+info.note+'</p>':'')+'<button class="under" data-reset>Alle Einträge anzeigen</button></div>';return
  }
  const rowHtml=ordered.slice(more?Math.max(0,cap-36):0,cap).map(o=>priorView(x)?juxtaposed(o,byId):`<button class="tile" data-open="${o.id}">
  <span class="thumb">${art(o)}${o.audio?' <span class="listen-badge" title="Mit Hörbeispiel">'+icon('headset',14)+'<span class="sr">Mit Hörbeispiel</span></span>':''}</span>
- <span class="tiletext"><span class="tiletime">${date(o)}${o.ms?' · '+esc(o.ms.text):dateInfo(o)?' · '+esc(dateInfo(o)):''}</span><b>${esc(o.title)}</b>${place(o)}${twoDates(o,true)}<span class="tile-badges">${tag(o)}${badge(o,true)}</span></span></button>`).join('')
+ <span class="tiletext"><span class="tiletime">${date(o)}${o.ms?' · '+esc(o.ms.text):dateInfo(o)?' · '+esc(dateInfo(o)):''}${broadInfo(o)?' · '+esc(broadInfo(o)):''}</span><b>${esc(o.title)}</b>${place(o)}${twoDates(o,true)}<span class="tile-badges">${tag(o)}${badge(o,true)}</span></span></button>`).join('')
  if(more)t.insertAdjacentHTML('beforeend',rowHtml)
  else t.innerHTML=rowHtml
  $('#next-page').hidden=cap>=ordered.length
@@ -450,7 +467,7 @@ function shortcuts(x){
  const profile=compare.review.get(x)
  const n=x.connections?new Set(x.connections.flatMap(g=>g.ids)).size-1:0
  return `<nav class="work-shortcuts" aria-label="Direkt zum Abschnitt">
-   <button data-jump="niveau">${x.level.peak?'Spitze der Zeit':'Zeitvergleich'}${icon('chevron-down',14)}</button>
+   <button data-jump="niveau">Zeitvergleich${icon('chevron-down',14)}</button>
    ${n?`<button data-jump="related">${n===1?'Verwandtes Werk':'Verwandte Werke ('+n+')'}${icon('chevron-down',14)}</button>`:''}
    ${profile?`<button data-profile="${profile.key}">Was war neu?${icon('arrow-up-right',14)}</button>`:''}
    <button data-jump="sources">Quellen${icon('chevron-down',14)}</button>
@@ -503,7 +520,7 @@ function detail(x,push=true,link=false){
  activeRows=active.includes(x)?active:entries
  const index=activeRows.indexOf(x)
  modal.innerHTML=`<div class="detail-body">
- <div class="detail-controls">
+ <div class="detail-controls"><a class="toolbtn edition-link" href="/kulturatlas/en" hreflang="en" lang="en">English</a>
  ${backtrack.length?`<button class="toolbtn back-link" data-prior title="Zurück zu ${esc(byId(backtrack.at(-1)).title)}">${icon('arrow-left',16)}Zum vorigen Werk</button>`:''}
  <button class="toolbtn" title="Link zum Eintrag kopieren" data-copy aria-label="Link zum Eintrag kopieren">${icon('link')}</button>
  <button class="toolbtn" title="Schließen" aria-label="Schließen" data-close>${icon('x')}</button></div>
@@ -511,9 +528,10 @@ function detail(x,push=true,link=false){
  <div class="detail-info">
   <div class="intro">${tag(x)}<span>${esc(sets[x.set])}${x.addition==='sammlung23'?' · Sammlungsstücke':x.addition?' · Technik und Fundorte':x.batch==='pilot'?' · Pilot':x.batch?' · Erweiterung':''}</span></div>
   <h2 id="detail-title">${esc(x.title)}</h2>
-  <div class="hero-date">${date(x)}${dateInfo(x)?'<span> · '+esc(dateInfo(x))+'</span>':''}</div>
+  <div class="hero-date">${date(x)}${dateInfo(x)?'<span> · '+esc(dateInfo(x))+'</span>':''}${broadInfo(x)?'<span> · '+esc(broadInfo(x))+'</span>':''}</div>
   ${twoDates(x)}
   ${shortcuts(x)}
+  ${guide.verdict(x)}
   ${['zahlenquadrat-von-khajuraho','melencolia-i'].includes(x.id)?`<button class="square-entry" data-duo="zahlenquadrat-von-khajuraho" data-with="melencolia-i">${icon('scale',17)}Khajuraho und Dürer · Rechenprobe ${icon('arrow-right',15)}</button>`:''}
   ${met&&!x.note?'':`<p>${esc(subtitle(x))}</p>`}
   ${sample(x.audio)}
@@ -603,9 +621,10 @@ function listeners(){
   if(p.magnify)magnify(byId(p.magnify))
   if(p.check)detail(byId(p.check))
   if(p.jump||p.check){
-   const section=modal.querySelector(p.check||p.jump==='niveau'?'.study':p.jump==='related'?'.related':'.source-list')
+   const section=p.part==='verdict'&&modal.querySelector('.world-verdict')||modal.querySelector(p.check||p.jump==='niveau'?'.study':p.jump==='related'?'.related':'.source-list')
    section?.scrollIntoView({block:'start'})
-   section?.querySelector('button,a')?.focus({preventScroll:true})
+   const aim=p.part==='verdict'?section:section?.querySelector('button,a')
+   aim?.focus({preventScroll:true})
   }
   if(p.related){
    if(backtrack.at(-1)===p.related)backtrack.pop()
@@ -744,19 +763,50 @@ const topicKeywords={
  'Schmuck und Goldschmiedekunst':'Goldschmiedekunst Schmuck',
  'Schifffahrt und Navigation':'Seefahrt Schifffahrt Navigation'
 }
+// Only a readable confirmation keeps the live award. The former values stay in peak31 and add31.
+const proof=value=>{try{const url=new URL(String(value).trim());return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}}
+function tighten(x,decisions){
+ const e=x.level
+ if(!e.peak)return
+ e.peak31=e.peak;e.add31=e.add30
+ const d=decisions&&Object.hasOwn(decisions,x.id)?decisions[x.id]:null
+ if(typeof d?.ok==='boolean'&&typeof d.reason==='string'&&d.reason.trim()){
+  e.global32={ok:d.ok,reason:d.reason.trim(),urls:[...new Set((Array.isArray(d.urls)?d.urls:[]).map(proof).filter(Boolean))]}
+  verdicts.ready=true
+ }else verdicts.missing++
+ if(e.global32?.ok&&!e.global32.urls.length){delete e.global32;verdicts.missing++}
+ if(!e.global32?.ok){delete e.peak;delete e.add30}
+}
 async function start(){
- const [db,geo,measures,topics,links,profiles,related,ratings,traces]=await Promise.all(['werke','welt','messwerte','themen','wege','einordnung','bezug','pruefung','spuren'].map(async name=>{
-  const res=await fetch(base+name+'.json');if(!res.ok)throw Error('Fehlende Datei '+name);return res.json()
- }))
+ const load=async name=>{
+  const url=base+name+'.json'
+  for(let attempt=0;;attempt++){
+   let response
+   try{
+    response=await fetch(url,attempt?{cache:'reload'}:{})
+    if(response.ok)return await response.json()
+    throw Error(name+' · '+response.status)
+   }catch(error){
+    if(attempt>=2||response&&response.status>=400&&response.status<500)throw error
+    await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)))
+   }
+  }
+ }
+ const [db,geo,measures,topics,links,profiles,related,ratings,traces,decisions]=await Promise.all([
+  ...['werke','welt','messwerte','themen','wege','einordnung','bezug','pruefung','spuren'].map(load),
+  load('weltspitze').catch(error=>{console.error(error);return null})
+ ])
  entries=db.entries
  for(const x of entries){
   x.from=ord(x.start??x.end??hi+1);x.to=ord(x.end??hi+1)
   x.level=ratings[x.id]
   if(!x.level)throw Error('Fehlender Zeitvergleich '+x.id)
+  tighten(x,decisions)
   for(const key of (x.by||'').match(/\p{Lu}[\p{L}\p{M}]{2,}/gu)||[])exactWords.add(norm(key))
   x.search=norm([x.title,x.wiki,x.de,x.place,x.country,x.reg,x.level.region,x.by,x.origTitle,x.note,x.locNote,x.level.feature,x.model?.label,x.model?.kind,x.focus==='hellas'?'Griechenland griechisch ägäisch':x.focus==='rom'?'Rom römisch':'',x.keywords,x.culture,x.collection,x.objectNo,x.medium,x.audio?.title,x.audio?.artist,x.audio?'Hörbeispiel Musik hören Audio':'',x.event,x.periodNote,x.where,dateInfo(x),cat[x.g].name,cat[x.g].label,aliases(x)].filter(Boolean).join(' '))
   lookup.set(x.id,x)
  }
+ if(verdicts.missing)console.warn('weltspitze.json · '+verdicts.missing)
  connectTrails(entries,byId,traces)
  for(const x of entries)if(x.trail?.first)x.search+=' '+norm(x.trail.rows.map(t=>t.label).join(' '))
  for(const g of related)for(const id of g.ids){

@@ -1353,3 +1353,11 @@ img.diagram{object-fit:contain;background:#ede7d6}
  .sq-hits{max-width:none}
  .duo-faces header .tag{line-height:1.35}
 }
+
+/* Alternate edition */
+.detail-controls a.edition-link{font-size:12px;width:auto;padding:0 10px;text-decoration:none;font-weight:600}
+.mast-actions{display:flex;align-items:center;gap:clamp(15px,2vw,32px)}
+.lang-link{font:600 13px/1.3 var(--sans);text-underline-offset:4px;text-decoration-color:var(--line);display:inline-flex;align-items:center;min-height:40px}
+.lang-link:hover,.lang-link:focus-visible{text-decoration-color:currentColor}
+@media(max-width:1080px){.mast-actions .publisher{display:none}.mast-inner{column-gap:13px}}
+@media(max-width:700px){.mast-actions{grid-area:1/2}.lang-link{font-size:12px}}

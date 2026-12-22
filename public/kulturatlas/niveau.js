@@ -1,4 +1,4 @@
-import {$,fmt,esc,at,lo,hi,year,span,yr,cat,categories,icon,art,point,place,date,external,download,count,assessed,limitedReview,undecided,reviewStatus,processName,basis31} from './shared.js'
+import {$,fmt,esc,at,lo,hi,year,span,yr,cat,categories,icon,art,point,place,date,external,download,count,assessed,limitedReview,undecided,reviewStatus,processName,basis32,basis31,verdicts,broad,broadInfo,dateWidth,wideFrom} from './shared.js'
 
 import {detailTrail,trailFields,trailColumns} from './spuren.js'
 // A work has one editorial decision. Changing the visible pool must never promote a local maximum.
@@ -10,23 +10,48 @@ export const honours={
 }
 const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip bereits belegt',v:'Variante oder Anpassung',s:'Entwicklungsschritt',g:'Gestaltung oder Gedanke',d:'Überlieferung oder Fortführung',o:'Einordnung offen'}
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
-const kindName=x=>x.level.scope30==='grenze'?'Ohne Wertung':(x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
+const kindName=x=>x.level.scope30==='grenze'?'Ohne Wertung':(x.level.scope32||x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
 const peakName=x=>honours[x.level.peak]?.[0]||''
-const criterionName=k=>k==='bisher'?'Bisherige Auswahl':k==='neu'?'Neu aufgenommen':honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Alle Spitzenwerke')
+const criterionName=k=>k==='bisher'?'Aus früherer Kernauswahl':k==='neu'?'Aus früherer Erweiterung':honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Weltspitze · alle')
 export const earlier=x=>x.level.relation==='gleich'
 export const millennial=x=>earlier(x)&&x.level.gap[0]>=1000
 export const areaOf=x=>x.level.region||x.reg
 export const extended=x=>x.level.geo==='erweitert'
 export const eligible=(x,s)=>x.level.geo!=='bezug'&&!(s?.direct&&extended(x))
 export const within=(x,s)=>!x.timeOpen&&x.from>=s.a&&x.to<=s.b
-export const qualifies=(x,s)=>!!x.level.peak&&(s.criterion==='bisher'?!x.level.add30:s.criterion==='neu'?!!x.level.add30:s.criterion==='alle'||(s.criterion==='technik'?x.level.peak!=='G':s.criterion==='kern'?['R','T'].includes(x.level.peak):x.level.peak===s.criterion))
+const meets=(peak,added,k)=>!!peak&&(k==='bisher'?!added:k==='neu'?!!added:k==='alle'||(k==='technik'?peak!=='G':k==='kern'?['R','T'].includes(peak):peak===k))
+export const qualifies=(x,s)=>meets(x.level.peak,x.level.add30,s.criterion)
+export const formerly=(x,s)=>meets(x.level.peak31,x.level.add31,s.criterion)
+export const awardSources=['spitze31','kern30','neu30','spitze28','spitze27','spitze26']
 export const geoMatch=(x,filter,s)=>filter==='regional'?eligible(x,s):filter==='erweitert'?extended(x):filter==='eindeutig'?x.level.geo==='ort':filter==='indirekt'&&!eligible(x)
 export const seesEffect=(x,review)=>!!(x.level.out?.length||x.level.effect||review.get(x)&&review.get(x).impact!=='offen')
 export const levelSource=(x,k,review)=>k==='vorher'&&earlier(x)||k==='tausend'&&millennial(x)||k==='offen'&&x.level.type==='o'||k==='wirkung'&&seesEffect(x,review)
 export const rationale=(x,d)=>x.level.reason||[d?.novelty,d?.benchmark].filter(Boolean).join(' ')
+// An award always comes with the reasoning that confirmed it, never with the one from the earlier selection.
+export const statement=(x,d)=>x.level.peak?x.level.global32.reason:rationale(x,d)
+export const outcome=x=>!x.level.peak31||x.level.peak?'':x.level.global32?'Früher ausgewählt · nicht bestätigt':verdicts.ready?'Früher ausgewählt · Entscheidung fehlt':'Früher ausgewählt · Prüfung nicht geladen'
+const proofLinks=x=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,(x.level.global32.ok?'Fachbeleg':'Quelle')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
+export function verdictBrief(x){
+ if(!x.level.peak31)return ''
+ const d=x.level.global32,links=proofLinks(x)
+ return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Warum Weltspitze?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+links+'</div>':''}</div>`
+}
+function verdict(x){
+ const former=honours[x.level.peak31]?.[0],d=x.level.global32
+ if(!former)return ''
+ const links=proofLinks(x)
+ return `<section class="world-verdict${d?.ok?'':' former'}" tabindex="-1" aria-labelledby="verdict-title">
+  <p class="kicker">${'Strenge Prüfung'}</p>
+  <h3 id="verdict-title">${d?.ok?icon('crown',19)+'Weltspitze':d?'Nicht als Weltspitze bestätigt':'Weltspitze ungeklärt'}</h3>
+  <p class="verdict-claim">${d?.ok?'Nachgewiesen im internationalen Spitzenfeld desselben Fachs zur Entstehungszeit.':'Früher ausgewählt unter „'+esc(former)+'“. '+(d?'Der weltweite Rang dieser Leistung ist damit nicht nachgewiesen. Das wertet das Werk nicht ab.':verdicts.ready?'Eine Entscheidung der strengen Prüfung liegt für dieses Werk nicht vor.':'Die Entscheidung der strengen Prüfung konnte nicht geladen werden.')}</p>
+  ${d?'<p>'+esc(d.reason)+'</p>':''}
+  ${broad(x)?'<small>'+'Die Datierung umfasst '+fmt(dateWidth(x))+' Jahre. Ein genaues Entstehungsjahr ist damit nicht belegt.'+'</small>':''}
+  ${links?'<div class="proof-links"><strong>'+(d.ok?'Zusätzliche Fachbelege':'Quellen zur Entscheidung')+'</strong>'+links+'</div>':''}
+ </section>`
+}
 export const badge=(x,short=false)=>{
  const k=x.level.peak
- return `<span class="judgement${k?' honour':''}" data-merit="${k||''}">${k?icon('crown',14)+'<span>'+(short?'':'Spitze der Zeit · ')+peakName(x)+'</span>':kindName(x)}</span>`
+ return `<span class="judgement${k?' honour':''}" data-merit="${k||''}">${k?icon('crown',14)+'<span>'+(short?'':'Weltspitze · ')+peakName(x)+'</span>':kindName(x)}</span>`
 }
 const period=s=>span(yr(s.a),yr(s.b))
 const none='Eine spätere Wirkung ist im Atlas bisher nicht geprüft.'
@@ -105,27 +130,28 @@ export function assessment(entries,find,review,links){
  const paths=new Map(links.map(d=>[d.key,d]))
  const outgoing=x=>(x.level.out||[]).map(k=>paths.get(k))
  const act=(x,d)=>x.level.effect||d?.effect||outgoing(x).map(r=>r.title).join(' · ')||none
- const fields=['Werk-ID','Art des Beitrags im Kurzvergleich','Spitze der Zeit','Spitzenkriterium','Begründung im Zeitvergleich','Vergleichswerk','Link zum Vergleichswerk','Beziehung im Zeitvergleich','Kleinster Abstand in Jahren','Größter Abstand in Jahren','Merkmal mindestens 1000 Jahre früher','Regionaler Status','Zusätzliche Nachweise zum Kurzvergleich','Spätere Wirkung im Kurzvergleich','Nachweise zur weiteren Verwendung','Gemeinsames Merkmal','Bereich des Merkmals','Region im erweiterten Vergleich','Region im engen Vergleich','Begründung zur Region','Quelle zur Region','Prüfung des Bezugs zum Vergleichswerk','Link zur Prüfung des Bezugs','Quellen zum Bezug der Werke','Spitzenauswahl · Gruppe','Nachprüfung · Ergebnis','Begründung vor Nachprüfung','Nachprüfung der Teilurteile','Grundlage des neuen Werkurteils','Bisheriges Teilurteil',...trailFields]
+ const fields=['Werk-ID','Art des Beitrags im Kurzvergleich','Spitze der Zeit','Spitzenkriterium','Begründung im Zeitvergleich','Vergleichswerk','Link zum Vergleichswerk','Beziehung im Zeitvergleich','Kleinster Abstand in Jahren','Größter Abstand in Jahren','Merkmal mindestens 1000 Jahre früher','Regionaler Status','Zusätzliche Nachweise zum Kurzvergleich','Spätere Wirkung im Kurzvergleich','Nachweise zur weiteren Verwendung','Gemeinsames Merkmal','Bereich des Merkmals','Region im erweiterten Vergleich','Region im engen Vergleich','Begründung zur Region','Quelle zur Region','Prüfung des Bezugs zum Vergleichswerk','Link zur Prüfung des Bezugs','Quellen zum Bezug der Werke','Spitzenauswahl · Gruppe','Nachprüfung · Ergebnis','Begründung vor Nachprüfung','Nachprüfung der Teilurteile','Grundlage des neuen Werkurteils','Bisheriges Teilurteil','Bild- und Quellenprüfung','Grundlage der Bild- und Quellenprüfung','Befund vor der Bildprüfung',...trailFields]
  function columns(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const prior=e.gap?.[0]>0
-  return [x.id,kindName(x),e.peak?'Ja':e.scope30==='grenze'?'Ohne Wertung':assessed(x)?'Nicht ausgewählt':limitedReview(x)?'Teilurteil':'Offen',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],[...(e.sources||[]),...(e.source31?[e.source31]:[])].map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak?(e.add30?'Neu aufgenommen':'Bisherige Auswahl'):'',e.scope30?(e.scope30==='bezug'?(x.model?'Vorlage belegt':'Merkmal belegt'):reviewStatus(x)):'',e.before30,e.scope31?(e.before31?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis31(x),e.before31,...trailColumns(x)]
+  return [x.id,kindName(x),e.peak31?'Ja':e.scope30==='grenze'?'Ohne Wertung':assessed(x)?'Nicht ausgewählt':limitedReview(x)?'Teilurteil':'Offen',honours[e.peak31]?.[0],rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],[...(e.sources||[]),...(e.source31?[e.source31]:[]),...(e.source32?[e.source32]:[])].map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak31?(e.add31?'Neu aufgenommen':'Bisherige Auswahl'):'',e.scope30?(e.scope30==='bezug'?(x.model?'Vorlage belegt':'Merkmal belegt'):reviewStatus(x)):'',e.before30,e.scope31?(e.before31?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis31(x),e.before31,e.scope32?(e.before32?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis32(x),e.before32,...trailColumns(x)]
  }
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
   const paths=outgoing(x)
-  const head=e.before31?'Werkurteil':e.scope30==='grenze'?'Ohne Wertung':e.add30?'Neu in der Spitze':limitedReview(x)?'Teilurteil':e.peak?'Spitze der Zeit':e.type==='o'?'Urteil offen':'Zeitvergleich'
+  const head=e.before32||e.before31?'Werkurteil':e.scope30==='grenze'?'Ohne Wertung':e.peak31?'Frühere Einordnung':limitedReview(x)?'Teilurteil':e.type==='o'?'Urteil offen':'Zeitvergleich'
   const connect=y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis · unbestätigt':e.method==='typ'?'Älterer Typvergleich':earlier(x)?'Merkmal früher belegt':e.gap[0]>0?'Früheres Vergleichswerk':'Zeitlich überlappender Vergleich':''
   const location=x.unplaced?'Ohne gesicherten Ort. Nur in Chronik und Zeitreihe erfasst.':extended(x)?'Ergänzte Zuordnung für '+areaOf(x)+'. Kartenpunkt · '+x.where+'.':e.geo==='ort'?'Im Regionalvergleich am angegebenen Ort erfasst.':e.geo==='raum'?'Nur der Raum geht in den Regionalvergleich ein. Die genaue Werkstatt oder der Arbeitsort kann offen sein.':'Dieser Kartenpunkt dient der Orientierung und zählt im Regionalvergleich nicht mit.'
-  const note=e.source31?[...(e.sources||[]),e.source31]:e.sources||[]
+  const note=e.source32?[...(e.sources||[]),e.source32]:e.source31?[...(e.sources||[]),e.source31]:e.sources||[]
   return `<section class="study" tabindex="-1" aria-label="Einordnung zur eigenen Zeit">
    <div class="study-head"><h3>${head}</h3><button data-criteria class="quiet" title="Wie die Einordnung zustande kommt">${icon('info-circle',16)}Maßstäbe</button></div>
-   <div class="study-verdict">${badge(x,true)}${e.peak&&e.type!=='g'?'<span> · '+kindName(x)+'</span>':!e.peak&&assessed(x)?'<span> · Außerhalb der Spitzenauswahl</span>':''}</div>
+   <div class="study-verdict">${e.peak31?'<span class="judgement">Frühere Auswahl · '+honours[e.peak31][0]+'</span>'+(e.type!=='g'?'<span> · '+kindName(x)+'</span>':''):badge(x,true)+(assessed(x)?'<span> · Nicht in der früheren Spitzenauswahl</span>':'')}</div>
    ${x.note&&x.note===rationale(x,p)?'':'<p>'+esc(rationale(x,p))+'</p>'}
-   ${e.scope26||e.add30?`<small class="review-method">${esc(processName(x))}${limitedReview(x)?' · Kein Rangurteil über das Gesamtwerk.':''}</small>`:e.method?`<small class="review-method">${e.recheck?'KI-Einzelbewertung nach den Museumskatalogen · Luna, gegengeprüft mit Astra 6.3.'+(e.featureType==='m'?' Der automatische Vergleich unten betrifft nur den Werkstoff.':''):x.addition==='sammlung23'?'Einzelbewertung nach dem verlinkten Museums- oder Ausstellungsbeleg.':x.addition?'Einzelbewertung anhand der verlinkten Fachliteratur und Fundberichte.':'Einzelprüfung anhand der Museumsangaben'}</small>`:''}
+   ${e.peak31?'<small class="review-method">Diese Begründung stammt aus der früheren Auswahl. Sie belegt die Entscheidung der strengen Prüfung nicht.</small>':''}
+   ${e.scope26||e.add31?`<small class="review-method">${esc(processName(x))}${limitedReview(x)?' · Kein Rangurteil über das Gesamtwerk.':''}</small>`:e.method?`<small class="review-method">${e.recheck?'KI-Einzelbewertung nach den Museumskatalogen · Luna, gegengeprüft mit Astra 6.3.'+(e.featureType==='m'?' Der automatische Vergleich unten betrifft nur den Werkstoff.':''):x.addition==='sammlung23'?'Einzelbewertung nach dem verlinkten Museums- oder Ausstellungsbeleg.':x.addition?'Einzelbewertung anhand der verlinkten Fachliteratur und Fundberichte.':'Einzelprüfung anhand der Museumsangaben'}</small>`:''}
    ${e.dateConflict29?'<small class="review-method">'+esc(e.dateConflict29)+'</small>':e.redated29?'<small class="review-method">Datierung nach Katalog korrigiert · '+esc(x.original)+'</small>':''}
-   ${e.before31?`<details class="visual-prior"><summary>Bisheriges Teilurteil</summary><p>${esc(e.before31)}</p></details>`:''}
-   ${e.before30?`<details class="visual-prior"><summary>${e.add30?'Bisherige Einordnung':'Befund vor der Nachprüfung'}</summary><p>${esc(e.before30)}</p></details>`:''}
+   ${e.before32||e.before31?`<details class="visual-prior"><summary>Bisheriges Teilurteil</summary><p>${esc(e.before32||e.before31)}</p></details>`:''}
+   ${e.before30?`<details class="visual-prior"><summary>${e.add31?'Bisherige Einordnung':'Befund vor der Nachprüfung'}</summary><p>${esc(e.before30)}</p></details>`:''}
    ${detailTrail(x)}
    ${peer?`<div class="preceding visual-twin"><strong>Direkter Bildvergleich</strong><p>${esc(e.pairText28)}</p>
     <div><button data-related="${peer.id}">${art(peer)}<span><b>${esc(peer.title)}</b><small>${date(peer)} · ${esc(point(peer))}</small></span></button>
@@ -152,23 +178,34 @@ export function assessment(entries,find,review,links){
    <button class="under small-sources" data-jump="sources">Zum Quellennachweis des Werks${icon('chevron-down',15)}</button>
   </section>`
  }
- return {fields,columns,postscript}
+ return {fields,columns,postscript,verdict}
 }
 
+export function strictIntro(rows){
+ const former=rows.filter(x=>x.level.peak31),confirmed=former.filter(x=>x.level.peak),open=former.filter(x=>!x.level.global32).length
+ const loose=confirmed.filter(broad).length
+ return `<p>Hier stehen Werke, deren konkrete Leistung nachgewiesen im internationalen Spitzenfeld desselben Fachs zur Entstehungszeit lag. ${verdicts.ready?'Von '+fmt(former.length)+' Werken der früheren Auswahl sind '+fmt(confirmed.length)+' bestätigt. Bei '+fmt(former.length-confirmed.length-open)+' reicht der Nachweis dafür nicht aus.'+(open?' Für '+fmt(open)+' fehlt eine Entscheidung. Sie zählen nicht mit.':''):'Die Entscheidungen der strengen Prüfung konnten nicht geladen werden. Deshalb ist derzeit kein Werk ausgewiesen.'}</p>
+ <p>Vier Bedingungen müssen zusammen erfüllt sein.</p>
+ <ol class="strict-rules"><li><strong>Benannte Leistungsgrenze</strong> Was genau gelang hier, das zuvor oder anderswo zur selben Zeit so nicht gelöst war?</li><li><strong>Konkreter internationaler Vergleich</strong> Eine benannte frühere oder zeitgleiche Lösung derselben Aufgabe und der Unterschied zu ihr.</li><li><strong>Fachbeleg</strong> Eine Fachquelle, etwa von einem Museum oder einer Hochschule, belegt genau diese Leistung. Der bloße Nachweis des Objekts genügt nicht.</li><li><strong>Tragfähige Datierung</strong> Zeit und Zuschreibung sind so weit gesichert, wie der Rang davon abhängt.</li></ol>
+ <p>Schönheit, Berühmtheit, kostbares Material, Größe ohne Vergleich, gute Erhaltung und spätere Wirkung genügen allein nicht. Für Regionen und Epochen gibt es keine Quoten. Verglichen werden einzelne Leistungen innerhalb eines Fachs. Eine Rangfolge von Kulturen lässt sich daraus nicht ableiten. Eine fehlende Bestätigung wertet das Werk nicht ab.</p>
+ <p>Streng geprüft wurde nur die frühere Auswahl. Unter den übrigen Einträgen können weitere herausragende Leistungen sein. Die Prüfung ist KI-gestützt und ersetzt kein Fachgutachten.</p>
+ ${confirmed.length?'<p>Im Zeitverlauf verzerren weite Datierungen das Bild. '+fmt(loose)+' der '+fmt(confirmed.length)+' bestätigten Werke '+(loose===1?'hat':'haben')+' eine Datierungsspanne von mehr als '+fmt(wideFrom)+' Jahren und '+(loose===1?'erscheint':'erscheinen')+' deshalb in vielen Zeitfenstern. Ein Treffer beim Jahr 500 ist kein Beleg genau für dieses Jahr. Mit „Ganz im Fenster“ zählt nur, was vollständig im gewählten Zeitraum liegt.</p>':''}`
+}
 export function standards(rows){
  const peaks=rows.filter(x=>x.level.peak)
  const total=fmt(rows.length),n=fmt(peaks.length)
  const analogue=fmt(rows.filter(millennial).length)
- return `<p>Der Atlas enthält ${total} Einträge. ${fmt(rows.filter(assessed).length)} haben ein Werkurteil. Für ${fmt(rows.filter(limitedReview).length)} liegt ein Teilurteil zu Form, Technik, Material oder Vorlage vor. Bei ${fmt(rows.filter(undecided).length)} verzichten wir nach Prüfung auf eine Wertung. Nur Werkurteile zählen als Bewertungsgrundlage für die ${n} Werke der Auswahl „Spitze der Zeit“. Ein älteres Vergleichsstück schließt eine besondere Neuleistung in einem anderen Aspekt nicht aus.</p>
+ return `<p>Der Atlas enthält ${total} Einträge. ${fmt(rows.filter(assessed).length)} haben ein Werkurteil. Für ${fmt(rows.filter(limitedReview).length)} liegt ein Teilurteil zu Form, Technik, Material oder Vorlage vor. Bei ${fmt(rows.filter(undecided).length)} verzichten wir nach Prüfung auf eine Wertung. Die frühere Spitzenauswahl entstand aus den Werkurteilen. Davon stehen ${n} Werke unter „Weltspitze“. Ein älteres Vergleichsstück schließt eine besondere Neuleistung in einem anderen Aspekt nicht aus.</p>
  <p>Der Schieber zählt Einträge. Teile eines größeren Werks können eigene Einträge haben. Die Kartenorte umfassen auch Fundorte, Aufführungen oder Verlagsorte. Für einen regionalen Vergleich gelten engere Kriterien. Besonders nach 1800 ist der Bestand lückenhaft.</p>
+ <p>Die vier folgenden Kriterien beschreiben die Art der Leistung. Die Zuordnung stammt aus der früheren Auswahl, die Zahlen gelten für die bestätigten Werke.</p>
  <div class="standards-grid">${Object.entries(honours).map(([k,[name,why]])=>`<div data-merit="${k}"><strong>${name} <span>${fmt(peaks.filter(x=>x.level.peak===k).length)}</span></strong><p>${why}</p></div>`).join('')}</div>
- <p>Bei den 3.300 Museumsobjekten der Erweiterung unterscheiden wir Einzelprüfungen und automatische Vergleiche der Katalogangaben. Für 1.389 zuvor offene Werke wurde eine KI-Einzelbewertung mit einem zweiten Modell überprüft. Nur einzeln geprüfte Werke können in die Spitzenauswahl kommen. Die Prüfung ist noch ungleich verteilt. Aus der Anzahl der Spitzenwerke lässt sich deshalb keine Rangfolge der Kulturen ableiten.</p>
- <p>Die Auswahl lässt sich zwischen <a href="?auswahl=spitze&amp;kriterium=bisher">bisherigen</a> und <a href="?auswahl=spitze&amp;kriterium=neu">neu aufgenommenen Werken</a> umschalten. Die Zahlen beziehen sich jeweils auf das gewählte Zeitfenster und die aktiven Filter.</p>
- <p>Wir vergleichen die konkrete Aufgabe mit Werken aus derselben oder einer früheren Zeit. Eine Stufenplattform kann auf einer alten Bauform beruhen, während ihre Wasserführung eine eigene technische Prüfung verdient. Ein bekanntes Prinzip schließt eine Spitzenleistung bei der Ausführung also nicht aus. Ein großer Aufwand allein genügt dafür ebenso wenig wie ein späterer Ruhm.</p>
+ <p>Bei den 3.300 Museumsobjekten der Erweiterung unterscheiden wir Einzelprüfungen und automatische Vergleiche der Katalogangaben. Für 1.389 zuvor offene Werke wurde eine KI-Einzelbewertung mit einem zweiten Modell überprüft. In die frühere Spitzenauswahl kamen nur einzeln geprüfte Werke. Die Prüfung ist noch ungleich verteilt. Aus der Anzahl der Werke unter „Weltspitze“ lässt sich deshalb keine Rangfolge der Kulturen ableiten.</p>
+ <p>Die bestätigten Werke lassen sich danach trennen, ob sie aus der <a href="?auswahl=spitze&amp;kriterium=bisher">früheren Kernauswahl</a> oder aus deren <a href="?auswahl=spitze&amp;kriterium=neu">Erweiterung</a> stammen. Die ganze <a href="?bestand=spitze31">frühere Auswahl</a> bleibt unter „Alle Bestände“ abrufbar.</p>
+ <p>Wir vergleichen die konkrete Aufgabe mit Werken aus derselben oder einer früheren Zeit. Eine Stufenplattform kann auf einer alten Bauform beruhen, während ihre Wasserführung eine eigene technische Prüfung verdient. Ein bekanntes Prinzip schließt eine herausragende Ausführung also nicht aus. Ein großer Aufwand allein genügt dafür ebenso wenig wie ein späterer Ruhm.</p>
  <p>„Technik und Wissen“ verbindet die ersten drei Kriterien. Die engere Auswahl „Messwerte und neue Ansätze“ umfasst die ersten beiden. Keine der Gruppen verlangt, dass das Werk das allererste seiner Art war. Unter „Alle Bestände“ zeigt „Mind. 1.000 Jahre früher“ ${analogue} Fälle, in denen ein vergleichbares Merkmal schon mindestens ein Jahrtausend früher belegt ist. Dafür vergleichen wir das Ende der älteren Datierung mit dem Anfang der jüngeren. Bei Angaben mit „um“ gilt der eingetragene Näherungswert. Ähnlichkeit beweist keinen Wissenstransfer. Bei ${fmt(rows.filter(x=>earlier(x)&&x.level.path).length)} der insgesamt ${fmt(rows.filter(earlier).length)} älteren Parallelen untersuchen wir zusätzlich, wie die Werke miteinander verbunden sind. Mit „Bezug belegt“ findest du gezielt die dokumentierten Verbindungen.</p>
  <h4>Was die Karte zählt</h4>
- <p>Jeder Eintrag zählt einmal in seinem Hauptbereich. Für den Regionalvergleich verwenden wir Bauorte, Entstehungsorte und zuordenbare Wirkungsräume. Das ist bei ${fmt(peaks.filter(x=>eligible(x,{direct:true})).length)} der ${n} Spitzenwerke schon anhand des Ortsbezugs möglich.</p>
- <p>Bei weiteren ${fmt(peaks.filter(extended).length)} Spitzenwerken lässt sich der größere Raum aus dem Werkzusammenhang und den Quellen begründen. „Ergänzte Regionen einbeziehen“ schaltet diese Fälle zu oder ab. So zählt ein in Boston entstandener und in London gedruckter Gedichtband in der regionalen Auswertung zu Nordamerika. Unter „Orte“ bleibt sein Druckort zu sehen. Bei ${fmt(peaks.filter(x=>!eligible(x)).length)} Spitzenwerken bleibt der Raum offen. Der Regionsfilter folgt dem Raum, der Länderfilter dem Kartenpunkt.</p>
+ <p>Jeder Eintrag zählt einmal in seinem Hauptbereich. Für den Regionalvergleich verwenden wir Bauorte, Entstehungsorte und zuordenbare Wirkungsräume. Das ist bei ${fmt(peaks.filter(x=>eligible(x,{direct:true})).length)} der ${n} bestätigten Werke schon anhand des Ortsbezugs möglich.</p>
+ <p>Bei weiteren ${fmt(peaks.filter(extended).length)} bestätigten Werken lässt sich der größere Raum aus dem Werkzusammenhang und den Quellen begründen. „Ergänzte Regionen einbeziehen“ schaltet diese Fälle zu oder ab. So zählt ein in Boston entstandener und in London gedruckter Gedichtband in der regionalen Auswertung zu Nordamerika. Unter „Orte“ bleibt sein Druckort zu sehen. Bei ${fmt(peaks.filter(x=>!eligible(x)).length)} bestätigten Werken bleibt der Raum offen. Der Regionsfilter folgt dem Raum, der Länderfilter dem Kartenpunkt.</p>
  <p>Die dunklen Balken zählen Werke, deren gesamte eingetragene Datierung im Zeitfenster liegt. Schraffierte Abschnitte ergänzen überlappende Zeitspannen. „Ort &amp; Zeit eingrenzen“ zeigt auf der Karte nur die erste Gruppe. Ungefähre Jahreszahlen bleiben Näherungen. Die Datierung kann auch eine Überlieferung, einen Druck oder die erste Aufführung betreffen. Das angesetzte Ereignis steht im jeweiligen Eintrag. Messreihen verwenden ihr jeweiliges Bezugsjahr.</p>
  <p>Der Schalter für ungefähre Datierungen gilt für Karte, Chronik und Auswertung. Er blendet alle ausdrücklich mit „um“ markierten Datierungen ein oder aus. Auch die übrigen Angaben können unsicher sein. In der Bereichstabelle weisen wir darauf hin, wenn sich die Region mit den meisten Belegen durch das Weglassen von „um“-Angaben oder die Einbeziehung längerer Zeitspannen ändert.</p>
  <p>„Orte“ bündelt nahe Kartenpunkte. Dabei kann ein Kreis mehrere Regionen umfassen. „Regionen“ zeigt die Summen an festen Positionen, unabhängig von den Abständen zwischen den Orten. Sind im Bestand mindestens zwei Regionen für den Vergleich vertreten, markiert Rot die höchste Anzahl. Bei Gleichstand sind mehrere Werte rot. Mit einem Plus gekennzeichnete Datierungen überlappen das Zeitfenster nur teilweise.</p>
@@ -210,7 +247,7 @@ function sensitivity(baseline,selected,s,register){
   const top=[...by.keys()].filter(k=>by.get(k)===best).sort()
   return {key:top.join('|'),name:top.length>3?fmt(top.length)+' Regionen':top.map(displayReg).join(' und '),n:top.length,best}
  }
- const order=x=>x.n===1?`liegt ${esc(x.name)} vorn (${fmt(x.best)})`:`liegen ${esc(x.name)} gleichauf (je ${fmt(x.best)})`
+ const order=x=>x.n===1?`kommen die meisten Belege aus ${esc(x.name)} (${fmt(x.best)})`:`haben ${esc(x.name)} gleich viele Belege (je ${fmt(x.best)})`
  const info=[]
  const base=s.loose?baseline:baseline.filter(whole),shown=s.loose?selected:selected.filter(whole)
  const main=leaders(base,shown)
@@ -342,13 +379,13 @@ function drawHighlights(grid,s,register,table,legend,reading,words){
  const solo=cells.filter(d=>d.rows.length===1&&d.best).length
  const relevant=new Set(cells.flatMap(d=>d.rows.map(c=>c.reg)))
  const badges=Object.entries(palette).filter(([reg])=>relevant.has(reg)).map(([reg,[code,color]])=>`<span><b style="--area:${color}">${code}</b>${esc(displayReg(reg))}</span>`).join('')
- const lead=s.peak?'Spitzenwerke':'Werke'
- const leadCount=s.peak?'Zahl der Spitzenwerke':'Zahl der Werke'
+ const lead=s.peak?'bestätigte Werke':'Werke'
+ const leadCount=s.peak?'Zahl der bestätigten Werke':'Zahl der Werke'
  const note=`Je Feld zählt die ${leadCount} eines Bereichs im selben Zeitabschnitt. Die Zahl beim Kürzel gilt für diese Region. ${s.loose?'Datierungen können in mehrere Abschnitte fallen.':'Die gesamte Datierung muss in einen Abschnitt passen.'}${s.direct?' Ergänzte Regionen sind ausgeblendet.':''} Klick auf ein Feld öffnet die einzelnen Werke und die Verteilung auf alle vertretenen Regionen. Die Häufigkeit in der Auswahl hängt auch von der Überlieferung ab.`
- const sentence=comparable?`In <strong>${comparable===1?'einem Feld':fmt(comparable)+' Feldern'}</strong> gibt es Treffer und mindestens zwei Regionen im Bestand.${shared?' In '+(shared===1?'einem':fmt(shared))+' davon liegen mehrere Regionen gleichauf.':''}`:solo?'Für jedes Feld mit Treffern ist nur eine Region im Bestand vertreten.':cells.some(d=>d.pool.length)?'Für diese Abschnitte fehlen Treffer zum gewählten Spitzenkriterium.':'Für diese Abschnitte gibt es keine regional zuordenbaren Werke im Bestand.'
+ const sentence=comparable?`In <strong>${comparable===1?'einem Feld':fmt(comparable)+' Feldern'}</strong> gibt es Treffer und mindestens zwei Regionen im Bestand.${shared?' In '+(shared===1?'einem':fmt(shared))+' davon liegen mehrere Regionen gleichauf.':''}`:solo?'Für jedes Feld mit Treffern ist nur eine Region im Bestand vertreten.':cells.some(d=>d.pool.length)?'Für diese Abschnitte gibt es zum gewählten Kriterium kein bestätigtes Werk.':'Für diese Abschnitte gibt es keine regional zuordenbaren Werke im Bestand.'
  reading.innerHTML=`${sentence} <span>${grid.slots.length} Zeitabschnitte mit ${words}.</span>`
  legend.innerHTML=`<div class="area-legend">${badges}</div>
-  <div class="lead-legend"><span><i class="lead-sample"></i> Meiste ${lead}</span><span><i class="lead-sample pale"></i> Einzelnachweis</span><span><i class="lead-sample even">=</i> Gleichstand</span><span><i class="lead-sample alone"></i> Nur eine Region vertreten</span>${s.peak?'<span>· &nbsp; Keine Spitze im Bestand</span>':''}<span>– &nbsp; Kein Werk im Bestand</span></div>`
+  <div class="lead-legend"><span><i class="lead-sample"></i> Meiste ${lead}</span><span><i class="lead-sample pale"></i> Einzelnachweis</span><span><i class="lead-sample even">=</i> Gleichstand</span><span><i class="lead-sample alone"></i> Nur eine Region vertreten</span>${s.peak?'<span>· &nbsp; Kein bestätigtes Werk</span>':''}<span>– &nbsp; Kein Werk im Bestand</span></div>`
  $('#land-note').textContent=note
  table.setAttribute('aria-label','Regionen mit den meisten Belegen je Bereich und Zeitabschnitt')
  function cell(d,i,j){
@@ -367,7 +404,7 @@ function drawHighlights(grid,s,register,table,legend,reading,words){
 }
 function summaryPanel(d,view,switchTo,showAll){
  const status=conclusion(d)
- const scope=view.peak?'Spitze':'Werke'
+ const scope=view.peak?'Weltspitze':'Werke'
  const high=d.top.map(r=>r.reg)
  const chart=d.rows.map(({reg,all,n})=>{
   const [code,color]=palette[reg]
@@ -376,9 +413,9 @@ function summaryPanel(d,view,switchTo,showAll){
    <span>${fmt(n)}${view.peak?' <small>von '+fmt(all)+'</small>':''}</span></li>`
  }).join('')
  return `<section class="summary-choice"><h3>${status}${high.length?' · '+esc(high.map(displayReg).join(', ')):''}</h3>
-   <p>${view.peak?count(d.pool.length)+' · davon '+fmt(d.hits.length)+' in der Spitzenauswahl':count(d.pool.length)} · ${fmt(d.rows.length)} ${d.rows.length===1?'Region':'Regionen'} im Bestand</p>
+   <p>${view.peak?count(d.pool.length)+' · davon '+fmt(d.hits.length)+' bestätigt':count(d.pool.length)} · ${fmt(d.rows.length)} ${d.rows.length===1?'Region':'Regionen'} im Bestand</p>
    <ul aria-label="${scope} nach Region">${chart}</ul>
-   ${view.peak&&d.hits.length&&d.hits.length!==d.pool.length?`<button class="under" data-moreproof="${switchTo}">${showAll?'Nur Spitzenauswahl ('+fmt(d.hits.length)+')':'Gesamten Bestand ansehen ('+fmt(d.pool.length)+')'}${icon('switch-horizontal',16)}</button>`:''}
+   ${view.peak&&d.hits.length&&d.hits.length!==d.pool.length?`<button class="under" data-moreproof="${switchTo}">${showAll?'Nur bestätigte Werke ('+fmt(d.hits.length)+')':'Gesamten Bestand ansehen ('+fmt(d.pool.length)+')'}${icon('switch-horizontal',16)}</button>`:''}
    </section>`
 }
 
@@ -392,12 +429,12 @@ function drawPeriods(grid,s,register,table,legend,reading){
  const n=slots.filter(d=>d.hits.length).length
  const haveTies=slots.filter(d=>d.high.length>1).length
  const words=w===1?'je einem Jahr':'je '+fmt(w)+' Jahren'
- const summary=s.peak?'Spitzenwerke':'Werke'
+ const summary=s.peak?'bestätigte Werke':'Werke'
  $('#land-period').textContent=span(yr(start.a),yr(last.b))+' · '+(s.peak?criterionName(s.criterion):'Alle Werke')+' · '+titleFor(s)
  $('#land-save').disabled=!groups.length
- reading.innerHTML=`<strong>${slots.length} Abschnitte</strong> mit ${words}${partial?' (zuletzt '+fmt(last.b-last.a+1)+' Jahre)':''}. ${n?'In '+n+' davon gibt es passende Belege'+(haveTies?', in '+haveTies+' einen Gleichstand an der Spitze':'')+'.':'Für diesen Zeitraum gibt es keine passenden Belege.'} ${s.loose?'Überlappende Datierungen können in mehreren Spalten vorkommen.':'Die gesamte Datierung muss in einen Abschnitt passen.'}`
+ reading.innerHTML=`<strong>${slots.length} Abschnitte</strong> mit ${words}${partial?' (zuletzt '+fmt(last.b-last.a+1)+' Jahre)':''}. ${n?'In '+n+' davon gibt es passende Belege'+(haveTies?', in '+haveTies+' einen Gleichstand':'')+'.':'Für diesen Zeitraum gibt es keine passenden Belege.'} ${s.loose?'Überlappende Datierungen können in mehreren Spalten vorkommen.':'Die gesamte Datierung muss in einen Abschnitt passen.'}`
  $('#land-note').textContent='Jede Spalte vergleicht Regionen im selben Zeitabschnitt. Die Summen unter der Tabelle zählen '+summary+' pro Abschnitt. '+(s.peak?'Die Zeile „Bestand“ zählt die regional und zeitlich passenden Werke mit Einzelurteil. ':'')+'Im Verlauf sind '+fmt(distinct)+' verschiedene Werke in der Auswahl. Die Überlieferung ist regional ungleich.'+(s.dating==='alle'||s.dating==='innen'?'':' Der gewählte Zeitbezug gilt auch hier.')
- legend.innerHTML=`<span><i class="lead-block"></i> Höchste Zahl im Abschnitt</span>${s.peak?'<span>· &nbsp; Keine Spitze im Bestand</span>':''}<span>– &nbsp; Kein Werk im Bestand</span><span>Höchstwerte ab zwei Regionen im Bestand</span><span>Jahre öffnen die Karte, Zahlen die Werke</span>`
+ legend.innerHTML=`<span><i class="lead-block"></i> Höchste Zahl im Abschnitt</span>${s.peak?'<span>· &nbsp; Kein bestätigtes Werk</span>':''}<span>– &nbsp; Kein Werk im Bestand</span><span>Höchstwerte ab zwei Regionen im Bestand</span><span>Jahre öffnen die Karte, Zahlen die Werke</span>`
  table.setAttribute('aria-label','Anzahl der Werke nach Region und Zeitabschnitt')
  table.classList.remove('all-comparison')
  if(!groups.length){table.innerHTML='';return}
@@ -427,7 +464,7 @@ function drawPeriods(grid,s,register,table,legend,reading){
  const center=key!==table.dataset.active
  table.dataset.active=key
  table.innerHTML=`<table class="epoch-table${s.shifts?' shifts':''}" style="--columns:${slots.length}"><thead><tr><th scope="col" rowspan="2">${s.shifts?'Bereich':'Region'}</th>${years}</tr><tr>${slots.map(head).join('')}</tr></thead>
-  <tbody>${body}</tbody><tfoot><tr><th scope="row">${s.peak?'Spitze':'Werke'}</th>${foot}</tr>${s.peak?`<tr><th scope="row">Bestand</th>${slots.map(d=>'<td>'+fmt(d.scope.length)+'</td>').join('')}</tr>`:''}</tfoot></table>`
+  <tbody>${body}</tbody><tfoot><tr><th scope="row">${s.peak?'Weltspitze':'Werke'}</th>${foot}</tr>${s.peak?`<tr><th scope="row">Bestand</th>${slots.map(d=>'<td>'+fmt(d.scope.length)+'</td>').join('')}</tr>`:''}</tfoot></table>`
  if(center){
   const periodCell=table.querySelector('.current-period')
   if(periodCell)table.scrollLeft+=periodCell.getBoundingClientRect().left-table.getBoundingClientRect().left-table.clientWidth*.55
@@ -525,15 +562,15 @@ export function geographyPanel(s,entries,review,ops){
    <div class="works-list">${works.map(x=>`<button type="button" data-open="${x.id}">${art(x)}
     <span><span class="member-year">${d?esc(areaOf(x))+' · ':''}${date(x)}${x.event?' · '+esc(x.event):''} · ${x.level.areaReason?esc(x.where)+' · ':''}${esc(point(x))}</span>
      <b>${esc(x.title)}</b>${badge(x,true)}
-     <span class="why">${esc(rationale(x,review.get(x)))}</span>
-     <small>${esc(writing(x,view))}</small>
+     <span class="why">${esc(statement(x,review.get(x)))}</span>
+     <small>${esc(writing(x,view))}${broadInfo(x)?' · '+esc(broadInfo(x)):''}</small>
      ${x.level.areaReason?`<small class="where-reason">${esc(x.level.areaReason)}</small>`:''}</span>${icon('chevron-right',17)}</button>`).join('')}</div>`
   if(!list.open)list.showModal()
   list.scrollTop=0
  }
  function showStandards(){
   ops.stop()
-  if(!explain.childElementCount)explain.innerHTML=`<div class="modal-head"><div><p class="kicker">Kulturatlas · Maßstäbe</p><h2 id="standards-title">Was war damals möglich?</h2></div>${closeMarkup}</div><div class="how">${standards(entries)}<a class="under" data-nav="quellen" href="?ansicht=quellen">Alle Quellen und Methoden${icon('arrow-right',16)}</a></div>`
+  if(!explain.childElementCount)explain.innerHTML=`<div class="modal-head"><div><p class="kicker">Kulturatlas · Maßstäbe</p><h2 id="standards-title">Was war damals möglich?</h2></div>${closeMarkup}</div><div class="how"><h3>Weltspitze</h3>${strictIntro(entries)}<h3>Bestand und Zählweise</h3>${standards(entries)}<a class="under" data-nav="quellen" href="?ansicht=quellen">Alle Quellen und Methoden${icon('arrow-right',16)}</a></div>`
   explain.showModal();explain.scrollTop=0
  }
  document.addEventListener('click',e=>{
@@ -571,13 +608,25 @@ export function geographyPanel(s,entries,review,ops){
  bars.addEventListener('pointerleave',()=>ops.highlight())
  bars.addEventListener('focusin',e=>ops.highlight(e.target.closest('[data-area]')?.dataset.area))
  bars.addEventListener('focusout',()=>ops.highlight())
+ const strictNote=$('#strict-note')
+ function drawStrict(){
+  strictNote.hidden=!s.peak
+  if(strictNote.childElementCount)return
+  strictNote.classList.toggle('failed',!verdicts.ready)
+  strictNote.innerHTML=verdicts.ready?'<p>Nachgewiesen im internationalen Spitzenfeld desselben Fachs zur Entstehungszeit. Keine Rangfolge von Kulturen.'+(verdicts.missing?' Für '+(verdicts.missing===1?'ein früher ausgewähltes Werk':fmt(verdicts.missing)+' früher ausgewählte Werke')+' fehlt eine Entscheidung. '+(verdicts.missing===1?'Es zählt':'Sie zählen')+' nicht mit.':'')+'</p><button data-criteria>So wurde geprüft</button><button data-former>Frühere Auswahl</button>'
+   :'<p role="alert"><b>Weltspitze derzeit nicht verfügbar.</b> Die Entscheidungen der strengen Prüfung konnten nicht geladen werden. Die frühere Auswahl gilt nicht als Ersatz.</p><button data-reload>Erneut laden</button><button data-former>Frühere Auswahl</button>'
+  const again=strictNote.querySelector('[data-reload]')
+  if(again)again.onclick=()=>location.reload()
+  strictNote.querySelector('[data-former]').onclick=()=>{const source=$('#source');source.value='spitze31';source.dispatchEvent(new Event('change'))}
+ }
  function setOptions(pool,picked){
   marked(all,!s.peak);marked(peak,s.peak)
   all.querySelector('b').textContent=fmt(pool.length)
-  peak.querySelector('b').textContent=fmt(picked.length)
+  peak.querySelector('b').textContent=verdicts.ready?fmt(picked.length):'–'
+  drawStrict()
   const added=pool.reduce((a,x)=>a+Number(!!x.level.add30),0)
   const total=pool.reduce((a,x)=>a+Number(!!x.level.peak),0)
-  for(const [key,name,n] of [['alle','Alle Spitzenwerke',total],['bisher','Bisherige Auswahl',total-added],['neu','Neu aufgenommen',added]]){
+  for(const [key,name,n] of [['alle','Alle bestätigten Werke',total],['bisher','Frühere Kernauswahl',total-added],['neu','Frühere Erweiterung',added]]){
    const opt=pick.querySelector('option[value="'+key+'"]'),title=name+' · '+fmt(n)
    if(opt.textContent!==title)opt.textContent=title
   }
@@ -591,7 +640,11 @@ export function geographyPanel(s,entries,review,ops){
   marked($('#areas-mode'),s.areas);marked($('#points-mode'),!s.areas)
   scope.hidden=!s.areas;card.hidden=s.areas
   land.hidden=(!s.areas&&!s.peak)||s.tab!=='karte'
-  $('#r-name').textContent=s.peak?'Spitze nach Region':'Werke nach Region'
+  $('#r-name').textContent=s.peak?'Weltspitze nach Region':'Werke nach Region'
+ }
+ function strictReading(){
+  if(!verdicts.ready)reading.textContent='Die Entscheidungen der strengen Prüfung sind nicht geladen. Eine Auswertung der Weltspitze ist deshalb nicht möglich.'
+  $('#land-note').textContent+=' Streng geprüft wurde nur die frühere Auswahl.'
  }
  function refresh(pool,shortlist,skipTable,source){
   const picked=s.peak?shortlist:pool
@@ -623,14 +676,14 @@ export function geographyPanel(s,entries,review,ops){
    return `<button type="button" data-area="${esc(reg)}" ${register('r'+i,reg,works)} title="${esc(label)}" aria-label="${esc(label)}" class="r-line${n===chosen&&n>0?' highest':''}">
      <span>${esc(displayReg(reg))}</span><span class="r-track"><i style="width:${100*main/high}%"></i>${plus?`<i class="extension" style="width:${100*plus/high}%"></i>`:''}</span>
      <span class="r-fig">${s.loose?fmt(works.length):main?fmt(main):''}${plus&&!s.loose?'<small>+'+fmt(plus)+'</small>':''}</span></button>`
-  }).join('')||`<div class="r-empty">${picked.length?'Für die sichtbaren Werke fehlen zuordenbare Entstehungsorte oder Wirkungsräume.':s.peak&&pool.length&&!pool.some(assessed)?'In dieser Auswahl liegt kein Urteil zum ganzen Werk vor.':s.peak?'Keine Spitzenwerke in dieser Auswahl.':'Keine Werke in dieser Auswahl.'}</div>`
+  }).join('')||`<div class="r-empty">${picked.length?'Für die sichtbaren Werke fehlen zuordenbare Entstehungsorte oder Wirkungsräume.':s.peak&&pool.length&&!pool.some(assessed)?'In dieser Auswahl liegt kein Urteil zum ganzen Werk vor.':s.peak?(verdicts.ready?'Keine bestätigten Werke in dieser Auswahl.':'Die Entscheidungen der strengen Prüfung sind nicht geladen.'):'Keine Werke in dieser Auswahl.'}</div>`
   bars.style.setProperty('--rows',Math.max(1,placeRows.length))
   scope.classList.toggle('many-bars',placeRows.length>8)
   message.innerHTML=`${partial?`<button data-widen aria-pressed="${s.loose}">${s.loose?'Nur ganz im Fenster':'Überlappungen mitzählen'}</button>`:''}
    ${noCirca(s)?'<button data-toggle-circa>„um“-Angaben einblenden</button>':rounded.length?`<button ${register('circa','Mit „um“ datiert',rounded)}>${fmt(rounded.length)} ${rounded.length===1?'Näherung':'Näherungen'}</button>`:''}
    ${supplemental.length?`<button ${register('extended','Ergänzte Regionen',supplemental)}>${fmt(supplemental.length)} ${supplemental.length===1?'Ergänzung':'Ergänzungen'}${s.direct?' ausgeblendet':''}</button>`:''}
    ${context.length?`<button ${register('context','Andere Ortsbezüge',context)}>${fmt(context.length)} ${context.length===1?'anderer Ortsbezug':'andere Ortsbezüge'}</button>`:''}
-   <p>${!comparable&&counted.length?'Nur eine Region im Vergleich. ':''}${!counted.length&&partial?'Für diese Auswahl gibt es nur zeitliche Überschneidungen. ':''}Anzahl der Belege im Atlas. Die Überlieferung ist regional ungleich.</p>`
+   <p>${!comparable&&counted.length?'Nur eine Region im Vergleich. ':''}${!counted.length&&partial?'Für diese Auswahl gibt es nur zeitliche Überschneidungen. ':''}Anzahl der Belege im Atlas${s.peak?', keine Rangfolge von Kulturen':''}. Die Überlieferung ist regional ungleich.</p>`
   if(skipTable)return
   circa.checked=!noCirca(s)
   circa.parentElement.hidden=measure()||!['alle','innen','ohne','innen-ohne'].includes(s.dating)||(!noCirca(s)&&!source.some(approximate))
@@ -648,6 +701,7 @@ export function geographyPanel(s,entries,review,ops){
    duration.value=s.periods
    grid=evolution(source,s)
    drawPeriods(grid,s,register,table,legend,reading)
+   if(s.peak)strictReading()
    return
   }
   if(table.dataset.active){table.removeAttribute('data-active');table.scrollLeft=0}
@@ -664,7 +718,7 @@ export function geographyPanel(s,entries,review,ops){
   $('#land-period').textContent=showPeriod(s)+' · '+(s.peak?criterionName(s.criterion):'Alle Werke')+(s.g.size?' · '+titleFor(s):'')
   $('#land-save').disabled=!summary.length
   const inPeriod=s.loose?'einschließlich überlappender Zeitspannen':'mit vollständig im Fenster liegender Datierung'
-  const head=s.peak?`<strong>${fmt(counted.length)} von ${fmt(allCounted.length)}</strong> ${allCounted.length===1?'bewertetem Werk mit Ortsbezug':'bewerteten Werken mit Ortsbezug'} ${inPeriod} ${counted.length===1?'gehört':'gehören'} zur Spitzenauswahl.`:`<strong>${count(counted.length)}</strong> mit regionalem Bezug ${inPeriod}.`
+  const head=s.peak?`<strong>${fmt(counted.length)} von ${fmt(allCounted.length)}</strong> ${allCounted.length===1?'bewertetem Werk mit Ortsbezug':'bewerteten Werken mit Ortsbezug'} ${inPeriod} ${counted.length===1?'gehört':'gehören'} zur bestätigten Auswahl „Weltspitze“.`:`<strong>${count(counted.length)}</strong> mit regionalem Bezug ${inPeriod}.`
   reading.innerHTML=allCounted.length?head:s.peak&&pool.length&&!pool.some(assessed)?'In dieser Auswahl liegt kein Urteil zum ganzen Werk vor.':'Für diese Eingrenzung sind keine Werke regional und zeitlich zuordenbar.'
   if(chosen&&summary.length>1){
    const top=summary.filter(r=>r.n===chosen)
@@ -672,10 +726,11 @@ export function geographyPanel(s,entries,review,ops){
     const names=top.map(r=>esc(r.reg))
     const label=names.length===1?names[0]:names.slice(0,-1).join(', ')+' und '+names.at(-1)
     reading.innerHTML+=` Die meisten Belege ${top.length===1?'hat':'haben'} <strong>${label}</strong> (${top.length>1?'je ':''}${fmt(chosen)}).`
-   }else reading.innerHTML+=' An der Spitze liegen '+fmt(top.length)+' Regionen gleichauf.'
+   }else reading.innerHTML+=' '+fmt(top.length)+' Regionen haben gleich viele Belege.'
   }
   if(!measure()&&['alle','ohne','innen','innen-ohne'].includes(s.dating))reading.innerHTML+=sensitivity(allRegion,local,s,register)
-  $('#land-note').textContent=s.peak?'Jeder Eintrag zählt einmal. „Bestand“ zählt die regional und zeitlich passenden Werke mit Einzelurteil vor Anwendung des Spitzenkriteriums. Unterschiedliche Sammlungsschwerpunkte und große Datierungsspannen beeinflussen die Zahlen. Eine Lücke bedeutet, dass hier ein Beleg fehlt.':'Jeder Eintrag zählt einmal, in seinem Hauptbereich. Leere Felder verweisen auf eine Lücke in der Auswahl. Die Überlieferung ist regional ungleich.'
+  $('#land-note').textContent=s.peak?'Jeder Eintrag zählt einmal. „Bestand“ zählt die regional und zeitlich passenden Werke mit Einzelurteil vor der strengen Auswahl. Unterschiedliche Sammlungsschwerpunkte und große Datierungsspannen beeinflussen die Zahlen. Eine Lücke bedeutet, dass hier ein Beleg fehlt.':'Jeder Eintrag zählt einmal, in seinem Hauptbereich. Leere Felder verweisen auf eine Lücke in der Auswahl. Die Überlieferung ist regional ungleich.'
+  if(s.peak)strictReading()
   if(!summary.length){
    table.innerHTML='';legend.innerHTML='';return
   }
@@ -686,7 +741,7 @@ export function geographyPanel(s,entries,review,ops){
    const col=groups.indexOf(sorted)
    matrix.sort((a,b)=>b.cells[col].rows.length-a.cells[col].rows.length||b.n-a.n||a.reg.localeCompare(b.reg,'de'))
   }
-  legend.innerHTML=`<span><i class="ramp"></i> Wenige bis viele pro Spalte</span><span><i class="outline"></i> Höchstwert im Bereich</span>${s.peak?'<span><b>·</b> Keine Spitze im Bestand</span>':''}<span>– &nbsp; Kein Werk im Bestand</span><span>Höchstwerte ab zwei Regionen im Bestand</span><span>Zahl anklicken und Werke ansehen</span>`
+  legend.innerHTML=`<span><i class="ramp"></i> Wenige bis viele pro Spalte</span><span><i class="outline"></i> Höchstwert im Bereich</span>${s.peak?'<span><b>·</b> Kein bestätigtes Werk</span>':''}<span>– &nbsp; Kein Werk im Bestand</span><span>Höchstwerte ab zwei Regionen im Bestand</span><span>Zahl anklicken und Werke ansehen</span>`
   function cell(r,i,c,j){
    const n=c.rows.length,k=c.k
    const what=esc(r.reg+' · '+cat[k].label)
@@ -701,8 +756,8 @@ export function geographyPanel(s,entries,review,ops){
    return `<button class="read-works" title="${esc(title)} · Werke öffnen" aria-label="${esc(title)} · ${count(rows.length)}" ${register(id,title,rows)}>${fmt(rows.length)}</button>`
   }
   table.classList.toggle('all-comparison',!s.peak)
-  table.setAttribute('aria-label',s.peak?'Anzahl der ausgewählten Spitzenwerke nach Bereich und Region':'Anzahl der Werke nach Bereich und Region')
-  table.innerHTML=`<table><thead><tr><th scope="col">Region</th><th scope="col" title="${s.peak?'Werke mit Einzelurteil':'Alle Werke im Vergleich'}">Bestand</th><th scope="col">${s.peak?'Spitze':'Werke'}</th>
+  table.setAttribute('aria-label',s.peak?'Anzahl der bestätigten Werke nach Bereich und Region':'Anzahl der Werke nach Bereich und Region')
+  table.innerHTML=`<table><thead><tr><th scope="col">Region</th><th scope="col" title="${s.peak?'Werke mit Einzelurteil':'Alle Werke im Vergleich'}">Bestand</th><th scope="col">${s.peak?'Weltspitze':'Werke'}</th>
     ${groups.map(k=>`<th scope="col" class="col" ${sorted===k?'aria-sort="descending"':''}><button data-column="${k}" title="Nach ${esc(cat[k].label)} sortieren" aria-label="Nach ${esc(cat[k].label)} sortieren" style="--cat:${cat[k].color}">${icon(cat[k].icon,16)}<span>${shortCat(k)}</span></button></th>`).join('')}</tr></thead>
    <tbody>${summary.map((r,i)=>`<tr><th scope="row">${esc(r.reg)}</th><td>${fmt(r.cover.length)}</td><td>${chooseRows('t'+i,r.reg,r.core)}</td>${r.cells.map((c,j)=>cell(r,i,c,j)).join('')}</tr>`).join('')}</tbody>
    <tfoot><tr><th scope="row">Gesamt</th><td>${fmt(allCounted.length)}</td><td>${chooseRows('sum','Alle Regionen',counted)}</td>${totalRows.map((rows,i)=>`<td>${chooseRows('all-'+i,cat[groups[i]].label,rows)}</td>`).join('')}</tr></tfoot></table>`
@@ -711,7 +766,7 @@ export function geographyPanel(s,entries,review,ops){
   ops.stop()
   if(s.shifts){exportHighlights(grid,s);return}
   if(s.periods){exportPeriods(grid,s);return}
-  const header=['Von','Bis','Kriterium','Zeitspannen','Region',...(s.peak?['Bestand','Spitze']:['Werke']),...keys.map(k=>cat[k].label),'Raumbezug','Davon ergänzt','Datierungsfilter','Davon mit „um“ datiert']
+  const header=['Von','Bis','Kriterium','Zeitspannen','Region',...(s.peak?['Bestand','Weltspitze']:['Werke']),...keys.map(k=>cat[k].label),'Raumbezug','Davon ergänzt','Datierungsfilter','Davon mit „um“ datiert']
   const lines=matrix.map(r=>[yr(s.a),yr(s.b),s.peak?criterionName(s.criterion):'Alle Werke',s.loose?'Auch Überlappungen':'Ganz im Zeitfenster',r.reg,...(s.peak?[r.cover.length]:[]),r.n,...r.cells.map(c=>c.total?c.rows.length:''),s.direct?'Eng':'Mit Ergänzungen',r.core.filter(extended).length,dateCaption(s),r.core.filter(approximate).length])
   download('Kulturatlas-Regionen.csv',[header,...lines])
  }

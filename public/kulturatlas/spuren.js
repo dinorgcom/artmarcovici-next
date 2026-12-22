@@ -3,7 +3,7 @@ import {fmt,esc,span,date,point,art,icon,external} from './shared.js'
 // Each axis has a catalogue finding, or one of three explicit reasons for a missing comparison.
 const axis={t:'Technik',g:'Gestaltung'}
 const names={o:'Originaltitel',b:'Titel',m:'Material und Technik',s:'Motivschlagwort des Met',n:'Objektname',c:'Technik',d:'Beschreibung',u:'Objektart'}
-const missing={n:'Kein spezifisches Merkmal für den Abgleich erfasst.',z:'Ähnliche Werke überschneiden sich zeitlich. Keines ist eindeutig früher datiert.',e:'Kein früheres Vergleichsstück mit diesem Merkmal in der Sparte gefunden.'}
+const missing={n:'Kein spezifisches Merkmal für den Abgleich erfasst.',z:'Ähnliche Werke überschneiden sich zeitlich. Keines ist eindeutig früher datiert.',e:'Kein früheres Vergleichsstück mit diesem Merkmal in der damaligen Sparte gefunden.'}
 export const trailModes=['spuren29','technik29','form29','beide29','kombi29','weit29','ohne29','vorlage29','studien29','beispiele29']
 const keys=['t','g']
 const site='https://biest.com/kulturatlas?'
@@ -16,7 +16,7 @@ export function connectTrails(entries,find,data){
    const rec=row[k]
    if(!Array.isArray(rec)){trail[k]=null;trail[k+'Why']=missing[rec];continue}
    const [id,label,field,sample,otherField,otherSample,n]=rec,y=find(id)
-   if(!y||y.to>=x.from||y.g!==x.g)throw Error('Fehler im Zeitabgleich '+x.id)
+   if(!y||y.to>=x.from||(y.g29??y.g)!==(x.g29??x.g))throw Error('Fehler im Zeitabgleich '+x.id)
    const r={k,label,field,sample,otherField,otherSample,n,y,min:x.from-y.to,max:x.to-y.from}
    trail.rows.push(r);trail[k]=r
   }
@@ -62,14 +62,14 @@ export function detailTrail(x){
    <strong>${axis[k]} · ${esc(r.label)}</strong>
    <div><button data-related="${y.id}">${art(y)}<span><b>${esc(y.title)}</b><small>${date(y)} · ${esc(point(y))}</small></span></button>
    <button class="match-btn" data-duo="${x.id}" data-with="${y.id}" aria-label="${esc(axis[k]+' mit '+y.title+' vergleichen')}">${icon('scale',18)}<span>Vergleichen</span></button></div>
-   <small>${period(r)} früher · ${fmt(r.n)} ${r.n===1?'früherer Treffer':'frühere Treffer'} in der Sparte</small>
+   <small>${period(r)} früher · ${fmt(r.n)} ${r.n===1?'früherer Treffer':'frühere Treffer'} in der damaligen Sparte</small>
    <details><summary>Katalogbelege ansehen</summary><p>${external(x.ref,'Dieses Werk')} · ${esc(proof(r.field,r.sample))}</p><p>${external(y.ref,'Früheres Werk')} · ${esc(proof(r.otherField,r.otherSample))}</p></details>
   </article>`
  }
  return `<section class="trail-block"><h4>Technik und Gestaltung im Zeitvergleich</h4>
   ${t.note?'<p>'+esc(t.note)+'</p>':''}
   ${keys.filter(k=>t[k]).map(part).join('')}${keys.filter(k=>!t[k]).map(part).join('')}
-  <small>${t.first?'Automatischer Katalogabgleich nach Sparten. '+statement:'Der automatische Abgleich erfasst nur ausgewählte Merkmale. Ein fehlender Treffer ist kein Hinweis auf eine Neuerung.'}${x.model?' Das vom Museum genannte Vorbild ist gesondert ausgewiesen.':''}</small></section>`
+  <small>${t.first?'Automatischer Katalogabgleich nach damaliger Sparte. '+statement:'Der automatische Abgleich erfasst nur ausgewählte Merkmale. Ein fehlender Treffer ist kein Hinweis auf eine Neuerung.'}${x.model?' Das vom Museum genannte Vorbild ist gesondert ausgewiesen.':''}</small></section>`
 }
 export function pairedTrail(pair){
  const x=pair.find((a,i)=>a.trail?.rows.some(r=>r.y===pair[1-i]))
@@ -101,7 +101,7 @@ export function trailGroups(rows){
   weit29:['Mindestens 1.000 Jahre',note+'Der kleinste mögliche Abstand beträgt in mindestens einem der beiden Bereiche 1.000 Jahre.'],
   ohne29:['Ohne früheren Treffer','Kein sicher älteres Werk mit passendem Einzelmerkmal im Abgleich der Sparte. Andere Vergleichstypen, etwa zur Gattung oder Vorlage, bleiben separat erhalten.'],
   vorlage29:['Mit datierter Vorlage','Diese Teilurteile beziehen sich auf Reproduktionen und Faksimiles. Die im Museumskatalog genannte Vorlage ist gesondert datiert.'],
-  studien29:['Alle damals geprüften Werke','Der systematische Katalogabgleich sucht in der gleichen Sparte nach früheren Verfahren, Formen und Motiven. '+statement],
+  studien29:['Alle damals geprüften Werke','Der systematische Katalogabgleich sucht in der damaligen Sparte nach früheren Verfahren, Formen und Motiven. '+statement],
   beispiele29:['Vertiefte Werkpaare','Die Quellen beider Werke wurden zusätzlich geprüft. '+statement]
  }
  return Object.fromEntries(trailModes.map(k=>[k,[definitions[k][0],rows.filter(x=>fitsTrail(x,k)),definitions[k][1]]]))
@@ -110,7 +110,7 @@ export function trailIntro(rows){
  const count=k=>fmt(rows.filter(x=>fitsTrail(x,k)).length)
  const link=(k,s)=>'<a href="?bestand='+k+'&amp;ansicht=chronik">'+count(k)+' '+s+'</a>'
  return `<section class="m-row" id="spuren"><h3>Technik und Gestaltung</h3><div class="how">
- <p>Für ${link('studien29','damalige Teilurteile')} haben wir nach früheren Beispielen innerhalb derselben Sparte gesucht. ${link('spuren29','Werke')} haben mindestens einen Treffer. Bei ${link('technik29','Werken')} ist es ein Verfahren oder eine Kombination von Malmittel und Träger, bei ${link('form29','Werken')} eine Form, ein Format oder ein Motiv. ${link('beide29','Werke')} zählen in beiden Gruppen. Bei ${link('kombi29','dieser Werke')} führt beides zum selben früheren Stück.</p>
+ <p>Für ${link('studien29','damalige Teilurteile')} haben wir nach früheren Beispielen innerhalb der damaligen Sparte gesucht. ${link('spuren29','Werke')} haben mindestens einen Treffer. Bei ${link('technik29','Werken')} ist es ein Verfahren oder eine Kombination von Malmittel und Träger, bei ${link('form29','Werken')} eine Form, ein Format oder ein Motiv. ${link('beide29','Werke')} zählen in beiden Gruppen. Bei ${link('kombi29','dieser Werke')} führt beides zum selben früheren Stück.</p>
  <p>In der Karte öffnet „Technik &amp; Form“ die Liste zum Zeitfenster. Gefiltert wird das jüngere Werk. Der ältere Beleg muss vor dessen frühestem Datum enden. Bei ${link('weit29','Werken')} liegen mindestens 1.000 Jahre dazwischen. Die Rechnung überspringt das Jahr null und behält die Unsicherheit der Katalogdatierung bei.</p>
  <p>Die <a href="?ansicht=vergleich&amp;thema=werke&amp;a=met-309326&amp;b=met-309508">beiden Gefäße aus Peru</a> zeigen einen Bügelausguss. Ein ähnliches Merkmal belegt weder eine direkte Vorlage noch die Übertragung einer Technik. ${link('vorlage29','Reproduktionen und Faksimiles')} mit datiertem Vorbild sind zusätzlich getrennt abrufbar.</p>
  <p>Die KI-gestützte Suche nutzt Titel, Material- und Technikangaben und Motivschlagworte. Luna und Claude Opus 5.6 erarbeiteten Suchregeln. Astra 6.3 prüfte und ergänzte Regeln und kontrollierte Stichproben. Alle Paare wurden automatisch auf Belegstellen und Datierung geprüft. Nur bei den ${link('beispiele29','vertieften Werkpaaren')} haben wir die hier erläuterte Auswahl zusätzlich einzeln nachgelesen.</p>
