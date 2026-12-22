@@ -1,6 +1,7 @@
 import {$,esc,fmt,art,point,cat,date,span,yr,icon,count,assessed,limitedReview,undecided,reviewStatus} from './shared.js'
 import {badge,earlier,millennial,rationale,within} from './niveau.js'
 
+import {trailModes,shortTrail,focusTrail,trailGroups} from './spuren.js'
 // The selected set follows the mode. Coverage and catalogue context always refer to the full window.
 const thousand=x=>x.model?.gap?.[0]>=1000
 const priorDistance=x=>x.model?.gap?.[0]??x.level.gap?.[0]??-1
@@ -9,7 +10,9 @@ const placed=x=>!!x&&!x.unplaced
 const amount=(n,s,p)=>fmt(n)+' '+(n===1?s:p)
 const briefPlace=x=>x.unplaced?'Ort offen':x.place
 const timeGap=gap=>!gap?'Abstand offen':(gap[1]===gap[0]?'ca. ':'mind. ')+fmt(gap[0])+(gap[0]===1?' Jahr':' Jahre')
-export function reference(x,lookup){
+export function reference(x,lookup,key=''){
+ const match=focusTrail(x,key)
+ if(match&&key!=='earlier'&&key!=='vorher'&&key!=='tausend'&&key!=='typ'&&key!=='fern'&&(!x.model||trailModes.includes(key)&&key!=='vorlage29'))return shortTrail(match)
  const e=x.level,m=x.model,y=e.other&&lookup(e.other)
  if(m)return {key:m.kind,label:m.label,when:m.start?span(m.start,m.end):'Datierung offen',gap:timeGap(m.gap)}
  if(!y||!e.gap||e.gap[0]<=0||e.relation==='hinweis'||e.scope26==='offen')return null
@@ -19,7 +22,7 @@ export function timeBrief(s,lookup,review,ops){
  const strip=$('#time-brief'),dialog=$('#window-read'),selector=$('#window-group'),places=$('#window-country'),list=$('#window-list')
  const small=matchMedia('(max-width:600px)')
  small.addEventListener('change',()=>{if(selection)update(windowRows,visible,selection)})
- const slots=['judged','places','earlier','model','type']
+ const slots=['judged','places','spuren29','earlier','model','type']
  strip.innerHTML=slots.map(k=>'<button type="button" aria-haspopup="dialog" data-inspect="'+k+'"><span></span><b></b><small></small>'+icon('chevron-right',14)+'</button>').join('')
  const parts=Object.fromEntries(slots.map(k=>[k,strip.querySelector('[data-inspect="'+k+'"]')]))
  let windowRows=[],visible=[],mapped=[],models=[],types=[],older=[],ranked=[],evaluation=0,mode='',location='',page=0,group=[],matches=[],selection=null
@@ -32,10 +35,15 @@ export function timeBrief(s,lookup,review,ops){
   windowRows=all;visible=shown;selection=selectionRows
   const byCountry=new Map(),byKind={}
   evaluation=0;mapped=[];models=[];types=[];older=[]
-  let partialReviews=0,long=0,remote=0,ancient=0,inside=0,unknown=0
+  let olderT=0,olderG=0,olderBoth=0,partialReviews=0,long=0,remote=0,ancient=0,inside=0,unknown=0
   for(const x of all){
    if(assessed(x))evaluation++
-   else if(limitedReview(x))partialReviews++
+   else if(limitedReview(x)){
+    partialReviews++
+    if(x.trail.t)olderT++
+    if(x.trail.g)olderG++
+    if(x.trail.first)olderBoth++
+   }
    if(x.model){models.push(x);if(thousand(x))long++}
    if(x.level.method==='typ'){
     types.push(x)
@@ -56,11 +64,13 @@ export function timeBrief(s,lookup,review,ops){
   proof.children[0].textContent=fmt(inside)+' ganz im Zeitraum'
   proof.children[1].textContent=unknown?fmt(unknown)+' ohne Datierung':fmt(partial)+' überlappend'
   proof.title=(s.peak?'Spitze der Zeit':'Alle Werke')+' · '+count(shown.length)+' · Werke nach Datierung anzeigen'
-  set('judged','Werkurteile',fmt(evaluation)+' von '+fmt(all.length),fmt(partialReviews)+' Teilurteile · '+fmt(open)+' offen')
-  set('places',s.peak?'Orte der Spitzenwerke':'Kartenorte nach Gebiet',ranked.slice(0,small.matches?1:2).map(([k,n])=>k+' '+fmt(n)).join(' · ')||'Kein Kartenpunkt',off?fmt(mapped.length)+' mit Ort · '+fmt(off)+' offen':amount(ranked.length,'Gebiet','Gebiete')+' · '+fmt(mapped.length)+' mit Ort')
-  set('earlier',s.peak?'Mit Parallelen':'Frühe Parallelen',amount(older.length,'Vergleich','Vergleiche'),fmt(ancient)+' ab 1.000 Jahren')
+  set('judged','Werkurteile',fmt(evaluation)+' von '+fmt(all.length),small.matches?fmt(partialReviews)+' Teilurteile':fmt(partialReviews)+' Teilurteile · '+fmt(open)+' offen')
+  set('places',small.matches?'Kartenorte':s.peak?'Orte der Spitzenwerke':'Kartenorte nach Gebiet',ranked.slice(0,small.matches||innerWidth<1470?1:2).map(([k,n])=>k+' '+fmt(n)).join(' · ')||'Kein Kartenpunkt',off?small.matches?fmt(off)+' ohne Ort':fmt(mapped.length)+' mit Ort · '+fmt(off)+' offen':amount(ranked.length,'Gebiet','Gebiete')+' · '+fmt(mapped.length)+' mit Ort')
+  set('spuren29','Technik & Form',fmt(olderBoth)+' mit Beleg',s.peak?'Alle Teilurteile':small.matches?fmt(partialReviews)+' geprüft':fmt(olderT)+' Technik · '+fmt(olderG)+' Form')
+  parts.spuren29.title='Frühere Beispiele zu '+fmt(olderBoth)+' von '+fmt(partialReviews)+' Teilurteilen im gesamten Zeitfenster. Davon '+fmt(olderT)+' zur Technik und '+fmt(olderG)+' zur Gestaltung.'
+  set('earlier',s.peak?'Mit Parallelen':'Grundvergleich',amount(older.length,'Vergleich','Vergleiche'),fmt(ancient)+' ab 1.000 Jahren')
   set('model','Vorbild & Werk',amount(models.length,'Beleg','Belege'),s.peak?'Alle im Zeitraum':fmt(long)+' ab 1.000 Jahren')
-  set('type',small.matches?'Typen · autom.':'Typvergleich · automatisch',amount(types.length,'Paar','Paare'),s.peak?'Alle im Zeitraum':fmt(remote)+' überregional')
+  set('type',small.matches?'Typen · autom.':'Typvergleich',amount(types.length,'Paar','Paare'),s.peak?'Alle im Zeitraum':fmt(remote)+' überregional')
   for(const el of document.querySelectorAll('#legend button')){
    const k=el.dataset.cat,n=k==='all'?shown.length:byKind[k]||0
    const num=el.querySelector('b')
@@ -88,6 +98,7 @@ export function timeBrief(s,lookup,review,ops){
    unknown:['Ohne Datierung',visible.filter(x=>x.timeOpen),'Zeitlich offene Stücke erscheinen nur in der Gesamtansicht.'],
    all:['Alle Werke',windowRows,'Alle Werke im gewählten Zeitraum mit den gesetzten Filtern.'],
    judged:['Werkurteile',windowRows.filter(assessed),'Einzelurteile bewerten den Beitrag des ganzen Werks. Nur diese Gruppe bildet die Grundlage der Spitzenauswahl.'],
+   ...trailGroups(windowRows),
    limited:['Teilurteile',windowRows.filter(limitedReview),'Belegt ist eine bestimmte Form, eine Technik oder ein Vorbild. Aus diesem Befund ergibt sich noch kein Rang des Werks.'],
    images:['Bildprüfung',windowRows.filter(x=>x.level.scope28),'Die 2.509 zuvor offenen Einträge im gewählten Zeitraum. Im Detail lässt sich das neue Urteil mit der früheren Begründung vergleichen.'],
    pairedImages:['Direkte Bildvergleiche',windowRows.filter(x=>x.level.peer28),'Öffne ein Werk und wähle „Vergleichen“. Die beiden Abbildungen und ihre Besonderheiten stehen dann nebeneinander. Das Vergleichsstück kann außerhalb des Zeitfensters liegen.'],
@@ -99,7 +110,7 @@ export function timeBrief(s,lookup,review,ops){
    peaks:['Spitze der Zeit',selection,'Das jeweilige Werk erfüllt das gewählte Spitzenkriterium. Das Kriterium und die Begründung stehen beim Werk.'],
    places:['Mit Kartenpunkt',mapped,'Die Ortsangabe kann die Herstellung, den Fund, eine Aufführung oder eine Vorlage bezeichnen. Die Rangfolge zählt die Einträge je heutigem Gebiet.'],
    unplaced:['Ohne Kartenpunkt',visible.filter(x=>x.unplaced),'Die Quelle erlaubt keine eindeutige geografische Zuordnung.'],
-   earlier:['Merkmal früher belegt',older,'Ein ähnliches Merkmal ist früher belegt. Automatische Typvergleiche sind hier mitgezählt. Ähnlichkeit allein belegt keine Übernahme.'],
+   earlier:['Merkmal früher belegt',older,'Der bisherige Vergleich umfasst auch ähnliche Werktypen und Werkstoffe. Für einzelne Verfahren und Motive wähle „Frühere Beispiele“.'],
    model:['Vorbild und Werk',models,'Die Quelle nennt ein Vorbild oder einen älteren Stil. Die Zeitachse folgt dem jüngeren Werk. Datierung und Zeitabstand stehen jeweils beim Beispiel.'],
    forms:['Stil und Form',models.filter(x=>!['Faksimile','Reproduktion'].includes(x.model.kind)),'Ältere Stile, Formen oder Statuentypen ohne die als Reproduktion oder Faksimile geführten Stücke.'],
    type:['Automatischer Typvergleich',types,'Die ursprüngliche Titelsuche umfasst Paare mit mindestens 500 Jahren Abstand. Wo die Nachprüfung den Zusammenhang offenlässt, steht im Werk ein Suchhinweis.'],
@@ -112,10 +123,18 @@ export function timeBrief(s,lookup,review,ops){
   records=groups()
   selector.innerHTML=Object.entries(records).map(([key,[name,rows]])=>'<option value="'+key+'">'+esc(name)+' · '+fmt(rows.length)+'</option>').join('')
   $('#window-title').textContent=span(yr(s.a),yr(s.b))
+  if(key==='spuren29')key=trailModes.includes(s.source)?s.source:records[key][1].length?key:'studien29'
   selector.value=key==='judged'&&!evaluation?(windowRows.some(limitedReview)?'limited':'pending'):key==='places'&&!mapped.length?'unplaced':key
   select()
   dialog.showModal()
   dialog.scrollTop=0
+ }
+ const tabs=$('#trail-tabs')
+ tabs.onclick=e=>{const key=e.target.closest('[data-trace]')?.dataset.trace;if(key){selector.value=key;select()}}
+ function distance(x){
+  if(!trailModes.includes(mode)||mode==='vorlage29')return priorDistance(x)
+  if(mode==='technik29'||mode==='form29')return focusTrail(x,mode)?.min??-1
+  return x.trail.rows[0]?.min??-1
  }
  function select(){
   mode=selector.value;location='';page=0
@@ -123,22 +142,32 @@ export function timeBrief(s,lookup,review,ops){
   const followsMode=['visible','inside','partial','unknown','places','unplaced','earlier','peaks','newPeaks'].includes(mode)
   $('#window-mode').textContent=(followsMode&&s.peak?'Spitzenauswahl':'Gesamtes Zeitfenster')+' · '+name
   $('#window-note').textContent=note
+  const traced=trailModes.includes(mode)
+  tabs.hidden=!traced
+  tabs.innerHTML=traced?[['spuren29','Früher'],['technik29','Technik'],['form29','Gestaltung'],['beide29','Beides'],['kombi29','Am selben Werk'],['ohne29','Ohne Treffer']].map(([key,title])=>'<button data-trace="'+key+'" aria-pressed="'+(mode===key)+'">'+title+' <b>'+fmt(records[key][1].length)+'</b></button>').join(''):''
   group=rows.slice()
+  if(traced)group.sort((x,y)=>Number(!!y.trail.note&&y.trail.noteKey===focusTrail(y,mode)?.k)-Number(!!x.trail.note&&x.trail.noteKey===focusTrail(x,mode)?.k)||distance(y)-distance(x))
   if(['model','forms','type','remote','earlier'].includes(mode))group.sort(maxDistance)
   const countries=new Map()
   for(const x of group)if(placed(x))countries.set(x.country,(countries.get(x.country)||0)+1)
   places.hidden=!countries.size
   places.innerHTML='<option value="">Alle Gebiete</option>'+[...countries].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'de')).map(([name,n])=>'<option value="'+esc(name)+'">'+esc(name)+' · '+fmt(n)+'</option>').join('')
-  $('#window-lag').hidden=!['model','forms','type','remote','earlier'].includes(mode)
+  $('#window-lag').hidden=!(traced&&!['ohne29','vorlage29'].includes(mode))&&!['model','forms','type','remote','earlier'].includes(mode)
   $('#window-millennium').checked=false
   fill()
  }
  function fill(){
   const long=$('#window-millennium').checked
-  matches=group.filter(x=>(!location||placed(x)&&x.country===location)&&(!long||priorDistance(x)>=1000))
+  matches=group.filter(x=>(!location||placed(x)&&x.country===location)&&(!long||distance(x)>=1000))
   const start=page*12
   list.innerHTML=matches.slice(start,start+12).map(x=>{
-   const r=reference(x,lookup),a=!x.model&&x.level.other&&lookup(x.level.other)
+   if(trailModes.includes(mode)&&mode!=='vorlage29'){
+    const primary=focusTrail(x,mode),r=long&&primary?.min<1000?x.trail.rows[0]:primary
+    const desc=mode==='kombi29'?x.trail.t.label+' · '+x.trail.g.label+' · '+timeGap([r.min,r.max])+' früher':r?(r.k==='t'?'Technik':'Gestaltung')+' · '+r.label+' · '+(r.min===r.max?'':'mind. ')+fmt(r.min)+(r.min===1?' Jahr':' Jahre')+' früher':x.trail.tWhy===x.trail.gWhy?x.trail.tWhy:'Technik · '+x.trail.tWhy+' Gestaltung · '+x.trail.gWhy
+    const hint=r?'Früher · '+date(r.y)+' · '+esc(point(r.y)):'Katalogabgleich'
+    return `<div class="read-row trace-row"><button data-open="${x.id}">${art(x)}<span><small>${date(x)} · ${esc(point(x))}</small><b>${esc(x.title)}</b><span>${esc(desc)}</span><small>${hint}</small></span></button>${r?`<button class="read-prior" data-duo="${x.id}" data-with="${r.y.id}" title="${esc(r.y.title)}" aria-label="Mit ${esc(r.y.title)} vergleichen">${art(r.y)}<small>Vergleichen</small></button>`:''}</div>`
+   }
+   const r=reference(x,lookup,'earlier'),a=!x.model&&x.level.other&&lookup(x.level.other)
    const meaning=mode!=='earlier'&&(x.level.scope28||x.level.scope27||assessed(x)||undecided(x))?rationale(x,review.get(x))||x.note:r?r.key+' · '+r.label+' · '+r.when+' · '+r.gap:x.level.reason||x.note||'Urteil offen'
    const label=assessed(x)?badge(x,true):'<span class="judgement">'+reviewStatus(x)+'</span>'
    return '<div class="read-row"><button data-open="'+x.id+'">'+art(x)+'<span><small>'+date(x)+' · '+esc(x.unplaced?'Ort offen':point(x))+' · '+esc(x.where)+'</small><b>'+esc(x.title)+'</b><span>'+esc(meaning)+'</span>'+label+'</span></button>'+(a&&(r||mode==='type'||mode==='remote')?'<button class="read-prior" data-open="'+a.id+'" title="Älteres Werk öffnen">'+art(a)+'<small>'+(x.level.relation==='hinweis'?'Suchhinweis':'Früher')+' · '+date(a)+'</small></button>':'')+'</div>'

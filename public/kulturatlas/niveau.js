@@ -1,5 +1,6 @@
 import {$,fmt,esc,at,lo,hi,year,span,yr,cat,categories,icon,art,point,place,date,external,download,count,assessed,limitedReview,undecided,reviewStatus,processName} from './shared.js'
 
+import {detailTrail,trailFields,trailColumns} from './spuren.js'
 // A work has one editorial decision. Changing the visible pool must never promote a local maximum.
 export const honours={
  R:['Messbare Spitze','Ein Maß erreicht im damaligen Vergleich einen herausragenden Wert. Wir benennen, was gemessen wurde und wie gut der Vergleich trägt. Eine große Glocke kann beim Abkühlen reißen. Ihre Masse bleibt messbar, ihr Klang bleibt unbekannt.'],
@@ -104,11 +105,11 @@ export function assessment(entries,find,review,links){
  const paths=new Map(links.map(d=>[d.key,d]))
  const outgoing=x=>(x.level.out||[]).map(k=>paths.get(k))
  const act=(x,d)=>x.level.effect||d?.effect||outgoing(x).map(r=>r.title).join(' · ')||none
- const fields=['Werk-ID','Art des Beitrags im Kurzvergleich','Spitze der Zeit','Spitzenkriterium','Begründung im Zeitvergleich','Vergleichswerk','Link zum Vergleichswerk','Beziehung im Zeitvergleich','Kleinster Abstand in Jahren','Größter Abstand in Jahren','Merkmal mindestens 1000 Jahre früher','Regionaler Status','Zusätzliche Nachweise zum Kurzvergleich','Spätere Wirkung im Kurzvergleich','Nachweise zur weiteren Verwendung','Gemeinsames Merkmal','Bereich des Merkmals','Region im erweiterten Vergleich','Region im engen Vergleich','Begründung zur Region','Quelle zur Region','Prüfung des Bezugs zum Vergleichswerk','Link zur Prüfung des Bezugs','Quellen zum Bezug der Werke']
+ const fields=['Werk-ID','Art des Beitrags im Kurzvergleich','Spitze der Zeit','Spitzenkriterium','Begründung im Zeitvergleich','Vergleichswerk','Link zum Vergleichswerk','Beziehung im Zeitvergleich','Kleinster Abstand in Jahren','Größter Abstand in Jahren','Merkmal mindestens 1000 Jahre früher','Regionaler Status','Zusätzliche Nachweise zum Kurzvergleich','Spätere Wirkung im Kurzvergleich','Nachweise zur weiteren Verwendung','Gemeinsames Merkmal','Bereich des Merkmals','Region im erweiterten Vergleich','Region im engen Vergleich','Begründung zur Region','Quelle zur Region','Prüfung des Bezugs zum Vergleichswerk','Link zur Prüfung des Bezugs','Quellen zum Bezug der Werke',...trailFields]
  function columns(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const prior=e.gap?.[0]>0
-  return [x.id,kindName(x),e.peak?'Ja':assessed(x)?'Nicht ausgewählt':'Offen',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | ')]
+  return [x.id,kindName(x),e.peak?'Ja':assessed(x)?'Nicht ausgewählt':'Offen',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),...trailColumns(x)]
  }
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
@@ -122,6 +123,8 @@ export function assessment(entries,find,review,links){
    <div class="study-verdict">${badge(x,true)}${e.peak&&e.type!=='g'?'<span> · '+kindName(x)+'</span>':!e.peak&&assessed(x)?'<span> · Außerhalb der Spitzenauswahl</span>':''}</div>
    ${x.note&&x.note===rationale(x,p)?'':'<p>'+esc(rationale(x,p))+'</p>'}
    ${e.scope26?`<small class="review-method">${esc(processName(x))}${limitedReview(x)?' · Kein Rangurteil über das Gesamtwerk.':''}</small>`:e.method?`<small class="review-method">${e.recheck?'KI-Einzelbewertung nach den Museumskatalogen · Luna, gegengeprüft mit Astra 6.3.'+(e.featureType==='m'?' Der automatische Vergleich unten betrifft nur den Werkstoff.':''):x.addition==='sammlung23'?'Einzelbewertung nach dem verlinkten Museums- oder Ausstellungsbeleg.':x.addition?'Einzelbewertung anhand der verlinkten Fachliteratur und Fundberichte.':'Einzelprüfung anhand der Museumsangaben'}</small>`:''}
+   ${e.dateConflict29?'<small class="review-method">'+esc(e.dateConflict29)+'</small>':e.redated29?'<small class="review-method">Datierung nach Katalog korrigiert · '+esc(x.original)+'</small>':''}
+   ${detailTrail(x)}
    ${peer?`<div class="preceding visual-twin"><strong>Direkter Bildvergleich</strong><p>${esc(e.pairText28)}</p>
     <div><button data-related="${peer.id}">${art(peer)}<span><b>${esc(peer.title)}</b><small>${date(peer)} · ${esc(point(peer))}</small></span></button>
     <button class="match-btn" data-duo="${x.id}" data-with="${peer.id}" title="Beide Bilder nebeneinander" aria-label="Mit ${esc(peer.title)} vergleichen">${icon('scale',18)}<span>Vergleichen</span></button></div></div>`:''}
@@ -130,7 +133,7 @@ export function assessment(entries,find,review,links){
    ${e.group27?`<small class="review-method">Katalogzuordnung korrigiert · ${esc(cat[e.group27].name)} → ${esc(cat[x.g].name)}</small>`:''}
    ${e.cohort26?`<div class="geo-evidence"><strong>Vergleichsgruppe · ${esc(e.cohort26[0])}</strong><p>${fmt(e.cohort26[1])} weitere Katalogeinträge derselben Sparte im Prüflos mit gleicher Bezeichnung. Davon ${fmt(e.cohort26[2])} sicher früher und ${fmt(e.cohort26[3])} mit überlappender Datierung. Die Bezeichnung kann sehr weit gefasst sein.</p></div>`:''}
    ${y?`<div class="preceding">
-    <strong>${connect}</strong>${e.feature?`<span class="common-feature">${esc(e.feature26||e.feature)}</span>`:''}
+    <strong>${x.trail?'Bisheriger Vergleich · ':''}${connect}</strong>${e.feature?`<span class="common-feature">${esc(e.feature26||e.feature)}</span>`:''}
     <div><button data-related="${y.id}">${art(y)}<span><b>${esc(y.title)}</b><small>${date(y)} · ${esc(y.place)}</small></span></button>
     <button class="match-btn" data-duo="${x.id}" data-with="${y.id}" title="Beide Werke nebeneinander" aria-label="Mit ${esc(y.title)} vergleichen">${icon('scale',18)}<span>Vergleichen</span></button></div>
     <small>${gapText(e,x.time==='Näherung'||y.time==='Näherung')}${earlier(x)&&!e.path?'. Der Abstand allein belegt keine Übernahme.':''}</small>

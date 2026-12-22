@@ -5,6 +5,7 @@ import {timeControl} from './time.js'
 import {comparison} from './compare.js'
 import {method} from './method.js'
 import {magnify} from './gallery.js'
+import {connectTrails,fitsTrail} from './spuren.js'
 import {timeBrief,reference} from './zeitblick.js'
 
 for(const el of $$('[data-i]'))el.outerHTML=icon(el.dataset.i)
@@ -110,7 +111,7 @@ const typesView=s=>s.source==='typ'||s.source==='fern'
 const expeditions=[
  ['vorbild','Vorbild & Werk'],['typ','Typen im Zeitvergleich'],['nil','Ägypten'],['hellas','Griechenland'],['rom','Rom'],['umfeld','Nachbarregionen'],['malerei','Malerei ab 1801'],['klang','Musik ab 1801'],['denken','Philosophie ab 1801']
 ]
-const member=(x,k)=>k==='bild28'?!!x.level.scope28:k==='paar28'?!!x.level.peer28:k==='werk28'?x.level.scope28==='werk':k==='bezug28'?x.level.scope28==='bezug':k==='ungeklaert28'?x.level.scope28==='offen':k==='spitze28'?!!(x.level.scope28&&x.level.peak):k==='kontext28'?['umfeld','schema','beispiel','gesperrt'].includes(x.level.visual28):k==='wechsel28'?!!x.level.group28:k==='einzel27'?!!x.level.scope27:k==='werk27'?x.level.scope27==='werk':k==='bezug27'?x.level.scope27==='bezug':k==='ungeklaert27'?x.level.scope27==='offen':k==='spitze27'?!!(x.level.scope27==='werk'&&x.level.peak):k==='wechsel27'?!!x.level.group27:k==='offenstand26'?x.level.scope26==='offen':k==='teilstand26'?x.level.scope26==='bezug':k==='neuwerk26'?x.level.scope26==='werk':k==='werkurteil'?assessed(x):k==='bezug26'?limitedReview(x):k==='ungeklaert26'?undecided(x):k==='runde26'?!!x.level.scope26:k==='einzel26'?x.level.route26==='einzeln':k==='spitze26'?!!(x.level.scope26==='werk'&&x.level.peak):k==='zugang'?!!x.wave:k==='vorbild'?!!x.model:k==='tausendvorbild'?x.model?.gap?.[0]>=1000:k==='ohnekopie'?x.model&&!['Faksimile','Reproduktion'].includes(x.model.kind):k==='tradition'?['Stilzitat','Formzitat'].includes(x.model?.kind):k==='nachbau'?['Faksimile','Reproduktion'].includes(x.model?.kind):k==='fassung'?x.model?.kind==='Römische Fassung':k==='unlokal'?x.unplaced:k==='katalog'?x.level.old26==='k':k==='typ'||k==='fern'?x.level.method==='typ'&&(k!=='fern'||(!x.unplaced&&!byId(x.level.other).unplaced&&x.reg!==byId(x.level.other).reg)):['klang','denken','malerei'].includes(k)?x.start>1800&&x.g===({klang:'M',denken:'H',malerei:'P'})[k]&&!x.model:['nil','hellas','rom','umfeld'].includes(k)&&x.focus===k
+const member=(x,k)=>k.endsWith('29')?k==='datum29'?!!x.level.redated29:fitsTrail(x,k):k==='bild28'?!!x.level.scope28:k==='paar28'?!!x.level.peer28:k==='werk28'?x.level.scope28==='werk':k==='bezug28'?x.level.scope28==='bezug':k==='ungeklaert28'?x.level.scope28==='offen':k==='spitze28'?!!(x.level.scope28&&x.level.peak):k==='kontext28'?['umfeld','schema','beispiel','gesperrt'].includes(x.level.visual28):k==='wechsel28'?!!x.level.group28:k==='einzel27'?!!x.level.scope27:k==='werk27'?x.level.scope27==='werk':k==='bezug27'?x.level.scope27==='bezug':k==='ungeklaert27'?x.level.scope27==='offen':k==='spitze27'?!!(x.level.scope27==='werk'&&x.level.peak):k==='wechsel27'?!!x.level.group27:k==='offenstand26'?x.level.scope26==='offen':k==='teilstand26'?x.level.scope26==='bezug':k==='neuwerk26'?x.level.scope26==='werk':k==='werkurteil'?assessed(x):k==='bezug26'?limitedReview(x):k==='ungeklaert26'?undecided(x):k==='runde26'?!!x.level.scope26:k==='einzel26'?x.level.route26==='einzeln':k==='spitze26'?!!(x.level.scope26==='werk'&&x.level.peak):k==='zugang'?!!x.wave:k==='vorbild'?!!x.model:k==='tausendvorbild'?x.model?.gap?.[0]>=1000:k==='ohnekopie'?x.model&&!['Faksimile','Reproduktion'].includes(x.model.kind):k==='tradition'?['Stilzitat','Formzitat'].includes(x.model?.kind):k==='nachbau'?['Faksimile','Reproduktion'].includes(x.model?.kind):k==='fassung'?x.model?.kind==='Römische Fassung':k==='unlokal'?x.unplaced:k==='katalog'?x.level.old26==='k':k==='typ'||k==='fern'?x.level.method==='typ'&&(k!=='fern'||(!x.unplaced&&!byId(x.level.other).unplaced&&x.reg!==byId(x.level.other).reg)):['klang','denken','malerei'].includes(k)?x.start>1800&&x.g===({klang:'M',denken:'H',malerei:'P'})[k]&&!x.model:['nil','hellas','rom','umfeld'].includes(k)&&x.focus===k
 const lag=x=>x.model?.gap?.[0]??x.level.gap?.[0]??-1
 const modelSpan=m=>m.start?span(m.start,m.end):'Datierung offen'
 const duration=m=>m.gap?(m.gap[0]===m.gap[1]?'ca. '+fmt(m.gap[0]):fmt(m.gap[0])+'–'+fmt(m.gap[1]))+' Jahre':'Abstand offen'
@@ -320,14 +321,14 @@ function feature(){
  }
  if(!x){el.innerHTML=`<div class="no"><b>Dieser Ausschnitt ist leer.</b><p>Verschiebe die Zeitgrenzen oder löse einen Filter.</p><button class="under" data-reset>Alles zeigen</button></div>`;renderKey='';return}
  const review=!x.ms&&state.source.startsWith('profil')?compare.review.get(x):null
- const key=x.id+'|'+state.peak+'|'+(x.ms?.text||'')+'|'+state.reference+'|'+(review?.key||'')
+ const key=x.id+'|'+state.source+'|'+state.peak+'|'+(x.ms?.text||'')+'|'+state.reference+'|'+(review?.key||'')
  if(renderKey===key&&el.querySelector('[data-open]')){
   $('#where-in').textContent=fmt(filtered.indexOf(x)+1)+' / '+fmt(filtered.length)
   for(const b of $$('[data-step]'))b.disabled=filtered.length<2
   return
  }
  renderKey=key
- const prior=reference(x,byId)
+ const prior=reference(x,byId,state.source)
  const desc=state.peak||x.level.scope26&&!prior?rationale(x,compare.review.get(x)):review?.headline||x.note||x.medium||subtitle(x)
  const status=assessed(x)?'':reviewStatus(x)
  const detail=[x.by,x.wave==='werke'?x.event:x.culture].filter(Boolean).join(' · ')
@@ -744,7 +745,7 @@ const topicKeywords={
  'Schifffahrt und Navigation':'Seefahrt Schifffahrt Navigation'
 }
 async function start(){
- const [db,geo,measures,topics,links,profiles,related,ratings]=await Promise.all(['werke','welt','messwerte','themen','wege','einordnung','bezug','pruefung'].map(async name=>{
+ const [db,geo,measures,topics,links,profiles,related,ratings,traces]=await Promise.all(['werke','welt','messwerte','themen','wege','einordnung','bezug','pruefung','spuren'].map(async name=>{
   const res=await fetch(base+name+'.json');if(!res.ok)throw Error('Fehlende Datei '+name);return res.json()
  }))
  entries=db.entries
@@ -756,6 +757,8 @@ async function start(){
   x.search=norm([x.title,x.wiki,x.de,x.place,x.country,x.reg,x.level.region,x.by,x.origTitle,x.note,x.locNote,x.level.feature,x.model?.label,x.model?.kind,x.focus==='hellas'?'Griechenland griechisch ägäisch':x.focus==='rom'?'Rom römisch':'',x.keywords,x.culture,x.collection,x.objectNo,x.medium,x.audio?.title,x.audio?.artist,x.audio?'Hörbeispiel Musik hören Audio':'',x.event,x.periodNote,x.where,dateInfo(x),cat[x.g].name,cat[x.g].label,aliases(x)].filter(Boolean).join(' '))
   lookup.set(x.id,x)
  }
+ connectTrails(entries,byId,traces)
+ for(const x of entries)if(x.trail?.first)x.search+=' '+norm(x.trail.rows.map(t=>t.label).join(' '))
  for(const g of related)for(const id of g.ids){
   const x=byId(id)
   if(!x)throw Error('Fehlender Eintrag '+id)

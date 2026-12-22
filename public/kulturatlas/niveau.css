@@ -884,3 +884,53 @@ body[data-tab=chronik] #regions{display:none}
 .duo-visual b{font-size:12px;letter-spacing:.045em;text-transform:uppercase}
 .duo-visual p,.study .visual-twin p{margin:5px 0 0;font-size:15px;line-height:1.55}
 .study .visual-twin p{margin:6px 0 11px;font-size:14px}
+/* Zeitfenster und nachprüfbare Katalogpaare */
+#time-brief{grid-template-columns:1.16fr 1.42fr 1.36fr 1.05fr .94fr 1.13fr}
+#time-brief button[data-inspect="spuren29"]{background:#e5eee9;border-radius:4px;color:#123e40}
+#time-brief button[data-inspect="spuren29"]:is(:hover,:focus-visible){background:#d6e5de}
+#time-brief [data-inspect="spuren29"] span{color:inherit;font-weight:650}
+#trail-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0}
+#trail-tabs button{font-size:13px;font-weight:520;line-height:1.3;padding:6px 9px;border-radius:4px;background:#ecece4}
+#trail-tabs button b{font-weight:620;font-variant-numeric:tabular-nums;margin-left:3px}
+#trail-tabs button[aria-pressed=true]{background:var(--sage);color:#fff}
+#trail-tabs button:hover{box-shadow:inset 0 0 0 1px var(--sage)}
+.trail-block{padding:14px 0 4px;margin-top:12px;border-top:1px solid var(--thin)}
+.trail-block h4{font-family:inherit;font-size:16px;line-height:1.35;color:var(--sage);font-weight:660;margin:0 0 6px}
+.study .trail-block p{margin:5px 0 9px;font-size:14px;line-height:1.5}
+.trail-block>small{display:block;color:var(--sub);font-size:12px;line-height:1.5;margin:6px 0}
+.study .trail-hit{margin:10px 0;border-radius:6px;padding:12px;background:#e6eeea}
+.study .trail-hit[data-axis=g]{background:#f2ecdf}
+.trail-hit details{margin-top:8px;font-size:13px;overflow-wrap:anywhere}
+.trail-hit summary{cursor:pointer;color:var(--sage);font-weight:600}
+.study .trail-hit details p{font-size:13px;margin:5px 0}
+.trail-hit a,.duo-trail a{color:var(--sage);text-decoration:underline;text-underline-offset:2px}
+.duo-trail>div{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.duo-trail small{font-size:12px;line-height:1.45}
+.trace-row button:first-child>span>span{font-weight:560;color:var(--sage)}
+@media(max-width:1180px){
+ #time-brief button{padding-left:6px;padding-right:13px}
+ #time-brief button svg{right:1px;width:11px}
+ #time-brief b{font-size:13px}
+ #time-brief span,#time-brief small{font-size:10.5px}
+}
+@media(max-width:860px){
+ #time-brief{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #time-brief button:nth-child(n){grid-column:auto}
+ #time-brief button:nth-child(3){padding-left:6px}
+ #time-brief button:nth-child(4){border-left:0;padding-left:0}
+ #time-brief button:nth-child(n) small{font-size:10px}
+ #time-brief button:nth-child(n) b{font-size:12px}
+ #time-brief button:nth-child(1) b{letter-spacing:-.04em}
+}
+@media(max-width:600px){
+ #trail-tabs{margin-top:6px;gap:3px}
+ #trail-tabs button{font-size:11.5px;padding:4px 6px}
+ #time-brief button:nth-child(n){padding-right:3px}
+ #time-brief button svg{display:none}
+ .duo-trail{padding:12px}
+ .duo-trail>div{font-size:12px;gap:10px}
+ .read-row.trace-row .read-prior small{font-size:10.5px}
+}
+@media(min-width:861px){#trail-tabs button{font-size:12px;padding:6px 7px}}
+#trail-tabs[hidden]{display:none}
+@media(max-width:600px){#time-brief button[data-inspect="spuren29"]{padding-left:4px} #time-brief button:nth-child(3) b{font-size:11.5px}}

@@ -89,6 +89,7 @@ const textCard=(x,review)=>{
  ${d?`<button class="under" data-profile="${d.key}">Was war neu?${icon('arrow-right',16)}</button>`:''}</div>
  </div>`
 }
+import {pairedTrail} from './spuren.js'
 export function juxtapose(entries,find,review,save,matches){
  const el=$('#compare')
  const presets=examples.filter(([,a,b])=>find(a)&&find(b))
@@ -116,6 +117,7 @@ export function juxtapose(entries,find,review,save,matches){
      <div class="duo-choose">${pair.map((x,i)=>chooser(i,x.title)).join('')}</div>
      <div class="duo-faces">${pair.map(face).join('')}</div>
      <div class="duo-photos">${pair.map(picture).join('')}</div>
+     ${pairedTrail(pair)}
      ${visual?'<div class="duo-visual"><b>Bildvergleich</b><p>'+esc(visual)+'</p></div>':''}
      ${calc?trial(pair,block):''}
      <div class="duo-notes">${pair.map(x=>textCard(x,review)).join('')}</div>

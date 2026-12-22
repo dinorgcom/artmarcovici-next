@@ -1,4 +1,5 @@
 import {$,esc,fmt,icon,external,categories,cat,date,point} from './shared.js'
+import {trailIntro} from './spuren.js'
 import {standards} from './niveau.js'
 export function method(rows,series,profiles,topics,links,related) {
  const group=k=>rows.filter(r=>r.set===k)
@@ -15,6 +16,7 @@ export function method(rows,series,profiles,topics,links,related) {
     ['m',m,'Museumsobjekte','Einzelstücke aus dem Metropolitan Museum of Art und dem Cleveland Museum of Art. Die Detailansicht nennt den Originaltitel, die Inventarnummer und die Datierung des Museums.'],
     ['b',b,'Erweiterter Baukatalog','Einträge aus Wikidata mit verknüpfter Referenz zum Datum, Ortskoordinaten, einem Bild und einer weiteren Datumsnennung im englischen Artikel. Die Angabe kann die Gründung oder einen Vorgängerbau betreffen.']].map(([k,c,t,d])=>`<article><b>${fmt(c)}</b><h3>${t}</h3><p>${d}</p><button class="under" data-viewset="${k}">In der Chronik öffnen ${icon('arrow-right',16)}</button></article>`).join('')}
  </div>
+ ${trailIntro(rows)}
  <section class="m-row"><h3>Alter des Werks und Alter der Form</h3><div class="how">
   <p>Die neue Auswahl umfasst <a href="?ansicht=chronik&amp;bestand=zugang">${fmt(rows.filter(x=>x.wave).length)} Einträge</a>. Für ${fmt(rows.filter(x=>x.model).length)} nennt der Katalog ein Vorbild, eine ältere Tradition oder einen Stil. Bei <a href="?objekt=met-544557">Inenis Jagdszene</a> gehört das Jahr 1929 zum Faksimile. Datiert man das Motiv, kommt man auf etwa 1525–1425 v. Chr.</p>
   <p>Für den kleinsten zeitlichen Abstand rechnen wir vom Ende der älteren bis zum Beginn der jüngeren Datierung. Die größte Spanne verbindet die beiden äußeren Grenzen. Das Jahr null entfällt. Ungefähre Datierungen bleiben Näherungen. Ein Zeitraum für einen Stil bezeichnet oft viele mögliche Vorbilder. Bei Angaben zu Nachbildungen stehen „früh“ und „spät“ für das erste und letzte Drittel des Jahrhunderts. Ein früherer Erwerb durch das Museum begrenzt diese Spanne nach oben. So liegt eine <a href="?objekt=met-463045">Nachbildung der Ardagh-Fibel</a> im frühen 20. Jahrhundert und ihr Vorbild im 11. Jahrhundert. Ohne Datierung zeigen wir keinen Zahlenwert.</p>
@@ -140,7 +142,7 @@ export function method(rows,series,profiles,topics,links,related) {
    ${source('/kulturatlas/static/serif-LICENSE.txt','Source Serif 4')}
    ${source('/kulturatlas/static/sans-LICENSE.txt','DM Sans')}
   </div>
-  <p><a download href="/kulturatlas/werke.json">Alle Einträge und Nachweise als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/pruefung.json">Kurzvergleiche als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/messwerte.json">Messreihen als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/wege.json">Vergleichspaare als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/einordnung.json">Einordnungen als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/themen.json">Themenreihen ${icon('download',16)}</a> · <a download href="/kulturatlas/bezug.json">Werkgruppen ${icon('download',16)}</a></p>
+  <p><a download href="/kulturatlas/werke.json">Alle Einträge und Nachweise als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/pruefung.json">Kurzvergleiche als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/spuren.json">Technik und Gestaltung als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/messwerte.json">Messreihen als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/wege.json">Vergleichspaare als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/einordnung.json">Einordnungen als JSON ${icon('download',16)}</a> · <a download href="/kulturatlas/themen.json">Themenreihen ${icon('download',16)}</a> · <a download href="/kulturatlas/bezug.json">Werkgruppen ${icon('download',16)}</a></p>
   <p>In der Chronik lässt sich die gefilterte Auswahl als CSV-Datei mit den Quellen zu jedem Werk herunterladen.</p>
  </div></section>
  </div>`
