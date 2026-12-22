@@ -35,14 +35,15 @@ export function timeBrief(s,lookup,review,ops){
   windowRows=all;visible=shown;selection=selectionRows
   const byCountry=new Map(),byKind={}
   evaluation=0;mapped=[];models=[];types=[];older=[]
-  let olderT=0,olderG=0,olderBoth=0,partialReviews=0,long=0,remote=0,ancient=0,inside=0,unknown=0
+  let checked=0,olderT=0,olderG=0,olderBoth=0,partialReviews=0,long=0,remote=0,ancient=0,inside=0,unknown=0
   for(const x of all){
    if(assessed(x))evaluation++
    else if(limitedReview(x)){
     partialReviews++
-    if(x.trail.t)olderT++
-    if(x.trail.g)olderG++
-    if(x.trail.first)olderBoth++
+    if(x.trail)checked++
+    if(x.trail?.t)olderT++
+    if(x.trail?.g)olderG++
+    if(x.trail?.first)olderBoth++
    }
    if(x.model){models.push(x);if(thousand(x))long++}
    if(x.level.method==='typ'){
@@ -64,13 +65,18 @@ export function timeBrief(s,lookup,review,ops){
   proof.children[0].textContent=fmt(inside)+' ganz im Zeitraum'
   proof.children[1].textContent=unknown?fmt(unknown)+' ohne Datierung':fmt(partial)+' überlappend'
   proof.title=(s.peak?'Spitze der Zeit':'Alle Werke')+' · '+count(shown.length)+' · Werke nach Datierung anzeigen'
-  set('judged','Werkurteile',fmt(evaluation)+' von '+fmt(all.length),small.matches?fmt(partialReviews)+' Teilurteile':fmt(partialReviews)+' Teilurteile · '+fmt(open)+' offen')
+  set('judged','Werkurteile',fmt(evaluation)+' von '+fmt(all.length),small.matches?fmt(partialReviews)+' Teilurteile':fmt(partialReviews)+' Teilurteile · '+fmt(open)+' ungewertet')
   set('places',small.matches?'Kartenorte':s.peak?'Orte der Spitzenwerke':'Kartenorte nach Gebiet',ranked.slice(0,small.matches||innerWidth<1470?1:2).map(([k,n])=>k+' '+fmt(n)).join(' · ')||'Kein Kartenpunkt',off?small.matches?fmt(off)+' ohne Ort':fmt(mapped.length)+' mit Ort · '+fmt(off)+' offen':amount(ranked.length,'Gebiet','Gebiete')+' · '+fmt(mapped.length)+' mit Ort')
-  set('spuren29','Technik & Form',fmt(olderBoth)+' mit Beleg',s.peak?'Alle Teilurteile':small.matches?fmt(partialReviews)+' geprüft':fmt(olderT)+' Technik · '+fmt(olderG)+' Form')
-  parts.spuren29.title='Frühere Beispiele zu '+fmt(olderBoth)+' von '+fmt(partialReviews)+' Teilurteilen im gesamten Zeitfenster. Davon '+fmt(olderT)+' zur Technik und '+fmt(olderG)+' zur Gestaltung.'
+  set('spuren29','Technik & Form',fmt(olderBoth)+' mit Beleg',s.peak?'Geprüfte Teilurteile':small.matches?fmt(checked)+' geprüft':fmt(olderT)+' Technik · '+fmt(olderG)+' Form')
+  parts.spuren29.title='Frühere Beispiele zu '+fmt(olderBoth)+' von '+fmt(checked)+' geprüften Teilurteilen im gesamten Zeitfenster. Davon '+fmt(olderT)+' zur Technik und '+fmt(olderG)+' zur Gestaltung.'
   set('earlier',s.peak?'Mit Parallelen':'Grundvergleich',amount(older.length,'Vergleich','Vergleiche'),fmt(ancient)+' ab 1.000 Jahren')
   set('model','Vorbild & Werk',amount(models.length,'Beleg','Belege'),s.peak?'Alle im Zeitraum':fmt(long)+' ab 1.000 Jahren')
-  set('type',small.matches?'Typen · autom.':'Typvergleich',amount(types.length,'Paar','Paare'),s.peak?'Alle im Zeitraum':fmt(remote)+' überregional')
+  parts.type.dataset.inspect=s.peak?'peaks':'type'
+  if(s.peak){
+   const fresh=selection.filter(x=>x.level.add30).length
+   set('type',small.matches?'Spitze':'Spitze der Zeit',fmt(selection.length)+' Werke',fmt(selection.length-fresh)+' bisher · '+fmt(fresh)+' neu')
+   parts.type.title='Spitzenwerke im Zeitfenster öffnen · '+fmt(fresh)+' neu aufgenommen'
+  }else set('type',small.matches?'Typen · autom.':'Typvergleich',amount(types.length,'Paar','Paare'),s.peak?'Alle im Zeitraum':fmt(remote)+' überregional')
   for(const el of document.querySelectorAll('#legend button')){
    const k=el.dataset.cat,n=k==='all'?shown.length:byKind[k]||0
    const num=el.querySelector('b')
@@ -87,7 +93,7 @@ export function timeBrief(s,lookup,review,ops){
  }
  function empty(){
   if(!s.peak||!windowRows.length||visible.length)return null
-  return {title:evaluation?s.criterion!=='alle'?'Kein Treffer für dieses Kriterium':'Keine Spitzenauswahl':'Bewertung noch offen',note:coverageText(),button:'Alle '+fmt(windowRows.length)+' anzeigen'}
+  return {title:evaluation?s.criterion!=='alle'?'Kein Treffer für dieses Kriterium':'Keine Spitzenauswahl':'Kein Werkurteil',note:coverageText(),button:'Alle '+fmt(windowRows.length)+' anzeigen'}
  }
  function groups(){
   const timing='Die Gruppen „Ganz im Zeitraum“ und „Überlappend“ trennen die Datierungen. Eine breite Zeitspanne erlaubt keine Zuordnung zu einem genauen Jahr.'
@@ -99,14 +105,17 @@ export function timeBrief(s,lookup,review,ops){
    all:['Alle Werke',windowRows,'Alle Werke im gewählten Zeitraum mit den gesetzten Filtern.'],
    judged:['Werkurteile',windowRows.filter(assessed),'Einzelurteile bewerten den Beitrag des ganzen Werks. Nur diese Gruppe bildet die Grundlage der Spitzenauswahl.'],
    ...trailGroups(windowRows),
+   runde30:['Nachprüfung der 53 Fälle',windowRows.filter(x=>x.level.scope30),'Nachprüfung der zuvor offenen Einträge. Auch eine begründete Grenze der Beurteilbarkeit ist hier dokumentiert.'],
+   kern30:['Bisherige Spitze',selection.filter(x=>!x.level.add30),'Die frühere Spitzenauswahl im Zeitfenster. Das gewählte Kriterium gilt auch hier.'],
+   neu30:['Neu in der Spitze',selection.filter(x=>x.level.add30),'Die hinzugekommenen Spitzenwerke im Zeitfenster. Öffne ein Werk für die frühere Einordnung und die Gründe für die Aufnahme.'],
    limited:['Teilurteile',windowRows.filter(limitedReview),'Belegt ist eine bestimmte Form, eine Technik oder ein Vorbild. Aus diesem Befund ergibt sich noch kein Rang des Werks.'],
    images:['Bildprüfung',windowRows.filter(x=>x.level.scope28),'Die 2.509 zuvor offenen Einträge im gewählten Zeitraum. Im Detail lässt sich das neue Urteil mit der früheren Begründung vergleichen.'],
    pairedImages:['Direkte Bildvergleiche',windowRows.filter(x=>x.level.peer28),'Öffne ein Werk und wähle „Vergleichen“. Die beiden Abbildungen und ihre Besonderheiten stehen dann nebeneinander. Das Vergleichsstück kann außerhalb des Zeitfensters liegen.'],
-   imagePeaks:['Spitze nach Bildprüfung',selection.filter(x=>x.level.scope28),'Diese Werke erfüllen nach dem Abgleich von Bild und Quellen ein Spitzenkriterium.'],
+   imagePeaks:['Spitze nach Bildprüfung',selection.filter(x=>x.level.scope28&&!x.level.add30),'Diese Werke erfüllen nach dem Abgleich von Bild und Quellen ein Spitzenkriterium.'],
    objects:['Einzelprüfung · Objekte und Skulpturen',windowRows.filter(x=>x.level.scope27),'Die zuvor offenen Objekte und Skulpturen im Zeitfenster. Die Begründung erklärt, wie weit die Katalogangaben ein Urteil erlauben.'],
-   newPeaks:['Spitze der vorherigen Runde',selection.filter(x=>x.level.scope27==='werk'),'Neu ausgewählte Werke aus der Einzelprüfung von 4.486 Objekten und Skulpturen. Zeitraum und Spitzenkriterium gelten auch hier.'],
+   newPeaks:['Spitze der vorherigen Runde',selection.filter(x=>x.level.scope27==='werk'&&!x.level.add30),'Neu ausgewählte Werke aus der Einzelprüfung von 4.486 Objekten und Skulpturen. Zeitraum und Spitzenkriterium gelten auch hier.'],
    round:['Vorherige Prüfung',windowRows.filter(x=>x.level.scope26),'Alle Einträge aus der Prüfung von 20.560 Werken im Zeitfenster. Die Liste zeigt das aktuelle Urteil.'],
-   pending:['Urteil offen',windowRows.filter(undecided),'Die verfügbaren Belege reichen für ein Urteil nicht aus. Die Einträge erläutern die jeweilige Grenze.'],
+   pending:['Ohne Wertung',windowRows.filter(undecided),'Die verfügbaren Belege reichen für ein Urteil nicht aus. Die Einträge erläutern die jeweilige Grenze.'],
    peaks:['Spitze der Zeit',selection,'Das jeweilige Werk erfüllt das gewählte Spitzenkriterium. Das Kriterium und die Begründung stehen beim Werk.'],
    places:['Mit Kartenpunkt',mapped,'Die Ortsangabe kann die Herstellung, den Fund, eine Aufführung oder eine Vorlage bezeichnen. Die Rangfolge zählt die Einträge je heutigem Gebiet.'],
    unplaced:['Ohne Kartenpunkt',visible.filter(x=>x.unplaced),'Die Quelle erlaubt keine eindeutige geografische Zuordnung.'],
@@ -139,12 +148,14 @@ export function timeBrief(s,lookup,review,ops){
  function select(){
   mode=selector.value;location='';page=0
   const [name,rows,note]=records[mode]
-  const followsMode=['visible','inside','partial','unknown','places','unplaced','earlier','peaks','newPeaks'].includes(mode)
+  const followsMode=['visible','inside','partial','unknown','places','unplaced','earlier','peaks','newPeaks','kern30','neu30'].includes(mode)
   $('#window-mode').textContent=(followsMode&&s.peak?'Spitzenauswahl':'Gesamtes Zeitfenster')+' · '+name
   $('#window-note').textContent=note
   const traced=trailModes.includes(mode)
-  tabs.hidden=!traced
+  const awards=['peaks','kern30','neu30'].includes(mode)
+  tabs.hidden=!(traced||awards)
   tabs.innerHTML=traced?[['spuren29','Früher'],['technik29','Technik'],['form29','Gestaltung'],['beide29','Beides'],['kombi29','Am selben Werk'],['ohne29','Ohne Treffer']].map(([key,title])=>'<button data-trace="'+key+'" aria-pressed="'+(mode===key)+'">'+title+' <b>'+fmt(records[key][1].length)+'</b></button>').join(''):''
+  if(awards)tabs.innerHTML=[['peaks','Alle'],['kern30','Bisher'],['neu30','Neu']].map(([key,title])=>'<button data-trace="'+key+'" aria-pressed="'+(mode===key)+'">'+title+' <b>'+fmt(records[key][1].length)+'</b></button>').join('')
   group=rows.slice()
   if(traced)group.sort((x,y)=>Number(!!y.trail.note&&y.trail.noteKey===focusTrail(y,mode)?.k)-Number(!!x.trail.note&&x.trail.noteKey===focusTrail(x,mode)?.k)||distance(y)-distance(x))
   if(['model','forms','type','remote','earlier'].includes(mode))group.sort(maxDistance)
