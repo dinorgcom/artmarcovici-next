@@ -1,6 +1,6 @@
 import {load,num,pct,csv,publications} from "./daten.js?v=20";
 
-import {vergleich} from "./anteil.js?v=1";
+import {vergleich} from "./anteil.js?v=2";
 import {compare} from "./schrift.js?v=1";
 
 const el=id=>document.getElementById("est-"+id);

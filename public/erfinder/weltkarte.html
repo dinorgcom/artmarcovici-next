@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="/erfinder/orte/quellen.css?v=4">
   <link rel="preload" href="/erfinder/orte/welt.bin?v=1" as="fetch" crossorigin>
   <link rel="stylesheet" href="/erfinder/orte/geschlecht.css?v=4">
-  <link rel="stylesheet" href="/erfinder/orte/anteil.css?v=1">
-  <script type="module" src="/erfinder/orte/karte.js?v=23"></script>
+  <link rel="stylesheet" href="/erfinder/orte/anteil.css?v=2">
+  <script type="module" src="/erfinder/orte/karte.js?v=24"></script>
   <link rel="stylesheet" href="/erfinder/navigation.css?v=5">
   <script defer src="/erfinder/navigation.js?v=5"></script>
 </head>
@@ -216,47 +216,89 @@
         <section id="frauenanteil" aria-labelledby="fa-title" hidden>
           <div class="est-heading">
             <div>
-              <p class="est-cap">Chinesisches Patentamt · Jahresvergleich</p>
+              <p class="est-cap">Erfindernennungen · Jahresvergleich 1960–2025</p>
               <h3 id="fa-title">Wie hoch ist der Frauenanteil?</h3>
             </div>
             <div class="est-tools">
               <label>Jahr <select id="fa-year"></select></label>
-              <a href="/erfinder/orte/publikationen/frauenanteil.csv" download>Alle Jahre ↓ CSV</a>
+              <a id="fa-download" href="/erfinder/orte/publikationen/frauenanteil-welt.csv" download>Alle Jahre ↓ CSV</a>
             </div>
           </div>
-          <p class="fa-intro">Für das chinesische Patentamt vergleichen wir zwei Schätzungen. Das Modell berücksichtigt auch mehrdeutige Vornamen. Beide Anteile beziehen sich auf die jeweils auswertbaren Nennungen. Wer in mehreren Patenten steht, zählt mehrfach.</p>
+          <div class="fa-modes est-modes" role="group" aria-label="Vergleichsreihe">
+            <button type="button" id="fa-int" aria-pressed="true">International</button>
+            <button type="button" id="fa-cn" aria-pressed="false">Chinesisches Patentamt</button>
+          </div>
+          <p class="fa-intro" id="fa-intro">Für das chinesische Patentamt vergleichen wir zwei Schätzungen. Das Modell berücksichtigt auch mehrdeutige Vornamen. Beide Anteile beziehen sich auf die jeweils auswertbaren Nennungen. Wer in mehreren Patenten steht, zählt mehrfach.</p>
           <div class="fa-pair" aria-live="polite" aria-atomic="true">
             <div><h4><i class="fa-dot"></i>Bisherige Schätzung</h4><strong id="fa-old"></strong><p id="fa-before"></p></div>
-            <div><h4><i class="fa-dot"></i>Statistisch korrigiert</h4><strong id="fa-new"></strong><p id="fa-after"></p></div>
+            <div><h4><i class="fa-dot"></i><span id="fa-new-label">Statistisch teilkorrigiert</span></h4><strong id="fa-new"></strong><p id="fa-after"></p></div>
           </div>
           <p id="fa-status"></p>
           <div class="fa-plot">
             <div class="fa-legend">
-              <span><i class="fa-dot"></i>China · bisher</span>
-              <span><i class="fa-dot"></i>China · Modell</span>
-              <span><i class="fa-dash"></i>International · bisher</span>
+              <span><i class="fa-dot"></i><span id="fa-legend-old">Bisher</span></span>
+              <span><i class="fa-dot"></i><span id="fa-legend-new">Erweiterte Basis</span></span>
+              <span><i class="fa-dash"></i><span id="fa-legend-fixed">Bisherige Gewichte</span></span>
               <small>Jahr im Diagramm wählen · 2025 ist ein Teiljahr</small>
             </div>
             <div class="fa-frame">
               <div id="fa-graph" aria-hidden="true"></div>
               <input id="fa-range" type="range" min="1960" max="2025" step="1" aria-label="Jahr für den Frauenanteil und die Karte" aria-describedby="fa-status">
             </div>
-            <div class="fa-foot"><span id="fa-world"></span><label><input id="fa-band" type="checkbox"> Modellszenarien zeigen</label></div>
+            <div class="fa-foot"><span id="fa-world"></span><label id="fa-band-label"><input id="fa-band" type="checkbox"> Modellszenarien zeigen</label></div>
             <p id="fa-scenario" hidden></p>
           </div>
-          <p class="fa-note">Alle Fachgebiete und Orte, unabhängig von den Kartenfiltern. Der internationale Vergleich umfasst auch China. Die Korrektur beruht auf chinesischen Forschungsdaten. Ob sie auf Patente übertragbar ist, bleibt offen. Deshalb gibt es keine korrigierte Weltquote.</p>
+          <p class="fa-note" id="fa-note"></p>
           <details id="fa-years">
             <summary>Alle 66 Jahre in Zahlen</summary>
             <div tabindex="0" role="region" aria-label="Jahrestabelle zum Frauenanteil">
               <table>
-                <thead><tr><th>Jahr</th><th>International<br>bisher</th><th>China<br>gesamt</th><th>China<br>bisher</th><th>Basis<br>bisher</th><th>China<br>korrigiert</th><th>Basis<br>Modell</th><th>Abdeckung<br>Modell</th></tr></thead>
+                <thead><tr id="fa-titles"><th>Jahr</th><th>International<br>bisher</th><th>China<br>gesamt</th><th>China<br>bisher</th><th>Basis<br>bisher</th><th>China<br>korrigiert</th><th>Basis<br>Modell</th><th>Abdeckung<br>Modell</th></tr></thead>
                 <tbody id="fa-rows"></tbody>
               </table>
             </div>
-            <p>Die Basis zählt die auswertbaren Nennungen. Die Abdeckung bezieht sich auf alle Nennungen beim chinesischen Patentamt. Ein Strich kennzeichnet fehlende Daten oder eine zu kleine Basis. 2025 ist ein Teiljahr.</p>
+            <p id="fa-caption">Die Basis zählt die auswertbaren Nennungen. Die Abdeckung bezieht sich auf alle Nennungen beim chinesischen Patentamt. Ein Strich kennzeichnet fehlende Daten oder eine zu kleine Basis. 2025 ist ein Teiljahr.</p>
+          </details>
+          <details id="fa-controls">
+            <summary>Welche Länder fließen im gewählten Jahr ein?</summary>
+            <p id="fa-source"></p>
+            <div class="fa-scroll" tabindex="0" role="region" aria-label="Empirische Vergleichsgruppen nach Land">
+              <table>
+                <thead><tr><th>Ortsland</th><th>Referenz<br>Personen</th><th>Patentbasis<br>Nennungen</th><th>Bisher</th><th>Modell</th></tr></thead>
+                <tbody id="fa-countries"></tbody>
+              </table>
+            </div>
+            <p>Die Tabelle zeigt alle 20 Vergleichsgruppen. Striche markieren ausgesparte Länderjahre. Japan, Indien, Südkorea und Taiwan erfüllen die Kriterien für die Referenzgruppe noch nicht. Argentinien hat eine geeignete Referenz, erreicht jedoch in keinem Jahr die Schwelle für die Patentauswertung. Die gesonderte Auswertung des chinesischen Patentamts beruht auf Originalschriftzeichen.</p>
+            <p><a download href="/erfinder/orte/publikationen/frauenanteil-kontrollen.csv">Referenzzahlen je Land ↓ CSV</a></p>
+          </details>
+          <details id="fa-test">
+            <summary>Wie zuverlässig ist die internationale Teilkorrektur?</summary>
+            <div class="fa-copy">
+              <h4>Was die drei Linien zeigen</h4>
+              <p>Die bisherige Schätzung zählt den Frauenanteil unter den schätzbaren Erfindernennungen. Die gestrichelte Linie ändert nur die geschätzten Anteile der einzelnen Gruppen. Die bisherigen Gewichte bleiben für jedes Jahr erhalten. Die türkisfarbene Linie gewichtet zusätzlich die größere auswertbare Stichprobe des chinesischen Patentamts. Ein Anstieg kann daher auch durch bessere Erfassung entstehen.</p>
+              <h4>Wie wir die Länder auswählen</h4>
+              <p>Für 20 Länder stehen insgesamt 123.966 Biografien aus Wissenschaft und Erfindungsgeschichte mit Geburtsjahren von 1900 bis 1995 zur Verfügung. Die Angaben zum Geschlecht stammen aus Wikidata und teilweise aus Pronomen in biografischen Texten. Bekannte Persönlichkeiten sind eine Auswahl. Staatsangehörigkeit in der Referenz und Ortsland im Patent können voneinander abweichen.</p>
+              <p>Die Referenz braucht mindestens 1.000 Personen pro Land, davon mindestens 100 je Geschlechtsgruppe, und mindestens 70 % schätzbare Vornamen. Für jedes Land messen wir getrennt für Frauen und Männer, wie oft das bisherige Verfahren weiblich, männlich oder unklar ergibt. Wir berechnen, welcher Frauenanteil bei diesen Raten den beobachteten Anteil unter den schätzbaren Patentnennungen ergeben würde.</p>
+              <p>Wir verwenden das Ortsland aus dem Patent, sofern es vorliegt. Pro Land und Jahr brauchen wir mindestens 100 schätzbare Nennungen. Ihre Abdeckung darf höchstens 15 Prozentpunkte von der Referenz abweichen. Unplausible Ergebnisse außerhalb von 0 bis 100 % entfallen. Unverknüpfte Angaben ohne Ortsland behalten ihre bisherige Schätzung. Das chinesische Modell hat Vorrang, damit keine Nennung doppelt zählt.</p>
+              <p>Für die internationale Teilkorrektur müssen mindestens drei Ortsländer die Kriterien erfüllen und mindestens 10 % der erweiterten Basis durch Modelle abgedeckt sein. Das trifft auf 1979 und 1980 sowie durchgehend ab 1983 zu. Diese Schwellen sind redaktionelle Entscheidungen. Ein Strich steht für fehlende Modellabdeckung.</p>
+              <h4>Gegenproben außerhalb der jeweiligen Modellgruppe</h4>
+              <div class="fa-scroll" tabindex="0" role="region" aria-label="Ergebnisse der Gegenproben">
+                <table>
+                  <thead><tr><th>Vergleich</th><th>Personen</th><th>Referenz</th><th>Bisher</th><th>Modell</th></tr></thead>
+                  <tbody>
+                    <tr><th>Ab 1960 geboren</th><td>20.556</td><td>24,62 %</td><td>23,89 %</td><td>24,39 %</td></tr>
+                    <tr><th>Technik und Naturwissenschaften¹</th><td>44.498</td><td>11,67 %</td><td>11,63 %</td><td>11,82 %</td></tr>
+                    <tr><th>USA · Arztregister</th><td>710.411</td><td>37,06 %</td><td>34,87 %</td><td>35,21 %</td></tr>
+                    <tr><th>Frankreich · Anrede im Register</th><td>401.839</td><td>49,70 %</td><td>48,81 %</td><td>49,45 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>¹ Einschließlich Medizin und Erfindungsgeschichte. Für die ersten beiden Tests wurde die jeweilige Gruppe vor der Berechnung der Referenzraten ausgelassen. Die Länderanteile sind nach Testgruppengröße gewichtet. In der Fachgruppe lag die alte Methode näher am Vergleichswert. Die zwei externen Berufsregister prüfen die Übertragbarkeit auf andere Berufe. In Frankreich dient die Anrede als indirekter Hinweis. Eine unabhängige Bestätigung für die weltweite Patentpopulation fehlt.</p>
+              <p>Quellen · <a href="https://doi.org/10.1038/s41597-022-01369-4">Laouénan et al. (2022)</a> · <a href="https://doi.org/10.21410/7E4/RDAG3O">Biografiedaten</a> · <a href="https://data.cms.gov/provider-data/dataset/mj5m-pzi6">US Centers for Medicare &amp; Medicaid Services</a> · <a href="https://www.data.gouv.fr/datasets/annuaire-sante-extractions-des-donnees-en-libre-acces-des-professionnels-intervenant-dans-le-systeme-de-sante-rpps">Annuaire Santé, Frankreich</a></p>
+            </div>
           </details>
           <details id="fa-method">
-            <summary>Wie funktioniert die Korrektur? Was zeigen die 4.865 Prüfungen?</summary>
+            <summary>China · Wie funktioniert die Korrektur? Was zeigen die 4.865 Prüfungen?</summary>
             <div class="fa-copy">
               <h4>Was sich zwischen den Spalten ändert</h4>
               <p>Für China zählen in beiden Spalten nur Einträge mit eindeutig verknüpfter Originalschreibweise. Bisher flossen nur Vornamen mit mindestens 95 % Übereinstimmung in der Referenz und ohne widersprüchliches Signal ein. International verwenden wir diese Kombination und für die übrigen Nennungen die WIPO-Methode. Den bisherigen Anteil zeigen wir ab 30 auswertbaren Nennungen.</p>

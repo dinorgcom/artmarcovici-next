@@ -37,3 +37,54 @@ for(const [i,r] of series.entries()){
 assert.deepEqual(series.at(-2),[2024,422053,25993,145703,250357,279375,228932,77504,12364,207973,.2118973,.18500699,.23529099]);
 assert.equal(series.filter(r=>r[10]!=null).length,39);
 console.log("OK 1960–2025: 66 rows, 39 model years, existing counts, publication thresholds and CSV.");
+
+import {international,controls,locations,estimate} from "../public/erfinder/orte/kontrollen.js";
+const table=async name=>(await file(name+".csv")).toString("utf8").trim().split(/\r?\n/).slice(1).map(s=>s.split(";"));
+const internationalCsv=await table("frauenanteil-welt");
+const countries=await table("frauenanteil-kontrollen");
+const all=(await read("geschlecht")).bins;
+const show=v=>(100*v).toFixed(6).replace(".",",");
+assert.equal(internationalCsv.length,66);
+assert.equal(countries.length,20);
+assert.equal(Object.keys(locations).length,45);
+let total=0;
+for(const [cc,name,...a] of countries){
+  const [f,fm,fu,mf,m,mu,n,count]=a.map(Number);
+  assert.deepEqual(controls[cc],[name,f,fm,fu,mf,m,mu]);
+  assert.equal(f+fm+fu+mf+m+mu,n);
+  assert.ok(n>=1000&&f+fm+fu>=100&&mf+m+mu>=100&&(fu+mu)<=.30*n);
+  assert.equal(count,Object.values(locations).filter(cells=>cc in cells).length);
+  total+=n;
+}
+assert.equal(total,123966);
+for(const [i,r] of series.entries()){
+  const [y,n,f,m,,,,prior,priorF,cn,cnRate]=r,v=international(r),row=internationalCsv[i];
+  assert.equal(row.length,15);
+  assert.deepEqual(row.slice(0,4),[y,n,f+m,show(f/(f+m))].map(String));
+  assert.equal(Boolean(v),y===1979||y===1980||y>=1983);
+  if(!v){assert.ok(row.slice(4,-1).every(t=>!t));continue}
+  assert.ok(v.groups.length>=3&&v.extended+v.corrected>=.1*v.mass);
+  assert.equal(v.unadjusted+v.extended+v.corrected,v.mass);
+  assert.equal(v.mass+v.uncovered,n);
+  assert.ok(v.unadjusted>=0&&v.uncovered>=0);
+  assert.equal(v.mass,f+m+(cnRate==null?0:cn-prior));
+  assert.ok(Math.abs((v.fixed*(f+m)+(v.mass-f-m)*(cnRate||0))/v.mass-v.plus)<1e-10);
+  assert.deepEqual(row.slice(4,-1),[show(v.fixed),show(v.plus),v.mass,v.extended,v.corrected,v.unadjusted,v.uncovered,v.groups.length,show(v.impact),show((v.extended+v.corrected)/v.mass)].map(String));
+  const eligible=[];
+  for(const [code,ref] of Object.entries(controls)){
+    const year=all["alle_"+code]?.find(z=>z[0]===y);
+    if(!year)continue;
+    const [,base,w,b]=year,[,a,h,u,d,e,o]=ref;
+    if(w+b<100||Math.abs((w+b)/base-(a+h+d+e)/(a+h+u+d+e+o))>.15)continue;
+    const value=estimate(ref,w/(w+b));
+    if(value<0||value>1)continue;
+    eligible.push(code);
+    assert.deepEqual(locations[y][code],[w,b]);
+    // Reconstruct the observed proportions in the two classified groups.
+    const F=value*a/(a+h+u)+(1-value)*d/(d+e+o);
+    const M=value*h/(a+h+u)+(1-value)*e/(d+e+o);
+    assert.ok(Math.abs(F/(F+M)-w/(w+b))<1e-9);
+  }
+  assert.deepEqual(eligible.sort(),Object.keys(locations[y]).sort());
+}
+console.log("OK 20 controls, 45 international comparisons, 66 annual CSV rows, missing years and control frequencies.");
