@@ -38,9 +38,9 @@ export function timeBrief(s,lookup,review,ops){
   let checked=0,olderT=0,olderG=0,olderBoth=0,partialReviews=0,long=0,remote=0,ancient=0,inside=0,unknown=0
   for(const x of all){
    if(assessed(x))evaluation++
-   else if(limitedReview(x)){
-    partialReviews++
-    if(x.trail)checked++
+   else if(limitedReview(x))partialReviews++
+   if(x.trail){
+    checked++
     if(x.trail?.t)olderT++
     if(x.trail?.g)olderG++
     if(x.trail?.first)olderBoth++
@@ -67,8 +67,8 @@ export function timeBrief(s,lookup,review,ops){
   proof.title=(s.peak?'Spitze der Zeit':'Alle Werke')+' · '+count(shown.length)+' · Werke nach Datierung anzeigen'
   set('judged','Werkurteile',fmt(evaluation)+' von '+fmt(all.length),small.matches?fmt(partialReviews)+' Teilurteile':fmt(partialReviews)+' Teilurteile · '+fmt(open)+' ungewertet')
   set('places',small.matches?'Kartenorte':s.peak?'Orte der Spitzenwerke':'Kartenorte nach Gebiet',ranked.slice(0,small.matches||innerWidth<1470?1:2).map(([k,n])=>k+' '+fmt(n)).join(' · ')||'Kein Kartenpunkt',off?small.matches?fmt(off)+' ohne Ort':fmt(mapped.length)+' mit Ort · '+fmt(off)+' offen':amount(ranked.length,'Gebiet','Gebiete')+' · '+fmt(mapped.length)+' mit Ort')
-  set('spuren29','Technik & Form',fmt(olderBoth)+' mit Beleg',s.peak?'Geprüfte Teilurteile':small.matches?fmt(checked)+' geprüft':fmt(olderT)+' Technik · '+fmt(olderG)+' Form')
-  parts.spuren29.title='Frühere Beispiele zu '+fmt(olderBoth)+' von '+fmt(checked)+' geprüften Teilurteilen im gesamten Zeitfenster. Davon '+fmt(olderT)+' zur Technik und '+fmt(olderG)+' zur Gestaltung.'
+  set('spuren29','Technik & Form',fmt(olderBoth)+' mit Beleg',s.peak?'Geprüfte Werke':small.matches?fmt(checked)+' geprüft':fmt(olderT)+' Technik · '+fmt(olderG)+' Form')
+  parts.spuren29.title='Frühere Beispiele zu '+fmt(olderBoth)+' von '+fmt(checked)+' geprüften Werken im gesamten Zeitfenster. Davon '+fmt(olderT)+' zur Technik und '+fmt(olderG)+' zur Gestaltung.'
   set('earlier',s.peak?'Mit Parallelen':'Grundvergleich',amount(older.length,'Vergleich','Vergleiche'),fmt(ancient)+' ab 1.000 Jahren')
   set('model','Vorbild & Werk',amount(models.length,'Beleg','Belege'),s.peak?'Alle im Zeitraum':fmt(long)+' ab 1.000 Jahren')
   parts.type.dataset.inspect=s.peak?'peaks':'type'
@@ -104,6 +104,7 @@ export function timeBrief(s,lookup,review,ops){
    unknown:['Ohne Datierung',visible.filter(x=>x.timeOpen),'Zeitlich offene Stücke erscheinen nur in der Gesamtansicht.'],
    all:['Alle Werke',windowRows,'Alle Werke im gewählten Zeitraum mit den gesetzten Filtern.'],
    judged:['Werkurteile',windowRows.filter(assessed),'Einzelurteile bewerten den Beitrag des ganzen Werks. Nur diese Gruppe bildet die Grundlage der Spitzenauswahl.'],
+   werk31:['Neu mit Werkurteil',windowRows.filter(x=>x.level.scope31==='werk'),'Bei diesen Werken lässt sich erklären, wie die einzelnen Merkmale zusammenwirken. Öffne ein Werk, um die neue Begründung und das frühere Teilurteil zu lesen.'],
    ...trailGroups(windowRows),
    runde30:['Nachprüfung der 53 Fälle',windowRows.filter(x=>x.level.scope30),'Nachprüfung der zuvor offenen Einträge. Auch eine begründete Grenze der Beurteilbarkeit ist hier dokumentiert.'],
    kern30:['Bisherige Spitze',selection.filter(x=>!x.level.add30),'Die frühere Spitzenauswahl im Zeitfenster. Das gewählte Kriterium gilt auch hier.'],
@@ -132,6 +133,7 @@ export function timeBrief(s,lookup,review,ops){
   records=groups()
   selector.innerHTML=Object.entries(records).map(([key,[name,rows]])=>'<option value="'+key+'">'+esc(name)+' · '+fmt(rows.length)+'</option>').join('')
   $('#window-title').textContent=span(yr(s.a),yr(s.b))
+  if(key==='judged'&&s.source==='werk31'&&evaluation)key='werk31'
   if(key==='spuren29')key=trailModes.includes(s.source)?s.source:records[key][1].length?key:'studien29'
   selector.value=key==='judged'&&!evaluation?(windowRows.some(limitedReview)?'limited':'pending'):key==='places'&&!mapped.length?'unplaced':key
   select()
@@ -153,9 +155,11 @@ export function timeBrief(s,lookup,review,ops){
   $('#window-note').textContent=note
   const traced=trailModes.includes(mode)
   const awards=['peaks','kern30','neu30'].includes(mode)
-  tabs.hidden=!(traced||awards)
+  const reviews=['judged','werk31','limited','pending'].includes(mode)
+  tabs.hidden=!(traced||awards||reviews)
   tabs.innerHTML=traced?[['spuren29','Früher'],['technik29','Technik'],['form29','Gestaltung'],['beide29','Beides'],['kombi29','Am selben Werk'],['ohne29','Ohne Treffer']].map(([key,title])=>'<button data-trace="'+key+'" aria-pressed="'+(mode===key)+'">'+title+' <b>'+fmt(records[key][1].length)+'</b></button>').join(''):''
   if(awards)tabs.innerHTML=[['peaks','Alle'],['kern30','Bisher'],['neu30','Neu']].map(([key,title])=>'<button data-trace="'+key+'" aria-pressed="'+(mode===key)+'">'+title+' <b>'+fmt(records[key][1].length)+'</b></button>').join('')
+  if(reviews)tabs.innerHTML=[['judged','Werkurteile'],['werk31','Davon neu'],['limited','Teilurteile'],['pending','Ohne Wertung']].map(([key,title])=>'<button data-trace="'+key+'" aria-pressed="'+(mode===key)+'">'+title+' <b>'+fmt(records[key][1].length)+'</b></button>').join('')
   group=rows.slice()
   if(traced)group.sort((x,y)=>Number(!!y.trail.note&&y.trail.noteKey===focusTrail(y,mode)?.k)-Number(!!x.trail.note&&x.trail.noteKey===focusTrail(x,mode)?.k)||distance(y)-distance(x))
   if(['model','forms','type','remote','earlier'].includes(mode))group.sort(maxDistance)
@@ -179,7 +183,7 @@ export function timeBrief(s,lookup,review,ops){
     return `<div class="read-row trace-row"><button data-open="${x.id}">${art(x)}<span><small>${date(x)} · ${esc(point(x))}</small><b>${esc(x.title)}</b><span>${esc(desc)}</span><small>${hint}</small></span></button>${r?`<button class="read-prior" data-duo="${x.id}" data-with="${r.y.id}" title="${esc(r.y.title)}" aria-label="Mit ${esc(r.y.title)} vergleichen">${art(r.y)}<small>Vergleichen</small></button>`:''}</div>`
    }
    const r=reference(x,lookup,'earlier'),a=!x.model&&x.level.other&&lookup(x.level.other)
-   const meaning=mode!=='earlier'&&(x.level.scope28||x.level.scope27||assessed(x)||undecided(x))?rationale(x,review.get(x))||x.note:r?r.key+' · '+r.label+' · '+r.when+' · '+r.gap:x.level.reason||x.note||'Urteil offen'
+   const meaning=mode!=='earlier'&&(x.level.scope31||x.level.scope28||x.level.scope27||assessed(x)||undecided(x))?rationale(x,review.get(x))||x.note:r?r.key+' · '+r.label+' · '+r.when+' · '+r.gap:x.level.reason||x.note||'Urteil offen'
    const label=assessed(x)?badge(x,true):'<span class="judgement">'+reviewStatus(x)+'</span>'
    return '<div class="read-row"><button data-open="'+x.id+'">'+art(x)+'<span><small>'+date(x)+' · '+esc(x.unplaced?'Ort offen':point(x))+' · '+esc(x.where)+'</small><b>'+esc(x.title)+'</b><span>'+esc(meaning)+'</span>'+label+'</span></button>'+(a&&(r||mode==='type'||mode==='remote')?'<button class="read-prior" data-open="'+a.id+'" title="Älteres Werk öffnen">'+art(a)+'<small>'+(x.level.relation==='hinweis'?'Suchhinweis':'Früher')+' · '+date(a)+'</small></button>':'')+'</div>'
   }).join('')||'<p class="read-empty">Keine passenden Werke in diesem Zeitraum.</p>'

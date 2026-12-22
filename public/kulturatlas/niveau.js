@@ -1,4 +1,4 @@
-import {$,fmt,esc,at,lo,hi,year,span,yr,cat,categories,icon,art,point,place,date,external,download,count,assessed,limitedReview,undecided,reviewStatus,processName} from './shared.js'
+import {$,fmt,esc,at,lo,hi,year,span,yr,cat,categories,icon,art,point,place,date,external,download,count,assessed,limitedReview,undecided,reviewStatus,processName,basis31} from './shared.js'
 
 import {detailTrail,trailFields,trailColumns} from './spuren.js'
 // A work has one editorial decision. Changing the visible pool must never promote a local maximum.
@@ -10,7 +10,7 @@ export const honours={
 }
 const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip bereits belegt',v:'Variante oder Anpassung',s:'Entwicklungsschritt',g:'Gestaltung oder Gedanke',d:'Überlieferung oder Fortführung',o:'Einordnung offen'}
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
-const kindName=x=>x.level.scope30==='grenze'?'Ohne Wertung':(x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
+const kindName=x=>x.level.scope30==='grenze'?'Ohne Wertung':(x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
 const peakName=x=>honours[x.level.peak]?.[0]||''
 const criterionName=k=>k==='bisher'?'Bisherige Auswahl':k==='neu'?'Neu aufgenommen':honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Alle Spitzenwerke')
 export const earlier=x=>x.level.relation==='gleich'
@@ -105,25 +105,26 @@ export function assessment(entries,find,review,links){
  const paths=new Map(links.map(d=>[d.key,d]))
  const outgoing=x=>(x.level.out||[]).map(k=>paths.get(k))
  const act=(x,d)=>x.level.effect||d?.effect||outgoing(x).map(r=>r.title).join(' · ')||none
- const fields=['Werk-ID','Art des Beitrags im Kurzvergleich','Spitze der Zeit','Spitzenkriterium','Begründung im Zeitvergleich','Vergleichswerk','Link zum Vergleichswerk','Beziehung im Zeitvergleich','Kleinster Abstand in Jahren','Größter Abstand in Jahren','Merkmal mindestens 1000 Jahre früher','Regionaler Status','Zusätzliche Nachweise zum Kurzvergleich','Spätere Wirkung im Kurzvergleich','Nachweise zur weiteren Verwendung','Gemeinsames Merkmal','Bereich des Merkmals','Region im erweiterten Vergleich','Region im engen Vergleich','Begründung zur Region','Quelle zur Region','Prüfung des Bezugs zum Vergleichswerk','Link zur Prüfung des Bezugs','Quellen zum Bezug der Werke','Spitzenauswahl · Gruppe','Nachprüfung · Ergebnis','Begründung vor Nachprüfung',...trailFields]
+ const fields=['Werk-ID','Art des Beitrags im Kurzvergleich','Spitze der Zeit','Spitzenkriterium','Begründung im Zeitvergleich','Vergleichswerk','Link zum Vergleichswerk','Beziehung im Zeitvergleich','Kleinster Abstand in Jahren','Größter Abstand in Jahren','Merkmal mindestens 1000 Jahre früher','Regionaler Status','Zusätzliche Nachweise zum Kurzvergleich','Spätere Wirkung im Kurzvergleich','Nachweise zur weiteren Verwendung','Gemeinsames Merkmal','Bereich des Merkmals','Region im erweiterten Vergleich','Region im engen Vergleich','Begründung zur Region','Quelle zur Region','Prüfung des Bezugs zum Vergleichswerk','Link zur Prüfung des Bezugs','Quellen zum Bezug der Werke','Spitzenauswahl · Gruppe','Nachprüfung · Ergebnis','Begründung vor Nachprüfung','Nachprüfung der Teilurteile','Grundlage des neuen Werkurteils','Bisheriges Teilurteil',...trailFields]
  function columns(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const prior=e.gap?.[0]>0
-  return [x.id,kindName(x),e.peak?'Ja':e.scope30==='grenze'?'Ohne Wertung':assessed(x)?'Nicht ausgewählt':limitedReview(x)?'Teilurteil':'Offen',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],e.sources?.map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak?(e.add30?'Neu aufgenommen':'Bisherige Auswahl'):'',e.scope30?reviewStatus(x):'',e.before30,...trailColumns(x)]
+  return [x.id,kindName(x),e.peak?'Ja':e.scope30==='grenze'?'Ohne Wertung':assessed(x)?'Nicht ausgewählt':limitedReview(x)?'Teilurteil':'Offen',peakName(x),rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],[...(e.sources||[]),...(e.source31?[e.source31]:[])].map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak?(e.add30?'Neu aufgenommen':'Bisherige Auswahl'):'',e.scope30?(e.scope30==='bezug'?(x.model?'Vorlage belegt':'Merkmal belegt'):reviewStatus(x)):'',e.before30,e.scope31?(e.before31?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis31(x),e.before31,...trailColumns(x)]
  }
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
   const paths=outgoing(x)
-  const head=e.scope30==='grenze'?'Ohne Wertung':e.add30?'Neu in der Spitze':limitedReview(x)?'Teilurteil':e.peak?'Spitze der Zeit':e.type==='o'?'Urteil offen':'Zeitvergleich'
+  const head=e.before31?'Werkurteil':e.scope30==='grenze'?'Ohne Wertung':e.add30?'Neu in der Spitze':limitedReview(x)?'Teilurteil':e.peak?'Spitze der Zeit':e.type==='o'?'Urteil offen':'Zeitvergleich'
   const connect=y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis · unbestätigt':e.method==='typ'?'Älterer Typvergleich':earlier(x)?'Merkmal früher belegt':e.gap[0]>0?'Früheres Vergleichswerk':'Zeitlich überlappender Vergleich':''
   const location=x.unplaced?'Ohne gesicherten Ort. Nur in Chronik und Zeitreihe erfasst.':extended(x)?'Ergänzte Zuordnung für '+areaOf(x)+'. Kartenpunkt · '+x.where+'.':e.geo==='ort'?'Im Regionalvergleich am angegebenen Ort erfasst.':e.geo==='raum'?'Nur der Raum geht in den Regionalvergleich ein. Die genaue Werkstatt oder der Arbeitsort kann offen sein.':'Dieser Kartenpunkt dient der Orientierung und zählt im Regionalvergleich nicht mit.'
-  const note=e.sources||[]
+  const note=e.source31?[...(e.sources||[]),e.source31]:e.sources||[]
   return `<section class="study" tabindex="-1" aria-label="Einordnung zur eigenen Zeit">
    <div class="study-head"><h3>${head}</h3><button data-criteria class="quiet" title="Wie die Einordnung zustande kommt">${icon('info-circle',16)}Maßstäbe</button></div>
    <div class="study-verdict">${badge(x,true)}${e.peak&&e.type!=='g'?'<span> · '+kindName(x)+'</span>':!e.peak&&assessed(x)?'<span> · Außerhalb der Spitzenauswahl</span>':''}</div>
    ${x.note&&x.note===rationale(x,p)?'':'<p>'+esc(rationale(x,p))+'</p>'}
    ${e.scope26||e.add30?`<small class="review-method">${esc(processName(x))}${limitedReview(x)?' · Kein Rangurteil über das Gesamtwerk.':''}</small>`:e.method?`<small class="review-method">${e.recheck?'KI-Einzelbewertung nach den Museumskatalogen · Luna, gegengeprüft mit Astra 6.3.'+(e.featureType==='m'?' Der automatische Vergleich unten betrifft nur den Werkstoff.':''):x.addition==='sammlung23'?'Einzelbewertung nach dem verlinkten Museums- oder Ausstellungsbeleg.':x.addition?'Einzelbewertung anhand der verlinkten Fachliteratur und Fundberichte.':'Einzelprüfung anhand der Museumsangaben'}</small>`:''}
    ${e.dateConflict29?'<small class="review-method">'+esc(e.dateConflict29)+'</small>':e.redated29?'<small class="review-method">Datierung nach Katalog korrigiert · '+esc(x.original)+'</small>':''}
+   ${e.before31?`<details class="visual-prior"><summary>Bisheriges Teilurteil</summary><p>${esc(e.before31)}</p></details>`:''}
    ${e.before30?`<details class="visual-prior"><summary>${e.add30?'Bisherige Einordnung':'Befund vor der Nachprüfung'}</summary><p>${esc(e.before30)}</p></details>`:''}
    ${detailTrail(x)}
    ${peer?`<div class="preceding visual-twin"><strong>Direkter Bildvergleich</strong><p>${esc(e.pairText28)}</p>

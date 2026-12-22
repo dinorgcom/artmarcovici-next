@@ -93,7 +93,7 @@ export function trailColumns(x){
 export function trailGroups(rows){
  const note='Der Filter gilt für das jüngere Werk. Das frühere Beispiel kann außerhalb des Zeitfensters liegen. '
  const definitions={
-  spuren29:['Frühere Beispiele',note+'Jedes Teilurteil zählt einmal. Ein Klick auf das ältere Bild öffnet beide Werke.'],
+  spuren29:['Frühere Beispiele',note+'Jedes damals geprüfte Werk zählt einmal. Ein Klick auf das ältere Bild öffnet beide Werke.'],
   technik29:['Technik',note+'Gemeint sind auch ausdrücklich genannte Kombinationen aus Malmittel und Bildträger. Das Verfahren kann nur einen Teil betreffen.'],
   form29:['Gestaltung',note+'Die Kataloge nennen dieselbe Form, dasselbe Format oder ein gemeinsames Motiv.'],
   beide29:['Beide Bereiche',note+'Die beiden Belege können von verschiedenen Werken stammen. Für ein einzelnes gemeinsames Vergleichswerk wähle „Beide Merkmale am selben Werk“. Öffne das jüngere Werk für beide Vergleiche.'],
@@ -101,7 +101,7 @@ export function trailGroups(rows){
   weit29:['Mindestens 1.000 Jahre',note+'Der kleinste mögliche Abstand beträgt in mindestens einem der beiden Bereiche 1.000 Jahre.'],
   ohne29:['Ohne früheren Treffer','Kein sicher älteres Werk mit passendem Einzelmerkmal im Abgleich der Sparte. Andere Vergleichstypen, etwa zur Gattung oder Vorlage, bleiben separat erhalten.'],
   vorlage29:['Mit datierter Vorlage','Diese Teilurteile beziehen sich auf Reproduktionen und Faksimiles. Die im Museumskatalog genannte Vorlage ist gesondert datiert.'],
-  studien29:['Alle geprüften Teilurteile','Der systematische Katalogabgleich sucht in der gleichen Sparte nach früheren Verfahren, Formen und Motiven. '+statement],
+  studien29:['Alle damals geprüften Werke','Der systematische Katalogabgleich sucht in der gleichen Sparte nach früheren Verfahren, Formen und Motiven. '+statement],
   beispiele29:['Vertiefte Werkpaare','Die Quellen beider Werke wurden zusätzlich geprüft. '+statement]
  }
  return Object.fromEntries(trailModes.map(k=>[k,[definitions[k][0],rows.filter(x=>fitsTrail(x,k)),definitions[k][1]]]))
@@ -110,7 +110,7 @@ export function trailIntro(rows){
  const count=k=>fmt(rows.filter(x=>fitsTrail(x,k)).length)
  const link=(k,s)=>'<a href="?bestand='+k+'&amp;ansicht=chronik">'+count(k)+' '+s+'</a>'
  return `<section class="m-row" id="spuren"><h3>Technik und Gestaltung</h3><div class="how">
- <p>Für ${link('studien29','Teilurteile')} haben wir nach früheren Beispielen innerhalb derselben Sparte gesucht. ${link('spuren29','Werke')} haben mindestens einen Treffer. Bei ${link('technik29','Werken')} ist es ein Verfahren oder eine Kombination von Malmittel und Träger, bei ${link('form29','Werken')} eine Form, ein Format oder ein Motiv. ${link('beide29','Werke')} zählen in beiden Gruppen. Bei ${link('kombi29','dieser Werke')} führt beides zum selben früheren Stück.</p>
+ <p>Für ${link('studien29','damalige Teilurteile')} haben wir nach früheren Beispielen innerhalb derselben Sparte gesucht. ${link('spuren29','Werke')} haben mindestens einen Treffer. Bei ${link('technik29','Werken')} ist es ein Verfahren oder eine Kombination von Malmittel und Träger, bei ${link('form29','Werken')} eine Form, ein Format oder ein Motiv. ${link('beide29','Werke')} zählen in beiden Gruppen. Bei ${link('kombi29','dieser Werke')} führt beides zum selben früheren Stück.</p>
  <p>In der Karte öffnet „Technik &amp; Form“ die Liste zum Zeitfenster. Gefiltert wird das jüngere Werk. Der ältere Beleg muss vor dessen frühestem Datum enden. Bei ${link('weit29','Werken')} liegen mindestens 1.000 Jahre dazwischen. Die Rechnung überspringt das Jahr null und behält die Unsicherheit der Katalogdatierung bei.</p>
  <p>Die <a href="?ansicht=vergleich&amp;thema=werke&amp;a=met-309326&amp;b=met-309508">beiden Gefäße aus Peru</a> zeigen einen Bügelausguss. Ein ähnliches Merkmal belegt weder eine direkte Vorlage noch die Übertragung einer Technik. ${link('vorlage29','Reproduktionen und Faksimiles')} mit datiertem Vorbild sind zusätzlich getrennt abrufbar.</p>
  <p>Die KI-gestützte Suche nutzt Titel, Material- und Technikangaben und Motivschlagworte. Luna und Claude Opus 5.6 erarbeiteten Suchregeln. Astra 6.3 prüfte und ergänzte Regeln und kontrollierte Stichproben. Alle Paare wurden automatisch auf Belegstellen und Datierung geprüft. Nur bei den ${link('beispiele29','vertieften Werkpaaren')} haben wir die hier erläuterte Auswahl zusätzlich einzeln nachgelesen.</p>
