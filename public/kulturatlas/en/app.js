@@ -137,7 +137,7 @@ function reviewMatch(x,k){
 }
 const recentWork=x=>x.set==='neu41'||x.set==='katalog41'
 const modern=x=>x.start>=1700&&x.end<=2000&&!x.timeOpen
-const member=(x,k)=>k==='gruppe42'?!!x.level.peer42:k==='pruefliste42'?x.level.wait42:k==='moderne'?modern(x):k==='literatur'?x.g==='L'&&x.start>1800:k==='altbestand'?!recentWork(x):k==='altgrenze'?!recentWork(x)&&(x.level.old42||x.level.global32)?.stage==='G':k==='neu41'||k==='katalog41'?x.set===k:k==='neu39'?x.set==='neu39':k.endsWith('38')?reviewMatch(x,k):k==='runde37'?!!x.level.round37:k==='offen37'?x.level.round37&&(x.level.old42||x.level.global32)?.stage==='G':k==='neu37'?!x.level.peer42&&!!x.level.axis37&&x.level.round37:k==='runde32'?!!x.level.scope32:k==='werk32'?x.level.scope32==='werk':k==='bezug32'?x.level.scope32==='bezug':k==='runde31'?!!x.level.scope31:k==='werk31'?x.level.scope31==='werk':k==='bezug31'?x.level.scope31==='bezug':k==='runde30'?!!x.level.scope30:k==='spitze31'?!!x.level.peak31:k==='kern30'?!!x.level.peak31&&!x.level.add31:k==='neu30'?!!x.level.add31:k.endsWith('29')?k==='datum29'?!!x.level.redated29:fitsTrail(x,k):k==='bild28'?!!x.level.scope28:k==='paar28'?!!x.level.peer28:k==='werk28'?x.level.scope28==='werk':k==='bezug28'?x.level.scope28==='bezug':k==='ungeklaert28'?x.level.scope28==='offen':k==='spitze28'?!!(x.level.scope28&&x.level.peak31&&!x.level.add31):k==='kontext28'?['umfeld','schema','beispiel','gesperrt'].includes(x.level.visual28):k==='wechsel28'?!!x.level.group28:k==='einzel27'?!!x.level.scope27:k==='werk27'?x.level.scope27==='werk':k==='bezug27'?x.level.scope27==='bezug':k==='ungeklaert27'?x.level.scope27==='offen':k==='spitze27'?!!(x.level.scope27==='werk'&&x.level.peak31&&!x.level.add31):k==='wechsel27'?!!x.level.group27:k==='offenstand26'?x.level.scope26==='offen':k==='teilstand26'?x.level.scope26==='bezug':k==='neuwerk26'?x.level.scope26==='werk':k==='werkurteil'?assessed(x):k==='bezug26'?limitedReview(x):k==='ungeklaert26'?undecided(x):k==='runde26'?!!x.level.scope26:k==='einzel26'?x.level.route26==='einzeln':k==='spitze26'?!!(x.level.scope26==='werk'&&x.level.peak31&&!x.level.add31):k==='zugang'?!!x.wave:k==='vorbild'?!!x.model:k==='tausendvorbild'?x.model?.gap?.[0]>=1000:k==='ohnekopie'?x.model&&!['Faksimile','Reproduktion'].includes(x.model.kind):k==='tradition'?['Stilzitat','Formzitat'].includes(x.model?.kind):k==='nachbau'?['Faksimile','Reproduktion'].includes(x.model?.kind):k==='fassung'?x.model?.kind==='Römische Fassung':k==='unlokal'?x.unplaced:k==='katalog'?x.level.old26==='k':k==='typ'||k==='fern'?x.level.method==='typ'&&(k!=='fern'||(!x.unplaced&&!byId(x.level.other).unplaced&&x.reg!==byId(x.level.other).reg)):['klang','denken','malerei'].includes(k)?x.start>1800&&x.g===({klang:'M',denken:'H',malerei:'P'})[k]&&!x.model:['nil','hellas','rom','umfeld'].includes(k)&&x.focus===k
+const member=(x,k)=>k==='gruppe43'?!!x.level.peer42&&x.level.round43:k==='runde43'?!!x.level.round43:k==='gruppe42'?!!x.level.peer42&&!x.level.round43:k==='pruefliste42'?x.level.wait42:k==='moderne'?modern(x):k==='literatur'?x.g==='L'&&x.start>1800:k==='altbestand'?!recentWork(x):k==='altgrenze'?!recentWork(x)&&(x.level.old42||x.level.global32)?.stage==='G':k==='neu41'||k==='katalog41'?x.set===k:k==='neu39'?x.set==='neu39':k.endsWith('38')?reviewMatch(x,k):k==='runde37'?!!x.level.round37:k==='offen37'?x.level.round37&&(x.level.old42||x.level.global32)?.stage==='G':k==='neu37'?!x.level.peer42&&!!x.level.axis37&&x.level.round37:k==='runde32'?!!x.level.scope32:k==='werk32'?x.level.scope32==='werk':k==='bezug32'?x.level.scope32==='bezug':k==='runde31'?!!x.level.scope31:k==='werk31'?x.level.scope31==='werk':k==='bezug31'?x.level.scope31==='bezug':k==='runde30'?!!x.level.scope30:k==='spitze31'?!!x.level.peak31:k==='kern30'?!!x.level.peak31&&!x.level.add31:k==='neu30'?!!x.level.add31:k.endsWith('29')?k==='datum29'?!!x.level.redated29:fitsTrail(x,k):k==='bild28'?!!x.level.scope28:k==='paar28'?!!x.level.peer28:k==='werk28'?x.level.scope28==='werk':k==='bezug28'?x.level.scope28==='bezug':k==='ungeklaert28'?x.level.scope28==='offen':k==='spitze28'?!!(x.level.scope28&&x.level.peak31&&!x.level.add31):k==='kontext28'?['umfeld','schema','beispiel','gesperrt'].includes(x.level.visual28):k==='wechsel28'?!!x.level.group28:k==='einzel27'?!!x.level.scope27:k==='werk27'?x.level.scope27==='werk':k==='bezug27'?x.level.scope27==='bezug':k==='ungeklaert27'?x.level.scope27==='offen':k==='spitze27'?!!(x.level.scope27==='werk'&&x.level.peak31&&!x.level.add31):k==='wechsel27'?!!x.level.group27:k==='offenstand26'?x.level.scope26==='offen':k==='teilstand26'?x.level.scope26==='bezug':k==='neuwerk26'?x.level.scope26==='werk':k==='werkurteil'?assessed(x):k==='bezug26'?limitedReview(x):k==='ungeklaert26'?undecided(x):k==='runde26'?!!x.level.scope26:k==='einzel26'?x.level.route26==='einzeln':k==='spitze26'?!!(x.level.scope26==='werk'&&x.level.peak31&&!x.level.add31):k==='zugang'?!!x.wave:k==='vorbild'?!!x.model:k==='tausendvorbild'?x.model?.gap?.[0]>=1000:k==='ohnekopie'?x.model&&!['Faksimile','Reproduktion'].includes(x.model.kind):k==='tradition'?['Stilzitat','Formzitat'].includes(x.model?.kind):k==='nachbau'?['Faksimile','Reproduktion'].includes(x.model?.kind):k==='fassung'?x.model?.kind==='Römische Fassung':k==='unlokal'?x.unplaced:k==='katalog'?x.level.old26==='k':k==='typ'||k==='fern'?x.level.method==='typ'&&(k!=='fern'||(!x.unplaced&&!byId(x.level.other).unplaced&&x.reg!==byId(x.level.other).reg)):['klang','denken','malerei'].includes(k)?x.start>1800&&x.g===({klang:'M',denken:'H',malerei:'P'})[k]&&!x.model:['nil','hellas','rom','umfeld'].includes(k)&&x.focus===k
 const lag=x=>x.model?.gap?.[0]??x.level.gap?.[0]??-1
 const modelSpan=m=>m.start?span(m.start,m.end):'Date unknown'
 const duration=m=>m.gap?(m.gap[0]===m.gap[1]?'c. '+fmt(m.gap[0]):fmt(m.gap[0])+'–'+fmt(m.gap[1]))+' years':'Gap unknown'
@@ -178,8 +178,8 @@ function initControls(){
   Object.assign(state,{source:'moderne',a:1700,b:2000,feature:'',topic:'',criterion:'alle',reference:0,walk:'fenster',q:'',scope:null,region:'',g:new Set(),geoKind:'alle',dating:'alle'})
   selected=null;fields();chart.select(1700,2000);changed();map.back()
  }
- $('#source').onchange=e=>{if(e.target.value==='moderne')return showModern();state.source=e.target.value;state.feature='';if(['pruefliste42','spitze31','offen37','runde37'].includes(state.source)||state.source.endsWith('38')&&state.source!=='neu38')state.peak=false;if(/(37|38|39|42)$/.test(state.source))state.criterion='alle';changed()}
- for(const k of ["gruppe42","pruefliste42","moderne","literatur","neu41","katalog41","altbestand","altgrenze","neu39","bild38", "neu38", "nachweis38", "offen38", "ab38", "neu37", "offen37", "runde37"])$('#source option[value="'+k+'"]').append(' · '+fmt(entries.filter(x=>member(x,k)).length))
+ $('#source').onchange=e=>{if(e.target.value==='moderne')return showModern();state.source=e.target.value;state.feature='';if(['runde43','pruefliste42','spitze31','offen37','runde37'].includes(state.source)||state.source.endsWith('38')&&state.source!=='neu38')state.peak=false;if(/(37|38|39|42|43)$/.test(state.source))state.criterion='alle';changed()}
+ for(const k of ["gruppe43","runde43","gruppe42","pruefliste42","moderne","literatur","neu41","katalog41","altbestand","altgrenze","neu39","bild38", "neu38", "nachweis38", "offen38", "ab38", "neu37", "offen37", "runde37"])$('#source option[value="'+k+'"]').append(' · '+fmt(entries.filter(x=>member(x,k)).length))
  $('#source option[value="spitze31"]').append(' · '+fmt(entries.filter(x=>member(x,'spitze31')).length))
  $('#geo-kind').onchange=e=>{state.geoKind=e.target.value;if(state.geoKind==='erweitert')state.direct=false;changed()}
  $('#date-kind').onchange=e=>{state.dating=e.target.value;changed()}
@@ -793,6 +793,7 @@ function tighten(x,decisions){
  const record=decisions&&Object.hasOwn(decisions,x.id)?decisions[x.id]:null
  const d=record?.before42||record
  e.wait42=!!record?.candidate42
+ e.round43=!!record?.round43
  const axis=['T','K','F'].includes(d?.stage)?d.stage:null
  if(typeof d?.ok==='boolean'&&typeof d.reason==='string'&&d.reason.trim()&&
     (e.peak31||(!d.ok&&['N','G'].includes(d.stage))||(d.ok&&axis))){
@@ -801,6 +802,15 @@ function tighten(x,decisions){
   verdicts.ready=true
  }else verdicts.missing++
  if(e.global32?.ok&&!e.global32.urls.length){delete e.global32;verdicts.missing++}
+ if(e.round43&&record?.before42&&record.ok===false&&['G','N'].includes(record.stage)&&record.reason?.trim()){
+  e.old42=e.global32
+  e.whole43=/^[a-z0-9_-]+$/.test(record.whole43||'')?record.whole43:''
+  e.compare43=record.compare43||''
+  e.global32={stage:record.stage,ok:false,reason:record.reason,urls:[...new Set((record.urls||[]).map(proof).filter(Boolean))]}
+  delete e.peak
+  delete e.add30
+  return
+ }
  if(record?.before42&&record.ok===true&&['T','F','K'].includes(record.stage)&&record.peer42&&record.reason?.trim()){
   const urls=[...new Set((record.urls||[]).map(proof).filter(Boolean))]
   if(urls.length>=2){
@@ -823,7 +833,7 @@ function tighten(x,decisions){
 }
 async function start(){
  const load=async name=>{
-  const url=base+(name==='welt'?'':'en/')+name+'.json'+(['weltspitze','pruefung','werke','themen'].includes(name)?'?v=42':'')
+  const url=base+(name==='welt'?'':'en/')+name+'.json'+(['weltspitze','pruefung','werke','themen'].includes(name)?'?v=43':'')
   for(let attempt=0;;attempt++){
    let response
    try{
