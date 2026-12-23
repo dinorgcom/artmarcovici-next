@@ -12,8 +12,8 @@ export const honours={
 const kinds={t:'Type comparison',k:'Catalogue evidence',e:'Early evidence',b:'Principle already documented',v:'Variant or adaptation',s:'Development',g:'Design or idea',d:'Transmission or continuation',o:'Assessment pending'}
 const geography={ort:'Known location',raum:'Regional attribution',erweitert:'Additional region',bezug:'Other location link'}
 const kindName=x=>x.level.scope30==='grenze'?'Unrated':(x.level.scope32||x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Assessment pending':(x.model&&tr(x.model.kind))||kinds[x.level.type]
-const peakName=x=>axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
-const newCriteria={neu39:'New works · knowledge and technology',pruefung38:"Image review · newly confirmed","zuwachs": "Newly confirmed", "technik37": "New · Technology", "form37": "New · Form", "idee37": "New · Ideas"}
+const peakName=x=>x.level.peer42?'Leading group':axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
+const newCriteria={gruppe42:'New to the leading group',stand41:'Previous selection',neu39:'New works · knowledge and technology',pruefung38:"Image review · newly confirmed","zuwachs": "Newly confirmed", "technik37": "New · Technology", "form37": "New · Form", "idee37": "New · Ideas"}
 const axisNames={"T": "Technical breakthrough", "F": "Breakthrough in form", "K": "Conceptual breakthrough"}
 const criterionName=k=>newCriteria[k]||(k==='bisher'?'From earlier core selection':k==='neu'?'From earlier expansion':honours[k]?.[0]||(k==='technik'?'Technology and knowledge':k==='kern'?'Measurements and new approaches':'All global highlights'))
 export const earlier=x=>x.level.relation==='gleich'
@@ -26,6 +26,9 @@ const meets=(peak,added,k)=>!!peak&&(k==='bisher'?!added:k==='neu'?!!added:k==='
 export const qualifies=(x,s)=>{
  const e=x.level,k=s.criterion
  if(!e.peak)return false
+ if(k==='stand41')return !e.peer42
+ if(k==='gruppe42')return !!e.peer42
+ if(e.peer42&&['neu39','pruefung38','zuwachs','form37','idee37','technik37'].includes(k))return false
  if(k==='neu39')return x.set==='neu39'
  if(k==='pruefung38')return !!e.global32?.review&&e.global32.ok
  if(k==='zuwachs')return !!e.axis37&&e.round37
@@ -41,9 +44,10 @@ export const levelSource=(x,k,review)=>k==='vorher'&&earlier(x)||k==='tausend'&&
 export const rationale=(x,d)=>x.level.reason||[d?.novelty,d?.benchmark].filter(Boolean).join(' ')
 // An award always comes with the reasoning that confirmed it, never with the one from the earlier selection.
 export const statement=(x,d)=>x.level.peak?x.level.global32.reason:rationale(x,d)
-export const outcome=x=>x.set==='neu41'&&!x.level.peak?(x.level.global32?.stage==='G'?'Impact open':'No breakthrough established'):x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Impact unresolved':'Breakthrough not established'):!x.level.peak31||x.level.peak?'':x.level.global32?'Previously selected · not confirmed':verdicts.ready?'Previously selected · decision missing':'Previously selected · review not loaded'
+export const outcome=x=>x.level.wait42?'Candidate · evidence pending':x.set==='neu41'&&!x.level.peak?(x.level.global32?.stage==='G'?'Impact open':'No breakthrough established'):x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Impact unresolved':'Breakthrough not established'):!x.level.peak31||x.level.peak?'':x.level.global32?'Previously selected · not confirmed':verdicts.ready?'Previously selected · decision missing':'Previously selected · review not loaded'
 const proofLinks=(x,compact=false)=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,compact?'Source '+(i+1):(x.level.global32.ok?'Specialist source':'Source')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
 export function verdictBrief(x){
+ if(x.level.wait42)return ''
  if(!x.level.peak31&&!x.level.peak&&!x.level.global32?.review&&x.set!=='neu41')return ''
  const d=x.level.global32,links=proofLinks(x,true)
  return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Why a global highlight?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+links+'</div>':''}</div>`
@@ -58,6 +62,17 @@ function evidence38(x){
 }
 function verdict(x){
  const former=honours[x.level.peak31]?.[0],d=x.level.global32
+ if(x.level.peer42&&d?.ok){
+  const peer=esc(x.level.peer42)
+  const place=x.level.peerId?`<a href="?objekt=${esc(x.level.peerId)}">${peer}</a>`:peer
+  return `<section class="world-verdict" tabindex="-1" aria-labelledby="verdict-title">
+   <p class="kicker">New to the leading group · ${({T:'Technology',K:'Concept',F:'Form'})[d.stage]}</p>
+   <h3 id="verdict-title">${icon('crown',19)}Global highlights</h3>
+   <p><strong>Compared with</strong> ${place}</p><p>${esc(d.reason)}</p>
+   <div class="proof-links">${proofLinks(x)}</div>
+  </section>`
+ }
+ if(x.level.wait42)return `<section class="world-verdict former"><strong>Candidate · evidence pending</strong><p>The initial screening suggests a close comparison. This work remains outside the confirmed selection.</p></section>`
  if(x.set==='katalog41'||!former&&!d)return ''
  const links=proofLinks(x)
  if(d?.stage)return `<section class="world-verdict${d.ok?'':' former'}" tabindex="-1" aria-labelledby="verdict-title">
@@ -79,6 +94,7 @@ function verdict(x){
 }
 export const badge=(x,short=false)=>{
  const k=x.level.peak
+ if(x.level.wait42)return '<span class="judgement">Candidate · evidence pending</span>'
  return `<span class="judgement${k?' honour':''}" data-merit="${k||''}">${k?icon('crown',14)+'<span>'+(short?'':'Global highlights · ')+peakName(x)+'</span>':kindName(x)}</span>`
 }
 const period=s=>span(yr(s.a),yr(s.b))
@@ -167,7 +183,7 @@ export function assessment(entries,find,review,links){
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
   const paths=outgoing(x)
-  const head=e.before32||e.before31?'Work assessment':e.scope30==='grenze'?'Unrated':e.peak31?'Earlier assessment':limitedReview(x)?'Partial assessment':e.type==='o'?'Assessment pending':'Historical comparison'
+  const head=e.peer42?'Earlier assessment':e.before32||e.before31?'Work assessment':e.scope30==='grenze'?'Unrated':e.peak31?'Earlier assessment':limitedReview(x)?'Partial assessment':e.type==='o'?'Assessment pending':'Historical comparison'
   const connect=y?e.side26?'Additional feature comparison · automated':e.relation==='hinweis'?'Search lead · unconfirmed':e.method==='typ'?'Earlier type comparison':earlier(x)?'Earlier evidence for feature':e.gap[0]>0?'Earlier work for comparison':'Overlapping dates':''
   const location=x.unplaced?'No confirmed location. Listed only in the timeline and time series.':extended(x)?'Additional attribution to '+tr(areaOf(x))+'. Map point · '+tr(x.where)+'.':e.geo==='ort'?'Counted at the stated location in regional comparisons.':e.geo==='raum'?'Only the region counts in regional comparisons. The precise workshop or workplace may be unknown.':'This point helps locate the work on the map and is excluded from regional comparisons.'
   const note=e.source32?[...(e.sources||[]),e.source32]:e.source31?[...(e.sources||[]),e.source31]:e.sources||[]
@@ -210,31 +226,34 @@ export function assessment(entries,find,review,links){
 }
 
 export function strictIntro(rows){
- const former=rows.filter(x=>x.level.peak31),confirmed=rows.filter(x=>x.level.peak),recent=rows.filter(x=>x.level.round37)
- const accepted=recent.filter(x=>x.level.peak),pending=recent.filter(x=>x.level.global32?.stage==='G').length
+ const former=rows.filter(x=>x.level.peak31),confirmed=rows.filter(x=>x.level.peak&&!x.level.peer42),recent=rows.filter(x=>x.level.round37)
+ const peers=rows.filter(x=>x.level.peer42),waiting=rows.filter(x=>x.level.wait42)
+ const accepted=recent.filter(x=>x.level.peak&&!x.level.peer42),pending=recent.filter(x=>(x.level.old42||x.level.global32)?.stage==='G').length
  const loose=confirmed.filter(broad).length
  const latest=confirmed.filter(x=>x.set==='neu39')
  const additions=rows.filter(x=>x.set==='neu41'),catalogue=rows.filter(x=>x.set==='katalog41')
- const modernPeaks=additions.filter(x=>x.level.peak)
+ const modernPeaks=additions.filter(x=>x.level.peak&&!x.level.peer42)
  const earlierCount=confirmed.length-accepted.length-latest.length-modernPeaks.length
- const checked=recent.filter(x=>x.level.global32?.review),added=checked.filter(x=>x.level.peak)
+ const checked=recent.filter(x=>(x.level.old42||x.level.global32)?.review).map(x=>x.level.old42?{...x,level:{...x.level,global32:x.level.old42,peak:null}}:x),added=checked.filter(x=>x.level.peak)
  const im=checked.filter(x=>x.level.global32.review.img==='B').length
  const evidenceStats=k=>checked.filter(x=>x.level.global32.review.img===k).length
  const invent=checked.filter(x=>x.level.global32.review.kind==='m').length
  const incomplete=checked.filter(x=>x.level.global32.review.kind==='c').length
  if(!verdicts.ready)return '<p role="alert">Review decisions could not be loaded.</p>'
- return `<p>The selection contains <strong>${fmt(confirmed.length)} works</strong>. The earlier review of ${fmt(former.length)} candidates accounts for ${fmt(earlierCount)}. Screening the remaining ${fmt(recent.length)} entries added <a href="?auswahl=spitze&amp;kriterium=zuwachs">${fmt(accepted.length)} newly confirmed works</a>.</p>
- <p>Another <a href="?auswahl=spitze&amp;kriterium=neu39&amp;ansicht=chronik">${fmt(latest.length)} works in knowledge and technology</a> entered the atlas after a separate source review. The timeline includes ${fmt(latest.filter(x=>x.unplaced).length)} without a secure location. Findspots, publishers and presentation venues alone do not count as evidence for the regional comparison.</p>
- <p>The original <a href="?bestand=altbestand&amp;ansicht=chronik">24,419 entries</a> include 298 confirmed works. Global impact remains open for <a href="?bestand=altgrenze&amp;ansicht=chronik">247</a>. A full assessment is available for 19,751, a partial assessment for 4,658. Ten still lack a reliable assessment.</p>
- <p><a href="?bestand=moderne&amp;von=1700&amp;bis=2000">Into modernity</a> adds ${fmt(additions.length)} individual reviews, including <a href="?bestand=neu41&amp;auswahl=spitze&amp;ansicht=chronik">${fmt(modernPeaks.length)} new selections</a>. The ${fmt(catalogue.length)} additional catalogue entries are open for review. Wikidata supplies dates, names and locations for this sample of works documented in German and English. Coverage varies by field and region. Publication and premiere locations are labelled separately.</p>
- <p>For new additions we ask what the work made it possible to do, express or think in a new or substantially better way. A new mode of representation can qualify in art, music and literature. A new concept or form of reasoning can qualify in philosophy. The comparison applies to the specific work and its dated version.</p>
+ return `<p><strong>${fmt(confirmed.length+peers.length)} works</strong> belong to the leading group. Several contemporary works may reach a comparable level. Priority or a record alone does not determine inclusion.</p>
+ <p>Use the timeline to explore <a href="?auswahl=spitze&amp;kriterium=stand41&amp;ansicht=chronik">${fmt(confirmed.length)} earlier selections</a> or <a href="?auswahl=spitze&amp;kriterium=gruppe42&amp;ansicht=chronik">${fmt(peers.length)} additions</a>. The new entries name a specific comparison and link to the evidence.</p>
+ <p>Claude Opus 5.6 screened the summaries of the other 25,619 entries. Of 1,690 strong proposals, <a href="?bestand=pruefliste42&amp;ansicht=chronik">${fmt(waiting.length)} await further review</a>. We compared 462 works individually. Of the 1,690 proposals, 319 qualified, 43 were declined and 99 remained open after comparison. Another 1,229 await individual comparison. The Zaghouan aqueduct was added from the wider selection. The sources document the underlying facts. Inclusion is an editorial judgement. Time spans can be longer for slowly changing practices than in modern fields.</p>
+ <h4>How was the previous selection made?</h4>
+ <p>Before the expansion into modernity, <a href="?bestand=altbestand&amp;auswahl=spitze&amp;kriterium=stand41&amp;ansicht=chronik">298 of 24,419 works</a> were confirmed. In 21,198 cases the same generic sentence was recorded for the global comparison. The new screening identified 229 particularly promising cases among them. All 229 received an individual review. We included 118, declined 42 and left 69 open.</p>
+ <p>${fmt(earlierCount)} of an earlier ${fmt(former.length)} candidates remained. Another ${fmt(accepted.length)} followed from a review of ${fmt(recent.length)} works, ${fmt(latest.length)} from knowledge and technology, and ${fmt(modernPeaks.length)} from ${fmt(additions.length)} individual reviews of modern works. The supplementary catalogue of ${fmt(catalogue.length)} works draws on Wikidata and requires articles in both German and English. Coverage varies by region.</p>
+<p>We look for a specific achievement. In the arts this can mean a new way to represent an idea. In philosophy it can mean a powerful concept or argument. Comparable solutions can qualify together, even when some came later. The assessment refers to the dated version of a work.</p>
  <p>Four questions guide the comparison.</p>
-  <ol class="strict-rules"><li><strong>A named limit of achievement</strong> What exactly did this work accomplish that had not been solved in this way before, or elsewhere at the time?</li><li><strong>A specific international comparison</strong> A named earlier or contemporary solution to the same task, and how this one differs.</li><li><strong>Specialist evidence</strong> A specialist source, such as a museum or university, supports this particular achievement. Evidence that the object exists is not enough.</li><li><strong>Sound dating</strong> Date and attribution are secure to the extent that the claim depends on them.</li></ol>
+  <ol class="strict-rules"><li><strong>Level of achievement</strong> Which specific technical, artistic or conceptual challenge did the work meet at or near the highest level of its time?</li><li><strong>A specific international comparison</strong> Which leading work of the period tackles a similar challenge? How closely do the achievements compare?</li><li><strong>Specialist evidence</strong> A specialist source, such as a museum or university, supports this particular achievement. Evidence that the object exists is not enough.</li><li><strong>Sound dating</strong> Date and attribution are secure to the extent that the claim depends on them.</li></ol>
  <p>Beauty, fame, precious materials, size without comparison, good preservation and later influence are not enough on their own. There are no quotas for regions or periods. We compare individual achievements within a field. They do not support a ranking of cultures. A lack of confirmation is no judgement on the value of a work.</p>
  <h4>What did the individual review find?</h4>
  <p>The initial screening by Claude Opus 5.6 and the cross-check by Astra 6.3 led to 37 additions after 276 detailed comparisons. <a href="?bestand=bild38&amp;ansicht=chronik">All ${fmt(checked.length)} unresolved entries</a> then received individual reviews using available images and sources. These confirmed <a href="?auswahl=spitze&amp;kriterium=pruefung38">${fmt(added.length)} further works</a>. <a href="?bestand=offen38&amp;ansicht=chronik">${fmt(pending)} cases remain unresolved</a>. No breakthrough was established for ${fmt(checked.length-pending-added.length)}.</p>
  <p>Official Cleveland Museum of Art and Metropolitan Museum of Art records were checked for ${fmt(invent)} museum objects. There were ${fmt(im)} views of individual works and ${fmt(evidenceStats('D'))} images of textual or musical sources. In ${fmt(evidenceStats('U'))} cases images show context or later representations only. No usable image was available in ${fmt(evidenceStats('X'))} cases. One image conflicts with its catalogue entry. For writing, music and philosophical arguments, the original text or score may provide better evidence than an image. A portrait, later reconstruction or general view cannot establish details of the original. Only indirect evidence was available in ${fmt(incomplete)} cases. The review used catalogue records, research reports, editions and digitised sources. Each entry describes its evidence.</p>
- <p>The 20 pilot decisions stand. The temple at Thanjavur remains unconfirmed. This AI-assisted review is no substitute for expert assessment.</p>
+ <p>These are AI-assisted assessments. They remain open to revision as evidence improves.</p>
  ${confirmed.length?'<p>Broad date ranges distort the picture over time. '+fmt(loose)+' of the '+fmt(confirmed.length)+' confirmed works '+(loose===1?'has':'have')+' a date range of more than '+fmt(wideFrom)+' years and therefore '+(loose===1?'appears':'appear')+' in many time windows. A match at the year 500 is not evidence for that exact year. Choose the filter for dates entirely within the window to count only works dated wholly inside the selected period.</p>':''}`
 }
 export function standards(rows){
@@ -246,7 +265,7 @@ export function standards(rows){
  <p>These four groups classify confirmed works. Breakthroughs in art and philosophy fall under form or argument. New additions can also be filtered by technology, form or ideas.</p>
  <div class="standards-grid">${Object.entries(honours).map(([k,[name,why]])=>`<div data-merit="${k}"><strong>${name} <span>${fmt(peaks.filter(x=>x.level.peak===k).length)}</span></strong><p>${why}</p></div>`).join('')}</div>
  <p>For the 3,300 museum objects added to the collection, we distinguish individual reviews from automated catalogue comparisons. A second model checked the individual AI assessments of 1,389 previously unresolved works. Only individually reviewed works entered the earlier selection. Review coverage remains uneven, so counts of global highlights cannot establish a ranking of cultures.</p>
- <p>The <a href="?bestand=spitze31">earlier selection</a> still lists the previous candidates. <a href="?bestand=neu37&amp;ansicht=chronik">View new additions</a></p>
+ <p>The <a href="?bestand=spitze31">earlier selection</a> still lists the previous candidates. <a href="?bestand=neu37&amp;ansicht=chronik">See additions from that review</a></p>
  <p>We compare the specific task with works from the same or an earlier period. A stepped platform may follow an ancient design while its water system merits a separate technical assessment. A familiar principle can still lead to exceptional execution. Neither great effort nor later fame is enough on its own.</p>
  <p>“Technology and knowledge” combines the first three criteria. “Measurements and new approaches” covers the first two. Neither group requires the work to be the very first of its kind. Under “All collections”, “At least 1,000 years earlier” shows ${analogue} cases where a comparable feature appears at least a millennium earlier. We compare the end of the earlier date range with the start of the later one. For dates marked “c.” we use the recorded estimate. Similarity does not prove knowledge transfer. For ${fmt(rows.filter(x=>earlier(x)&&x.level.path).length)} of the ${fmt(rows.filter(earlier).length)} earlier parallels, we also examine how the works are connected. Choose “Documented link” to find these connections.</p>
  <h4>What the map counts</h4>
@@ -659,17 +678,26 @@ export function geographyPanel(s,entries,review,ops){
   strictNote.hidden=!s.peak
   if(strictNote.childElementCount)return
   strictNote.classList.toggle('failed',!verdicts.ready)
-  strictNote.innerHTML=verdicts.ready?'<p>Internationally leading in their time. New additions show a technical, artistic or conceptual breakthrough.'+(verdicts.missing?' Missing decisions · '+fmt(verdicts.missing):'')+'</p><button data-criteria>How we reviewed</button><button data-former>Earlier selection</button>'
+  strictNote.innerHTML=verdicts.ready?'<p><strong data-peer-count></strong> Several works can share the lead. A comparable achievement counts even when another work came first.'+(verdicts.missing?' Missing decisions · '+fmt(verdicts.missing):'')+'</p><button data-criteria>How we reviewed</button><button data-former>Earlier selection</button>'
    :'<p role="alert"><b>Global highlights are currently unavailable.</b> The decisions from the strict review could not be loaded. The earlier selection is not a substitute.</p><button data-reload>Reload</button><button data-former>Earlier selection</button>'
   const again=strictNote.querySelector('[data-reload]')
   if(again)again.onclick=()=>location.reload()
-  strictNote.querySelector('[data-former]').onclick=()=>{const source=$('#source');source.value='spitze31';source.dispatchEvent(new Event('change'))}
+  strictNote.querySelector('[data-former]').onclick=()=>{
+   if(!verdicts.ready){const source=$('#source');source.value='spitze31';source.dispatchEvent(new Event('change'));return}
+   s.criterion=s.criterion==='stand41'?'alle':'stand41'
+   if(s.source==='gruppe42'||s.source==='pruefliste42')s.source='alle'
+   changeMode(true)
+  }
  }
  function setOptions(pool,picked){
   marked(all,!s.peak);marked(peak,s.peak)
   all.querySelector('b').textContent=fmt(pool.length)
   peak.querySelector('b').textContent=verdicts.ready?fmt(picked.length):'–'
   drawStrict()
+  const subtotal=strictNote.querySelector('[data-peer-count]')
+  const previous=strictNote.querySelector('[data-former]')
+  if(previous&&verdicts.ready)previous.textContent=s.criterion==='stand41'?'Full leading group':'Previous selection'
+  if(subtotal)subtotal.textContent=fmt(picked.filter(x=>x.level.peer42).length)+' new to the leading group.'
   const added=pool.reduce((a,x)=>a+Number(!!x.level.add30),0)
   const total=pool.reduce((a,x)=>a+Number(!!x.level.peak),0)
   for(const [key,name,n] of [['alle','All confirmed works',total],['bisher','Earlier core selection',total-added-pool.filter(x=>x.level.axis37).length],['neu','Earlier expansion',added]]){

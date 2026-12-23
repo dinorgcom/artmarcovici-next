@@ -11,8 +11,8 @@ export const honours={
 const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip bereits belegt',v:'Variante oder Anpassung',s:'Entwicklungsschritt',g:'Gestaltung oder Gedanke',d:'Überlieferung oder Fortführung',o:'Einordnung offen'}
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
 const kindName=x=>x.level.scope30==='grenze'?'Ohne Wertung':(x.level.scope32||x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
-const peakName=x=>axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
-const newCriteria={neu39:'Neue Werke · Wissen und Technik',pruefung38:"Bildprüfung · neu bestätigt","zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
+const peakName=x=>x.level.peer42?'Spitzengruppe':axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
+const newCriteria={gruppe42:'Neu in der Spitzengruppe',stand41:'Bisherige Auswahl',neu39:'Neue Werke · Wissen und Technik',pruefung38:"Bildprüfung · neu bestätigt","zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
 const axisNames={"T": "Technischer Durchbruch", "F": "Gestalterischer Durchbruch", "K": "Konzeptioneller Durchbruch"}
 const criterionName=k=>newCriteria[k]||(k==='bisher'?'Aus früherer Kernauswahl':k==='neu'?'Aus früherer Erweiterung':honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Weltspitze · alle'))
 export const earlier=x=>x.level.relation==='gleich'
@@ -25,6 +25,9 @@ const meets=(peak,added,k)=>!!peak&&(k==='bisher'?!added:k==='neu'?!!added:k==='
 export const qualifies=(x,s)=>{
  const e=x.level,k=s.criterion
  if(!e.peak)return false
+ if(k==='stand41')return !e.peer42
+ if(k==='gruppe42')return !!e.peer42
+ if(e.peer42&&['neu39','pruefung38','zuwachs','form37','idee37','technik37'].includes(k))return false
  if(k==='neu39')return x.set==='neu39'
  if(k==='pruefung38')return !!e.global32?.review&&e.global32.ok
  if(k==='zuwachs')return !!e.axis37&&e.round37
@@ -40,9 +43,10 @@ export const levelSource=(x,k,review)=>k==='vorher'&&earlier(x)||k==='tausend'&&
 export const rationale=(x,d)=>x.level.reason||[d?.novelty,d?.benchmark].filter(Boolean).join(' ')
 // An award always comes with the reasoning that confirmed it, never with the one from the earlier selection.
 export const statement=(x,d)=>x.level.peak?x.level.global32.reason:rationale(x,d)
-export const outcome=x=>x.set==='neu41'&&!x.level.peak?(x.level.global32?.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'):x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'):!x.level.peak31||x.level.peak?'':x.level.global32?'Früher ausgewählt · nicht bestätigt':verdicts.ready?'Früher ausgewählt · Entscheidung fehlt':'Früher ausgewählt · Prüfung nicht geladen'
+export const outcome=x=>x.level.wait42?'Vorschlag · Belege offen':x.set==='neu41'&&!x.level.peak?(x.level.global32?.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'):x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'):!x.level.peak31||x.level.peak?'':x.level.global32?'Früher ausgewählt · nicht bestätigt':verdicts.ready?'Früher ausgewählt · Entscheidung fehlt':'Früher ausgewählt · Prüfung nicht geladen'
 const proofLinks=(x,compact=false)=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,compact?'Beleg '+(i+1):(x.level.global32.ok?'Fachbeleg':'Quelle')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
 export function verdictBrief(x){
+ if(x.level.wait42)return ''
  if(!x.level.peak31&&!x.level.peak&&!x.level.global32?.review&&x.set!=='neu41')return ''
  const d=x.level.global32,links=proofLinks(x,true)
  return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Warum Weltspitze?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+links+'</div>':''}</div>`
@@ -57,6 +61,17 @@ function evidence38(x){
 }
 function verdict(x){
  const former=honours[x.level.peak31]?.[0],d=x.level.global32
+ if(x.level.peer42&&d?.ok){
+  const peer=esc(x.level.peer42)
+  const place=x.level.peerId?`<a href="?objekt=${esc(x.level.peerId)}">${peer}</a>`:peer
+  return `<section class="world-verdict" tabindex="-1" aria-labelledby="verdict-title">
+   <p class="kicker">Neu in der Spitzengruppe · ${({T:'Technik',K:'Konzept',F:'Gestaltung'})[d.stage]}</p>
+   <h3 id="verdict-title">${icon('crown',19)}Weltspitze</h3>
+   <p><strong>Im Vergleich mit</strong> ${place}</p><p>${esc(d.reason)}</p>
+   <div class="proof-links">${proofLinks(x)}</div>
+  </section>`
+ }
+ if(x.level.wait42)return `<section class="world-verdict former"><strong>Vorschlag · Belege offen</strong><p>Die Sichtung legt einen näheren Vergleich nahe. Das Werk zählt vorerst nicht zur bestätigten Auswahl.</p></section>`
  if(x.set==='katalog41'||!former&&!d)return ''
  const links=proofLinks(x)
  if(d?.stage)return `<section class="world-verdict${d.ok?'':' former'}" tabindex="-1" aria-labelledby="verdict-title">
@@ -78,6 +93,7 @@ function verdict(x){
 }
 export const badge=(x,short=false)=>{
  const k=x.level.peak
+ if(x.level.wait42)return '<span class="judgement">Vorschlag · Belege offen</span>'
  return `<span class="judgement${k?' honour':''}" data-merit="${k||''}">${k?icon('crown',14)+'<span>'+(short?'':'Weltspitze · ')+peakName(x)+'</span>':kindName(x)}</span>`
 }
 const period=s=>span(yr(s.a),yr(s.b))
@@ -166,7 +182,7 @@ export function assessment(entries,find,review,links){
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
   const paths=outgoing(x)
-  const head=e.before32||e.before31?'Werkurteil':e.scope30==='grenze'?'Ohne Wertung':e.peak31?'Frühere Einordnung':limitedReview(x)?'Teilurteil':e.type==='o'?'Urteil offen':'Zeitvergleich'
+  const head=e.peer42?'Bisheriger Werkbefund':e.before32||e.before31?'Werkurteil':e.scope30==='grenze'?'Ohne Wertung':e.peak31?'Frühere Einordnung':limitedReview(x)?'Teilurteil':e.type==='o'?'Urteil offen':'Zeitvergleich'
   const connect=y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis · unbestätigt':e.method==='typ'?'Älterer Typvergleich':earlier(x)?'Merkmal früher belegt':e.gap[0]>0?'Früheres Vergleichswerk':'Zeitlich überlappender Vergleich':''
   const location=x.unplaced?'Ohne gesicherten Ort. Nur in Chronik und Zeitreihe erfasst.':extended(x)?'Ergänzte Zuordnung für '+areaOf(x)+'. Kartenpunkt · '+x.where+'.':e.geo==='ort'?'Im Regionalvergleich am angegebenen Ort erfasst.':e.geo==='raum'?'Nur der Raum geht in den Regionalvergleich ein. Die genaue Werkstatt oder der Arbeitsort kann offen sein.':'Dieser Kartenpunkt dient der Orientierung und zählt im Regionalvergleich nicht mit.'
   const note=e.source32?[...(e.sources||[]),e.source32]:e.source31?[...(e.sources||[]),e.source31]:e.sources||[]
@@ -209,31 +225,34 @@ export function assessment(entries,find,review,links){
 }
 
 export function strictIntro(rows){
- const former=rows.filter(x=>x.level.peak31),confirmed=rows.filter(x=>x.level.peak),recent=rows.filter(x=>x.level.round37)
- const accepted=recent.filter(x=>x.level.peak),pending=recent.filter(x=>x.level.global32?.stage==='G').length
+ const former=rows.filter(x=>x.level.peak31),confirmed=rows.filter(x=>x.level.peak&&!x.level.peer42),recent=rows.filter(x=>x.level.round37)
+ const peers=rows.filter(x=>x.level.peer42),waiting=rows.filter(x=>x.level.wait42)
+ const accepted=recent.filter(x=>x.level.peak&&!x.level.peer42),pending=recent.filter(x=>(x.level.old42||x.level.global32)?.stage==='G').length
  const loose=confirmed.filter(broad).length
  const latest=confirmed.filter(x=>x.set==='neu39')
  const additions=rows.filter(x=>x.set==='neu41'),catalogue=rows.filter(x=>x.set==='katalog41')
- const modernPeaks=additions.filter(x=>x.level.peak)
+ const modernPeaks=additions.filter(x=>x.level.peak&&!x.level.peer42)
  const earlierCount=confirmed.length-accepted.length-latest.length-modernPeaks.length
- const checked=recent.filter(x=>x.level.global32?.review),added=checked.filter(x=>x.level.peak)
+ const checked=recent.filter(x=>(x.level.old42||x.level.global32)?.review).map(x=>x.level.old42?{...x,level:{...x.level,global32:x.level.old42,peak:null}}:x),added=checked.filter(x=>x.level.peak)
  const im=checked.filter(x=>x.level.global32.review.img==='B').length
  const evidenceStats=k=>checked.filter(x=>x.level.global32.review.img===k).length
  const invent=checked.filter(x=>x.level.global32.review.kind==='m').length
  const incomplete=checked.filter(x=>x.level.global32.review.kind==='c').length
  if(!verdicts.ready)return '<p role="alert">Die Entscheidungen konnten nicht geladen werden.</p>'
- return `<p>Die Auswahl enthält <strong>${fmt(confirmed.length)} Werke</strong>. ${fmt(earlierCount)} stammen aus der Prüfung der früheren ${fmt(former.length)} Kandidaten. Dazu kommen <a href="?auswahl=spitze&amp;kriterium=zuwachs">${fmt(accepted.length)} neu bestätigte Werke</a> aus der Sichtung der übrigen ${fmt(recent.length)} Einträge.</p>
- <p>Nach einer eigenen Quellenprüfung kamen <a href="?auswahl=spitze&amp;kriterium=neu39&amp;ansicht=chronik">${fmt(latest.length)} Werke aus Wissen und Technik</a> hinzu. Darunter sind ${fmt(latest.filter(x=>x.unplaced).length)} ohne gesicherten Ort, die nur in der Chronik und Zeitreihe erscheinen. Fund-, Druck- und Vortragsorte allein zählen im Regionalvergleich nicht als Entstehungsorte.</p>
- <p>Von den <a href="?bestand=altbestand&amp;ansicht=chronik">24.419 bisherigen Einträgen</a> zählen 298 zur Weltspitze. Bei <a href="?bestand=altgrenze&amp;ansicht=chronik">247</a> ist die weltweite Tragweite offen. Für 19.751 liegt ein vollständiges Werkurteil vor, für 4.658 ein Teilurteil. Zehn haben noch kein belastbares Urteil.</p>
- <p><a href="?bestand=moderne&amp;von=1700&amp;bis=2000">Wege in die Moderne</a> verbindet den Bestand mit ${fmt(additions.length)} Einzelprüfungen, darunter <a href="?bestand=neu41&amp;auswahl=spitze&amp;ansicht=chronik">${fmt(modernPeaks.length)} neue Spitzenleistungen</a>. Weitere ${fmt(catalogue.length)} Katalogeinträge sind noch unbewertet. Namen, Datierungen und Orte dieser Stichprobe stammen aus Wikidata. Die Auswahl verlangt Artikel auf Deutsch und Englisch und deckt Regionen und Fächer unterschiedlich gut ab. Verlagsorte und Uraufführungen sind gesondert bezeichnet.</p>
- <p>Für die neuen Aufnahmen fragen wir, was sich mit dem Werk erstmals oder entscheidend besser machen, zeigen oder denken ließ. In Kunst, Musik und Literatur kann ein neues Darstellungsverfahren zählen, in Philosophie eine neue Begriffsbildung oder Argumentationsform. Der Vergleich gilt für das konkrete Werk und seine datierte Fassung.</p>
+ return `<p><strong>${fmt(confirmed.length+peers.length)} Werke</strong> gehören zur Weltspitze. Mehrere Werke derselben Zeit können eine vergleichbare Leistung erreichen. Das früheste Werk oder ein Rekord hat keinen Vorrang.</p>
+ <p><a href="?auswahl=spitze&amp;kriterium=stand41&amp;ansicht=chronik">${fmt(confirmed.length)} bisherige Werke</a> und <a href="?auswahl=spitze&amp;kriterium=gruppe42&amp;ansicht=chronik">${fmt(peers.length)} neue Aufnahmen</a> lassen sich mit dem Zeitregler getrennt betrachten. Bei den neuen Aufnahmen stehen das Vergleichswerk und die Belege im Detailfenster.</p>
+ <p>Claude Opus 5.6 sichtete die Kurzbefunde der übrigen 25.619 Einträge. Von 1.690 besonders aussichtsreichen Vorschlägen sind <a href="?bestand=pruefliste42&amp;ansicht=chronik">${fmt(waiting.length)} noch zu prüfen</a>. Für 462 Werke gab es einen Einzelvergleich. Von den 1.690 Vorschlägen wurden 319 aufgenommen, 43 abgelehnt und 99 blieben nach dem Vergleich offen. Für 1.229 steht der Einzelvergleich noch aus. Das Aquädukt von Zaghouan kam aus der weiteren Auswahl hinzu. Die Quellen stützen die Sachangaben, die Einordnung ist ein redaktionelles Urteil. Die zeitlichen Abstände sind bei langsam wechselnden Verfahren größer als in der Moderne.</p>
+ <h4>Wie entstand die bisherige Auswahl?</h4>
+ <p>Vor der Erweiterung um moderne Werke waren <a href="?bestand=altbestand&amp;auswahl=spitze&amp;kriterium=stand41&amp;ansicht=chronik">298 von 24.419 Werken</a> bestätigt. Bei 21.198 war im weltweiten Vergleich nur eine gleichlautende Absage dokumentiert. Die neue Sichtung ergab darin 229 besonders aussichtsreiche Fälle. Diese 229 wurden einzeln geprüft. 118 kamen hinzu, 42 wurden abgelehnt, 69 bleiben offen.</p>
+ <p>Aus dem früheren Kreis von ${fmt(former.length)} Kandidaten blieben ${fmt(earlierCount)}. Weitere ${fmt(accepted.length)} folgten aus der Sichtung von ${fmt(recent.length)} Werken, ${fmt(latest.length)} aus der Ergänzung zu Wissen und Technik und ${fmt(modernPeaks.length)} aus den ${fmt(additions.length)} Einzelprüfungen der Moderne. Der ergänzende Katalog mit ${fmt(catalogue.length)} Werken basiert auf Wikidata und verlangt Artikel in deutscher und englischer Sprache. Diese Auswahl ist geografisch ungleich verteilt.</p>
+<p>Entscheidend ist die konkrete Leistung. In Kunst, Musik und Literatur kann das ein neues Darstellungsverfahren sein, in der Philosophie ein Begriff oder eine Argumentationsform. Auch spätere Lösungen auf vergleichbarem Niveau zählen. Wir beurteilen jeweils die datierte Fassung.</p>
  <p>Vier Fragen leiten den Vergleich.</p>
-  <ol class="strict-rules"><li><strong>Benannte Leistungsgrenze</strong> Was genau gelang hier, das zuvor oder anderswo zur selben Zeit so nicht gelöst war?</li><li><strong>Konkreter internationaler Vergleich</strong> Eine benannte frühere oder zeitgleiche Lösung derselben Aufgabe und der Unterschied zu ihr.</li><li><strong>Fachbeleg</strong> Eine Fachquelle, etwa von einem Museum oder einer Hochschule, belegt genau diese Leistung. Der bloße Nachweis des Objekts genügt nicht.</li><li><strong>Tragfähige Datierung</strong> Zeit und Zuschreibung sind so weit gesichert, wie der Rang davon abhängt.</li></ol>
+  <ol class="strict-rules"><li><strong>Leistungsniveau</strong> Welche technische, gestalterische oder gedankliche Aufgabe löst das Werk auf oder nahe dem höchsten Niveau seiner Zeit?</li><li><strong>Konkreter internationaler Vergleich</strong> Welches führende Werk seiner Zeit löst eine vergleichbare Aufgabe? Wie nah kommt ihm das untersuchte Werk?</li><li><strong>Fachbeleg</strong> Eine Fachquelle, etwa von einem Museum oder einer Hochschule, belegt genau diese Leistung. Der bloße Nachweis des Objekts genügt nicht.</li><li><strong>Tragfähige Datierung</strong> Zeit und Zuschreibung sind so weit gesichert, wie der Rang davon abhängt.</li></ol>
  <p>Schönheit, Berühmtheit, kostbares Material, Größe ohne Vergleich, gute Erhaltung und spätere Wirkung genügen allein nicht. Für Regionen und Epochen gibt es keine Quoten. Verglichen werden einzelne Leistungen innerhalb eines Fachs. Eine Rangfolge von Kulturen lässt sich daraus nicht ableiten. Eine fehlende Bestätigung wertet das Werk nicht ab.</p>
  <h4>Was ergab die Einzelprüfung?</h4>
  <p>Die erste Sichtung durch Claude Opus 5.6 und die Gegenprüfung mit Astra 6.3 führten nach 276 vertieften Vergleichen zu 37 Aufnahmen. Anschließend wurden <a href="?bestand=bild38&amp;ansicht=chronik">alle ${fmt(checked.length)} damals offenen Einträge</a> einzeln anhand der verfügbaren Abbildungen und Quellen geprüft. Davon wurden <a href="?auswahl=spitze&amp;kriterium=pruefung38">${fmt(added.length)} weitere Werke bestätigt</a>. <a href="?bestand=offen38&amp;ansicht=chronik">${fmt(pending)} Fälle bleiben offen</a>. Bei ${fmt(checked.length-pending-added.length)} ist kein Durchbruch belegt.</p>
  <p>Für ${fmt(invent)} Museumsobjekte wurden die originalen Inventardaten aus Cleveland und dem Metropolitan Museum abgeglichen. Für ${fmt(im)} Fälle liegen Werkansichten vor. Bei ${fmt(evidenceStats('D'))} weiteren Fällen wurden Text- oder Notenbelege abgebildet. In ${fmt(evidenceStats('U'))} Fällen zeigt das Bild nur den Kontext oder eine spätere Darstellung. ${fmt(evidenceStats('X'))} Abbildungen fehlen. In einem Fall widerspricht das Bild dem Inventar. Bei Texten, Musik und philosophischen Argumenten kann die Originalfassung aussagekräftiger sein als eine Abbildung. Ein Porträt, ein späterer Nachbau oder eine Gesamtansicht belegt keine Einzelheit am Original. Bei ${fmt(incomplete)} Fällen liegen nur indirekte Quellen vor. Die Prüfung umfasst Katalogdaten, Forschungsberichte, Editionen und Digitalisate. Bild und Quellenlage stehen beim jeweiligen Werk.</p>
- <p>Die 20 Piloturteile gelten weiter. Die frühere Auszeichnung des Tempels von Thanjavur bleibt ausgesetzt. Die KI-gestützte Prüfung ersetzt kein Fachgutachten.</p>
+ <p>Die KI-gestützten Urteile können sich mit der Quellenlage ändern.</p>
  ${confirmed.length?'<p>Im Zeitverlauf verzerren weite Datierungen das Bild. '+fmt(loose)+' der '+fmt(confirmed.length)+' bestätigten Werke '+(loose===1?'hat':'haben')+' eine Datierungsspanne von mehr als '+fmt(wideFrom)+' Jahren und '+(loose===1?'erscheint':'erscheinen')+' deshalb in vielen Zeitfenstern. Ein Treffer beim Jahr 500 ist kein Beleg genau für dieses Jahr. Mit „Ganz im Fenster“ zählt nur, was vollständig im gewählten Zeitraum liegt.</p>':''}`
 }
 export function standards(rows){
@@ -245,7 +264,7 @@ export function standards(rows){
  <p>Die vier Gruppen ordnen die bestätigten Leistungen ein. Gestalterische und philosophische Durchbrüche stehen unter „Gestaltung oder Argument“. Die neuen Aufnahmen lassen sich zusätzlich nach Technik, Gestaltung und Konzepten filtern.</p>
  <div class="standards-grid">${Object.entries(honours).map(([k,[name,why]])=>`<div data-merit="${k}"><strong>${name} <span>${fmt(peaks.filter(x=>x.level.peak===k).length)}</span></strong><p>${why}</p></div>`).join('')}</div>
  <p>Bei den 3.300 Museumsobjekten der Erweiterung unterscheiden wir Einzelprüfungen und automatische Vergleiche der Katalogangaben. Für 1.389 zuvor offene Werke wurde eine KI-Einzelbewertung mit einem zweiten Modell überprüft. In die frühere Spitzenauswahl kamen nur einzeln geprüfte Werke. Die Prüfung ist noch ungleich verteilt. Aus der Anzahl der Werke unter „Weltspitze“ lässt sich deshalb keine Rangfolge der Kulturen ableiten.</p>
- <p>Unter <a href="?bestand=spitze31">Frühere Auswahl</a> bleiben die früheren Kandidaten zugänglich. <a href="?bestand=neu37&amp;ansicht=chronik">Neue Aufnahmen ansehen</a></p>
+ <p>Unter <a href="?bestand=spitze31">Frühere Auswahl</a> bleiben die früheren Kandidaten zugänglich. <a href="?bestand=neu37&amp;ansicht=chronik">Aufnahmen der damaligen Runde ansehen</a></p>
  <p>Wir vergleichen die konkrete Aufgabe mit Werken aus derselben oder einer früheren Zeit. Eine Stufenplattform kann auf einer alten Bauform beruhen, während ihre Wasserführung eine eigene technische Prüfung verdient. Ein bekanntes Prinzip schließt eine herausragende Ausführung also nicht aus. Ein großer Aufwand allein genügt dafür ebenso wenig wie ein späterer Ruhm.</p>
  <p>„Technik und Wissen“ verbindet die ersten drei Kriterien. Die engere Auswahl „Messwerte und neue Ansätze“ umfasst die ersten beiden. Keine der Gruppen verlangt, dass das Werk das allererste seiner Art war. Unter „Alle Bestände“ zeigt „Mind. 1.000 Jahre früher“ ${analogue} Fälle, in denen ein vergleichbares Merkmal schon mindestens ein Jahrtausend früher belegt ist. Dafür vergleichen wir das Ende der älteren Datierung mit dem Anfang der jüngeren. Bei Angaben mit „um“ gilt der eingetragene Näherungswert. Ähnlichkeit beweist keinen Wissenstransfer. Bei ${fmt(rows.filter(x=>earlier(x)&&x.level.path).length)} der insgesamt ${fmt(rows.filter(earlier).length)} älteren Parallelen untersuchen wir zusätzlich, wie die Werke miteinander verbunden sind. Mit „Bezug belegt“ findest du gezielt die dokumentierten Verbindungen.</p>
  <h4>Was die Karte zählt</h4>
@@ -658,17 +677,26 @@ export function geographyPanel(s,entries,review,ops){
   strictNote.hidden=!s.peak
   if(strictNote.childElementCount)return
   strictNote.classList.toggle('failed',!verdicts.ready)
-  strictNote.innerHTML=verdicts.ready?'<p>International führend zur Entstehungszeit. Neue Aufnahmen zeigen einen technischen, gestalterischen oder konzeptionellen Durchbruch.'+(verdicts.missing?' Es fehlen '+fmt(verdicts.missing)+' Entscheidungen.':'')+'</p><button data-criteria>So wurde geprüft</button><button data-former>Frühere Auswahl</button>'
+  strictNote.innerHTML=verdicts.ready?'<p><strong data-peer-count></strong> Mehrere Werke können zur selben Zeit führend sein. Auch eine vergleichbare Leistung ohne neuen Rekord zählt.'+(verdicts.missing?' Es fehlen '+fmt(verdicts.missing)+' Entscheidungen.':'')+'</p><button data-criteria>So wurde geprüft</button><button data-former>Frühere Auswahl</button>'
    :'<p role="alert"><b>Weltspitze derzeit nicht verfügbar.</b> Die Entscheidungen der strengen Prüfung konnten nicht geladen werden. Die frühere Auswahl gilt nicht als Ersatz.</p><button data-reload>Erneut laden</button><button data-former>Frühere Auswahl</button>'
   const again=strictNote.querySelector('[data-reload]')
   if(again)again.onclick=()=>location.reload()
-  strictNote.querySelector('[data-former]').onclick=()=>{const source=$('#source');source.value='spitze31';source.dispatchEvent(new Event('change'))}
+  strictNote.querySelector('[data-former]').onclick=()=>{
+   if(!verdicts.ready){const source=$('#source');source.value='spitze31';source.dispatchEvent(new Event('change'));return}
+   s.criterion=s.criterion==='stand41'?'alle':'stand41'
+   if(s.source==='gruppe42'||s.source==='pruefliste42')s.source='alle'
+   changeMode(true)
+  }
  }
  function setOptions(pool,picked){
   marked(all,!s.peak);marked(peak,s.peak)
   all.querySelector('b').textContent=fmt(pool.length)
   peak.querySelector('b').textContent=verdicts.ready?fmt(picked.length):'–'
   drawStrict()
+  const subtotal=strictNote.querySelector('[data-peer-count]')
+  const previous=strictNote.querySelector('[data-former]')
+  if(previous&&verdicts.ready)previous.textContent=s.criterion==='stand41'?'Ganze Spitzengruppe':'Bisherige Auswahl'
+  if(subtotal)subtotal.textContent=fmt(picked.filter(x=>x.level.peer42).length)+' neu in der Spitzengruppe.'
   const added=pool.reduce((a,x)=>a+Number(!!x.level.add30),0)
   const total=pool.reduce((a,x)=>a+Number(!!x.level.peak),0)
   for(const [key,name,n] of [['alle','Alle bestätigten Werke',total],['bisher','Frühere Kernauswahl',total-added-pool.filter(x=>x.level.axis37).length],['neu','Frühere Erweiterung',added]]){
