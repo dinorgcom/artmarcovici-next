@@ -986,3 +986,13 @@ body[data-tab=chronik] #regions{display:none}
  #map-dating{right:7px;top:7px;font-size:10.5px;padding:6px 7px}
  .world-verdict{padding:13px 14px}
 }
+
+/* Keep the image, the decision and its source shortcuts visible in the map card. */
+#feature .world-why .proof-links{gap:2px 10px;font-size:11.5px}
+@media(min-width:821px){
+ #explore:not(.large-map) #feature:has(.world-why) .hero-photo{min-height:clamp(82px,12vh,148px)}
+ #explore:not(.large-map) #feature:has(.world-why) .feature-text{overflow-y:auto;scrollbar-width:thin;min-height:0}
+ #explore:not(.large-map) #feature:has(.world-why) h2{font-size:clamp(21px,1.77vw,30px)}
+ #feature:has(.world-why) .feature-verdict{margin:4px 0}
+ #feature:has(.world-why) .world-why{padding-block:5px;margin:6px 0}
+}

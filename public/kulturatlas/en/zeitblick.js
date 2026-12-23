@@ -74,9 +74,9 @@ export function timeBrief(s,lookup,review,ops){
   set('model','Model & work',amount(models.length,'example','examples'),s.peak?'All in period':fmt(long)+' ≥1,000 yrs apart')
   parts.type.dataset.inspect=s.peak?'peaks':'type'
   if(s.peak){
-   const former=all.filter(x=>formerly(x,s)).length
-   set('type',small.matches?'Highlights':'Global highlights',verdicts.ready?amount(selection.length,'work','works'):'Not loaded','of '+fmt(former)+' earlier selections')
-   parts.type.title='Open confirmed works for this period · '+fmt(selection.length)+' of '+fmt(former)+' previously selected'
+   const former=all.length
+   set('type',small.matches?'Highlights':'Global highlights',verdicts.ready?amount(selection.length,'work','works'):'Not loaded','of '+fmt(former)+' in this period')
+   parts.type.title='Open confirmed works for this period · '+fmt(selection.length)+' of '+fmt(former)+' in this period'
   }else set('type',small.matches?'Type pairs':'Type comparison',amount(types.length,'pair','pairs'),s.peak?'All in period':fmt(remote)+' cross-region')
   for(const el of document.querySelectorAll('#legend button')){
    const k=el.dataset.cat,n=k==='all'?shown.length:byKind[k]||0
@@ -110,11 +110,11 @@ export function timeBrief(s,lookup,review,ops){
  }
  function empty(){
   if(!s.peak||!windowRows.length||visible.length)return null
-  const button='Show all '+fmt(windowRows.length),former=windowRows.filter(x=>x.level.peak31).length
+  const button='Show all '+fmt(windowRows.length)
   if(!verdicts.ready)return {title:'Global highlights unavailable',note:'The decisions from the strict review could not be loaded, so no works are listed here.',button}
-  if(!former)return {title:'No global highlights listed',note:'None of the works here belonged to the earlier selection. Only that selection went through the strict review.',button}
+
   if(windowRows.some(x=>x.level.peak))return {title:'No matches for this criterion',note:'There are confirmed works here, but none under the selected criterion.',button}
-  return {title:'No global highlights confirmed',note:former===1?'There is one previously selected work here. The strict review did not confirm it.':'There are '+fmt(former)+' previously selected works here. The strict review confirmed none of them.',button}
+  return {title:'No confirmed global highlights',note:'No work has been confirmed for this time window and these filters.',button}
  }
  function groups(){
   const timing='“Within period” and “Overlapping” distinguish date ranges. A broad range cannot establish an exact year.'
@@ -210,7 +210,7 @@ export function timeBrief(s,lookup,review,ops){
    const r=reference(x,lookup,'earlier'),a=!x.model&&x.level.other&&lookup(x.level.other)
    const past=['former','unconfirmed','kern30','neu30','imagePeaks','newPeaks'].includes(mode),decided=past&&x.level.global32?.reason
    const meaning=decided?decided:mode!=='earlier'&&(x.level.scope31||x.level.scope28||x.level.scope27||assessed(x)||undecided(x))?statement(x,review.get(x))||x.note:r?r.key+' · '+r.label+' · '+r.when+' · '+r.gap:x.level.reason||x.note||'Assessment pending'
-   const label=past&&outcome(x)?'<span class="judgement">'+esc(outcome(x))+'</span>':assessed(x)?badge(x,true):'<span class="judgement">'+reviewStatus(x)+'</span>'
+   const label=past&&outcome(x)?'<span class="judgement">'+esc(outcome(x))+'</span>':assessed(x)||x.level.peak?badge(x,true):'<span class="judgement">'+reviewStatus(x)+'</span>'
    return '<div class="read-row"><button data-open="'+x.id+'">'+art(x)+'<span><small>'+date(x)+(broadInfo(x)?' · '+esc(broadInfo(x)):'')+' · '+esc(x.unplaced?'Location unknown':point(x))+' · '+esc(tr(x.where))+'</small><b>'+esc(x.title)+'</b><span>'+esc(meaning)+'</span>'+label+'</span></button>'+(a&&(r||mode==='type'||mode==='remote')?'<button class="read-prior" data-open="'+a.id+'" title="Open earlier work">'+art(a)+'<small>'+(x.level.relation==='hinweis'?'Search lead':'Earlier')+' · '+date(a)+'</small></button>':'')+'</div>'
   }).join('')||'<p class="read-empty">No matching works in this period.</p>'
   $('#window-position').textContent=matches.length?fmt(start+1)+'–'+fmt(Math.min(start+12,matches.length))+' of '+fmt(matches.length):'0 entries'

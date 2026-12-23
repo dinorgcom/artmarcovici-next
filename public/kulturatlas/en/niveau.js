@@ -12,8 +12,10 @@ export const honours={
 const kinds={t:'Type comparison',k:'Catalogue evidence',e:'Early evidence',b:'Principle already documented',v:'Variant or adaptation',s:'Development',g:'Design or idea',d:'Transmission or continuation',o:'Assessment pending'}
 const geography={ort:'Known location',raum:'Regional attribution',erweitert:'Additional region',bezug:'Other location link'}
 const kindName=x=>x.level.scope30==='grenze'?'Unrated':(x.level.scope32||x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Assessment pending':(x.model&&tr(x.model.kind))||kinds[x.level.type]
-const peakName=x=>honours[x.level.peak]?.[0]||''
-const criterionName=k=>k==='bisher'?'From earlier core selection':k==='neu'?'From earlier expansion':honours[k]?.[0]||(k==='technik'?'Technology and knowledge':k==='kern'?'Measurements and new approaches':'All global highlights')
+const peakName=x=>axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
+const newCriteria={"zuwachs": "Newly confirmed", "technik37": "New · Technology", "form37": "New · Form", "idee37": "New · Ideas"}
+const axisNames={"T": "Technical breakthrough", "F": "Breakthrough in form", "K": "Conceptual breakthrough"}
+const criterionName=k=>newCriteria[k]||(k==='bisher'?'From earlier core selection':k==='neu'?'From earlier expansion':honours[k]?.[0]||(k==='technik'?'Technology and knowledge':k==='kern'?'Measurements and new approaches':'All global highlights'))
 export const earlier=x=>x.level.relation==='gleich'
 export const millennial=x=>earlier(x)&&x.level.gap[0]>=1000
 export const areaOf=x=>x.level.region||x.reg
@@ -21,8 +23,15 @@ export const extended=x=>x.level.geo==='erweitert'
 export const eligible=(x,s)=>x.level.geo!=='bezug'&&!(s?.direct&&extended(x))
 export const within=(x,s)=>!x.timeOpen&&x.from>=s.a&&x.to<=s.b
 const meets=(peak,added,k)=>!!peak&&(k==='bisher'?!added:k==='neu'?!!added:k==='alle'||(k==='technik'?peak!=='G':k==='kern'?['R','T'].includes(peak):peak===k))
-export const qualifies=(x,s)=>meets(x.level.peak,x.level.add30,s.criterion)
-export const formerly=(x,s)=>meets(x.level.peak31,x.level.add31,s.criterion)
+export const qualifies=(x,s)=>{
+ const e=x.level,k=s.criterion
+ if(!e.peak)return false
+ if(k==='zuwachs')return !!e.axis37
+ if(['form37','idee37','technik37'].includes(k))return e.axis37===({form37:'F',idee37:'K',technik37:'T'})[k]
+ if(e.axis37&&(k==='bisher'||k==='neu'))return false
+ return meets(e.peak,e.add30,k)
+}
+export const formerly=(x,s)=>meets(x.level.peak31,x.level.add31,newCriteria[s.criterion]?'alle':s.criterion)
 export const awardSources=['spitze31','kern30','neu30','spitze28','spitze27','spitze26']
 export const geoMatch=(x,filter,s)=>filter==='regional'?eligible(x,s):filter==='erweitert'?extended(x):filter==='eindeutig'?x.level.geo==='ort':filter==='indirekt'&&!eligible(x)
 export const seesEffect=(x,review)=>!!(x.level.out?.length||x.level.effect||review.get(x)&&review.get(x).impact!=='offen')
@@ -31,16 +40,23 @@ export const rationale=(x,d)=>x.level.reason||[d?.novelty,d?.benchmark].filter(B
 // An award always comes with the reasoning that confirmed it, never with the one from the earlier selection.
 export const statement=(x,d)=>x.level.peak?x.level.global32.reason:rationale(x,d)
 export const outcome=x=>!x.level.peak31||x.level.peak?'':x.level.global32?'Previously selected · not confirmed':verdicts.ready?'Previously selected · decision missing':'Previously selected · review not loaded'
-const proofLinks=x=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,(x.level.global32.ok?'Specialist source':'Source')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
+const proofLinks=(x,compact=false)=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,compact?'Source '+(i+1):(x.level.global32.ok?'Specialist source':'Source')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
 export function verdictBrief(x){
- if(!x.level.peak31)return ''
- const d=x.level.global32,links=proofLinks(x)
+ if(!x.level.peak31&&!x.level.peak)return ''
+ const d=x.level.global32,links=proofLinks(x,true)
  return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Why a global highlight?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+links+'</div>':''}</div>`
 }
 function verdict(x){
  const former=honours[x.level.peak31]?.[0],d=x.level.global32
- if(!former)return ''
+ if(!former&&!d)return ''
  const links=proofLinks(x)
+ if(d?.stage)return `<section class="world-verdict${d.ok?'':' former'}" tabindex="-1" aria-labelledby="verdict-title">
+  <p class="kicker">Global comparison · ${d.ok?axisNames[d.stage]:'Impact'}</p>
+  <h3 id="verdict-title">${d.ok?icon('crown',19)+'Global highlight':d.stage==='G'?'Impact unresolved':'Breakthrough not established'}</h3>
+  <p>${esc(d.reason)}</p>
+  ${broad(x)?'<small>The date range is broad. It does not establish a specific year.</small>':''}
+  ${links?'<div class="proof-links">'+links+'</div>':''}
+ </section>`
  return `<section class="world-verdict${d?.ok?'':' former'}" tabindex="-1" aria-labelledby="verdict-title">
   <p class="kicker">${'Strict review'}</p>
   <h3 id="verdict-title">${d?.ok?icon('crown',19)+'Global highlight':d?'Not confirmed as a global highlight':'Global highlight status unknown'}</h3>
@@ -183,25 +199,29 @@ export function assessment(entries,find,review,links){
 }
 
 export function strictIntro(rows){
- const former=rows.filter(x=>x.level.peak31),confirmed=former.filter(x=>x.level.peak),open=former.filter(x=>!x.level.global32).length
+ const former=rows.filter(x=>x.level.peak31),confirmed=rows.filter(x=>x.level.peak),recent=rows.filter(x=>x.level.round37)
+ const accepted=recent.filter(x=>x.level.peak),pending=recent.filter(x=>x.level.global32?.stage==='G').length
  const loose=confirmed.filter(broad).length
- return `<p>These are works whose specific achievement has been shown to be among the leading international achievements in its field when the work was made. ${verdicts.ready?'Of the '+fmt(former.length)+' works in the earlier selection, '+fmt(confirmed.length)+(confirmed.length===1?' is':' are')+' confirmed. For '+fmt(former.length-confirmed.length-open)+', the evidence is insufficient.'+(open?' A decision is missing for '+fmt(open)+'. They are not counted.':''):'The decisions from the strict review could not be loaded, so no works are currently listed.'}</p>
- <p>Four conditions must all be met.</p>
- <ol class="strict-rules"><li><strong>A named limit of achievement</strong> What exactly did this work accomplish that had not been solved in this way before, or elsewhere at the time?</li><li><strong>A specific international comparison</strong> A named earlier or contemporary solution to the same task, and how this one differs.</li><li><strong>Specialist evidence</strong> A specialist source, such as a museum or university, supports this particular achievement. Evidence that the object exists is not enough.</li><li><strong>Sound dating</strong> Date and attribution are secure to the extent that the claim depends on them.</li></ol>
+ const earlierCount=confirmed.length-accepted.length
+ if(!verdicts.ready)return '<p role="alert">Review decisions could not be loaded.</p>'
+ return `<p>The selection contains <strong>${fmt(confirmed.length)} works</strong>. The earlier review of ${fmt(former.length)} candidates accounts for ${fmt(earlierCount)}. Screening the remaining ${fmt(recent.length)} entries added <a href="?auswahl=spitze&amp;kriterium=zuwachs">${fmt(accepted.length)} newly confirmed works</a>.</p>
+ <p>For new additions we ask what the work made it possible to do, express or think in a new or substantially better way. A new mode of representation can qualify in art, music and literature. A new concept or form of reasoning can qualify in philosophy. The comparison applies to the specific work and its dated version.</p>
+ <p>Four questions guide the comparison.</p>
+  <ol class="strict-rules"><li><strong>A named limit of achievement</strong> What exactly did this work accomplish that had not been solved in this way before, or elsewhere at the time?</li><li><strong>A specific international comparison</strong> A named earlier or contemporary solution to the same task, and how this one differs.</li><li><strong>Specialist evidence</strong> A specialist source, such as a museum or university, supports this particular achievement. Evidence that the object exists is not enough.</li><li><strong>Sound dating</strong> Date and attribution are secure to the extent that the claim depends on them.</li></ol>
  <p>Beauty, fame, precious materials, size without comparison, good preservation and later influence are not enough on their own. There are no quotas for regions or periods. We compare individual achievements within a field. They do not support a ranking of cultures. A lack of confirmation is no judgement on the value of a work.</p>
- <p>Only the earlier selection went through the strict review. Other entries may include further outstanding achievements. The review is AI-assisted and does not replace expert scholarly assessment.</p>
+ <p>Claude Opus 5.6 screened work descriptions. Astra 6.3 reviewed the proposals and looked for overlooked works. Catalogue comparisons helped with museum series. A second review with targeted source searches covered 276 works. Both models endorsed 44. For seven of these, checking earlier examples or dates left unresolved questions. <a href="?bestand=offen37&amp;ansicht=chronik">The impact of ${fmt(pending)} entries in the new review remains unresolved.</a> These are excluded from global highlights. Previous decisions retain the earlier criteria. The 20 pilot decisions are included. The temple at Thanjavur, previously confirmed, is now listed as unresolved. This AI-assisted selection does not replace specialist assessment.</p>
  ${confirmed.length?'<p>Broad date ranges distort the picture over time. '+fmt(loose)+' of the '+fmt(confirmed.length)+' confirmed works '+(loose===1?'has':'have')+' a date range of more than '+fmt(wideFrom)+' years and therefore '+(loose===1?'appears':'appear')+' in many time windows. A match at the year 500 is not evidence for that exact year. Choose the filter for dates entirely within the window to count only works dated wholly inside the selected period.</p>':''}`
 }
 export function standards(rows){
  const peaks=rows.filter(x=>x.level.peak)
  const total=fmt(rows.length),n=fmt(peaks.length)
  const analogue=fmt(rows.filter(millennial).length)
- return `<p>The atlas contains ${total} entries. ${fmt(rows.filter(assessed).length)} have a work assessment. ${fmt(rows.filter(limitedReview).length)} have a partial assessment covering form, technique, material or model. For ${fmt(rows.filter(undecided).length)} we decided after review to leave the work unrated. The earlier selection was drawn from the work assessments. Of these, ${n} are now global highlights. An earlier parallel does not rule out an exceptional innovation in another aspect.</p>
+ return `<p>The atlas contains ${total} entries. ${fmt(rows.filter(assessed).length)} have a work assessment. ${fmt(rows.filter(limitedReview).length)} have a partial assessment covering form, technique, material or model. For ${fmt(rows.filter(undecided).length)} we decided after review to leave the work unrated. Across the whole atlas, ${n} are now global highlights. An earlier parallel does not rule out an exceptional innovation in another aspect.</p>
  <p>The slider counts entries. Parts of a larger work may have separate entries. Map locations also include findspots, performance venues and places of publication. Regional comparisons use stricter criteria. Coverage is patchy, especially after 1800.</p>
- <p>The four criteria below describe the type of achievement. Works were assigned to them in the earlier selection. The figures count confirmed works.</p>
+ <p>These four groups classify confirmed works. Breakthroughs in art and philosophy fall under form or argument. New additions can also be filtered by technology, form or ideas.</p>
  <div class="standards-grid">${Object.entries(honours).map(([k,[name,why]])=>`<div data-merit="${k}"><strong>${name} <span>${fmt(peaks.filter(x=>x.level.peak===k).length)}</span></strong><p>${why}</p></div>`).join('')}</div>
  <p>For the 3,300 museum objects added to the collection, we distinguish individual reviews from automated catalogue comparisons. A second model checked the individual AI assessments of 1,389 previously unresolved works. Only individually reviewed works entered the earlier selection. Review coverage remains uneven, so counts of global highlights cannot establish a ranking of cultures.</p>
- <p>Confirmed works can be separated into those from the <a href="?auswahl=spitze&amp;kriterium=bisher">earlier core selection</a> and those from its <a href="?auswahl=spitze&amp;kriterium=neu">expansion</a>. The complete <a href="?bestand=spitze31">earlier selection</a> remains available under “All datasets”.</p>
+ <p>The <a href="?bestand=spitze31">earlier selection</a> still lists the previous candidates. <a href="?bestand=neu37&amp;ansicht=chronik">View new additions</a></p>
  <p>We compare the specific task with works from the same or an earlier period. A stepped platform may follow an ancient design while its water system merits a separate technical assessment. A familiar principle can still lead to exceptional execution. Neither great effort nor later fame is enough on its own.</p>
  <p>“Technology and knowledge” combines the first three criteria. “Measurements and new approaches” covers the first two. Neither group requires the work to be the very first of its kind. Under “All collections”, “At least 1,000 years earlier” shows ${analogue} cases where a comparable feature appears at least a millennium earlier. We compare the end of the earlier date range with the start of the later one. For dates marked “c.” we use the recorded estimate. Similarity does not prove knowledge transfer. For ${fmt(rows.filter(x=>earlier(x)&&x.level.path).length)} of the ${fmt(rows.filter(earlier).length)} earlier parallels, we also examine how the works are connected. Choose “Documented link” to find these connections.</p>
  <h4>What the map counts</h4>
@@ -303,7 +323,7 @@ export function timeSlices(s){
  return slots.map(t=>({...s,...t}))
 }
 function evolution(source,s){
- const spans=timeSlices(s),base=source.filter(x=>eligible(x,s)&&(!s.peak||assessed(x)))
+ const spans=timeSlices(s),base=source.filter(x=>eligible(x,s)&&(!s.peak||!!x.level.global32))
  const slots=spans.map(t=>{
   const pool=base.filter(x=>dated(x,t))
   const scope=s.loose?pool:pool.filter(x=>within(x,t))
@@ -328,7 +348,7 @@ function evolution(source,s){
  return {groups,slots}
 }
 function exportPeriods(grid,s){
- const header=['From','To','Selection','Date ranges','Region','Fields',s.peak?'Regional works with individual assessments':'Regional works in collection','Of which selected','Highest count','Tie','Work IDs','Regional attribution','Of which additional','Date filter','Of which approximate']
+ const header=['From','To','Selection','Date ranges','Region','Fields',s.peak?'Regional works in the review':'Regional works in collection','Of which selected','Highest count','Tie','Work IDs','Regional attribution','Of which additional','Date filter','Of which approximate']
  const lines=grid.slots.flatMap(({t,high},i)=>grid.groups.map(({reg,cells})=>{
   const cell=cells[i]
   return [yr(t.a),yr(t.b),s.peak?criterionName(s.criterion):'All works',s.loose?'Include overlaps':'Within period',tr(reg),titleFor(s),cell.count,cell.works.length,high.includes(reg)?'Yes':'',high.includes(reg)&&high.length>1?'Yes':'',cell.works.map(x=>x.id).join(' | '),s.direct?'Strict':'With additions',cell.works.filter(extended).length,dateCaption(s),cell.works.filter(approximate).length]
@@ -434,7 +454,7 @@ function drawPeriods(grid,s,register,table,legend,reading){
  $('#land-period').textContent=span(yr(start.a),yr(last.b))+' · '+(s.peak?criterionName(s.criterion):'All works')+' · '+titleFor(s)
  $('#land-save').disabled=!groups.length
  reading.innerHTML=`<strong>${slots.length} periods</strong> of ${words}${partial?' (last period '+fmt(last.b-last.a+1)+' years)':''}. ${n?fmt(n)+' have matching entries'+(haveTies?', with '+haveTies+' ties for the highest count':'')+'.':'No matches for this period.'} ${s.loose?'Overlapping dates may appear in several columns.':'The entire date range must fit within a single period.'}`
- $('#land-note').textContent='Each column compares regions in one period. Totals below the table count '+summary+' per period. '+(s.peak?'The “Collection” row counts individually assessed works matching the region and dates. ':'')+'The timeline includes '+fmt(distinct)+' distinct works in this selection. Surviving evidence varies by region.'+(s.dating==='alle'||s.dating==='innen'?'':' The selected time reference also applies here.')
+ $('#land-note').textContent='Each column compares regions in one period. Totals below the table count '+summary+' per period. '+(s.peak?'The “Collection” row counts reviewed entries matching the region and dates. ':'')+'The timeline includes '+fmt(distinct)+' distinct works in this selection. Surviving evidence varies by region.'+(s.dating==='alle'||s.dating==='innen'?'':' The selected time reference also applies here.')
  legend.innerHTML=`<span><i class="lead-block"></i> Highest count in period</span>${s.peak?'<span>· &nbsp; No confirmed work</span>':''}<span>– &nbsp; No works in collection</span><span>Highest counts shown for two or more regions</span><span>Click years for the map and counts for works</span>`
  table.setAttribute('aria-label','Works by region and period')
  table.classList.remove('all-comparison')
@@ -614,7 +634,7 @@ export function geographyPanel(s,entries,review,ops){
   strictNote.hidden=!s.peak
   if(strictNote.childElementCount)return
   strictNote.classList.toggle('failed',!verdicts.ready)
-  strictNote.innerHTML=verdicts.ready?'<p>Shown to be among the leading international achievements in its field when it was made. This is not a ranking of cultures.'+(verdicts.missing?(verdicts.missing===1?' A decision is missing for one previously selected work. It is not counted.':' Decisions are missing for '+fmt(verdicts.missing)+' previously selected works. They are not counted.'):'')+'</p><button data-criteria>How we checked</button><button data-former>Earlier selection</button>'
+  strictNote.innerHTML=verdicts.ready?'<p>Internationally leading in their time. New additions show a technical, artistic or conceptual breakthrough.'+(verdicts.missing?' Missing decisions · '+fmt(verdicts.missing):'')+'</p><button data-criteria>How we reviewed</button><button data-former>Earlier selection</button>'
    :'<p role="alert"><b>Global highlights are currently unavailable.</b> The decisions from the strict review could not be loaded. The earlier selection is not a substitute.</p><button data-reload>Reload</button><button data-former>Earlier selection</button>'
   const again=strictNote.querySelector('[data-reload]')
   if(again)again.onclick=()=>location.reload()
@@ -627,10 +647,11 @@ export function geographyPanel(s,entries,review,ops){
   drawStrict()
   const added=pool.reduce((a,x)=>a+Number(!!x.level.add30),0)
   const total=pool.reduce((a,x)=>a+Number(!!x.level.peak),0)
-  for(const [key,name,n] of [['alle','All confirmed works',total],['bisher','Earlier core selection',total-added],['neu','Earlier expansion',added]]){
+  for(const [key,name,n] of [['alle','All confirmed works',total],['bisher','Earlier core selection',total-added-pool.filter(x=>x.level.axis37).length],['neu','Earlier expansion',added]]){
    const opt=pick.querySelector('option[value="'+key+'"]'),title=name+' · '+fmt(n)
    if(opt.textContent!==title)opt.textContent=title
   }
+  for(const [key,name] of Object.entries(newCriteria))pick.querySelector('option[value='+key+']').textContent=name+' · '+fmt(pool.filter(x=>qualifies(x,{criterion:key})).length)
   pick.value=s.criterion
   pick.closest('.field').classList.toggle('has-choice',s.criterion!=='alle')
   marked(example,s.a===950&&s.b===1049)
@@ -645,7 +666,7 @@ export function geographyPanel(s,entries,review,ops){
  }
  function strictReading(){
   if(!verdicts.ready)reading.textContent='The decisions from the strict review have not loaded, so global highlights cannot be analysed.'
-  $('#land-note').textContent+=' Only the earlier selection went through the strict review.'
+
  }
  function refresh(pool,shortlist,skipTable,source){
   const picked=s.peak?shortlist:pool
@@ -653,7 +674,7 @@ export function geographyPanel(s,entries,review,ops){
   if(land.hidden){dictionary.clear();return}
   // When the comparison is visible the active window and the grid must agree, even during playback.
   if(skipTable&&land.getBoundingClientRect().top<innerHeight)skipTable=false
-  const allRegion=pool.filter(x=>eligible(x,s)&&(!s.peak||assessed(x))),local=picked.filter(x=>eligible(x,s)),core=local.filter(x=>within(x,s))
+  const allRegion=pool.filter(x=>eligible(x,s)&&(!s.peak||!!x.level.global32)),local=picked.filter(x=>eligible(x,s)),core=local.filter(x=>within(x,s))
   const extra=local.filter(x=>!within(x,s)),context=picked.filter(x=>!eligible(x))
   const supplemental=picked.filter(extended)
   const partial=extra.length
@@ -719,8 +740,10 @@ export function geographyPanel(s,entries,review,ops){
   $('#land-period').textContent=showPeriod(s)+' · '+(s.peak?criterionName(s.criterion):'All works')+(s.g.size?' · '+titleFor(s):'')
   $('#land-save').disabled=!summary.length
   const inPeriod=s.loose?'including overlapping dates':'dated entirely within the period'
-  const head=s.peak?`<strong>${fmt(counted.length)} of ${fmt(allCounted.length)}</strong> ${allCounted.length===1?'regionally attributed assessed work':'regionally attributed assessed works'} ${inPeriod} ${counted.length===1?'is':'are'} confirmed as global highlights.`:`<strong>${count(counted.length)}</strong> with regional attribution ${inPeriod}.`
-  reading.innerHTML=allCounted.length?head:s.peak&&pool.length&&!pool.some(assessed)?'No work in this selection has a full assessment.':'No works match both the regional and time filters.'
+  const head=s.peak?`<strong>${fmt(counted.length)} of ${fmt(allCounted.length)}</strong> ${allCounted.length===1?'regionally attributed work':'regionally attributed works'} ${inPeriod} ${counted.length===1?'is':'are'} confirmed as global highlights.`:`<strong>${count(counted.length)}</strong> with regional attribution ${inPeriod}.`
+  reading.innerHTML=allCounted.length?head:'No works match both the regional and time filters.'
+  const omitted=show(picked.filter(x=>!eligible(x,s))).length
+  if(omitted)reading.innerHTML+=' Excluded by the regional criteria · '+fmt(omitted)+'. A findspot or printing location alone cannot establish where a work was created.'
   if(chosen&&summary.length>1){
    const top=summary.filter(r=>r.n===chosen)
    if(top.length<=3){
@@ -730,7 +753,7 @@ export function geographyPanel(s,entries,review,ops){
    }else reading.innerHTML+=' A total of '+fmt(top.length)+' regions share the highest count.'
   }
   if(!measure()&&['alle','ohne','innen','innen-ohne'].includes(s.dating))reading.innerHTML+=sensitivity(allRegion,local,s,register)
-  $('#land-note').textContent=s.peak?'Each entry counts once. “Collection” counts individually assessed works matching the region and dates before the strict selection is applied. Differences in collecting priorities and broad date ranges affect the figures. A gap means that the atlas has no evidence here.':'Each entry counts once in its main field. Empty cells indicate gaps in the selection. Surviving evidence varies by region.'
+  $('#land-note').textContent=s.peak?'Each entry counts once. “Collection” counts reviewed entries matching the region and dates before the strict selection is applied. Differences in collecting priorities and broad date ranges affect the figures. A gap means that the atlas has no evidence here.':'Each entry counts once in its main field. Empty cells indicate gaps in the selection. Surviving evidence varies by region.'
   if(s.peak)strictReading()
   if(!summary.length){
    table.innerHTML='';legend.innerHTML='';return
@@ -758,7 +781,7 @@ export function geographyPanel(s,entries,review,ops){
   }
   table.classList.toggle('all-comparison',!s.peak)
   table.setAttribute('aria-label',s.peak?'Confirmed works by field and region':'Works by field and region')
-  table.innerHTML=`<table><thead><tr><th scope="col">Region</th><th scope="col" title="${s.peak?'Individually assessed works':'All works compared'}">Collection</th><th scope="col">${s.peak?'Global highlights':'Works'}</th>
+  table.innerHTML=`<table><thead><tr><th scope="col">Region</th><th scope="col" title="${s.peak?'Reviewed entries':'All works compared'}">Collection</th><th scope="col">${s.peak?'Global highlights':'Works'}</th>
     ${groups.map(k=>`<th scope="col" class="col" ${sorted===k?'aria-sort="descending"':''}><button data-column="${k}" title="Sort by ${esc(cat[k].label)}" aria-label="Sort by ${esc(cat[k].label)}" style="--cat:${cat[k].color}">${icon(cat[k].icon,16)}<span>${shortCat(k)}</span></button></th>`).join('')}</tr></thead>
    <tbody>${summary.map((r,i)=>`<tr><th scope="row">${esc(tr(r.reg))}</th><td>${fmt(r.cover.length)}</td><td>${chooseRows('t'+i,tr(r.reg),r.core)}</td>${r.cells.map((c,j)=>cell(r,i,c,j)).join('')}</tr>`).join('')}</tbody>
    <tfoot><tr><th scope="row">Total</th><td>${fmt(allCounted.length)}</td><td>${chooseRows('sum','All regions',counted)}</td>${totalRows.map((rows,i)=>`<td>${chooseRows('all-'+i,cat[groups[i]].label,rows)}</td>`).join('')}</tr></tfoot></table>`

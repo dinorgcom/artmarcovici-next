@@ -73,9 +73,9 @@ export function timeBrief(s,lookup,review,ops){
   set('model','Vorbild & Werk',amount(models.length,'Beleg','Belege'),s.peak?'Alle im Zeitraum':fmt(long)+' ab 1.000 Jahren')
   parts.type.dataset.inspect=s.peak?'peaks':'type'
   if(s.peak){
-   const former=all.filter(x=>formerly(x,s)).length
-   set('type','Weltspitze',verdicts.ready?amount(selection.length,'Werk','Werke'):'Nicht geladen','von '+fmt(former)+' früheren')
-   parts.type.title='Bestätigte Werke im Zeitfenster öffnen · '+fmt(selection.length)+' von '+fmt(former)+' früher ausgewählten'
+   const former=all.length
+   set('type','Weltspitze',verdicts.ready?amount(selection.length,'Werk','Werke'):'Nicht geladen','von '+fmt(former)+' im Zeitraum')
+   parts.type.title='Bestätigte Werke im Zeitfenster öffnen · '+fmt(selection.length)+' von '+fmt(former)+' im Zeitraum'
   }else set('type',small.matches?'Typen · autom.':'Typvergleich',amount(types.length,'Paar','Paare'),s.peak?'Alle im Zeitraum':fmt(remote)+' überregional')
   for(const el of document.querySelectorAll('#legend button')){
    const k=el.dataset.cat,n=k==='all'?shown.length:byKind[k]||0
@@ -109,11 +109,11 @@ export function timeBrief(s,lookup,review,ops){
  }
  function empty(){
   if(!s.peak||!windowRows.length||visible.length)return null
-  const button='Alle '+fmt(windowRows.length)+' anzeigen',former=windowRows.filter(x=>x.level.peak31).length
+  const button='Alle '+fmt(windowRows.length)+' anzeigen'
   if(!verdicts.ready)return {title:'Weltspitze nicht verfügbar',note:'Die Entscheidungen der strengen Prüfung konnten nicht geladen werden. Deshalb ist hier kein Werk ausgewiesen.',button}
-  if(!former)return {title:'Keine Weltspitze ausgewiesen',note:'Keines der Werke in diesem Ausschnitt gehörte zur früheren Auswahl. Nur sie wurde streng geprüft.',button}
+
   if(windowRows.some(x=>x.level.peak))return {title:'Kein Treffer für dieses Kriterium',note:'Es gibt hier bestätigte Werke, aber keines unter dem gewählten Kriterium.',button}
-  return {title:'Keine Weltspitze bestätigt',note:former===1?'Hier liegt ein früher ausgewähltes Werk. Die strenge Prüfung hat es nicht bestätigt.':'Hier liegen '+fmt(former)+' früher ausgewählte Werke. Die strenge Prüfung hat keines davon bestätigt.',button}
+  return {title:'Keine Weltspitze bestätigt',note:'Für dieses Zeitfenster und diese Filter ist kein Werk bestätigt.',button}
  }
  function groups(){
   const timing='Die Gruppen „Ganz im Zeitraum“ und „Überlappend“ trennen die Datierungen. Eine breite Zeitspanne erlaubt keine Zuordnung zu einem genauen Jahr.'
@@ -209,7 +209,7 @@ export function timeBrief(s,lookup,review,ops){
    const r=reference(x,lookup,'earlier'),a=!x.model&&x.level.other&&lookup(x.level.other)
    const past=['former','unconfirmed','kern30','neu30','imagePeaks','newPeaks'].includes(mode),decided=past&&x.level.global32?.reason
    const meaning=decided?decided:mode!=='earlier'&&(x.level.scope31||x.level.scope28||x.level.scope27||assessed(x)||undecided(x))?statement(x,review.get(x))||x.note:r?r.key+' · '+r.label+' · '+r.when+' · '+r.gap:x.level.reason||x.note||'Urteil offen'
-   const label=past&&outcome(x)?'<span class="judgement">'+esc(outcome(x))+'</span>':assessed(x)?badge(x,true):'<span class="judgement">'+reviewStatus(x)+'</span>'
+   const label=past&&outcome(x)?'<span class="judgement">'+esc(outcome(x))+'</span>':assessed(x)||x.level.peak?badge(x,true):'<span class="judgement">'+reviewStatus(x)+'</span>'
    return '<div class="read-row"><button data-open="'+x.id+'">'+art(x)+'<span><small>'+date(x)+(broadInfo(x)?' · '+esc(broadInfo(x)):'')+' · '+esc(x.unplaced?'Ort offen':point(x))+' · '+esc(x.where)+'</small><b>'+esc(x.title)+'</b><span>'+esc(meaning)+'</span>'+label+'</span></button>'+(a&&(r||mode==='type'||mode==='remote')?'<button class="read-prior" data-open="'+a.id+'" title="Älteres Werk öffnen">'+art(a)+'<small>'+(x.level.relation==='hinweis'?'Suchhinweis':'Früher')+' · '+date(a)+'</small></button>':'')+'</div>'
   }).join('')||'<p class="read-empty">Keine passenden Werke in diesem Zeitraum.</p>'
   $('#window-position').textContent=matches.length?fmt(start+1)+'–'+fmt(Math.min(start+12,matches.length))+' von '+fmt(matches.length):'0 Einträge'
