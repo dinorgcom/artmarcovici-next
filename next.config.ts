@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Unlisted working draft: reachable by address, linked nowhere.
+        source: "/hind-rajab/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        ],
+      },
+      {
         source: "/wien-sonne-temperatur",
         headers: [
           {
@@ -94,6 +101,10 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [
+        {
+          source: "/hind-rajab",
+          destination: "/hind-rajab/index.html",
+        },
         {
           source: "/arbeit-nach-der-arbeit",
           destination: "/arbeit-nach-der-arbeit/index.html",
