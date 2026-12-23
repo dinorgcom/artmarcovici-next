@@ -41,10 +41,10 @@ export const levelSource=(x,k,review)=>k==='vorher'&&earlier(x)||k==='tausend'&&
 export const rationale=(x,d)=>x.level.reason||[d?.novelty,d?.benchmark].filter(Boolean).join(' ')
 // An award always comes with the reasoning that confirmed it, never with the one from the earlier selection.
 export const statement=(x,d)=>x.level.peak?x.level.global32.reason:rationale(x,d)
-export const outcome=x=>x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Impact unresolved':'Breakthrough not established'):!x.level.peak31||x.level.peak?'':x.level.global32?'Previously selected · not confirmed':verdicts.ready?'Previously selected · decision missing':'Previously selected · review not loaded'
+export const outcome=x=>x.set==='neu41'&&!x.level.peak?(x.level.global32?.stage==='G'?'Impact open':'No breakthrough established'):x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Impact unresolved':'Breakthrough not established'):!x.level.peak31||x.level.peak?'':x.level.global32?'Previously selected · not confirmed':verdicts.ready?'Previously selected · decision missing':'Previously selected · review not loaded'
 const proofLinks=(x,compact=false)=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,compact?'Source '+(i+1):(x.level.global32.ok?'Specialist source':'Source')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
 export function verdictBrief(x){
- if(!x.level.peak31&&!x.level.peak&&!x.level.global32?.review)return ''
+ if(!x.level.peak31&&!x.level.peak&&!x.level.global32?.review&&x.set!=='neu41')return ''
  const d=x.level.global32,links=proofLinks(x,true)
  return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Why a global highlight?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+links+'</div>':''}</div>`
 }
@@ -58,7 +58,7 @@ function evidence38(x){
 }
 function verdict(x){
  const former=honours[x.level.peak31]?.[0],d=x.level.global32
- if(!former&&!d)return ''
+ if(x.set==='katalog41'||!former&&!d)return ''
  const links=proofLinks(x)
  if(d?.stage)return `<section class="world-verdict${d.ok?'':' former'}" tabindex="-1" aria-labelledby="verdict-title">
   <p class="kicker">Global comparison · ${d.ok?axisNames[d.stage]:'Impact'}</p>
@@ -162,7 +162,7 @@ export function assessment(entries,find,review,links){
  function columns(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const prior=e.gap?.[0]>0
-  return [x.id,kindName(x),x.set==='neu39'?'New entry':e.peak31?'Yes':e.scope30==='grenze'?'Unrated':assessed(x)?'Not selected':limitedReview(x)?'Partial assessment':'Open',honours[e.peak31]?.[0],rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Additional feature comparison · automated':e.relation==='hinweis'?'Search lead':earlier(x)?'Earlier evidence for feature':prior?'Earlier comparison':'Overlap':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Yes':'No':'',geography[e.geo],[...(e.sources||[]),...(e.source31?[e.source31]:[]),...(e.source32?[e.source32]:[])].map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?tr(areaOf(x)):'',eligible(x,{direct:true})?tr(areaOf(x)):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas/en?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak31?(e.add31?'Newly added':'Previous selection'):'',e.scope30?(e.scope30==='bezug'?(x.model?'Model documented':'Feature documented'):reviewStatus(x)):'',e.before30,e.scope31?(e.before31?'New work assessment':'Still a partial assessment'):'',basis31(x),e.before31,e.scope32?(e.before32?'New work assessment':'Still partial'):'',basis32(x),e.before32,...trailColumns(x)]
+  return [x.id,kindName(x),['neu39','neu41','katalog41'].includes(x.set)?'New entry':e.peak31?'Yes':e.scope30==='grenze'?'Unrated':assessed(x)?'Not selected':limitedReview(x)?'Partial assessment':'Open',honours[e.peak31]?.[0],rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Additional feature comparison · automated':e.relation==='hinweis'?'Search lead':earlier(x)?'Earlier evidence for feature':prior?'Earlier comparison':'Overlap':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Yes':'No':'',geography[e.geo],[...(e.sources||[]),...(e.source31?[e.source31]:[]),...(e.source32?[e.source32]:[])].map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?tr(areaOf(x)):'',eligible(x,{direct:true})?tr(areaOf(x)):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas/en?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak31?(e.add31?'Newly added':'Previous selection'):'',e.scope30?(e.scope30==='bezug'?(x.model?'Model documented':'Feature documented'):reviewStatus(x)):'',e.before30,e.scope31?(e.before31?'New work assessment':'Still a partial assessment'):'',basis31(x),e.before31,e.scope32?(e.before32?'New work assessment':'Still partial'):'',basis32(x),e.before32,...trailColumns(x)]
  }
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
@@ -214,7 +214,9 @@ export function strictIntro(rows){
  const accepted=recent.filter(x=>x.level.peak),pending=recent.filter(x=>x.level.global32?.stage==='G').length
  const loose=confirmed.filter(broad).length
  const latest=confirmed.filter(x=>x.set==='neu39')
- const earlierCount=confirmed.length-accepted.length-latest.length
+ const additions=rows.filter(x=>x.set==='neu41'),catalogue=rows.filter(x=>x.set==='katalog41')
+ const modernPeaks=additions.filter(x=>x.level.peak)
+ const earlierCount=confirmed.length-accepted.length-latest.length-modernPeaks.length
  const checked=recent.filter(x=>x.level.global32?.review),added=checked.filter(x=>x.level.peak)
  const im=checked.filter(x=>x.level.global32.review.img==='B').length
  const evidenceStats=k=>checked.filter(x=>x.level.global32.review.img===k).length
@@ -223,6 +225,8 @@ export function strictIntro(rows){
  if(!verdicts.ready)return '<p role="alert">Review decisions could not be loaded.</p>'
  return `<p>The selection contains <strong>${fmt(confirmed.length)} works</strong>. The earlier review of ${fmt(former.length)} candidates accounts for ${fmt(earlierCount)}. Screening the remaining ${fmt(recent.length)} entries added <a href="?auswahl=spitze&amp;kriterium=zuwachs">${fmt(accepted.length)} newly confirmed works</a>.</p>
  <p>Another <a href="?auswahl=spitze&amp;kriterium=neu39&amp;ansicht=chronik">${fmt(latest.length)} works in knowledge and technology</a> entered the atlas after a separate source review. The timeline includes ${fmt(latest.filter(x=>x.unplaced).length)} without a secure location. Findspots, publishers and presentation venues alone do not count as evidence for the regional comparison.</p>
+ <p>The original <a href="?bestand=altbestand&amp;ansicht=chronik">24,419 entries</a> include 298 confirmed works. Global impact remains open for <a href="?bestand=altgrenze&amp;ansicht=chronik">247</a>. A full assessment is available for 19,751, a partial assessment for 4,658. Ten still lack a reliable assessment.</p>
+ <p><a href="?bestand=moderne&amp;von=1700&amp;bis=2000">Into modernity</a> adds ${fmt(additions.length)} individual reviews, including <a href="?bestand=neu41&amp;auswahl=spitze&amp;ansicht=chronik">${fmt(modernPeaks.length)} new selections</a>. The ${fmt(catalogue.length)} additional catalogue entries are open for review. Wikidata supplies dates, names and locations for this sample of works documented in German and English. Coverage varies by field and region. Publication and premiere locations are labelled separately.</p>
  <p>For new additions we ask what the work made it possible to do, express or think in a new or substantially better way. A new mode of representation can qualify in art, music and literature. A new concept or form of reasoning can qualify in philosophy. The comparison applies to the specific work and its dated version.</p>
  <p>Four questions guide the comparison.</p>
   <ol class="strict-rules"><li><strong>A named limit of achievement</strong> What exactly did this work accomplish that had not been solved in this way before, or elsewhere at the time?</li><li><strong>A specific international comparison</strong> A named earlier or contemporary solution to the same task, and how this one differs.</li><li><strong>Specialist evidence</strong> A specialist source, such as a museum or university, supports this particular achievement. Evidence that the object exists is not enough.</li><li><strong>Sound dating</strong> Date and attribution are secure to the extent that the claim depends on them.</li></ol>

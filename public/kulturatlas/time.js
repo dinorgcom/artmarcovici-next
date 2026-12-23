@@ -1,5 +1,5 @@
 import {$,$$,fmt,lo,hi,year,span,clamp,yr,ord,cat,categories,icon,at,count,assessed,limitedReview} from './shared.js'
-export const ranges={all:[lo,hi],early:[lo,-3000],bronze:[-2999,-999],ancient:[-999,0],roman:[1,500],um500:[450,549],med:[501,1000],um1000:[950,1049],hi:[1001,1400],ab1200:[1200,1400],late:[1401,1500],earlynew:[1501,1800],bis1800:[lo,1800],neunzehn:[1801,1900],zwanzig:[1901,2000]}
+export const ranges={all:[lo,hi],early:[lo,-3000],bronze:[-2999,-999],ancient:[-999,0],roman:[1,500],um500:[450,549],med:[501,1000],um1000:[950,1049],hi:[1001,1400],ab1200:[1200,1400],late:[1401,1500],weg41:[1700,2000],um1800:[1750,1850],earlynew:[1501,1800],bis1800:[lo,1800],neunzehn:[1801,1900],zwanzig:[1901,2000]}
 const axis=[lo,-9999,-4999,-2999,-1999,-999,-499,1,500,1000,1250,1500,1600,1700,1800,1900,2000]
 const density=[0,.08,.157,.226,.277,.342,.397,.475,.55,.65,.709,.764,.811,.86,.906,.952,1]
 export function makeScale(start=lo,end=hi,linear=false) {
@@ -12,7 +12,7 @@ export function makeScale(start=lo,end=hi,linear=false) {
 export function timeControl(state,refresh) {
  const brush=$('#brush'),bars=$('#bars'),ticks=$('#ticks'),sel=$('#sel-time'),hud=$('#time-tip')
  const grip=$$('[data-grip]'),button=$('#play'),mode=$('#walk'),sc=$('#scale'),zoom=$('#zoom-time'),preset=$('#preset')
- let domain=[lo,hi],scale,locked,run=0,memo='',occupancy=[],bounds=[],shape=0,items=[],context=[],frame=0,lastPaint=0
+ let domain=state.source==="moderne"&&state.a>=1700?[1650,hi]:[lo,hi],scale,locked,run=0,memo='',occupancy=[],bounds=[],shape=0,items=[],context=[],frame=0,lastPaint=0
  const toYear=p=>Math.round(scale.invert(clamp(p,0,1)))
  const pixel=e=>clamp((e.clientX-brush.getBoundingClientRect().left)/brush.clientWidth,0,1)
  function resetScale(){
@@ -199,7 +199,7 @@ export function timeControl(state,refresh) {
   frame=requestAnimationFrame(step)
  }
  function select(a,b){
-  stop();domain=[lo,hi];state.walk='fenster'
+  stop();domain=(a===1700&&b===2000||a===1750&&b===1850)?[1650,hi]:[lo,hi];state.walk='fenster'
   change(a,b,true)
  }
  function shift(direction){
