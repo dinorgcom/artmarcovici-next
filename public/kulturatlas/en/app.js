@@ -134,7 +134,7 @@ function reviewMatch(x,k){
  if(k==='ab38')return d.stage==='N'
  return k==='neu38'&&d.ok
 }
-const member=(x,k)=>k.endsWith('38')?reviewMatch(x,k):k==='runde37'?!!x.level.round37:k==='offen37'?x.level.round37&&x.level.global32?.stage==='G':k==='neu37'?!!x.level.axis37:k==='runde32'?!!x.level.scope32:k==='werk32'?x.level.scope32==='werk':k==='bezug32'?x.level.scope32==='bezug':k==='runde31'?!!x.level.scope31:k==='werk31'?x.level.scope31==='werk':k==='bezug31'?x.level.scope31==='bezug':k==='runde30'?!!x.level.scope30:k==='spitze31'?!!x.level.peak31:k==='kern30'?!!x.level.peak31&&!x.level.add31:k==='neu30'?!!x.level.add31:k.endsWith('29')?k==='datum29'?!!x.level.redated29:fitsTrail(x,k):k==='bild28'?!!x.level.scope28:k==='paar28'?!!x.level.peer28:k==='werk28'?x.level.scope28==='werk':k==='bezug28'?x.level.scope28==='bezug':k==='ungeklaert28'?x.level.scope28==='offen':k==='spitze28'?!!(x.level.scope28&&x.level.peak31&&!x.level.add31):k==='kontext28'?['umfeld','schema','beispiel','gesperrt'].includes(x.level.visual28):k==='wechsel28'?!!x.level.group28:k==='einzel27'?!!x.level.scope27:k==='werk27'?x.level.scope27==='werk':k==='bezug27'?x.level.scope27==='bezug':k==='ungeklaert27'?x.level.scope27==='offen':k==='spitze27'?!!(x.level.scope27==='werk'&&x.level.peak31&&!x.level.add31):k==='wechsel27'?!!x.level.group27:k==='offenstand26'?x.level.scope26==='offen':k==='teilstand26'?x.level.scope26==='bezug':k==='neuwerk26'?x.level.scope26==='werk':k==='werkurteil'?assessed(x):k==='bezug26'?limitedReview(x):k==='ungeklaert26'?undecided(x):k==='runde26'?!!x.level.scope26:k==='einzel26'?x.level.route26==='einzeln':k==='spitze26'?!!(x.level.scope26==='werk'&&x.level.peak31&&!x.level.add31):k==='zugang'?!!x.wave:k==='vorbild'?!!x.model:k==='tausendvorbild'?x.model?.gap?.[0]>=1000:k==='ohnekopie'?x.model&&!['Faksimile','Reproduktion'].includes(x.model.kind):k==='tradition'?['Stilzitat','Formzitat'].includes(x.model?.kind):k==='nachbau'?['Faksimile','Reproduktion'].includes(x.model?.kind):k==='fassung'?x.model?.kind==='Römische Fassung':k==='unlokal'?x.unplaced:k==='katalog'?x.level.old26==='k':k==='typ'||k==='fern'?x.level.method==='typ'&&(k!=='fern'||(!x.unplaced&&!byId(x.level.other).unplaced&&x.reg!==byId(x.level.other).reg)):['klang','denken','malerei'].includes(k)?x.start>1800&&x.g===({klang:'M',denken:'H',malerei:'P'})[k]&&!x.model:['nil','hellas','rom','umfeld'].includes(k)&&x.focus===k
+const member=(x,k)=>k==='neu39'?x.set==='neu39':k.endsWith('38')?reviewMatch(x,k):k==='runde37'?!!x.level.round37:k==='offen37'?x.level.round37&&x.level.global32?.stage==='G':k==='neu37'?!!x.level.axis37&&x.level.round37:k==='runde32'?!!x.level.scope32:k==='werk32'?x.level.scope32==='werk':k==='bezug32'?x.level.scope32==='bezug':k==='runde31'?!!x.level.scope31:k==='werk31'?x.level.scope31==='werk':k==='bezug31'?x.level.scope31==='bezug':k==='runde30'?!!x.level.scope30:k==='spitze31'?!!x.level.peak31:k==='kern30'?!!x.level.peak31&&!x.level.add31:k==='neu30'?!!x.level.add31:k.endsWith('29')?k==='datum29'?!!x.level.redated29:fitsTrail(x,k):k==='bild28'?!!x.level.scope28:k==='paar28'?!!x.level.peer28:k==='werk28'?x.level.scope28==='werk':k==='bezug28'?x.level.scope28==='bezug':k==='ungeklaert28'?x.level.scope28==='offen':k==='spitze28'?!!(x.level.scope28&&x.level.peak31&&!x.level.add31):k==='kontext28'?['umfeld','schema','beispiel','gesperrt'].includes(x.level.visual28):k==='wechsel28'?!!x.level.group28:k==='einzel27'?!!x.level.scope27:k==='werk27'?x.level.scope27==='werk':k==='bezug27'?x.level.scope27==='bezug':k==='ungeklaert27'?x.level.scope27==='offen':k==='spitze27'?!!(x.level.scope27==='werk'&&x.level.peak31&&!x.level.add31):k==='wechsel27'?!!x.level.group27:k==='offenstand26'?x.level.scope26==='offen':k==='teilstand26'?x.level.scope26==='bezug':k==='neuwerk26'?x.level.scope26==='werk':k==='werkurteil'?assessed(x):k==='bezug26'?limitedReview(x):k==='ungeklaert26'?undecided(x):k==='runde26'?!!x.level.scope26:k==='einzel26'?x.level.route26==='einzeln':k==='spitze26'?!!(x.level.scope26==='werk'&&x.level.peak31&&!x.level.add31):k==='zugang'?!!x.wave:k==='vorbild'?!!x.model:k==='tausendvorbild'?x.model?.gap?.[0]>=1000:k==='ohnekopie'?x.model&&!['Faksimile','Reproduktion'].includes(x.model.kind):k==='tradition'?['Stilzitat','Formzitat'].includes(x.model?.kind):k==='nachbau'?['Faksimile','Reproduktion'].includes(x.model?.kind):k==='fassung'?x.model?.kind==='Römische Fassung':k==='unlokal'?x.unplaced:k==='katalog'?x.level.old26==='k':k==='typ'||k==='fern'?x.level.method==='typ'&&(k!=='fern'||(!x.unplaced&&!byId(x.level.other).unplaced&&x.reg!==byId(x.level.other).reg)):['klang','denken','malerei'].includes(k)?x.start>1800&&x.g===({klang:'M',denken:'H',malerei:'P'})[k]&&!x.model:['nil','hellas','rom','umfeld'].includes(k)&&x.focus===k
 const lag=x=>x.model?.gap?.[0]??x.level.gap?.[0]??-1
 const modelSpan=m=>m.start?span(m.start,m.end):'Date unknown'
 const duration=m=>m.gap?(m.gap[0]===m.gap[1]?'c. '+fmt(m.gap[0]):fmt(m.gap[0])+'–'+fmt(m.gap[1]))+' years':'Gap unknown'
@@ -169,8 +169,8 @@ function initControls(){
  $('#asof').onclick=()=>{compare.until(yr(state.b));go('vergleich')}
  $('#trail-play').onclick=()=>{if(trip)stopTrip();else startTrip()}
  $('#where').onchange=e=>{state.region=e.target.value;state.scope=null;changed(true);if(!state.region)map.back()}
- $('#source').onchange=e=>{state.source=e.target.value;state.feature='';if(['spitze31','offen37','runde37'].includes(state.source)||state.source.endsWith('38')&&state.source!=='neu38')state.peak=false;if(/(37|38)$/.test(state.source))state.criterion='alle';changed()}
- for(const k of ["bild38", "neu38", "nachweis38", "offen38", "ab38", "neu37", "offen37", "runde37"])$('#source option[value="'+k+'"]').append(' · '+fmt(entries.filter(x=>member(x,k)).length))
+ $('#source').onchange=e=>{state.source=e.target.value;state.feature='';if(['spitze31','offen37','runde37'].includes(state.source)||state.source.endsWith('38')&&state.source!=='neu38')state.peak=false;if(/(37|38|39)$/.test(state.source))state.criterion='alle';changed()}
+ for(const k of ["neu39","bild38", "neu38", "nachweis38", "offen38", "ab38", "neu37", "offen37", "runde37"])$('#source option[value="'+k+'"]').append(' · '+fmt(entries.filter(x=>member(x,k)).length))
  $('#source option[value="spitze31"]').append(' · '+fmt(entries.filter(x=>member(x,'spitze31')).length))
  $('#geo-kind').onchange=e=>{state.geoKind=e.target.value;if(state.geoKind==='erweitert')state.direct=false;changed()}
  $('#date-kind').onchange=e=>{state.dating=e.target.value;changed()}
@@ -357,7 +357,7 @@ function feature(){
  const prior=reference(x,byId,state.source)
  const desc=state.peak||x.level.before32||x.level.before31||x.level.add31||x.level.scope30||x.level.scope26&&!prior?rationale(x,compare.review.get(x)):review?.headline||x.note||x.medium||subtitle(x)
  const status=assessed(x)||x.level.peak?'':reviewStatus(x)
- const why=state.peak||x.level.global32?.review||state.source==='neu37'||awardSources.includes(state.source)?verdictBrief(x):''
+ const why=state.peak||x.set==='neu39'||x.level.global32?.review||state.source==='neu37'||awardSources.includes(state.source)?verdictBrief(x):''
  const detail=[x.by,x.wave==='werke'?x.event:x.culture].filter(Boolean).join(' · ')
  el.innerHTML=`<button class="hero-photo" data-open="${x.id}" aria-label="Open ${esc(x.title)}">${art(x,true)}
  ${x.level.visual28?'<span class="visual-proof">'+(x.level.visual28==='foto'?'Image review':visualLabel(x))+'</span>':''}<span class="hero-caption">${icon('arrows-maximize',16)}</span></button>
@@ -549,7 +549,7 @@ function detail(x,push=true,link=false){
   <dl>${x.wave==='werke'?attr('Time reference',x.event):''}${attr(clickMap,point(x))}${attr(x.level.region?'Map region':'Region',tr(x.reg))}${x.level.region?attr('Comparison region',tr(x.level.region)):''}
   ${attr(times,date(x))}${attr(isArch?'Architecture':'Contributors',x.by||'No verified information in this entry')}
   ${x.wave==='museum'&&x.periodNote?attr('Date limit',x.periodNote):''}
-  ${x.locNote?attr('Catalogue location',x.locNote):''}
+  ${x.locNote?attr(x.set==='neu39'?'Location evidence':'Catalogue location',x.locNote):''}
   ${x.addition==='sammlung23'?attr('Collection',[x.collection,x.objectNo].filter(Boolean).join(' · '))+(x.medium?attr('Material',x.medium):'')+(x.dimensions?attr('Dimensions',x.dimensions):''):''}
   ${met?attr('Original title',x.origTitle)+attr('Catalogue date',x.original)+(x.medium?attr('Museum material',x.medium):'')+(x.dimensions?attr('Museum dimensions',x.dimensions):'')+(x.culture?attr('Catalogue attribution',x.culture):'')+attr('Collection',x.collection+' · '+x.objectNo):''}
   </dl>
@@ -783,20 +783,20 @@ function tighten(x,decisions){
  const axis=['T','K','F'].includes(d?.stage)?d.stage:null
  if(typeof d?.ok==='boolean'&&typeof d.reason==='string'&&d.reason.trim()&&
     (e.peak31||(!d.ok&&['N','G'].includes(d.stage))||(d.ok&&axis))){
-  if(!e.peak31)e.round37=true
+  if(!e.peak31&&x.set!=='neu39')e.round37=true
   e.global32={ok:d.ok,stage:d.stage,review:d.review||null,reason:d.reason.trim(),urls:[...new Set((Array.isArray(d.urls)?d.urls:[]).map(proof).filter(Boolean))]}
   verdicts.ready=true
  }else verdicts.missing++
  if(e.global32?.ok&&!e.global32.urls.length){delete e.global32;verdicts.missing++}
  if(!e.global32?.ok){delete e.peak;delete e.add30}
- else if(e.round37){
+ else if(e.round37||x.set==='neu39'){
   e.axis37=axis
   e.peak=axis==='T'||axis==='K'&&['T','W'].includes(x.g)?'T':'G'
  }
 }
 async function start(){
  const load=async name=>{
-  const url=base+(name==='welt'?'':'en/')+name+'.json'+(['weltspitze','pruefung','werke'].includes(name)?'?v=38':'')
+  const url=base+(name==='welt'?'':'en/')+name+'.json'+(['weltspitze','pruefung','werke'].includes(name)?'?v=39':'')
   for(let attempt=0;;attempt++){
    let response
    try{

@@ -12,7 +12,7 @@ const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip be
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
 const kindName=x=>x.level.scope30==='grenze'?'Ohne Wertung':(x.level.scope32||x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
 const peakName=x=>axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
-const newCriteria={pruefung38:"Bildprüfung · neu bestätigt","zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
+const newCriteria={neu39:'Neue Werke · Wissen und Technik',pruefung38:"Bildprüfung · neu bestätigt","zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
 const axisNames={"T": "Technischer Durchbruch", "F": "Gestalterischer Durchbruch", "K": "Konzeptioneller Durchbruch"}
 const criterionName=k=>newCriteria[k]||(k==='bisher'?'Aus früherer Kernauswahl':k==='neu'?'Aus früherer Erweiterung':honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Weltspitze · alle'))
 export const earlier=x=>x.level.relation==='gleich'
@@ -25,8 +25,9 @@ const meets=(peak,added,k)=>!!peak&&(k==='bisher'?!added:k==='neu'?!!added:k==='
 export const qualifies=(x,s)=>{
  const e=x.level,k=s.criterion
  if(!e.peak)return false
+ if(k==='neu39')return x.set==='neu39'
  if(k==='pruefung38')return !!e.global32?.review&&e.global32.ok
- if(k==='zuwachs')return !!e.axis37
+ if(k==='zuwachs')return !!e.axis37&&e.round37
  if(['form37','idee37','technik37'].includes(k))return e.axis37===({form37:'F',idee37:'K',technik37:'T'})[k]
  if(e.axis37&&(k==='bisher'||k==='neu'))return false
  return meets(e.peak,e.add30,k)
@@ -160,7 +161,7 @@ export function assessment(entries,find,review,links){
  function columns(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const prior=e.gap?.[0]>0
-  return [x.id,kindName(x),e.peak31?'Ja':e.scope30==='grenze'?'Ohne Wertung':assessed(x)?'Nicht ausgewählt':limitedReview(x)?'Teilurteil':'Offen',honours[e.peak31]?.[0],rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],[...(e.sources||[]),...(e.source31?[e.source31]:[]),...(e.source32?[e.source32]:[])].map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak31?(e.add31?'Neu aufgenommen':'Bisherige Auswahl'):'',e.scope30?(e.scope30==='bezug'?(x.model?'Vorlage belegt':'Merkmal belegt'):reviewStatus(x)):'',e.before30,e.scope31?(e.before31?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis31(x),e.before31,e.scope32?(e.before32?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis32(x),e.before32,...trailColumns(x)]
+  return [x.id,kindName(x),x.set==='neu39'?'Neuer Eintrag':e.peak31?'Ja':e.scope30==='grenze'?'Ohne Wertung':assessed(x)?'Nicht ausgewählt':limitedReview(x)?'Teilurteil':'Offen',honours[e.peak31]?.[0],rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],[...(e.sources||[]),...(e.source31?[e.source31]:[]),...(e.source32?[e.source32]:[])].map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak31?(e.add31?'Neu aufgenommen':'Bisherige Auswahl'):'',e.scope30?(e.scope30==='bezug'?(x.model?'Vorlage belegt':'Merkmal belegt'):reviewStatus(x)):'',e.before30,e.scope31?(e.before31?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis31(x),e.before31,e.scope32?(e.before32?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis32(x),e.before32,...trailColumns(x)]
  }
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
@@ -211,7 +212,8 @@ export function strictIntro(rows){
  const former=rows.filter(x=>x.level.peak31),confirmed=rows.filter(x=>x.level.peak),recent=rows.filter(x=>x.level.round37)
  const accepted=recent.filter(x=>x.level.peak),pending=recent.filter(x=>x.level.global32?.stage==='G').length
  const loose=confirmed.filter(broad).length
- const earlierCount=confirmed.length-accepted.length
+ const latest=confirmed.filter(x=>x.set==='neu39')
+ const earlierCount=confirmed.length-accepted.length-latest.length
  const checked=recent.filter(x=>x.level.global32?.review),added=checked.filter(x=>x.level.peak)
  const im=checked.filter(x=>x.level.global32.review.img==='B').length
  const evidenceStats=k=>checked.filter(x=>x.level.global32.review.img===k).length
@@ -219,6 +221,7 @@ export function strictIntro(rows){
  const incomplete=checked.filter(x=>x.level.global32.review.kind==='c').length
  if(!verdicts.ready)return '<p role="alert">Die Entscheidungen konnten nicht geladen werden.</p>'
  return `<p>Die Auswahl enthält <strong>${fmt(confirmed.length)} Werke</strong>. ${fmt(earlierCount)} stammen aus der Prüfung der früheren ${fmt(former.length)} Kandidaten. Dazu kommen <a href="?auswahl=spitze&amp;kriterium=zuwachs">${fmt(accepted.length)} neu bestätigte Werke</a> aus der Sichtung der übrigen ${fmt(recent.length)} Einträge.</p>
+ <p>Nach einer eigenen Quellenprüfung kamen <a href="?auswahl=spitze&amp;kriterium=neu39&amp;ansicht=chronik">${fmt(latest.length)} Werke aus Wissen und Technik</a> hinzu. Darunter sind ${fmt(latest.filter(x=>x.unplaced).length)} ohne gesicherten Ort, die nur in der Chronik und Zeitreihe erscheinen. Fund-, Druck- und Vortragsorte allein zählen im Regionalvergleich nicht als Entstehungsorte.</p>
  <p>Für die neuen Aufnahmen fragen wir, was sich mit dem Werk erstmals oder entscheidend besser machen, zeigen oder denken ließ. In Kunst, Musik und Literatur kann ein neues Darstellungsverfahren zählen, in Philosophie eine neue Begriffsbildung oder Argumentationsform. Der Vergleich gilt für das konkrete Werk und seine datierte Fassung.</p>
  <p>Vier Fragen leiten den Vergleich.</p>
   <ol class="strict-rules"><li><strong>Benannte Leistungsgrenze</strong> Was genau gelang hier, das zuvor oder anderswo zur selben Zeit so nicht gelöst war?</li><li><strong>Konkreter internationaler Vergleich</strong> Eine benannte frühere oder zeitgleiche Lösung derselben Aufgabe und der Unterschied zu ihr.</li><li><strong>Fachbeleg</strong> Eine Fachquelle, etwa von einem Museum oder einer Hochschule, belegt genau diese Leistung. Der bloße Nachweis des Objekts genügt nicht.</li><li><strong>Tragfähige Datierung</strong> Zeit und Zuschreibung sind so weit gesichert, wie der Rang davon abhängt.</li></ol>
