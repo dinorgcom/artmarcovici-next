@@ -12,7 +12,7 @@ const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip be
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
 const kindName=x=>x.level.scope30==='grenze'?'Ohne Wertung':(x.level.scope32||x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
 const peakName=x=>x.level.peer42?'Spitzengruppe':axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
-const newCriteria={gruppe43:'Neu in der Spitzengruppe',stand42:'Bisherige Auswahl',gruppe42:'Erste Erweiterung',stand41:'Ursprüngliche Auswahl',neu39:'Neue Werke · Wissen und Technik',pruefung38:"Bildprüfung · neu bestätigt","zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
+const newCriteria={gruppe44:'Neu in der Spitzengruppe',stand43:'Bisherige Auswahl',gruppe43:'Zweite Erweiterung',stand42:'Vor der zweiten Erweiterung',gruppe42:'Erste Erweiterung',stand41:'Ursprüngliche Auswahl',neu39:'Neue Werke · Wissen und Technik',pruefung38:"Bildprüfung · neu bestätigt","zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
 const axisNames={"T": "Technischer Durchbruch", "F": "Gestalterischer Durchbruch", "K": "Konzeptioneller Durchbruch"}
 const criterionName=k=>newCriteria[k]||(k==='bisher'?'Aus früherer Kernauswahl':k==='neu'?'Aus früherer Erweiterung':honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Weltspitze · alle'))
 export const earlier=x=>x.level.relation==='gleich'
@@ -27,7 +27,9 @@ export const qualifies=(x,s)=>{
  if(!e.peak)return false
  if(k==='stand41')return !e.peer42
  if(k==='gruppe42')return !!e.peer42&&!e.round43
- if(k==='gruppe43')return !!e.peer42&&e.round43
+ if(k==='gruppe43')return !!e.peer42&&e.review43&&!e.round44
+ if(k==='gruppe44')return !!e.peer42&&e.round44
+ if(k==='stand43')return !e.round44
  if(k==='stand42')return !e.round43
  if(e.peer42&&['neu39','pruefung38','zuwachs','form37','idee37','technik37'].includes(k))return false
  if(k==='neu39')return x.set==='neu39'
@@ -65,7 +67,7 @@ function verdict(x){
  const former=honours[x.level.peak31]?.[0],d=x.level.global32
  if(x.level.peer42&&d?.ok){
   const peer=esc(x.level.peer42)
-  const groupName=x.level.round43?'Neu in der Spitzengruppe':'Erste Erweiterung'
+  const groupName=x.level.round44?'Neu in der Spitzengruppe':x.level.review43?'Zweite Erweiterung':'Erste Erweiterung'
   const place=x.level.peerId?`<a href="?objekt=${esc(x.level.peerId)}">${peer}</a>`:peer
   return `<section class="world-verdict" tabindex="-1" aria-labelledby="verdict-title">
    <p class="kicker">${groupName} · ${({T:'Technik',K:'Konzept',F:'Gestaltung'})[d.stage]}</p>
@@ -242,7 +244,7 @@ export function assessment(entries,find,review,links){
 export function strictIntro(rows){
  const former=rows.filter(x=>x.level.peak31),confirmed=rows.filter(x=>x.level.peak&&!x.level.peer42),recent=rows.filter(x=>x.level.round37)
  const peers=rows.filter(x=>x.level.peer42),waiting=rows.filter(x=>x.level.wait42)
- const current=rows.filter(x=>x.level.round43),fresh=current.filter(x=>x.level.peak),openNow=current.filter(x=>x.level.wait42)
+ const current=rows.filter(x=>x.level.round44),fresh=current.filter(x=>x.level.peak),openNow=current.filter(x=>x.level.wait42)
  const parts=current.filter(x=>x.level.whole43).length
  const total=confirmed.length+peers.length
  const accepted=recent.filter(x=>x.level.peak&&!x.level.peer42),pending=recent.filter(x=>(x.level.old42||x.level.global32)?.stage==='G').length
@@ -258,13 +260,13 @@ export function strictIntro(rows){
  const incomplete=checked.filter(x=>x.level.global32.review.kind==='c').length
  if(!verdicts.ready)return '<p role="alert">Die Entscheidungen konnten nicht geladen werden.</p>'
  return `<p><strong>${fmt(confirmed.length+peers.length)} Werke</strong> gehören zur Weltspitze. Mehrere Werke derselben Zeit können eine vergleichbare Leistung erreichen. Das früheste Werk oder ein Rekord hat keinen Vorrang.</p>
- <p>Der Zeitregler zeigt die gesamte Spitzengruppe. Du kannst auch <a href="?auswahl=spitze&amp;kriterium=stand42&amp;ansicht=chronik">die bisherigen ${fmt(total-fresh.length)} Einträge</a> oder <a href="?auswahl=spitze&amp;kriterium=gruppe43&amp;ansicht=chronik">die ${fmt(fresh.length)} Neuaufnahmen</a> einzeln betrachten.</p>
+ <p>Der Zeitregler zeigt die gesamte Spitzengruppe. Du kannst auch <a href="?auswahl=spitze&amp;kriterium=stand43&amp;ansicht=chronik">die bisherigen ${fmt(total-fresh.length)} Einträge</a> oder <a href="?auswahl=spitze&amp;kriterium=gruppe44&amp;ansicht=chronik">die ${fmt(fresh.length)} Neuaufnahmen</a> einzeln betrachten.</p>
  <p>Bei der Prüfung vergleichen wir zeitnahe Werke anhand einer konkreten Leistung. Die Quellen stützen die Sachangaben. Ob beide Werke zur Weltspitze ihrer Zeit gehören, ist ein redaktionelles Urteil. Mehrere Werke derselben Epoche können dazugehören. Bei den Neuaufnahmen zählen wir erkannte Teilansichten mit dem Gesamtwerk. Die Zahlen beziehen sich auf Katalogeinträge.</p>
  <h4>Was ergab die Nachprüfung?</h4>
- <p>Claude Opus 5.6 sichtete die Kurzbefunde der 25.619 Einträge außerhalb der ursprünglichen Spitzengruppe. Daraus gingen 1.690 besonders aussichtsreiche Vorschläge hervor. In der ersten Runde wurden 461 davon einzeln geprüft und 319 aufgenommen. Hinzu kam das Aquädukt von Zaghouan aus der weiteren Auswahl.</p>
- <p>Von den <a href="?bestand=runde43&amp;ansicht=chronik">${fmt(current.length)} zuletzt geprüften Einträgen</a> kamen ${fmt(fresh.length)} hinzu. Bei ${fmt(current.length-fresh.length-openNow.length-parts)} war der Rang im Vergleich nicht belegt. ${fmt(parts)} weitere Einträge zählen beim jeweiligen Gesamtwerk mit. ${fmt(openNow.length)} bleiben offen. Mit den 99 früheren Fällen sind insgesamt <a href="?bestand=pruefliste42&amp;ansicht=chronik">${fmt(waiting.length)} Vergleiche offen</a>.</p>
-<p>Im Grundbestand mit 24.419 Einträgen stieg die Zahl der Spitzenwerke von 554 auf 1.271. Die Gesamtzahl im Atlas enthält zusätzlich die spätere Erweiterung.</p> <h4>Wie entstand die bisherige Auswahl?</h4>
- <p>Vor der Erweiterung um moderne Werke waren <a href="?bestand=altbestand&amp;auswahl=spitze&amp;kriterium=stand41&amp;ansicht=chronik">298 von 24.419 Werken</a> bestätigt. Bei 21.198 war im weltweiten Vergleich nur eine gleichlautende Absage dokumentiert. Die neue Sichtung ergab darin 229 besonders aussichtsreiche Fälle. Diese 229 wurden einzeln geprüft. 118 kamen hinzu, 42 wurden abgelehnt, 69 bleiben offen.</p>
+ <p>Für die <a href="?bestand=runde44&amp;ansicht=chronik">${fmt(current.length)} vertieften Einzelprüfungen</a> haben wir die Datierung, die Zuschreibung oder das Vergleichswerk erneut geprüft. ${fmt(fresh.length)} Einträge erfüllen die Kriterien. Bei <a href="?bestand=ab44&amp;ansicht=chronik">${fmt(current.length-fresh.length-openNow.length-parts)} Werken</a> trägt der Vergleich die Aufnahme nicht. ${parts?fmt(parts)+' Einträge zählen beim Gesamtwerk mit. ':''}Insgesamt sind <a href="?bestand=pruefliste42&amp;ansicht=chronik">${fmt(waiting.length)} Vergleiche offen</a>. Die Werkansicht nennt den jeweiligen Grund.</p>
+ <p>Am Anfang stand eine Sichtung der Kurzbefunde zu 25.619 Werken durch Claude Opus 5.6. Von 1.690 ausgewählten Kandidaten wurden zunächst 461 geprüft und 319 aufgenommen. Dazu kam das Aquädukt von Zaghouan. Die <a href="?bestand=runde43&amp;ansicht=chronik">zweite Runde</a> brachte 1.050 weitere Aufnahmen. Aus beiden Runden blieben 198 Fälle für die vertiefte Prüfung. Vier Teilansichten zählen beim jeweiligen Gesamtwerk mit.</p>
+<p>Im Grundbestand mit 24.419 Einträgen stieg die Zahl der Spitzenwerke von 554 auf 1.283. Die Gesamtzahl im Atlas enthält zusätzlich die spätere Erweiterung.</p> <h4>Wie entstand die bisherige Auswahl?</h4>
+ <p>Vor der Erweiterung um moderne Werke waren <a href="?bestand=altbestand&amp;auswahl=spitze&amp;kriterium=stand41&amp;ansicht=chronik">298 von 24.419 Werken</a> bestätigt. Bei 21.198 war im weltweiten Vergleich nur eine gleichlautende Absage dokumentiert. Die neue Sichtung ergab darin 229 besonders aussichtsreiche Fälle. Diese 229 wurden einzeln geprüft. 118 kamen hinzu, 42 wurden abgelehnt, 69 blieben damals offen.</p>
  <p>Aus dem früheren Kreis von ${fmt(former.length)} Kandidaten blieben ${fmt(earlierCount)}. Weitere ${fmt(accepted.length)} folgten aus der Sichtung von ${fmt(recent.length)} Werken, ${fmt(latest.length)} aus der Ergänzung zu Wissen und Technik und ${fmt(modernPeaks.length)} aus den ${fmt(additions.length)} Einzelprüfungen der Moderne. Der ergänzende Katalog mit ${fmt(catalogue.length)} Werken basiert auf Wikidata und verlangt Artikel in deutscher und englischer Sprache. Diese Auswahl ist geografisch ungleich verteilt.</p>
 <p>Entscheidend ist die konkrete Leistung. In Kunst, Musik und Literatur kann das ein neues Darstellungsverfahren sein, in der Philosophie ein Begriff oder eine Argumentationsform. Auch spätere Lösungen auf vergleichbarem Niveau zählen. Wir beurteilen jeweils die datierte Fassung.</p>
  <p>Vier Fragen leiten den Vergleich.</p>
@@ -704,8 +706,8 @@ export function geographyPanel(s,entries,review,ops){
   if(again)again.onclick=()=>location.reload()
   strictNote.querySelector('[data-former]').onclick=()=>{
    if(!verdicts.ready){const source=$('#source');source.value='spitze31';source.dispatchEvent(new Event('change'));return}
-   s.criterion=s.criterion==='stand42'?'alle':'stand42'
-   if(['gruppe43','runde43','gruppe42','pruefliste42'].includes(s.source)){
+   s.criterion=s.criterion==='stand43'?'alle':'stand43'
+   if(['gruppe44','runde44','ab44','gruppe43','runde43','gruppe42','pruefliste42'].includes(s.source)){
     s.source='alle'
     $('#source').value='alle'
    }
@@ -719,8 +721,8 @@ export function geographyPanel(s,entries,review,ops){
   drawStrict()
   const subtotal=strictNote.querySelector('[data-peer-count]')
   const previous=strictNote.querySelector('[data-former]')
-  if(previous&&verdicts.ready)previous.textContent=s.criterion==='stand42'?'Ganze Spitzengruppe':'Bisherige Auswahl'
-  if(subtotal)subtotal.textContent=fmt(picked.filter(x=>x.level.peer42&&x.level.round43).length)+' neu in der Spitzengruppe.'
+  if(previous&&verdicts.ready)previous.textContent=s.criterion==='stand43'?'Ganze Spitzengruppe':'Bisherige Auswahl'
+  if(subtotal)subtotal.textContent=fmt(picked.filter(x=>x.level.peer42&&x.level.round44).length)+' neu in der Spitzengruppe.'
   const added=pool.reduce((a,x)=>a+Number(!!x.level.add30),0)
   const total=pool.reduce((a,x)=>a+Number(!!x.level.peak),0)
   for(const [key,name,n] of [['alle','Alle bestätigten Werke',total],['bisher','Frühere Kernauswahl',total-added-pool.filter(x=>x.level.axis37).length],['neu','Frühere Erweiterung',added]]){

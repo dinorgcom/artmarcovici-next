@@ -68,7 +68,7 @@ export const wideFrom=100
 export const dateWidth=x=>x.timeOpen||x.ms?0:x.to-x.from
 export const broad=x=>dateWidth(x)>wideFrom
 export const broadInfo=x=>broad(x)?(x.dateLabel||x.openBefore?span(yr(x.from),yr(x.to))+' · ':'')+'range of '+fmt(dateWidth(x))+' years':''
-export const strictStatus=x=>x.level.peer42?(x.level.round43?'New to the leading group':'First expansion'):x.level.round43?(x.level.whole43?'Counted with the complete work':x.level.wait42?'Comparison open':'Not confirmed'):x.level.wait42?'Candidate · evidence pending':!x.level.global32?'Decision missing':x.level.global32.ok?'Confirmed':x.level.global32.stage==='G'?'Impact unresolved':'Not confirmed'
+export const strictStatus=x=>x.level.peer42?(x.level.round44?'New to the leading group':x.level.review43?'Second expansion':'First expansion'):x.level.round43?(x.level.whole43?'Counted with the complete work':x.level.wait42?'Comparison open':'Not confirmed'):x.level.wait42?'Candidate · evidence pending':!x.level.global32?'Decision missing':x.level.global32.ok?'Confirmed':x.level.global32.stage==='G'?'Impact unresolved':'Not confirmed'
 export const download=(file,values)=>{
  const clean=value=>{
   let txt=String(value??'').replace(/[\n\r]+/g,' ')
