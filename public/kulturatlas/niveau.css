@@ -996,3 +996,7 @@ body[data-tab=chronik] #regions{display:none}
  #feature:has(.world-why) .feature-verdict{margin:4px 0}
  #feature:has(.world-why) .world-why{padding-block:5px;margin:6px 0}
 }
+
+.world-verdict .evidence38{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:12px 0;padding:13px 0;border-block:1px solid #6e807947;line-height:1.45}
+.world-verdict .evidence38 strong{font:600 12px/1.35 system-ui;color:#174e4d}
+.world-verdict .evidence38 p{font-size:14px;line-height:1.48;margin:5px 0 0;overflow-wrap:anywhere}

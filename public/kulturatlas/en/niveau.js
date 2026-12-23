@@ -13,7 +13,7 @@ const kinds={t:'Type comparison',k:'Catalogue evidence',e:'Early evidence',b:'Pr
 const geography={ort:'Known location',raum:'Regional attribution',erweitert:'Additional region',bezug:'Other location link'}
 const kindName=x=>x.level.scope30==='grenze'?'Unrated':(x.level.scope32||x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Assessment pending':(x.model&&tr(x.model.kind))||kinds[x.level.type]
 const peakName=x=>axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
-const newCriteria={"zuwachs": "Newly confirmed", "technik37": "New · Technology", "form37": "New · Form", "idee37": "New · Ideas"}
+const newCriteria={pruefung38:"Image review · newly confirmed","zuwachs": "Newly confirmed", "technik37": "New · Technology", "form37": "New · Form", "idee37": "New · Ideas"}
 const axisNames={"T": "Technical breakthrough", "F": "Breakthrough in form", "K": "Conceptual breakthrough"}
 const criterionName=k=>newCriteria[k]||(k==='bisher'?'From earlier core selection':k==='neu'?'From earlier expansion':honours[k]?.[0]||(k==='technik'?'Technology and knowledge':k==='kern'?'Measurements and new approaches':'All global highlights'))
 export const earlier=x=>x.level.relation==='gleich'
@@ -26,6 +26,7 @@ const meets=(peak,added,k)=>!!peak&&(k==='bisher'?!added:k==='neu'?!!added:k==='
 export const qualifies=(x,s)=>{
  const e=x.level,k=s.criterion
  if(!e.peak)return false
+ if(k==='pruefung38')return !!e.global32?.review&&e.global32.ok
  if(k==='zuwachs')return !!e.axis37
  if(['form37','idee37','technik37'].includes(k))return e.axis37===({form37:'F',idee37:'K',technik37:'T'})[k]
  if(e.axis37&&(k==='bisher'||k==='neu'))return false
@@ -39,12 +40,20 @@ export const levelSource=(x,k,review)=>k==='vorher'&&earlier(x)||k==='tausend'&&
 export const rationale=(x,d)=>x.level.reason||[d?.novelty,d?.benchmark].filter(Boolean).join(' ')
 // An award always comes with the reasoning that confirmed it, never with the one from the earlier selection.
 export const statement=(x,d)=>x.level.peak?x.level.global32.reason:rationale(x,d)
-export const outcome=x=>!x.level.peak31||x.level.peak?'':x.level.global32?'Previously selected · not confirmed':verdicts.ready?'Previously selected · decision missing':'Previously selected · review not loaded'
+export const outcome=x=>x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Impact unresolved':'Breakthrough not established'):!x.level.peak31||x.level.peak?'':x.level.global32?'Previously selected · not confirmed':verdicts.ready?'Previously selected · decision missing':'Previously selected · review not loaded'
 const proofLinks=(x,compact=false)=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,compact?'Source '+(i+1):(x.level.global32.ok?'Specialist source':'Source')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
 export function verdictBrief(x){
- if(!x.level.peak31&&!x.level.peak)return ''
+ if(!x.level.peak31&&!x.level.peak&&!x.level.global32?.review)return ''
  const d=x.level.global32,links=proofLinks(x,true)
  return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Why a global highlight?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+links+'</div>':''}</div>`
+}
+function evidence38(x){
+ const r=x.level.global32?.review
+ if(!r)return ''
+ return `<div class="evidence38">
+  <div><strong>${esc(r.pictureLabel)}</strong>${r.seen?'<p>'+esc(r.seen)+'</p>':''}</div>
+  <div><strong>${esc(r.sourceLabel)}</strong>${r.fact?'<p>'+esc(r.fact)+'</p>':''}</div>
+ </div>`
 }
 function verdict(x){
  const former=honours[x.level.peak31]?.[0],d=x.level.global32
@@ -54,6 +63,7 @@ function verdict(x){
   <p class="kicker">Global comparison · ${d.ok?axisNames[d.stage]:'Impact'}</p>
   <h3 id="verdict-title">${d.ok?icon('crown',19)+'Global highlight':d.stage==='G'?'Impact unresolved':'Breakthrough not established'}</h3>
   <p>${esc(d.reason)}</p>
+  ${evidence38(x)}
   ${broad(x)?'<small>The date range is broad. It does not establish a specific year.</small>':''}
   ${links?'<div class="proof-links">'+links+'</div>':''}
  </section>`
@@ -203,13 +213,21 @@ export function strictIntro(rows){
  const accepted=recent.filter(x=>x.level.peak),pending=recent.filter(x=>x.level.global32?.stage==='G').length
  const loose=confirmed.filter(broad).length
  const earlierCount=confirmed.length-accepted.length
+ const checked=recent.filter(x=>x.level.global32?.review),added=checked.filter(x=>x.level.peak)
+ const im=checked.filter(x=>x.level.global32.review.img==='B').length
+ const evidenceStats=k=>checked.filter(x=>x.level.global32.review.img===k).length
+ const invent=checked.filter(x=>x.level.global32.review.kind==='m').length
+ const incomplete=checked.filter(x=>x.level.global32.review.kind==='c').length
  if(!verdicts.ready)return '<p role="alert">Review decisions could not be loaded.</p>'
  return `<p>The selection contains <strong>${fmt(confirmed.length)} works</strong>. The earlier review of ${fmt(former.length)} candidates accounts for ${fmt(earlierCount)}. Screening the remaining ${fmt(recent.length)} entries added <a href="?auswahl=spitze&amp;kriterium=zuwachs">${fmt(accepted.length)} newly confirmed works</a>.</p>
  <p>For new additions we ask what the work made it possible to do, express or think in a new or substantially better way. A new mode of representation can qualify in art, music and literature. A new concept or form of reasoning can qualify in philosophy. The comparison applies to the specific work and its dated version.</p>
  <p>Four questions guide the comparison.</p>
   <ol class="strict-rules"><li><strong>A named limit of achievement</strong> What exactly did this work accomplish that had not been solved in this way before, or elsewhere at the time?</li><li><strong>A specific international comparison</strong> A named earlier or contemporary solution to the same task, and how this one differs.</li><li><strong>Specialist evidence</strong> A specialist source, such as a museum or university, supports this particular achievement. Evidence that the object exists is not enough.</li><li><strong>Sound dating</strong> Date and attribution are secure to the extent that the claim depends on them.</li></ol>
  <p>Beauty, fame, precious materials, size without comparison, good preservation and later influence are not enough on their own. There are no quotas for regions or periods. We compare individual achievements within a field. They do not support a ranking of cultures. A lack of confirmation is no judgement on the value of a work.</p>
- <p>Claude Opus 5.6 screened work descriptions. Astra 6.3 reviewed the proposals and looked for overlooked works. Catalogue comparisons helped with museum series. A second review with targeted source searches covered 276 works. Both models endorsed 44. For seven of these, checking earlier examples or dates left unresolved questions. <a href="?bestand=offen37&amp;ansicht=chronik">The impact of ${fmt(pending)} entries in the new review remains unresolved.</a> These are excluded from global highlights. Previous decisions retain the earlier criteria. The 20 pilot decisions are included. The temple at Thanjavur, previously confirmed, is now listed as unresolved. This AI-assisted selection does not replace specialist assessment.</p>
+ <h4>What did the individual review find?</h4>
+ <p>The initial screening by Claude Opus 5.6 and the cross-check by Astra 6.3 led to 37 additions after 276 detailed comparisons. <a href="?bestand=bild38&amp;ansicht=chronik">All ${fmt(checked.length)} unresolved entries</a> then received individual reviews using available images and sources. These confirmed <a href="?auswahl=spitze&amp;kriterium=pruefung38">${fmt(added.length)} further works</a>. <a href="?bestand=offen38&amp;ansicht=chronik">${fmt(pending)} cases remain unresolved</a>. No breakthrough was established for ${fmt(checked.length-pending-added.length)}.</p>
+ <p>Official Cleveland Museum of Art and Metropolitan Museum of Art records were checked for ${fmt(invent)} museum objects. There were ${fmt(im)} views of individual works and ${fmt(evidenceStats('D'))} images of textual or musical sources. In ${fmt(evidenceStats('U'))} cases images show context or later representations only. No usable image was available in ${fmt(evidenceStats('X'))} cases. One image conflicts with its catalogue entry. For writing, music and philosophical arguments, the original text or score may provide better evidence than an image. A portrait, later reconstruction or general view cannot establish details of the original. Only indirect evidence was available in ${fmt(incomplete)} cases. The review used catalogue records, research reports, editions and digitised sources. Each entry describes its evidence.</p>
+ <p>The 20 pilot decisions stand. The temple at Thanjavur remains unconfirmed. This AI-assisted review is no substitute for expert assessment.</p>
  ${confirmed.length?'<p>Broad date ranges distort the picture over time. '+fmt(loose)+' of the '+fmt(confirmed.length)+' confirmed works '+(loose===1?'has':'have')+' a date range of more than '+fmt(wideFrom)+' years and therefore '+(loose===1?'appears':'appear')+' in many time windows. A match at the year 500 is not evidence for that exact year. Choose the filter for dates entirely within the window to count only works dated wholly inside the selected period.</p>':''}`
 }
 export function standards(rows){

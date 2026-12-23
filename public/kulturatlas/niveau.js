@@ -12,7 +12,7 @@ const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip be
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
 const kindName=x=>x.level.scope30==='grenze'?'Ohne Wertung':(x.level.scope32||x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
 const peakName=x=>axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
-const newCriteria={"zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
+const newCriteria={pruefung38:"Bildprüfung · neu bestätigt","zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
 const axisNames={"T": "Technischer Durchbruch", "F": "Gestalterischer Durchbruch", "K": "Konzeptioneller Durchbruch"}
 const criterionName=k=>newCriteria[k]||(k==='bisher'?'Aus früherer Kernauswahl':k==='neu'?'Aus früherer Erweiterung':honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Weltspitze · alle'))
 export const earlier=x=>x.level.relation==='gleich'
@@ -25,6 +25,7 @@ const meets=(peak,added,k)=>!!peak&&(k==='bisher'?!added:k==='neu'?!!added:k==='
 export const qualifies=(x,s)=>{
  const e=x.level,k=s.criterion
  if(!e.peak)return false
+ if(k==='pruefung38')return !!e.global32?.review&&e.global32.ok
  if(k==='zuwachs')return !!e.axis37
  if(['form37','idee37','technik37'].includes(k))return e.axis37===({form37:'F',idee37:'K',technik37:'T'})[k]
  if(e.axis37&&(k==='bisher'||k==='neu'))return false
@@ -38,12 +39,20 @@ export const levelSource=(x,k,review)=>k==='vorher'&&earlier(x)||k==='tausend'&&
 export const rationale=(x,d)=>x.level.reason||[d?.novelty,d?.benchmark].filter(Boolean).join(' ')
 // An award always comes with the reasoning that confirmed it, never with the one from the earlier selection.
 export const statement=(x,d)=>x.level.peak?x.level.global32.reason:rationale(x,d)
-export const outcome=x=>!x.level.peak31||x.level.peak?'':x.level.global32?'Früher ausgewählt · nicht bestätigt':verdicts.ready?'Früher ausgewählt · Entscheidung fehlt':'Früher ausgewählt · Prüfung nicht geladen'
+export const outcome=x=>x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'):!x.level.peak31||x.level.peak?'':x.level.global32?'Früher ausgewählt · nicht bestätigt':verdicts.ready?'Früher ausgewählt · Entscheidung fehlt':'Früher ausgewählt · Prüfung nicht geladen'
 const proofLinks=(x,compact=false)=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,compact?'Beleg '+(i+1):(x.level.global32.ok?'Fachbeleg':'Quelle')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
 export function verdictBrief(x){
- if(!x.level.peak31&&!x.level.peak)return ''
+ if(!x.level.peak31&&!x.level.peak&&!x.level.global32?.review)return ''
  const d=x.level.global32,links=proofLinks(x,true)
  return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Warum Weltspitze?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+links+'</div>':''}</div>`
+}
+function evidence38(x){
+ const r=x.level.global32?.review
+ if(!r)return ''
+ return `<div class="evidence38">
+  <div><strong>${esc(r.pictureLabel)}</strong>${r.seen?'<p>'+esc(r.seen)+'</p>':''}</div>
+  <div><strong>${esc(r.sourceLabel)}</strong>${r.fact?'<p>'+esc(r.fact)+'</p>':''}</div>
+ </div>`
 }
 function verdict(x){
  const former=honours[x.level.peak31]?.[0],d=x.level.global32
@@ -53,6 +62,7 @@ function verdict(x){
   <p class="kicker">Weltweiter Vergleich · ${d.ok?axisNames[d.stage]:'Tragweite'}</p>
   <h3 id="verdict-title">${d.ok?icon('crown',19)+'Weltspitze':d.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'}</h3>
   <p>${esc(d.reason)}</p>
+  ${evidence38(x)}
   ${broad(x)?'<small>Die Zeitspanne ist breit. Für ein bestimmtes Jahr reicht der Beleg nicht aus.</small>':''}
   ${links?'<div class="proof-links">'+links+'</div>':''}
  </section>`
@@ -202,13 +212,21 @@ export function strictIntro(rows){
  const accepted=recent.filter(x=>x.level.peak),pending=recent.filter(x=>x.level.global32?.stage==='G').length
  const loose=confirmed.filter(broad).length
  const earlierCount=confirmed.length-accepted.length
+ const checked=recent.filter(x=>x.level.global32?.review),added=checked.filter(x=>x.level.peak)
+ const im=checked.filter(x=>x.level.global32.review.img==='B').length
+ const evidenceStats=k=>checked.filter(x=>x.level.global32.review.img===k).length
+ const invent=checked.filter(x=>x.level.global32.review.kind==='m').length
+ const incomplete=checked.filter(x=>x.level.global32.review.kind==='c').length
  if(!verdicts.ready)return '<p role="alert">Die Entscheidungen konnten nicht geladen werden.</p>'
  return `<p>Die Auswahl enthält <strong>${fmt(confirmed.length)} Werke</strong>. ${fmt(earlierCount)} stammen aus der Prüfung der früheren ${fmt(former.length)} Kandidaten. Dazu kommen <a href="?auswahl=spitze&amp;kriterium=zuwachs">${fmt(accepted.length)} neu bestätigte Werke</a> aus der Sichtung der übrigen ${fmt(recent.length)} Einträge.</p>
  <p>Für die neuen Aufnahmen fragen wir, was sich mit dem Werk erstmals oder entscheidend besser machen, zeigen oder denken ließ. In Kunst, Musik und Literatur kann ein neues Darstellungsverfahren zählen, in Philosophie eine neue Begriffsbildung oder Argumentationsform. Der Vergleich gilt für das konkrete Werk und seine datierte Fassung.</p>
  <p>Vier Fragen leiten den Vergleich.</p>
   <ol class="strict-rules"><li><strong>Benannte Leistungsgrenze</strong> Was genau gelang hier, das zuvor oder anderswo zur selben Zeit so nicht gelöst war?</li><li><strong>Konkreter internationaler Vergleich</strong> Eine benannte frühere oder zeitgleiche Lösung derselben Aufgabe und der Unterschied zu ihr.</li><li><strong>Fachbeleg</strong> Eine Fachquelle, etwa von einem Museum oder einer Hochschule, belegt genau diese Leistung. Der bloße Nachweis des Objekts genügt nicht.</li><li><strong>Tragfähige Datierung</strong> Zeit und Zuschreibung sind so weit gesichert, wie der Rang davon abhängt.</li></ol>
  <p>Schönheit, Berühmtheit, kostbares Material, Größe ohne Vergleich, gute Erhaltung und spätere Wirkung genügen allein nicht. Für Regionen und Epochen gibt es keine Quoten. Verglichen werden einzelne Leistungen innerhalb eines Fachs. Eine Rangfolge von Kulturen lässt sich daraus nicht ableiten. Eine fehlende Bestätigung wertet das Werk nicht ab.</p>
- <p>Claude Opus 5.6 sichtete die Werkbeschreibungen. Astra 6.3 prüfte die Vorschläge und suchte nach übersehenen Werken. Bei den Museumserien half der Abgleich der Katalogmerkmale. Für 276 Werke folgte eine zweite Prüfung mit gezielter Quellensuche. Beide Modelle befürworteten 44 Aufnahmen. Bei sieben davon blieben nach dem Vergleich mit Vorläufern oder der Prüfung der Datierung Fragen offen. <a href="?bestand=offen37&amp;ansicht=chronik">Bei ${fmt(pending)} neuen Prüffällen bleibt die Tragweite offen.</a> Diese Fälle zählen nicht zur Weltspitze. Die älteren Entscheidungen folgen dem bisherigen Maßstab. Die 20 Piloturteile sind übernommen. Der Tempel von Thanjavur wird jetzt als offen geführt und scheidet damit aus der früher bestätigten Auswahl aus. Die KI-gestützte Auswahl ersetzt kein Fachgutachten.</p>
+ <h4>Was ergab die Einzelprüfung?</h4>
+ <p>Die erste Sichtung durch Claude Opus 5.6 und die Gegenprüfung mit Astra 6.3 führten nach 276 vertieften Vergleichen zu 37 Aufnahmen. Anschließend wurden <a href="?bestand=bild38&amp;ansicht=chronik">alle ${fmt(checked.length)} damals offenen Einträge</a> einzeln anhand der verfügbaren Abbildungen und Quellen geprüft. Davon wurden <a href="?auswahl=spitze&amp;kriterium=pruefung38">${fmt(added.length)} weitere Werke bestätigt</a>. <a href="?bestand=offen38&amp;ansicht=chronik">${fmt(pending)} Fälle bleiben offen</a>. Bei ${fmt(checked.length-pending-added.length)} ist kein Durchbruch belegt.</p>
+ <p>Für ${fmt(invent)} Museumsobjekte wurden die originalen Inventardaten aus Cleveland und dem Metropolitan Museum abgeglichen. Für ${fmt(im)} Fälle liegen Werkansichten vor. Bei ${fmt(evidenceStats('D'))} weiteren Fällen wurden Text- oder Notenbelege abgebildet. In ${fmt(evidenceStats('U'))} Fällen zeigt das Bild nur den Kontext oder eine spätere Darstellung. ${fmt(evidenceStats('X'))} Abbildungen fehlen. In einem Fall widerspricht das Bild dem Inventar. Bei Texten, Musik und philosophischen Argumenten kann die Originalfassung aussagekräftiger sein als eine Abbildung. Ein Porträt, ein späterer Nachbau oder eine Gesamtansicht belegt keine Einzelheit am Original. Bei ${fmt(incomplete)} Fällen liegen nur indirekte Quellen vor. Die Prüfung umfasst Katalogdaten, Forschungsberichte, Editionen und Digitalisate. Bild und Quellenlage stehen beim jeweiligen Werk.</p>
+ <p>Die 20 Piloturteile gelten weiter. Die frühere Auszeichnung des Tempels von Thanjavur bleibt ausgesetzt. Die KI-gestützte Prüfung ersetzt kein Fachgutachten.</p>
  ${confirmed.length?'<p>Im Zeitverlauf verzerren weite Datierungen das Bild. '+fmt(loose)+' der '+fmt(confirmed.length)+' bestätigten Werke '+(loose===1?'hat':'haben')+' eine Datierungsspanne von mehr als '+fmt(wideFrom)+' Jahren und '+(loose===1?'erscheint':'erscheinen')+' deshalb in vielen Zeitfenstern. Ein Treffer beim Jahr 500 ist kein Beleg genau für dieses Jahr. Mit „Ganz im Fenster“ zählt nur, was vollständig im gewählten Zeitraum liegt.</p>':''}`
 }
 export function standards(rows){
