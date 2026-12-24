@@ -12,7 +12,7 @@ const kinds={t:'Typvergleich',k:'Katalogbeleg',e:'Frühes Zeugnis',b:'Prinzip be
 const geography={ort:'Lokalisierter Ort',raum:'Regionale Zuordnung',erweitert:'Ergänzte Region',bezug:'Anderer Ortsbezug'}
 const kindName=x=>x.level.scope30==='grenze'?'Ohne Wertung':(x.level.scope32||x.level.scope31||x.level.scope30||x.level.scope28||x.level.scope27||x.level.scope26)==='werk'?kinds[x.level.type]:limitedReview(x)?reviewStatus(x):x.level.scope26==='offen'?'Urteil offen':x.model?.kind||kinds[x.level.type]
 const peakName=x=>x.level.peer42?'Spitzengruppe':axisNames[x.level.axis37]||honours[x.level.peak]?.[0]||''
-const newCriteria={gruppe47:'Neu in der Spitzengruppe',stand46:'Bisherige Auswahl',gruppe46:'Epochenvergleich · Spitzengruppe',stand45:'Vor den neuen Werken',gruppe45:'Aufnahmen der Quellenprüfung',stand44:'Vor der Quellenprüfung',gruppe44:'Neuaufnahmen der Nachprüfung',stand43:'Vor der Nachprüfung',gruppe43:'Zweite Erweiterung',stand42:'Vor der zweiten Erweiterung',gruppe42:'Erste Erweiterung',stand41:'Ursprüngliche Auswahl',neu39:'Neue Werke · Wissen und Technik',pruefung38:"Bildprüfung · neu bestätigt","zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
+const newCriteria={gruppe48:'Neu in der Spitzengruppe',stand47:'Bisherige Auswahl',gruppe47:'Geschichte und Moderne · Spitzengruppe',stand46:'Vor Geschichte und Moderne',gruppe46:'Epochenvergleich · Spitzengruppe',stand45:'Vor den neuen Werken',gruppe45:'Aufnahmen der Quellenprüfung',stand44:'Vor der Quellenprüfung',gruppe44:'Neuaufnahmen der Nachprüfung',stand43:'Vor der Nachprüfung',gruppe43:'Zweite Erweiterung',stand42:'Vor der zweiten Erweiterung',gruppe42:'Erste Erweiterung',stand41:'Ursprüngliche Auswahl',neu39:'Neue Werke · Wissen und Technik',pruefung38:"Bildprüfung · neu bestätigt","zuwachs": "Neu bestätigt", "technik37": "Neu · Technik", "form37": "Neu · Gestaltung", "idee37": "Neu · Konzepte"}
 const axisNames={"T": "Technischer Durchbruch", "F": "Gestalterischer Durchbruch", "K": "Konzeptioneller Durchbruch"}
 const criterionName=k=>newCriteria[k]||(k==='bisher'?'Aus früherer Kernauswahl':k==='neu'?'Aus früherer Erweiterung':honours[k]?.[0]||(k==='technik'?'Technik und Wissen':k==='kern'?'Messwerte und neue Ansätze':'Weltspitze · alle'))
 export const earlier=x=>x.level.relation==='gleich'
@@ -25,6 +25,9 @@ const meets=(peak,added,k)=>!!peak&&(k==='bisher'?!added:k==='neu'?!!added:k==='
 export const qualifies=(x,s)=>{
  const e=x.level,k=s.criterion
  if(!e.peak)return false
+ if(k==='gruppe48')return x.set==='neu48'
+ if(k==='stand47')return x.set!=='neu48'
+ if(x.set==='neu48'&&['stand41','stand42','stand43','stand44','stand45','stand46','zuwachs','form37','idee37','technik37'].includes(k))return false
  if(k==='gruppe47')return x.set==='neu47'
  if(k==='stand46')return x.set!=='neu47'
  if(x.set==='neu47'&&['stand41','stand42','stand43','stand44','stand45','zuwachs','form37','idee37','technik37'].includes(k))return false
@@ -55,11 +58,11 @@ export const levelSource=(x,k,review)=>k==='vorher'&&earlier(x)||k==='tausend'&&
 export const rationale=(x,d)=>x.level.reason||[d?.novelty,d?.benchmark].filter(Boolean).join(' ')
 // An award always comes with the reasoning that confirmed it, never with the one from the earlier selection.
 export const statement=(x,d)=>x.level.peak?x.level.global32.reason:rationale(x,d)
-export const outcome=x=>x.level.round43&&!x.level.peak?(x.level.whole43?'Mit dem Gesamtwerk gewertet':x.level.wait42?'Vergleich offen':'Nicht bestätigt'):x.level.wait42?'Vorschlag · Belege offen':['neu41','neu46','neu47'].includes(x.set)&&!x.level.peak?(x.level.global32?.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'):x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'):!x.level.peak31||x.level.peak?'':x.level.global32?'Früher ausgewählt · nicht bestätigt':verdicts.ready?'Früher ausgewählt · Entscheidung fehlt':'Früher ausgewählt · Prüfung nicht geladen'
+export const outcome=x=>x.level.round43&&!x.level.peak?(x.level.whole43?'Mit dem Gesamtwerk gewertet':x.level.wait42?'Vergleich offen':'Nicht bestätigt'):x.level.wait42?'Vorschlag · Belege offen':['neu41','neu46','neu47','neu48'].includes(x.set)&&!x.level.peak?(x.level.global32?.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'):x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'):!x.level.peak31||x.level.peak?'':x.level.global32?'Früher ausgewählt · nicht bestätigt':verdicts.ready?'Früher ausgewählt · Entscheidung fehlt':'Früher ausgewählt · Prüfung nicht geladen'
 const proofLinks=(x,compact=false)=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,compact?'Beleg '+(i+1):(x.level.global32.ok?'Fachbeleg':'Quelle')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
 export function verdictBrief(x){
  if(x.level.wait42)return ''
- if(!x.level.peak31&&!x.level.peak&&!x.level.global32?.review&&!['neu41','neu46','neu47'].includes(x.set))return ''
+ if(!x.level.peak31&&!x.level.peak&&!x.level.global32?.review&&!['neu41','neu46','neu47','neu48'].includes(x.set))return ''
  const d=x.level.global32,links=proofLinks(x,true)
  return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Warum Weltspitze?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+links+'</div>':''}</div>`
 }
@@ -103,6 +106,7 @@ function verdict(x){
   <h3 id="verdict-title">${d.ok?icon('crown',19)+'Weltspitze':d.stage==='G'?'Tragweite offen':'Kein Durchbruch belegt'}</h3>
   <p>${esc(d.reason)}</p>
   ${x.level.comparison46?'<p><strong>Vergleichswerk</strong><br>'+(x.level.pair47?'<a href="?objekt='+encodeURIComponent(x.level.pair47)+'">'+esc(x.level.comparison46)+'</a>':esc(x.level.comparison46))+'</p>':''}
+  ${x.set==='neu48'&&x.level.pair47?'<p><a href="/kulturatlas/paare.html#'+encodeURIComponent(x.id)+'">Werke nebeneinander ↗</a></p>':''}
   ${evidence38(x)}
   ${broad(x)?'<small>Die Zeitspanne ist breit. Für ein bestimmtes Jahr reicht der Beleg nicht aus.</small>':''}
   ${links?'<div class="proof-links">'+links+'</div>':''}
@@ -203,7 +207,7 @@ export function assessment(entries,find,review,links){
  function columns(x){
   const e=x.level,p=review.get(x),y=find(e.other)
   const prior=e.gap?.[0]>0
-  return [x.id,kindName(x),['neu39','neu41','katalog41','neu46','neu47'].includes(x.set)?'Neuer Eintrag':e.peak31?'Ja':e.scope30==='grenze'?'Ohne Wertung':assessed(x)?'Nicht ausgewählt':limitedReview(x)?'Teilurteil':'Offen',honours[e.peak31]?.[0],rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],[...(e.sources||[]),...(e.source31?[e.source31]:[]),...(e.source32?[e.source32]:[])].map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak31?(e.add31?'Neu aufgenommen':'Bisherige Auswahl'):'',e.scope30?(e.scope30==='bezug'?(x.model?'Vorlage belegt':'Merkmal belegt'):reviewStatus(x)):'',e.before30,e.scope31?(e.before31?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis31(x),e.before31,e.scope32?(e.before32?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis32(x),e.before32,...trailColumns(x)]
+  return [x.id,kindName(x),['neu39','neu41','katalog41','neu46','neu47','neu48'].includes(x.set)?'Neuer Eintrag':e.peak31?'Ja':e.scope30==='grenze'?'Ohne Wertung':assessed(x)?'Nicht ausgewählt':limitedReview(x)?'Teilurteil':'Offen',honours[e.peak31]?.[0],rationale(x,p),y?.title,y?detailsHref+y.id:'',y?e.side26?'Ergänzender Merkmalsvergleich · automatisch':e.relation==='hinweis'?'Suchhinweis':earlier(x)?'Merkmal früher belegt':prior?'Älterer Vergleich':'Überschneidung':'',prior?e.gap[0]:'',prior?e.gap[1]:'',earlier(x)?millennial(x)?'Ja':'Nein':'',geography[e.geo],[...(e.sources||[]),...(e.source31?[e.source31]:[]),...(e.source32?[e.source32]:[])].map(t=>t[1]).join(' | '),act(x,p),outgoing(x).flatMap(r=>r.sources.map(t=>t[1])).join(' | '),e.feature26||e.feature,featureText(x),eligible(x)?areaOf(x):'',eligible(x,{direct:true})?areaOf(x):'',e.areaReason,e.areaSource,pathwayNames[e.pathKind],e.path?'https://biest.com/kulturatlas?ansicht=vergleich&thema=wege&fall='+e.path:'',paths.get(e.path)?.sources.map(t=>t[1]).join(' | '),e.peak31?(e.add31?'Neu aufgenommen':'Bisherige Auswahl'):'',e.scope30?(e.scope30==='bezug'?(x.model?'Vorlage belegt':'Merkmal belegt'):reviewStatus(x)):'',e.before30,e.scope31?(e.before31?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis31(x),e.before31,e.scope32?(e.before32?'Neues Werkurteil':'Weiterhin Teilurteil'):'',basis32(x),e.before32,...trailColumns(x)]
  }
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
@@ -255,7 +259,7 @@ export function strictIntro(rows){
  const peers=rows.filter(x=>x.level.peer42),waiting=rows.filter(x=>x.level.wait42)
  const current=rows.filter(x=>x.level.round45),fresh=current.filter(x=>x.level.peak),openNow=current.filter(x=>x.level.wait42)
  const parts=current.filter(x=>x.level.whole43).length
- const wave=rows.filter(x=>x.set==='neu47'),leaders=wave.filter(x=>x.level.peak),prior=rows.filter(x=>x.set==='neu46'&&x.level.peak)
+ const wave=rows.filter(x=>x.set==='neu48'),leaders=wave.filter(x=>x.level.peak),prior=rows.filter(x=>['neu46','neu47'].includes(x.set)&&x.level.peak)
  const total=confirmed.length+peers.length
  const accepted=recent.filter(x=>x.level.peak&&!x.level.peer42),pending=recent.filter(x=>(x.level.old42||x.level.global32)?.stage==='G').length
  const loose=confirmed.filter(broad).length
@@ -270,7 +274,7 @@ export function strictIntro(rows){
  const incomplete=checked.filter(x=>x.level.global32.review.kind==='c').length
  if(!verdicts.ready)return '<p role="alert">Die Entscheidungen konnten nicht geladen werden.</p>'
  return `<p><strong>${fmt(confirmed.length+peers.length)} Werke</strong> gehören zur Weltspitze. Mehrere Werke derselben Zeit können eine vergleichbare Leistung erreichen. Das früheste Werk oder ein Rekord hat keinen Vorrang.</p>
- <p>Die <a href="?bestand=neu47&amp;ansicht=chronik">${fmt(wave.length)} neuen Werke</a> lassen sich nach <a href="?bestand=frueh47&amp;ansicht=chronik">Epochen vor 1750</a> und <a href="?bestand=modern47&amp;ansicht=chronik">der Zeit ab 1750</a> getrennt ansehen. <a href="?auswahl=spitze&amp;kriterium=gruppe47&amp;ansicht=chronik">${fmt(leaders.length)} zählen zur Spitzengruppe</a>. Die gezielte Auswahl ist keine repräsentative Stichprobe. <a href="?auswahl=spitze&amp;kriterium=stand46&amp;ansicht=chronik">Bisherige Auswahl mit ${fmt(total-leaders.length)} Werken</a>, davon ${fmt(prior.length)} aus dem vorigen Epochenvergleich.</p>
+ <p>Wir haben <a href="?bestand=neu48&amp;ansicht=chronik">${fmt(wave.length)} technische und wissenschaftliche Leistungen</a> im <a href="/kulturatlas/paare.html">direkten Vergleich</a> geprüft. <a href="?auswahl=spitze&amp;kriterium=gruppe48&amp;ansicht=chronik">${fmt(leaders.length)} ergänzen die Spitzengruppe</a>. Die Auswahl ist gezielt und erlaubt keine Hochrechnung. Die <a href="?auswahl=spitze&amp;kriterium=stand47&amp;ansicht=chronik">bisherige Auswahl mit ${fmt(total-leaders.length)} Werken</a> enthält ${fmt(prior.length)} aus den beiden vorigen Epochenvergleichen.</p>
  <p>Bei der Prüfung vergleichen wir zeitnahe Werke anhand einer konkreten Leistung. Die Quellen stützen die Sachangaben. Ob beide Werke zur Weltspitze ihrer Zeit gehören, ist ein redaktionelles Urteil. Mehrere Werke derselben Epoche können dazugehören. Bei den Neuaufnahmen zählen wir erkannte Teilansichten mit dem Gesamtwerk. Die Zahlen beziehen sich auf Katalogeinträge.</p>
  <h4>Was ergab die Nachprüfung?</h4>
  <p>Von <a href="?bestand=runde44&amp;ansicht=chronik">198 Einzelprüfungen</a> führten zunächst 60 zur Aufnahme, 66 zur Ablehnung und zwei Einträge wurden als Teile eines Paars gewertet.</p>
@@ -717,8 +721,8 @@ export function geographyPanel(s,entries,review,ops){
   if(again)again.onclick=()=>location.reload()
   strictNote.querySelector('[data-former]').onclick=()=>{
    if(!verdicts.ready){const source=$('#source');source.value='spitze31';source.dispatchEvent(new Event('change'));return}
-   s.criterion=s.criterion==='stand46'?'alle':'stand46'
-   if(['neu47','frueh47','modern47','neu46','gruppe45','runde45','ab45','gruppe44','runde44','ab44','gruppe43','runde43','gruppe42','pruefliste42'].includes(s.source)){
+   s.criterion=s.criterion==='stand47'?'alle':'stand47'
+   if(['neu48','kern48','maschinen48','strom48','stoffe48','medizin48','verkehr48','frage48','neu47','frueh47','modern47','neu46','gruppe45','runde45','ab45','gruppe44','runde44','ab44','gruppe43','runde43','gruppe42','pruefliste42'].includes(s.source)){
     s.source='alle'
     $('#source').value='alle'
    }
@@ -732,8 +736,8 @@ export function geographyPanel(s,entries,review,ops){
   drawStrict()
   const subtotal=strictNote.querySelector('[data-peer-count]')
   const previous=strictNote.querySelector('[data-former]')
-  if(previous&&verdicts.ready)previous.textContent=s.criterion==='stand46'?'Ganze Spitzengruppe':'Bisherige Auswahl'
-  if(subtotal)subtotal.textContent=fmt(picked.filter(x=>x.set==='neu47'&&x.level.peak).length)+' neu in der Spitzengruppe.'
+  if(previous&&verdicts.ready)previous.textContent=s.criterion==='stand47'?'Ganze Spitzengruppe':'Bisherige Auswahl'
+  if(subtotal)subtotal.textContent=fmt(picked.filter(x=>x.set==='neu48'&&x.level.peak).length)+' neu in der Spitzengruppe.'
   const added=pool.reduce((a,x)=>a+Number(!!x.level.add30),0)
   const total=pool.reduce((a,x)=>a+Number(!!x.level.peak),0)
   for(const [key,name,n] of [['alle','Alle bestätigten Werke',total],['bisher','Frühere Kernauswahl',total-added-pool.filter(x=>x.level.axis37).length],['neu','Frühere Erweiterung',added]]){
