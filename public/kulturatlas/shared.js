@@ -67,7 +67,7 @@ export const wideFrom=100
 export const dateWidth=x=>x.timeOpen||x.ms?0:x.to-x.from
 export const broad=x=>dateWidth(x)>wideFrom
 export const broadInfo=x=>broad(x)?(x.dateLabel||x.openBefore?span(yr(x.from),yr(x.to))+' · ':'')+'Spanne '+fmt(dateWidth(x))+' Jahre':''
-export const strictStatus=x=>x.level.peer42?(x.level.round44?'Neu in der Spitzengruppe':x.level.review43?'Zweite Erweiterung':'Erste Erweiterung'):x.level.round43?(x.level.whole43?'Mit dem Gesamtwerk gewertet':x.level.wait42?'Vergleich offen':'Nicht bestätigt'):x.level.wait42?'Vorschlag · Belege offen':!x.level.global32?'Entscheidung fehlt':x.level.global32.ok?'Bestätigt':x.level.global32.stage==='G'?'Tragweite offen':'Nicht bestätigt'
+export const strictStatus=x=>x.level.peer42?(x.level.round45?'Neu in der Spitzengruppe':x.level.round44?'Neuaufnahmen der Nachprüfung':x.level.review43?'Zweite Erweiterung':'Erste Erweiterung'):x.level.round43?(x.level.whole43?'Mit dem Gesamtwerk gewertet':x.level.wait42?'Vergleich offen':'Nicht bestätigt'):x.level.wait42?'Vorschlag · Belege offen':!x.level.global32?'Entscheidung fehlt':x.level.global32.ok?'Bestätigt':x.level.global32.stage==='G'?'Tragweite offen':'Nicht bestätigt'
 export const download=(file,values)=>{
  const clean=value=>{
   let txt=String(value??'').replace(/[\n\r]+/g,' ')
