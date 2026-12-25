@@ -17,6 +17,16 @@ type Dossier = {
 
 const dossiers: Dossier[] = [
   {
+    href: "/dornbach",
+    updated: "2026-12-25",
+    kicker: "Interaktiver Rundgang · Wien 1898",
+    title: "DORNBACH 1898",
+    body: <>Spaziere durch Dornbach und Neuwaldegg, wie es im Sommer 1898 ausgesehen haben könnte: von der Schwarzenbergallee bis zur Wattgasse, vorbei an Villen, Gasthäusern, der Pferdetramway und den Menschen von damals.</>,
+    cta: "Rundgang starten",
+    wide: true,
+    background: <><Image src="/images/dornbach-1898-card.jpg" alt="Dornbacher Straße 1898 mit Fiakern, Spaziergängern und dem Gasthaus zur güldenen Waldschnepfe" fill className="object-cover object-center opacity-85 transition-transform duration-700 group-hover:scale-105" unoptimized /><div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-black/5" /></>,
+  },
+  {
     href: "/kulturatlas",
     updated: "2026-12-22",
     kicker: "20.000 v. Chr. bis 2000",
