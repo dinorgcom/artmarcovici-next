@@ -103,12 +103,15 @@ footer{padding:22px 0;font-size:14px;color:var(--muted)}
 <p>Beim engeren Beruf Elektrotechnik für Installations- und Gebäudetechnik nennt das <a href="https://jobbarometer.ams.at/berufe/297/435/AT13">AMS JobBarometer Wien</a> 3.927 Inserate für 2023, 2.971 für 2024 und 1.963 für 2025. Ein Betrieb kann auch dann inserieren, wenn die Teamgröße unverändert bleibt.</p>
 <p>Die <a href="https://www.wko.at/wien/zahlen-daten-fakten/zahlen--daten--fakten-wien.pdf#page=5">Wirtschaftskammer Wien</a> weist bei den häufigsten Lehrberufen für 2025 insgesamt 1.457 Burschen und 158 Mädchen in Elektrotechnik aus. Das sind Lehrlinge mehrerer Ausbildungsjahrgänge. Die Zahlen erlauben keinen Schluss auf die Zahl der jährlichen Abschlüsse oder einen Überschuss an Fachkräften.</p>
 </details></section>
-<section id="pilot"><span class="caps">03 &nbsp; / &nbsp; Firmen aus dem Pilot</span><h2>Wer könnte die Aufträge bekommen?</h2>
-<p>Alle acht Einträge mit der Zuordnung Elektroinstallation und zwei Vergleichsfälle aus den 3.000 Wiener Karteneinträgen. Die verlinkten Selbstdarstellungen belegen das Angebot. In der letzten Spalte steht die offene Frage für die Einschätzung bis Ende 2031. Personalstand, Auftragslage und künftige Einstellungen sind daraus nicht verlässlich ableitbar.</p>
-<div id="cases"></div>
+<section id="pilot"><span class="caps">03 &nbsp; / &nbsp; Mögliche Aufträge</span><h2>Wer könnte die Aufträge bekommen?</h2>
+<p>Bei einem Umbau können Programmierung, Montage und Wartung an ganz unterschiedliche Betriebe gehen. Entscheidend für Wien ist, wie viele zusätzliche Stunden vor Ort anfallen.</p>
+<div id="cases">
+<div class="firm"><div><strong>Elektroinstallation</strong></div><p>Bestehende Gebäude neu verkabeln, Sensoren montieren und Anlagen testen.</p><p>Welche Arbeiten kommen zu einer ohnehin geplanten Sanierung hinzu?</p></div>
+<div class="firm"><div><strong>Steuerungstechnik</strong></div><p>Bestehende Anlagen auf neue Steuerungen umrüsten.</p><p>Wie viel Montagezeit bleibt, wenn die Programmierung schneller geht?</p></div>
+<div class="firm"><div><strong>Industrieservice</strong></div><p>Transportsysteme in Betrieb nehmen und laufend betreuen.</p><p>Welche Aufgaben erledigt der Hersteller aus der Ferne und welche ein Wiener Team?</p></div></div>
 <div class="meta"><span class="caps">Nächster Prüfschritt</span></div>
-<p>Je Betrieb die Wiener Teamgröße, freie Montagezeit, neue Aufträge bei Bestandskunden und zusätzlich gebuchte Servicestunden erheben. Bei fehlenden Angaben bleibt die Personalwirkung offen. Die zehn Fälle sind keine repräsentative Stichprobe für den Wiener Arbeitsmarkt.</p></section>
-</main><footer>Arbeit nach der Arbeit &nbsp;·&nbsp; Stand 14. Dezember 2026 &nbsp;·&nbsp; Lokale Arbeitsfassung für die Diskussion. Alle Szenarien beziehen sich auf 2027 bis einschließlich 2031. Frühere Langfristannahmen wurden nicht auf fünf Jahre umgelegt.</footer>
+<p>Die Beispiele bündeln Tätigkeiten aus zehn Fällen des Piloten. Für eine Schätzung fehlen die freie Montagezeit, bestätigte Neuaufträge und zusätzlich gebuchte Servicestunden.</p></section>
+</main><footer>Arbeit nach der Arbeit &nbsp;·&nbsp; Stand 14. Dezember 2026 &nbsp;·&nbsp; Arbeitsfassung für die Diskussion. Alle Szenarien beziehen sich auf 2027 bis einschließlich 2031. Frühere Langfristannahmen wurden nicht auf fünf Jahre umgelegt.</footer>
 <script>
 const $=id=>document.getElementById(id);
 const fmt=(x,k=2)=>x.toLocaleString("de-AT",{maximumFractionDigits:k}).replace(/[\s\u00A0\u202F]/g,".").replace(/^(\d)(\d{3})(?=,|$)/,"$1.$2");
@@ -132,18 +135,5 @@ inputs.forEach(i=>i.addEventListener("input",update));
 $("retail").onclick=()=>{$("n").value=1857;update()};
 $("reset").onclick=()=>{inputs.forEach(i=>i.value=i.defaultValue);update()};
 update();
-const firms=[
-[1127,"Elektro Menhardt","https://elektro-menhardt.at/steuerungstechnik.html","Schaltschrankbau, Programmierung und Modernisierung bestehender Steuerungen. Dazu kommt <a href='https://elektro-menhardt.at/standortbetreuung.html'>Standortbetreuung</a>.","Wie viele zusätzliche Stunden vor Ort fallen an, wenn sich die Programmierung beschleunigt?"],
-[2111,"Elektro Gönner","https://elektro-goenner.at/industrie.html","Referenzen in Handel und Industrie, darunter Druckereien, ein Gewerbepark und ein Einkaufszentrum.","Welche Umbauten sind bereits beauftragt und welchen Teil führen Wiener Teams aus?"],
-[1209,"wetech","https://wetech.at/","Vernetzung bestehender Gebäude, darunter Beschattung, Heizung und Licht.","Wie viel zusätzliche Montage löst die Vernetzung bestehender Wohnungen aus?"],
-[1378,"Elektro Halacek","https://www.halacek.at/","Elektroinstallationen vom Standardauftrag bis zum vernetzten Zuhause.","Wie groß ist der Anteil anspruchsvoller Nachrüstungen an allen Aufträgen?"],
-[1065,"M.A.S. Elektro","https://mas-elektro.at/","Arbeitet für private Haushalte, Gewerbe und Hausverwaltungen. Prüft elektrische Anlagen.","Führen bestehende Kundenbeziehungen zu zusätzlichen Aufträgen für Automatisierung?"],
-[1670,"TavanTech","https://tavantech.at/elektriker-1200-wien/","Der Inhaber beschreibt seine persönliche Betreuung bei Installation, Reparatur und Sanierung.","Wird frei werdende Bürozeit für zusätzliche Einsätze genutzt oder sinkt die Arbeitszeit?"],
-[2715,"Michael Garas","https://www.elektrotechnik-garas.at/installationen","Elektroplanung und Installationen für Firmen und Private in Neu- und Altbauten.","Wie viele Arbeiten über die ohnehin geplante Sanierung hinaus werden beauftragt?"],
-[1396,"Fischer &amp; Curic · EFC","https://www.moderne-efc.com/?page_id=214","Verkabelung und Netzwerktechnik für Gebäude, darunter Smart Home mit KNX. Auch Photovoltaik und Ladetechnik gehören zum Angebot.","Wie viele zusätzliche Aufträge bewirkt Automatisierung, wenn wir den Ausbau von Energie- und Ladetechnik getrennt zählen?"],
-[1451,"GESA Transporttechnik","https://gesa.at/media/Transportsysteme.pdf#page=58","Bietet unter anderem ein fahrerloses Transportsystem für schwere Lasten an.","Was übernehmen Hersteller und was übernehmen Wiener Beschäftigte bei Inbetriebnahme und Wartung?","Industrieanlagen und Maschinen"],
-[588,"next system","https://www.nextsystem.com/","Kundenspezifische Geräte und Komponenten, darunter Rechner, Displays und Motoren.","Wie verteilen sich Integration und Betreuung auf Wien und andere Standorte?","Elektronikausstattung"]
-];
-$("cases").innerHTML=firms.map(([id,n,url,desc,q,sector])=>'<div class="firm"><div><strong>'+(url?'<a href="'+url+'">'+n+'</a>':n)+'</strong><span>Nr. '+id+' · '+(sector||'Elektroinstallation')+'</span></div><p>'+desc+'</p><p>'+q+'</p></div>').join("");
 </script>
 </body></html>
