@@ -539,7 +539,7 @@ function detail(x,push=true,link=false){
  state.id=x.id
  const isArch=x.set==='b'&&x.time.startsWith('Katalog'),met=x.set==='m'
  const related=compare.summary(x,series()?state.reference:0)
- const clickMap=x.where==='Standort'?'Location':tr(x.where)
+ const clickMap=x.origin53?x.level.geo==='ort'?'Place of work':'Region of origin':x.where==='Standort'?'Location':tr(x.where)
  const attr=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`
  const position=`${fmt(Math.abs(x.lat),3)}° ${x.lat<0?'S':'N'} · ${fmt(Math.abs(x.lon),3)}° ${x.lon<0?'W':'E'}`
  const times=x.periodNote?x.periodNote:x.timeOpen?'Time reference':x.event?x.event:x.time==='Bauzeit'?'Construction period up to completion':isArch?'Foundation or early construction phase':x.time==='Näherung'?'Approximate date':x.start===x.end?'Year of entry':'Date range'
@@ -566,7 +566,7 @@ function detail(x,push=true,link=false){
   <dl>${x.wave==='werke'?attr('Time reference',x.event):''}${attr(clickMap,point(x))}${attr(x.level.region?'Map region':'Region',tr(x.reg))}${x.level.region?attr('Comparison region',tr(x.level.region)):''}
   ${attr(times,date(x))}${attr(isArch?'Architecture':'Contributors',x.by||'No verified information in this entry')}
   ${x.wave==='museum'&&x.periodNote?attr('Date limit',x.periodNote):''}
-  ${x.locNote?attr(x.set==='neu39'||x.set==='neu41'||x.set==='neu51'||x.set==='neu50'||x.set==='neu49'||x.set==='neu48'||x.set==='neu47'||x.set==='neu46'?'Location evidence':'Catalogue location',x.locNote):''}
+  ${x.origin53?attr(x.origin53.role,x.locNote)+attr('Previous reference',x.origin53.previous)+'<div><dt>Location source</dt><dd>'+x.origin53.urls.map((u,j)=>external(u,esc(new URL(u).hostname.replace(/^www\./,'')))).join(' · ')+'</dd></div>':x.locNote?attr(x.set==='neu39'||x.set==='neu41'||x.set==='neu51'||x.set==='neu50'||x.set==='neu49'||x.set==='neu48'||x.set==='neu47'||x.set==='neu46'?'Location evidence':'Catalogue location',x.locNote):''}
   ${x.addition==='sammlung23'?attr('Collection',[x.collection,x.objectNo].filter(Boolean).join(' · '))+(x.medium?attr('Material',x.medium):'')+(x.dimensions?attr('Dimensions',x.dimensions):''):''}
   ${met?attr('Original title',x.origTitle)+attr('Catalogue date',x.original)+(x.medium?attr('Museum material',x.medium):'')+(x.dimensions?attr('Museum dimensions',x.dimensions):'')+(x.culture?attr('Catalogue attribution',x.culture):'')+attr('Collection',x.collection+' · '+x.objectNo):''}
   </dl>
@@ -849,7 +849,7 @@ function tighten(x,decisions){
 }
 async function start(){
  const load=async name=>{
-  const url=base+(name==='welt'?'':'en/')+name+'.json'+(['weltspitze','pruefung','werke','themen'].includes(name)?'?v=51':'')
+  const url=base+(name==='welt'?'':'en/')+name+'.json'+(['weltspitze','pruefung','werke','themen'].includes(name)?'?v=53':'')
   for(let attempt=0;;attempt++){
    let response
    try{
