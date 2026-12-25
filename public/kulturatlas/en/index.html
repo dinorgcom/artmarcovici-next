@@ -18,6 +18,13 @@
   <link rel="modulepreload" href="/kulturatlas/en/niveau.js">
   <script defer src="/kulturatlas/static/d3.min.js"></script>
   <script type="module" src="/kulturatlas/en/app.js?v=51"></script>
+<style>
+@media (min-width:701px) and (max-width:1220px){.mast-inner nav{gap:16px}.mast-inner nav a{font-size:13px;gap:5px}.mast-inner{gap:12px}.mast-inner .publisher{display:none}}
+@media (min-width:701px) and (max-width:950px){.mast-inner nav a .icon{display:none}.mast-inner nav{gap:12px}.mast-inner .wordmark{font-size:27px}}
+@media (max-width:700px){.mast-inner nav{gap:4px;overflow-x:auto;max-width:100%;padding-bottom:2px}.mast-inner nav a{gap:4px}}
+@media (max-width:555px){.mast-inner nav a .icon{display:none}.mast-inner nav a{font-size:clamp(11px,3vw,13px)}}
+@media (max-width:355px){.mast-inner nav a{font-size:10.4px}.mast-inner nav{gap:3px}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -31,6 +38,7 @@
    <a data-nav="karte" href="/kulturatlas/en" aria-current="page"><i data-i="world"></i>Map</a>
    <a data-nav="chronik" href="?ansicht=chronik"><i data-i="timeline"></i>Timeline</a>
    <a data-nav="vergleich" href="?ansicht=vergleich"><i data-i="scale"></i>Compare</a>
+   <a href="/kulturatlas/en/statistik.html"><i data-i="chart-bar"></i>Statistics</a>
    <a data-nav="quellen" href="?ansicht=quellen"><i data-i="book-2"></i>Sources</a>
   </nav>
   <div class="mast-actions"><a class="lang-link" href="/kulturatlas" lang="de" hreflang="de" title="Auf Deutsch lesen">Deutsch</a><a href="/" class="publisher">BIEST.COM<i data-i="arrow-up-right"></i></a></div>
