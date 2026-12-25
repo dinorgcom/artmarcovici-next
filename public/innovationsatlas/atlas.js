@@ -28,6 +28,7 @@ fitSource();
 const period=(k,j)=>{
  let a=S[k][4],b=S[k][5];if(j!==-1){a=Math.max(a,D.periods[j][0]);b=Math.min(b,D.periods[j][1])}
  const yr=x=>Math.abs(x)>=10000?n(Math.abs(x)):String(Math.abs(x));
+ if(a<0&&b>0)return yr(a)+t(' v. Chr. bis ',' BCE to ')+yr(b);
  return (a===b?'':yr(a)+'–')+yr(b)+(b<0?t(' v. Chr.',' BCE'):'')
 };
 function place(c){return (level?D.regions:D.cc)[c][en]}
@@ -109,11 +110,16 @@ function pick(k){
  selected=k===selected?'':k;$('chosen').hidden=!selected;
  if(selected){
   const x=current.rows.find(x=>x.id===k);
-  let txt=n(x.v,s==='us'?1:0)+' '+S[s][1]+' · '+pct(x.v/current.total)+t(' der verorteten Beiträge',' of located contributions');
+  let txt=n(x.v,s==='us'?1:0)+' '+unit(x.v)+' · '+pct(x.v/current.total)+t(' der verorteten Beiträge',' of located contributions');
   if(x.m>0&&current.n>=10)txt+=t('. Auf die führenden 10 % der Personen dieser gesamten Auswahl entfallen hier ','. The leading 10% of people across this selection account for ')+pct(x.top/x.m)+t(' der personell zugeordneten Anteile.',' of this area’s individually credited contributions.');
   put('chosen','<strong>'+esc(place(k))+'</strong><span>'+esc(txt)+'</span><button aria-label="'+t('Auswahl schließen','Clear selection')+'" id="clear">'+icon('x')+'</button>')
  }
  paint();put('ranks',current.rows.slice(0,5).map((x,i)=>bar(x,i,false)).join(''))
+}
+function unit(v,dative=false){
+ if(en)return v===1?({art:'work',hist:'mention',us:'patent credit',pub:'mention',sci:'citation'})[s]:S[s][1].toLowerCase();
+ if(v===1)return ({art:'Werk',hist:'Nennung',us:'Patentanteil',pub:'Nennung',sci:'Zitat'})[s];
+ return S[s][1]+(dative&&!S[s][1].endsWith('n')?'n':'')
 }
 function mapView(){
  const a=current,pr=period(s,full?-1:i);
@@ -122,8 +128,8 @@ function mapView(){
  txt('origin',t('Zur Quelle ↗','View source ↗'));
  txt('firstLabel',t('Anteil der Top 3','Top three share')+' · '+(level?broad:country));
  txt('lead',pct(a.three));
- txt('leadText',n(a.total)+' '+S[s][1]+t(' in ',' in ')+a.rows.length+(a.rows.length===1?(level?t(' Region',' region'):t(' Gebiet',' area')):level?t(' Regionen',' regions'):t(' Gebieten',' areas')));
- txt('allareas',t('Alle ','View all ')+a.rows.length+(level?t(' Regionen',' regions'):t(' Gebiete',' areas'))+' ↗');
+ txt('leadText',n(a.total)+' '+unit(a.total)+' in '+a.rows.length+(a.rows.length===1?(level?t(' Region',' region'):t(' Gebiet',' area')):level?t(' Regionen',' regions'):t(' Gebieten',' areas')));
+ txt('allareas',a.rows.length===1?t('Eintrag ansehen ↗','View entry ↗'):t('Alle ','View all ')+a.rows.length+(level?t(' Regionen',' regions'):t(' Gebiete',' areas'))+' ↗');
  selected='';pick('');
  let warning='';
  if(s==='hist')warning=t(' Wechselnde Register, teils mit Rechteinhabern.',' Register coverage varies and includes some rights holders.');
@@ -132,13 +138,13 @@ function mapView(){
  if(s==='art')warning=t(' Auswahl und Überlieferung beeinflussen die Rangfolge.',' Selection and preservation affect rankings.');
  if(s==='sci')warning=t(' Nur Profile der Scopus-Auswahlliste.',' Selected Scopus profiles only.');
  if(a.total<30||a.rows.length<4)warning+=t(' Sehr kleine Auswahl.',' Very small sample.');
- txt('coverage',S[s][2]+' · '+n(a.total)+t(' von ',' of ')+n(a.all)+' '+S[s][1]+t(' verortet',' located')+' ('+pct(a.total/a.all)+').'+warning)
+ txt('coverage',S[s][2]+' · '+n(a.total)+t(' von ',' of ')+n(a.all)+' '+unit(a.all,true)+t(' verortet',' located')+' ('+pct(a.total/a.all)+').'+warning)
 }
 function joint(){
  const a=current;
  const available=a.n>=10&&a.mRows.length>3;
  const h='<h3>'+esc(S[s][0])+' · '+esc(period(s,full?-1:i))+'</h3>';
- const base=n(a.matched)+t(' von ',' of ')+n(a.total)+' '+S[s][1]+t(' mit Orts- und Personenzuordnung.',' with location and individual credit.');
+ const base=n(a.matched)+t(' von ',' of ')+n(a.total)+' '+unit(a.total,true)+t(' mit Orts- und Personenzuordnung.',' with location and individual credit.');
  if(!available){
   put('joint','<div class="blank">'+h+'<p>'+(a.n===null?t('In dieser Reihe lassen sich wiederholte Nennungen keiner beständigen Personenkennung zuordnen. Wir zeigen nur die räumliche Verteilung.','This series has no stable personal IDs for repeat mentions. Only geographical distribution is shown.'):base+' '+t('Für einen Vergleich brauchen wir mindestens zehn Personen in mehr als drei Gebieten.','This comparison requires at least ten people in more than three areas.'))+'</p></div>');return
  }
