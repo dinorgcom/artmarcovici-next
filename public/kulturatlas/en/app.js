@@ -373,7 +373,7 @@ function feature(){
  const prior=reference(x,byId,state.source)
  const desc=state.peak||x.level.before32||x.level.before31||x.level.add31||x.level.scope30||x.level.scope26&&!prior?rationale(x,compare.review.get(x)):review?.headline||x.note||x.medium||subtitle(x)
  const status=assessed(x)||x.level.peak?'':reviewStatus(x)
- const why=x.set==='neu51'||x.set==='neu50'||x.set==='neu49'||x.set==='neu48'||x.set==='neu47'||x.set==='neu46'||x.level.round44||x.level.peer42||state.peak||x.set==='neu41'||x.set==='neu39'||x.level.global32?.review||state.source==='neu37'||awardSources.includes(state.source)?verdictBrief(x):''
+ const why=x.level.peak||x.set==='neu51'||x.set==='neu50'||x.set==='neu49'||x.set==='neu48'||x.set==='neu47'||x.set==='neu46'||x.level.round44||x.level.peer42||state.peak||x.set==='neu41'||x.set==='neu39'||x.level.global32?.review||state.source==='neu37'||awardSources.includes(state.source)?verdictBrief(x):''
  const detail=[x.by,x.wave==='werke'?x.event:x.culture].filter(Boolean).join(' · ')
  el.innerHTML=`<button class="hero-photo" data-open="${x.id}" aria-label="Open ${esc(x.title)}">${art(x,true)}
  ${x.level.visual28?'<span class="visual-proof">'+(x.level.visual28==='foto'?'Image review':visualLabel(x))+'</span>':''}<span class="hero-caption">${icon('arrows-maximize',16)}</span></button>
@@ -842,14 +842,14 @@ function tighten(x,decisions){
   verdicts.missing++
  }
  if(!e.global32?.ok){delete e.peak;delete e.add30}
- else if(e.round37||x.set==='neu39'||x.set==='neu41'||x.set==='neu51'||x.set==='neu50'||x.set==='neu49'||x.set==='neu48'||x.set==='neu47'||x.set==='neu46'){
+ else if(record.round57||e.round37||x.set==='neu39'||x.set==='neu41'||x.set==='neu51'||x.set==='neu50'||x.set==='neu49'||x.set==='neu48'||x.set==='neu47'||x.set==='neu46'){
   e.axis37=axis
   e.peak=axis==='T'||axis==='K'&&['T','W'].includes(x.g)?'T':'G'
  }
 }
 async function start(){
  const load=async name=>{
-  const url=base+(name==='welt'?'':'en/')+name+'.json'+(['weltspitze','pruefung','werke','themen'].includes(name)?'?v=53':'')
+  const url=base+(name==='welt'?'':'en/')+name+'.json'+(['weltspitze','pruefung','werke','themen'].includes(name)?'?v=57':'')
   for(let attempt=0;;attempt++){
    let response
    try{
