@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-// Datendossiers auf der Startseite. Die Karten werden nach `updated` sortiert (neuestes oben)
-// und zeigen das Datum an; das jüngste Update ist rot markiert. Bei jeder inhaltlichen Aktualisierung eines Dossiers hier das Datum setzen.
+// Angeheftete Dossiers zuerst, danach nach Aktualität. Rot markiert ist das jüngste Update.
 type Dossier = {
   href: string;
+  pinned?: boolean;
   updated: string; // ISO-Datum der letzten inhaltlichen Aktualisierung
   kicker: string;
   title: ReactNode;
@@ -15,9 +15,50 @@ type Dossier = {
   background: ReactNode;
 };
 
+function WorkStudyGraphic() {
+  // Berufsmodell, Schub ab 2029. Die Jahreswerte beziehen sich auf dieselbe Ausgangsbasis.
+  const declines = [15637, 28378, 66856, 96464, 117610];
+  const initial = 1111548;
+  return (
+    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black via-[#081d1c] to-[#133d39]">
+      <svg
+        viewBox="0 0 500 308"
+        className="absolute inset-y-0 -right-20 h-full w-[115%] opacity-15 transition-transform duration-700 motion-safe:group-hover:scale-105 md:right-0 md:w-2/3 lg:right-[4%] lg:w-[42%] lg:opacity-100"
+      >
+        <defs>
+          <pattern id="work-study-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+            <circle cx="3.5" cy="3.5" r="2.6" fill="white" />
+          </pattern>
+          <mask id="work-study-grid">
+            <rect width="500" height="308" fill="url(#work-study-dots)" />
+          </mask>
+        </defs>
+        <g className="hidden lg:block" fill="#c6ddd7" fontSize="16">
+          <text x="250" y="24" textAnchor="middle">Personalbedarf · jährliche Änderung in % der Ausgangsbasis</text>
+          <path d="M0 70H500" stroke="#a2c6bd" />
+        </g>
+        {declines.map((loss, i) => {
+          const height = Math.round(196 * loss / Math.max(...declines));
+          const pct = (100 * loss / initial).toFixed(1).replace(".", ",");
+          return (
+            <g key={loss} transform={`translate(${i * 100} 0)`} fill={i === 4 ? "#ffbe92" : "#89cdbd"}>
+              <rect x="15" y="70" width="70" height={height} mask="url(#work-study-grid)" />
+              <g className="hidden lg:block" textAnchor="middle" fontSize="18">
+                <text x="50" y="57" fill="#f8f6ef">{2027 + i}</text>
+                <text x="50" y={height + 96}>−{pct} %</text>
+              </g>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
 const dossiers: Dossier[] = [
   {
     href: "/dornbach",
+    pinned: true,
     updated: "2026-12-25",
     kicker: "Interaktiver Rundgang · Wien 1898",
     title: "DORNBACH 1898",
@@ -25,6 +66,15 @@ const dossiers: Dossier[] = [
     cta: "Rundgang starten",
     wide: true,
     background: <><Image src="/images/dornbach-1898-card.jpg" alt="Dornbacher Straße 1898 mit Fiakern, Spaziergängern und dem Gasthaus zur güldenen Waldschnepfe" fill className="object-cover object-center opacity-85 transition-transform duration-700 group-hover:scale-105" unoptimized /><div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-black/5" /></>,
+  },
+  {
+    href: "/arbeit-nach-der-arbeit",
+    updated: "2026-12-28",
+    kicker: "KI-Szenario · 2027–2031",
+    title: <>ARBEIT NACH <br />DER ARBEIT</>,
+    body: <>Wo könnten durch KI in Wien Stellen wegfallen, wo neue entstehen? Vergleiche 519 Berufe und rechne das Szenario mit deinen eigenen Annahmen durch.</>,
+    cta: "Studie öffnen",
+    background: <WorkStudyGraphic />,
   },
   {
     href: "/kulturatlas",
@@ -258,9 +308,10 @@ const formatDate = (iso: string) =>
   });
 
 export default function DossierCards() {
-  // Neuestes zuerst; bei gleichem Datum bleibt die Reihenfolge oben erhalten (stabile Sortierung)
-  const sorted = [...dossiers].sort((a, b) => b.updated.localeCompare(a.updated));
-  const latest = sorted[0]?.updated;
+  const latest = dossiers.reduce((date, d) => d.updated > date ? d.updated : date, "");
+  const sorted = [...dossiers].sort((a, b) =>
+    Number(!!b.pinned) - Number(!!a.pinned) || b.updated.localeCompare(a.updated)
+  );
 
   return (
     <>
