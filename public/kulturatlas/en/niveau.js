@@ -68,13 +68,14 @@ export const levelSource=(x,k,review)=>k==='vorher'&&earlier(x)||k==='tausend'&&
 export const rationale=(x,d)=>x.level.reason||[d?.novelty,d?.benchmark].filter(Boolean).join(' ')
 // An award always comes with the reasoning that confirmed it, never with the one from the earlier selection.
 export const statement=(x,d)=>x.level.peak?x.level.global32.reason:rationale(x,d)
-export const outcome=x=>(x.neu59||x.pruefung59)&&!x.level.peak?(x.level.global32?.stage==='G'?"Significance open":"No breakthrough established"):x.neu58&&!x.einzeln58?"Automated catalogue comparison":x.level.round43&&!x.level.peak?(x.level.whole43?'Counted with the complete work':x.level.wait42?'Comparison open':'Not confirmed'):x.level.wait42?'Candidate · evidence pending':['neu41','neu46','neu47','neu48','neu49','neu50','neu51'].includes(x.set)&&!x.level.peak?(x.level.global32?.stage==='G'?'Impact open':'No breakthrough established'):x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Impact unresolved':'Breakthrough not established'):!x.level.peak31||x.level.peak?'':x.level.global32?'Previously selected · not confirmed':verdicts.ready?'Previously selected · decision missing':'Previously selected · review not loaded'
+export const outcome=x=>(x.neu60||x.nach60||x.neu59||x.pruefung59)&&!x.level.peak?(x.level.global32?.stage==='G'?"Significance open":"No breakthrough established"):x.neu58&&!x.einzeln58?"Automated catalogue comparison":x.level.round43&&!x.level.peak?(x.level.whole43?'Counted with the complete work':x.level.wait42?'Comparison open':'Not confirmed'):x.level.wait42?'Candidate · evidence pending':['neu41','neu46','neu47','neu48','neu49','neu50','neu51'].includes(x.set)&&!x.level.peak?(x.level.global32?.stage==='G'?'Impact open':'No breakthrough established'):x.level.global32?.review&&!x.level.peak?(x.level.global32.stage==='G'?'Impact unresolved':'Breakthrough not established'):!x.level.peak31||x.level.peak?'':x.level.global32?'Previously selected · not confirmed':verdicts.ready?'Previously selected · decision missing':'Previously selected · review not loaded'
 const proofLinks=(x,compact=false)=>(x.level.global32?.urls||[]).map((url,i,all)=>external(url,compact?'Source '+(i+1):(x.level.global32.ok?'Specialist source':'Source')+(all.length>1?' '+(i+1):'')+' · '+new URL(url).hostname.replace(/^www\./,''))).join('')
+const picture60=x=>{if(!x.nach60)return "";const label={"werk":"Image of work reviewed","modell":"Image of same model","vergleich":"Comparative image","text":"Sources reviewed · image pending"}[x.bild60];return x.photo60?external(x.photo60,label):"<small>"+esc(label)+"</small>"}
 export function verdictBrief(x){
  if(x.level.wait42)return ''
- if(!x.neu59&&!x.pruefung59&&!x.neu58&&!x.pruefung58&&!x.level.peak31&&!x.level.peak&&!x.level.global32?.review&&!['neu41','neu46','neu47','neu48','neu49','neu50','neu51'].includes(x.set))return ''
+ if(!x.neu60&&!x.nach60&&!x.neu59&&!x.pruefung59&&!x.neu58&&!x.pruefung58&&!x.level.peak31&&!x.level.peak&&!x.level.global32?.review&&!['neu41','neu46','neu47','neu48','neu49','neu50','neu51'].includes(x.set))return ''
  const d=x.level.global32,links=proofLinks(x,true)
- return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Why a global highlight?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+links+'</div>':''}</div>`
+ return `<div class="world-why${d?.ok?'':' former'}"><strong>${d?.ok?icon('crown',14)+'Why a global highlight?':esc(outcome(x))}</strong>${d?'<p title="'+esc(d.reason)+'">'+esc(d.reason)+'</p>':''}${links?'<div class="proof-links">'+picture60(x)+links+'</div>':''}</div>`
 }
 function evidence38(x){
  const r=x.level.global32?.review
@@ -105,7 +106,7 @@ function verdict(x){
    ${peer?'<p><strong>Comparison</strong><br>'+esc(peer)+'</p>':''}
    <p>${esc(d.reason)}</p>
    ${x.level.whole43?'<p><a href="?objekt='+encodeURIComponent(x.level.whole43)+'">View the complete work</a></p>':''}
-   ${d.urls.length?'<div class="proof-links">'+proofLinks(x)+'</div>':''}
+   ${d.urls.length?'<div class="proof-links">'+picture60(x)+proofLinks(x)+'</div>':''}
   </section>`
  }
  if(x.level.wait42)return `<section class="world-verdict former"><strong>Candidate · evidence pending</strong><p>The initial screening suggests a close comparison. This work remains outside the confirmed selection.</p></section>`
@@ -119,7 +120,7 @@ function verdict(x){
   ${['neu48','neu49','neu50','neu51'].includes(x.set)&&x.level.pair47?'<p><a href="/kulturatlas/en/paare.html#'+encodeURIComponent(x.id)+'">Compare two works ↗</a></p>':''}
   ${evidence38(x)}
   ${broad(x)?'<small>The date range is broad. It does not establish a specific year.</small>':''}
-  ${links?'<div class="proof-links">'+links+'</div>':''}
+  ${links?'<div class="proof-links">'+picture60(x)+links+'</div>':''}
  </section>`
  return `<section class="world-verdict${d?.ok?'':' former'}" tabindex="-1" aria-labelledby="verdict-title">
   <p class="kicker">${'Strict review'}</p>
@@ -222,16 +223,16 @@ export function assessment(entries,find,review,links){
  function postscript(x){
   const e=x.level,p=review.get(x),y=find(e.other),peer=e.peer28&&find(e.peer28)
   const paths=outgoing(x)
-  const head=x.neu59||x.pruefung59||x.neu58||x.pruefung58?"Scope of assessment":e.peer42||e.round43?'Earlier assessment':e.before32||e.before31?'Work assessment':e.scope30==='grenze'?'Unrated':e.peak31?'Earlier assessment':limitedReview(x)?'Partial assessment':e.type==='o'?'Assessment pending':'Historical comparison'
+  const head=x.neu60||x.nach60||x.neu59||x.pruefung59||x.neu58||x.pruefung58?"Scope of assessment":e.peer42||e.round43?'Earlier assessment':e.before32||e.before31?'Work assessment':e.scope30==='grenze'?'Unrated':e.peak31?'Earlier assessment':limitedReview(x)?'Partial assessment':e.type==='o'?'Assessment pending':'Historical comparison'
   const connect=y?e.side26?'Additional feature comparison · automated':e.relation==='hinweis'?'Search lead · unconfirmed':e.method==='typ'?'Earlier type comparison':earlier(x)?'Earlier evidence for feature':e.gap[0]>0?'Earlier work for comparison':'Overlapping dates':''
   const location=x.unplaced?'No confirmed location. Listed only in the timeline and time series.':extended(x)?'Additional attribution to '+tr(areaOf(x))+'. Map point · '+tr(x.where)+'.':e.geo==='ort'?'Counted at the stated location in regional comparisons.':e.geo==='raum'?'Only the region counts in regional comparisons. The precise workshop or workplace may be unknown.':'This point helps locate the work on the map and is excluded from regional comparisons.'
   const note=e.source32?[...(e.sources||[]),e.source32]:e.source31?[...(e.sources||[]),e.source31]:e.sources||[]
   return `<section class="study" tabindex="-1" aria-label="Assessment in historical context">
    <div class="study-head"><h3>${head}</h3><button data-criteria class="quiet" title="How we assess works">${icon('info-circle',16)}Criteria</button></div>
-   <div class="study-verdict">${x.neu59||x.pruefung59||x.neu58||x.pruefung58?"":e.peak31?'<span class="judgement">Earlier selection · '+honours[e.peak31][0]+'</span>'+(e.type!=='g'?'<span> · '+kindName(x)+'</span>':''):badge(x,true)+(assessed(x)?'<span> · Outside the earlier selection</span>':'')}</div>
-   ${x.neu59||x.pruefung59||x.neu58||x.pruefung58||x.note&&x.note===rationale(x,p)?'':'<p>'+esc(rationale(x,p))+'</p>'}
+   <div class="study-verdict">${x.neu60||x.nach60||x.neu59||x.pruefung59||x.neu58||x.pruefung58?"":e.peak31?'<span class="judgement">Earlier selection · '+honours[e.peak31][0]+'</span>'+(e.type!=='g'?'<span> · '+kindName(x)+'</span>':''):badge(x,true)+(assessed(x)?'<span> · Outside the earlier selection</span>':'')}</div>
+   ${x.neu60||x.nach60||x.neu59||x.pruefung59||x.neu58||x.pruefung58||x.note&&x.note===rationale(x,p)?'':'<p>'+esc(rationale(x,p))+'</p>'}
    ${e.peak31?'<small class="review-method">This reasoning comes from the earlier selection. It is not evidence for the decision of the strict review.</small>':''}
-   ${x.neu59||x.pruefung59||x.neu58||x.pruefung58?'<small class="review-method">'+(x.pruefung59&&!x.level.peak?"Reviewed individually from catalogue data. A match in date, type or material alone does not establish direct influence.":x.einzeln58?"Individual assessment using the linked evidence and a historical comparison.":"Dates and attributes of two catalogue records were compared. This does not rank the work as a whole.")+'</small>':e.scope26||e.add31?`<small class="review-method">${esc(processName(x))}${limitedReview(x)?' · No ranking of the work as a whole.':''}</small>`:e.method?`<small class="review-method">${e.recheck?'Individual AI assessment based on museum catalogues · Luna, cross-checked with Astra 6.3.'+(e.featureType==='m'?' The automated comparison below concerns the material alone.':''):x.addition==='sammlung23'?'Individual assessment based on the linked museum or exhibition source.':x.addition?'Individual assessment based on the linked research literature and excavation reports.':'Individual review based on museum information'}</small>`:''}
+   ${x.neu60||x.nach60||x.neu59||x.pruefung59||x.neu58||x.pruefung58?'<small class="review-method">'+(x.nach60?"Detailed comparison using the cited sources. The image label identifies the subject inspected.":x.pruefung59&&!x.level.peak?"Reviewed individually from catalogue data. A match in date, type or material alone does not establish direct influence.":x.einzeln58?"Individual assessment using the linked evidence and a historical comparison.":"Dates and attributes of two catalogue records were compared. This does not rank the work as a whole.")+'</small>':e.scope26||e.add31?`<small class="review-method">${esc(processName(x))}${limitedReview(x)?' · No ranking of the work as a whole.':''}</small>`:e.method?`<small class="review-method">${e.recheck?'Individual AI assessment based on museum catalogues · Luna, cross-checked with Astra 6.3.'+(e.featureType==='m'?' The automated comparison below concerns the material alone.':''):x.addition==='sammlung23'?'Individual assessment based on the linked museum or exhibition source.':x.addition?'Individual assessment based on the linked research literature and excavation reports.':'Individual review based on museum information'}</small>`:''}
    ${e.dateConflict29?'<small class="review-method">'+esc(e.dateConflict29)+'</small>':e.redated29?'<small class="review-method">Date corrected using catalogue · '+esc(x.original)+'</small>':''}
    ${e.before32||e.before31?`<details class="visual-prior"><summary>Previous partial assessment</summary><p>${esc(e.before32||e.before31)}</p></details>`:''}
    ${e.before30?`<details class="visual-prior"><summary>${e.add31?'Previous assessment':'Finding before review'}</summary><p>${esc(e.before30)}</p></details>`:''}
