@@ -1,6 +1,6 @@
 // Extracted from the original standalone Vite build. All counts use one archive.
 async function dataset(name) {
-  const response = await fetch("/femizide/data/" + name + ".json?v=20261230");
+  const response = await fetch("/femizide/data/" + name + ".json?v=20261231");
   if (!response.ok) throw new Error(name + " " + response.status);
   return response.json();
 }
@@ -107,6 +107,7 @@ function I(e) {
   return e.status;
 }
 const dateLabels = {
+  death: "Sterbedatum",
   missing: "Vermisst seit",
   found: "Funddatum",
   aoef: "AÖF-Datum",
@@ -114,6 +115,8 @@ const dateLabels = {
 const reviewLabels = {
   revised: "Mordverdacht revidiert oder Freispruch",
   separate: "Von AÖF separat geführt",
+  negligence: "Grob fahrlässige Tötung",
+  manslaughter: "Urteil wegen Totschlags",
 };
 const Se = {
     suizid: "Suizid nach der Tat",
@@ -256,6 +259,9 @@ function Be() {
   const e = k.search.trim().toLowerCase();
   return L.filter((t) => {
     if (
+      (k.revision === "changed" && !t.audit?.changed.length) ||
+      (k.revision === "trials" && !t.audit?.changed.includes("trial")) ||
+      (k.revision === "limited" && !t.audit?.unavailable?.length) ||
       (k.revision === "review" && !t.review) ||
       (k.revision === "scheduled" && !t.trial?.scheduled?.length) ||
       (["new", "update"].includes(k.revision) &&
@@ -293,6 +299,8 @@ function Be() {
           t.alleged_date,
           t.trial?.date,
           t.trial?.scope,
+          t.audit?.list?.date,
+          reviewLabels[t.review],
           ...(t.trial?.scheduled || []),
           t.location && t.location.city,
           t.location && t.location.district,
@@ -358,15 +366,19 @@ function xe(e) {
     <div class="kpi"><div class="num">${c(l)} %</div><div class="lbl">Partner oder Ex-Partner (${l} Fälle)</div></div>
     <div class="kpi"><div class="num">${s === null ? "–" : s}</div><div class="lbl">Altersmedian der Opfer</div></div>`;
 }
+function ageLabel(person, short = false) {
+  if (person?.age_months) return person.age_months + " Monate";
+  if (person?.age_approx) return "ca. " + person.age_approx;
+  if (person?.age_over) return "über " + person.age_over;
+  if (typeof person?.age === "number") return String(person.age) + (short ? "" : " Jahre");
+  return short ? "?" : null;
+}
 function We(e) {
   const t =
       (e.location && (e.location.city || e.location.district)) ||
       "Ort nicht berichtet",
-    i = e.victim && typeof e.victim.age == "number" ? e.victim.age : "?",
-    o =
-      e.perpetrator && typeof e.perpetrator.age == "number"
-        ? e.perpetrator.age
-        : "?",
+    i = ageLabel(e.victim, true),
+    o = ageLabel(e.perpetrator, true),
     a = pe[Y(e.perpetrator && e.perpetrator.relationship)],
     r = Le[se(e.method)],
     l = O[H(e)],
@@ -379,10 +391,10 @@ function We(e) {
     <div class="c-main">
       <div class="c-title">${f(t)} · ${f(e.location && e.location.state ? e.location.state : "")}
         ${e.review ? '<span class="badge-ongoing">' + reviewLabels[e.review] + "</span>" : ""}
-        ${e.revision ? '<span class="update-label">' + (e.revision.kind === "new" ? "Neu" : "Aktualisiert") + "</span>" : ""}${s ? `<span class="badge-photos" title="${s} Foto${s > 1 ? "s" : ""} aus der Berichterstattung vorhanden">📷 ${s}</span>` : ""}${c.length ? `<span class="badge-linked" title="${u} weibliche Opfer desselben Tathergangs in dieser Datenbank dokumentiert">Mehrfachtat (${u} Opfer)</span>` : ""}</div>
+        ${e.audit?.changed.length || e.revision ? '<span class="update-label">' + (e.audit?.changed.includes("trial") ? "Verfahren ergänzt" : e.revision?.kind === "new" ? "Neu" : "Aktualisiert") + "</span>" : ""}${s ? `<span class="badge-photos" title="${s} Foto${s > 1 ? "s" : ""} aus der Berichterstattung vorhanden">📷 ${s}</span>` : ""}${c.length ? `<span class="badge-linked" title="${u} weibliche Opfer desselben Tathergangs in dieser Datenbank dokumentiert">Mehrfachtat (${u} Opfer)</span>` : ""}</div>
       <div class="c-tags">
-        <span class="tag">Opfer ${i}</span>
-        <span class="tag">Beschuldigt ${o}</span>
+        <span class="tag">Opfer ${f(i)}</span>
+        <span class="tag">Beschuldigt ${f(o)}</span>
         <span class="tag">${f(a)}</span>
         <span class="tag">${f(r)}</span>
         <span class="tag tag-motive">${f(l)}</span>
@@ -400,9 +412,7 @@ function De(e) {
     const i = t.religion_context ? ` — ${t.religion_context}` : "";
     return `<span class="reli-reported">In Berichten erwähnt${f(i)}</span>`;
   }
-  return t.religion_inferred && he[t.religion_inferred]
-    ? `<span class="reli-assumed">Statistische Annahme: ${he[t.religion_inferred]} <em>(aus Herkunftsland abgeleitet, keine Individualaussage)</em></span>`
-    : '<span class="na">Keine Angabe</span>';
+  return '<span class="na">Religionszugehörigkeit nicht belegt</span>';
 }
 function je(e) {
   const t = "/femizide/" + String(e.file).replace(/^\/+/, ""),
@@ -464,6 +474,25 @@ function He(e) {
   </div>`
     : "";
 }
+function auditPanel(e) {
+  const audit = e.audit;
+  if (!audit) return "";
+  const list = audit.list;
+  const links = audit.sources.map((href) =>
+    `<a target="_blank" rel="noopener noreferrer" href="${f(href)}">${f(new URL(href).hostname.replace(/^www[.]/, ""))} ↗</a>`
+  ).join(" · ");
+  return `<div class="block full audit-panel">
+    <h4>Quellenabgleich</h4>
+    <div><span>Weitere Einzelbelege</span> ${links}</div>
+    ${list ? `<div><a href="${f(list.url)}" target="_blank" rel="noopener noreferrer">AÖF ${e.year} ↗</a>
+      ${list.page ? " · <span>Seite</span> " + list.page : ""}
+      · <span>Listenposition</span> ${f(list.row)}
+      · <span>Datumsangabe</span> <span>${f(list.date)}</span>
+      · <span>Alter laut Liste</span> <span>${f(list.ages)}</span></div>`
+      : "<div>Ergänzung außerhalb der AÖF-Jahresliste.</div>"}
+    ${audit.unavailable?.length ? "<div>Einzelne ältere Links waren beim Abruf gesperrt oder nicht erreichbar.</div>" : ""}
+  </div>`;
+}
 function Pe(e) {
   const t = e.victim || {},
     i = e.perpetrator || {},
@@ -476,13 +505,14 @@ function Pe(e) {
   <div class="detail">
     <div class="block full case-reference">
       <a href="#case-${f(e.id)}"><span>Direktlink</span> · ${f(e.id)}</a>
-      ${e.revision ? "<span><span>Aktualisiert am</span> <time>" + U(e.revision.date) + "</time></span>" : ""}
+      ${e.audit ? "<span><span>Quellen geprüft am</span> <time>" + U(e.audit.date) + "</time></span>" : ""}
     </div>
+    ${auditPanel(e)}
     <div class="block">
       <h4>Opfer</h4>
       <dl>
         ${w("Name", t.name)}
-        ${w("Alter", typeof t.age == "number" ? t.age + " Jahre" : t.age)}
+        ${w("Alter", ageLabel(t))}
         ${w("Wohnort", t.residence)}
         ${w("Geburtsort", t.birthplace)}
         ${w("Staatsbürgerschaft", t.citizenship)}
@@ -494,7 +524,7 @@ function Pe(e) {
       <h4>Beschuldigte Person</h4>
       <dl>
         ${w("Name", i.name)}
-        ${w("Alter", typeof i.age == "number" ? i.age + " Jahre" : i.age)}
+        ${w("Alter", ageLabel(i))}
         ${w("Beziehung", i.relationship)}
         ${w("Staatsbürgerschaft", i.citizenship)}
         ${w("Herkunft", i.origin)}
@@ -559,7 +589,7 @@ function Pe(e) {
     <div class="block full">
       <h4>Quellen</h4>
       <ul class="sources">
-        ${d.map((s) => `<li><a href="${f(s)}" target="_blank" rel="noopener noreferrer" title="${f(s)}">${f(new URL(s).hostname.replace(/^www[.]/, ""))} <span>↗</span></a>${e.revision?.sources.includes(s) ? ' <small class="update-label">Aktueller Beleg</small>' : ""}</li>`).join("")}
+        ${d.map((s) => `<li><a href="${f(s)}" target="_blank" rel="noopener noreferrer" title="${f(s)}">${f(new URL(s).hostname.replace(/^www[.]/, ""))} <span>↗</span></a>${e.audit?.unavailable?.includes(s) ? ' <small class="update-label">Abruf offen</small>' : e.audit?.sources.includes(s) ? ' <small class="update-label">Zusätzliche Quelle</small>' : e.revision?.sources.includes(s) ? ' <small class="update-label">Aktueller Beleg</small>' : ""}</li>`).join("")}
       </ul>
     </div>
   </div>`;
@@ -1493,6 +1523,9 @@ function navigateArchive() {
     aktualisiert: "update",
     termine: "scheduled",
     einordnung: "review",
+    nachtraege: "changed",
+    verfahren: "trials",
+    quellenlage: "limited",
   }[id];
   const reset = document.getElementById("f-reset");
   if (preset) {

@@ -190,7 +190,7 @@ const dossiers: Dossier[] = [
   },
   {
     href: "/femizide/",
-    updated: "2026-12-30",
+    updated: "2026-12-31",
     kicker: "Case database · Austria 2019–2026",
     title: "FEMIZIDE IN ÖSTERREICH",
     body: (

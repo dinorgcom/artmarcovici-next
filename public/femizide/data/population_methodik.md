@@ -2,11 +2,19 @@
 
 Das Archiv dokumentiert Meldungen zu mutmaßlichen Femiziden und spätere Erkenntnisse. Es zählt pro Opfer einen Eintrag. Bei mehreren Opfern desselben Vorfalls kann dieselbe beschuldigte Person mehrfach vorkommen. Für die Zählung der Autonomen Österreichischen Frauenhäuser gilt jeweils die [Originaltabelle der AÖF](https://www.aoef.at/index.php/femizide-in-oesterreich).
 
-Die Recherche vom 30. Dezember 2026 umfasst die AÖF-Tabelle mit Stand 1. Dezember 2026 und gezielte Nachrecherchen. Sie ist keine erneute Vollprüfung aller historischen Quellen. Die Liste enthält auch früher gemeldete Verdachtsfälle, Freisprüche und von der AÖF gesondert gelistete Fälle. Der Filter für Abweichungen zeigt bekannte Beispiele. Ein Eintrag belegt weder eine Verurteilung noch ein bestimmtes Motiv.
+## Quellenabgleich vom 31. Dezember 2026
+
+Für alle 206 Einträge wurden die bisherigen Quellen auf Abrufbarkeit geprüft, fallbezogene Berichte gesucht und die Angaben soweit möglich mit den Jahreslisten der AÖF verglichen. 202 Einträge lassen sich diesen Listen zuordnen, einschließlich gesonderter Abschnitte. Vier weitere Einträge aus 2019 stützen sich auf andere Berichte oder die Aktenanalyse des IKF. Die AÖF-Tabelle 2026 hat den Stand 1. Dezember. Die Archivnummer entspricht nicht immer der Listenposition. Eine Zeile kann mehrere Opfer betreffen.
+
+Für 53 Einträge wurden Angaben ergänzt oder korrigiert, darunter 36 zum Verfahren. Bei allen 206 sind weitere Quellen hinterlegt. Mehrere Medien können dieselbe Agenturmeldung übernehmen. Eine Quelle kann mehrere Opfer betreffen. Einzelne Artikel waren nur in Auszügen verfügbar oder beim Abruf gesperrt. Erreichbarkeit allein bestätigt keinen Sachverhalt. Der Abgleich bestätigt weder jedes Detail noch aus der Herkunft abgeleitete Annahmen.
+
+Die Liste enthält frühere Verdachtsfälle, Freisprüche, andere rechtliche Einordnungen und von der AÖF gesondert gelistete Fälle. Ein Eintrag belegt weder eine Verurteilung noch ein bestimmtes Motiv. Prozessberichte beschreiben jeweils den damaligen Stand. Ein rechtskräftiger Schuldspruch und eine Entscheidung über die Strafhöhe können zeitlich auseinanderfallen.
 
 ## Felder im Download
 
-- `date` ist das Archivdatum. Bei einzelnen Fällen kennzeichnet `date_basis` das Funddatum (found), den Beginn des Vermisstseins (missing) oder das abweichende Listendatum (aoef). Die Anmerkungen erklären die Abweichung.
+- `date` ist das Archivdatum. Bei einzelnen Fällen kennzeichnet `date_basis` das Sterbedatum (death), das Funddatum (found), den Beginn des Vermisstseins (missing) oder das abweichende Listendatum (aoef). Die Anmerkungen erklären die Abweichung.
+- `audit` dokumentiert die Prüfung pro Eintrag. `changed` nennt die inhaltlich bearbeiteten Felder, `sources` die zusätzlich zugeordneten Einzelquellen, `unavailable` die beim Test gesperrten oder nicht erreichbaren Altlinks. `list` nennt die Fundstelle, die Datumsangabe und die Altersangaben der AÖF in der Reihenfolge Opfer / verdächtige Person. Für 2026 gilt die Zeilenfolge zum Zeitpunkt des Abrufs. Der CSV-Download enthält die Zuordnung und auch die entfernten Verweise mit Fehler 404.
+- Altersangaben in Monaten stehen in `age_months`. Bei ungefähren Altersangaben oder Untergrenzen bleiben die genauen Lebensjahre leer. `age_approx` und `age_over` erhalten die berichteten Angaben.
 - `revision` enthält das Datum des Nachtrags, die Art der Änderung und die neu ausgewerteten Quellen. Ein späteres Urteil kann die ursprüngliche Berichterstattung überholen.
 - `trial.scheduled` enthält geplante Termine. `trial.scope` grenzt ein, für wen der Termin gilt. Die Rechtskraft ergibt sich nur aus dem dokumentierten Text zum Urteil.
 - `status` beschreibt den dokumentierten Ausgang. Ein überlebter Suizidversuch wird nicht als Suizid gezählt. Die Kategorie Suizid umfasst auch in den Quellen ausdrücklich vermutete Suizide und Todesfälle in Haft vor einem Urteil. Ungeklärt kann auch bedeuten, dass ein späterer Verfahrensausgang nicht bekannt ist.

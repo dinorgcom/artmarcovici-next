@@ -7,13 +7,13 @@
   <meta name="description" content="Dokumentation der Femizide in Österreich 2019–2026 auf Basis öffentlicher Medienberichte und der AÖF-Zählung, mit historischem Rückblick 1970–2025." />
   <script src="/shared/biest-lang.js"></script>
   <!-- femizide-i18n: englische Übersetzungsschicht (siehe i18n/translate.js, scripts/femizide-i18n.mjs) -->
-  <script src="/femizide/i18n/en-ui.js?v=20261230" defer></script>
-  <script src="/femizide/i18n/en-cases-2019-2020.js?v=20261230" defer></script>
-  <script src="/femizide/i18n/en-cases-2021-2022.js?v=20261230" defer></script>
-  <script src="/femizide/i18n/en-cases-2023-2024.js?v=20261230" defer></script>
-  <script src="/femizide/i18n/en-cases-2025-2026.js?v=20261230" defer></script>
-  <script src="/femizide/i18n/translate.js?v=20261230"></script>
-  <script type="module" crossorigin src="/femizide/assets/archive.js?v=20261230"></script>
+  <script src="/femizide/i18n/en-ui.js?v=20261231" defer></script>
+  <script src="/femizide/i18n/en-cases-2019-2020.js?v=20261231" defer></script>
+  <script src="/femizide/i18n/en-cases-2021-2022.js?v=20261231" defer></script>
+  <script src="/femizide/i18n/en-cases-2023-2024.js?v=20261231" defer></script>
+  <script src="/femizide/i18n/en-cases-2025-2026.js?v=20261231" defer></script>
+  <script src="/femizide/i18n/translate.js?v=20261231"></script>
+  <script type="module" crossorigin src="/femizide/assets/archive.js?v=20261231"></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="biest.com">
   <meta property="og:locale" content="de_AT">
@@ -47,6 +47,11 @@
     .case .c-date {color:var(--accent)!important}
     .case .c-date small {display:block;font-size:11px;font-weight:400;color:#b8b5ae}
     .case .sources li {margin-bottom:5px}
+    .case .audit-panel {font-size:13px;line-height:1.6;overflow-wrap:anywhere;border-left:2px solid var(--accent-dim);padding-left:14px;color:var(--text-dim)}
+    .case .audit-panel a,.audit-intro a {color:var(--accent);text-underline-offset:3px}
+    .case .audit-panel div + div {margin-top:5px}
+    .case .audit-panel h4 {margin:0 0 5px}
+    .audit-intro {max-width:84ch;color:var(--text-dim);font-size:14px;line-height:1.6;margin:0 0 18px}
     .case:target {border-color:var(--accent-dim)}
     .case,.archive {scroll-margin-top:12px}
     @media(max-width:600px){.edition nav a{padding:9px 10px;font-size:13px}.coverage{text-align:left}.year-indicator{display:none!important}.case .detail dl{grid-template-columns:1fr;gap:2px}.case .detail dd{margin-bottom:7px}.case .detail dt{color:#aba79f}.case .badge-ongoing{white-space:normal}}
@@ -75,12 +80,13 @@
       </nav>
       <div class="edition">
         <div>
-          <strong>Recherche bis 30. Dezember 2026</strong>
+          <strong>Recherche bis 31. Dezember 2026</strong>
           <p><a href="https://www.aoef.at/index.php/femizide-in-oesterreich">AÖF-Liste vom 1. Dezember</a> · <span>21 mutmaßliche Femizide 2026</span></p>
         </div>
         <nav aria-label="Änderungen im Archiv">
           <a href="#neu">3 neue Fälle</a>
-          <a href="#aktualisiert">28 aktualisierte Einträge</a>
+          <a href="#nachtraege">53 inhaltliche Nachträge</a>
+          <a href="#verfahren">36 Verfahrensupdates</a>
           <a href="#termine">Gerichtstermine</a>
         </nav>
       </div>
@@ -375,6 +381,11 @@
 
     <section id="fallarchiv" class="archive" aria-label="Fallarchiv">
       <h2>Fallarchiv</h2>
+      <p class="audit-intro">
+        <span>Für alle 206 Einträge haben wir weitere Einzelquellen gefunden. Bei 202 führt ein Link zur passenden AÖF-Liste. Vier Ergänzungen aus 2019 stehen außerhalb dieser Listen.</span>
+        <span>Einzelne Angaben bleiben offen. Die Quellen können sich bei Datum und Alter unterscheiden.</span>
+        <a download href="/femizide/data/quellenpruefung.csv">Quellenprüfung als CSV</a>
+      </p>
       <div class="search-block">
         <label for="f-search">Fallfinder</label>
         <div class="search-row">
@@ -389,7 +400,10 @@
             <select id="f-revision">
               <option value="">Alle Einträge</option>
               <option value="new">Neu aufgenommen</option>
-              <option value="update">Aktualisiert</option>
+              <option value="changed">Inhaltliche Nachträge vom 31.12.</option>
+              <option value="trials">Verfahren ergänzt</option>
+              <option value="limited">Ältere Quellen eingeschränkt abrufbar</option>
+              <option value="update">Nachträge vom 30.12.</option>
               <option value="scheduled">Gerichtstermine</option>
               <option value="review">Abweichungen und Freisprüche</option>
             </select>
@@ -479,6 +493,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <nav class="downloads" aria-label="Daten herunterladen">
+        <a download href="/femizide/data/quellenpruefung.csv">Quellenprüfung als CSV</a>
         <a download href="/femizide/data/cases.json">Fallarchiv (JSON)</a>
         <a download href="/femizide/data/history_aggregates.json">Historische Zeitreihe (JSON)</a>
         <a download href="/femizide/data/male_comparison.json">Geschlechtervergleich (JSON)</a>
