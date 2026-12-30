@@ -1,0 +1,41 @@
+<!doctype html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kulturen und Urheber · Kulturatlas · BIEST.COM</title>
+<link rel="canonical" href="https://biest.com/kulturatlas/gruppen.html">
+<link rel="icon" href="/kulturatlas/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/kulturatlas/gruppen64.css"><script type="module" src="/kulturatlas/zeit64.js"></script>
+</head><body class="t64">
+<header><div class="shell"><a class="word64" href="/kulturatlas"><img width="40" height="40" src="/kulturatlas/mark.svg" alt="">Kulturatlas</a>
+<nav><a id="map64" href="/kulturatlas">Zur Weltkarte ↗</a><a href="/kulturatlas/statistik.html">Statistik</a>
+<a id="lang64" href="/kulturatlas/en/gruppen.html">English</a></nav></div></header>
+<main class="shell">
+<div class="intro"><div><p class="kicker">Sammlung · 20.000 v. Chr. bis 2000</p>
+<h1>Kulturen und Urheber</h1></div>
+<div class="seg"><button id="all64" aria-pressed="true">Alle Werke</button><button id="top64" aria-pressed="false">Spitze der Zeit</button></div></div>
+<div role="status" id="load64">Die Zeitreihe wird geladen …</div>
+<div hidden id="content64">
+<section class="controls">
+<label>Vergleich nach<select id="axis64"></select></label>
+<label>Auswahl<select id="group64"></select></label>
+<label>Fachgebiet<select id="field64"></select></label>
+<button class="clear64" id="reset64">Zurücksetzen</button>
+</section>
+<p id="explain64"></p>
+<section class="dates"><div class="stats"><h2 id="era64"></h2><p id="stat64" aria-live="polite"></p></div>
+<div class="range64"><div class="track64" id="track64"><div id="fill64"></div><input id="left64" type="range" min="0" max="18000" aria-label="Von"><input id="right64" type="range" min="0" max="18000" aria-label="Bis"></div><div class="ticks" id="ticks64"></div></div>
+<div class="nums"><label>Von <input type="number" id="from64" min="-20000" max="2000"></label><label>Bis <input type="number" id="to64" min="-20000" max="2000"></label></div>
+</section>
+<div class="key64"><b>Werke je Zeitabschnitt</b><div>Wenige <span></span> Viele</div><button id="expand64"></button></div>
+<div id="matrix64" tabindex="0" role="region" aria-label="Zeitreihe als Tabelle"></div>
+<div class="legend64"><span>Zeile oder Zeitabschnitt anklicken. Jede Zelle zählt den ganzen Abschnitt. „Fenster“ zählt die gewählten Jahre. Die Farbskala ist logarithmisch.</span>
+<button id="open64"></button></div>
+<div class="results64" id="works64"><div><p class="kicker" id="sub64"></p><h2 id="chosen64"></h2></div>
+<label><span>Werke durchsuchen</span><input type="search" placeholder="Titel, Name, Ort …" id="find64"></label>
+<a class="mapLink" id="view64" href="/kulturatlas">Auswahl auf der Karte ↗</a></div>
+<div id="hits64"></div><div id="list64"></div><button id="more64">Weitere Werke</button>
+<details class="method"><summary>Wie die Zählung funktioniert</summary>
+<p>Jedes Werk zählt pro Ansicht einmal. Für die Zeitreihe gilt das Anfangsjahr der Datierung, bei Bauzeiten das Endjahr. Fünf offene Datierungen erscheinen nur in der Gesamtliste. Die 18 Zeitabschnitte sind unterschiedlich lang. Die rechte Seite der Zeitachse zeigt die jüngeren, kürzeren Zeitabschnitte.</p>
+<p>Die Angaben beruhen auf Sammlungskatalogen, Werkquellen und verknüpften Datensätzen. Die Zuordnung wurde größtenteils automatisiert. Ein Museum kann ein Objekt einer Kultur zuschreiben, ohne die Hersteller zu kennen. Bei der Suche nach Gemeinschaften zählen wir nur ausdrücklich genannte Gruppen. Unter Beteiligte stehen auch Firmen, Auftraggeber und unsichere Zuschreibungen.</p>
+<p>Die Sammlung bildet die Auswahl und Erfassung der Quellen ab. Ein leeres Feld bedeutet, dass hier kein entsprechender Nachweis vorliegt. Die Anteile beziehen sich auf alle Werke des gewählten Zeitraums und Fachgebiets.</p>
+</details></div>
+</main></body></html>

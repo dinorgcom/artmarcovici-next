@@ -1,0 +1,87 @@
+export const en=document.documentElement.lang==='en',l=+en,t=(d,e)=>en?e:d
+export const base='/kulturatlas'+(en?'/en':''),home=base+'/gruppen.html'
+export const nice=n=>n.toLocaleString(t('de-DE','en-US')),pick=p=>Array.isArray(p)?p[l]:p
+export const esc=s=>String(s??'').replace(/[<>"'&]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]))
+export const $=x=>document.querySelector(x)
+export const axes={
+ c:t('Kulturelle Zuordnung','Cultural attribution'),
+ m:t('Gemeinschaft oder Werkstatt','Community or workshop'),
+ h:t('Herrschaft und Dynastie','Polity and dynasty'),
+ geo:t('Land des Kartenpunkts','Map country'),
+ a:t('Beteiligte im Wortlaut','Credits as recorded'),
+ b:t('Katalogbezug der Beteiligten','Contributor affiliation'),
+ tag:t('Gruppen im Cleveland-Katalog','Cleveland artist tags'),
+ s:t('Stil oder Strömung','Style or movement'),
+ l:t('Werksprache','Language of work')}
+export const help={
+ c:t('Zuordnungen von Werken und Traditionen. Einige bezeichnen eine Epoche oder Kunstlandschaft. Sie geben keine Auskunft über die Abstammung einzelner Menschen.','Attributions to cultural traditions. Some describe a period or school of art. They do not establish an individual’s ancestry.'),
+ m:t('Nur ausdrücklich genannte Gemeinschaften, Werkstätten oder Bautrupps. Diese Namen umfassen auch archäologische Zuschreibungen. Ein heutiger Landesname allein genügt nicht.','Only credited communities, workshops or building crews, including archaeological attributions. A present-day country alone is insufficient.'),
+ h:t('Der politische Rahmen einer belegten Werkphase. Bei Bauten mit vielen Phasen kann eine eindeutige Zuordnung fehlen.','The political setting of a documented phase. Buildings with many phases can lack a single attribution.'),
+ geo:t('Heutige Länder der Kartenpunkte. Das können auch Fundorte oder indirekte Bezüge sein.','Present-day countries of map locations. These can be findspots or indirect associations.'),
+ a:t('Namen und Rollen aus den Einträgen, einschließlich Auftraggebern, Firmen und unsicheren Zuschreibungen. Gleiche Schreibweisen sind zusammengefasst.','Names and roles as recorded, including patrons, companies and uncertain attributions. Identical credit lines are grouped.'),
+ b:t('Originalbezeichnungen aus den Urheberangaben der Museen, einschließlich nationaler und regionaler Bezüge. Sie können auch Firmen betreffen.','Original terms from museum contributor records, including national and regional associations. These may also refer to companies.'),
+ tag:t('Ausgewählte Schlagwörter des Cleveland Museum of Art zu Mitwirkenden an Werken vor 1930. Sie gelten nur für diesen Katalog. Sie belegen weder ein gemeinsames Schaffen noch eine persönliche Glaubenspraxis.','Selected Cleveland Museum of Art contributor tags for works before 1930. These catalogue labels establish neither joint authorship nor individual religious practice.'),
+ s:t('Ein einzeln benannter Stil oder eine Strömung des verknüpften Werks. Mehrere Angaben bleiben im Detail sichtbar.','One style or movement recorded for the linked work. Multiple attributions remain visible in the details.'),
+ l:t('Ein einzeln verzeichneter Sprachbezug des verknüpften Werks. Mehrsprachige Angaben stehen im Detail.','A single recorded language of the linked work. Multilingual records remain visible in detail.')}
+const basis={cat:t('Kulturangabe der Sammlung','Collection culture field'),era:t('Datierung und Katalogkontext','Catalogue period and context'),editor:t('Redaktionelle Quellenzuordnung','Editorial attribution from sources'),display:t('Katalogbeschreibung','Catalogue description'),wd:t('Verknüpftes Werk oder Stätte · Wikidata P2596','Linked work or site · Wikidata P2596'),credit:t('Urheberangabe der Sammlung','Museum credit line')}
+export const missing=t('Zuordnung offen','Unresolved')
+export const getData=async fn=>{const r=await fetch('/kulturatlas/'+fn+'64.json');if(!r.ok)throw Error(r.status);return await r.json()}
+export function access(db){
+ const {groups,rows}=db, val=(ax,k)=>k==='offen'?missing:pick(groups[ax]?.[k])||'',get=(r,ax)=>val(ax,r.f[ax]),items={}
+ function options(ax,all=true){
+  if(!items[ax])items[ax]=Object.keys(groups[ax]).sort((a,b)=>val(ax,a).localeCompare(val(ax,b),document.documentElement.lang)).map(k=>'<option value="'+k+'">'+esc(val(ax,k))+'</option>').join('')
+  return (all?'<option value="">'+t('Alle Einträge','All entries')+'</option>':'')+'<option value="offen">'+missing+'</option>'+items[ax]
+ }
+ const ok=(a,id)=>id==='offen'||Object.hasOwn(groups[a]||{},id)
+ const match=(row,ax,k)=>!k||(row?.f[ax]||'offen')===k
+ function detail(id){
+  const r=rows[id];if(!r)return ''
+  const li=(key,v)=>v?'<div><dt>'+esc(key)+'</dt><dd>'+v+'</dd></div>':''
+  const txt=(k,v)=>li(k,esc(pick(v)))
+  function facet(ax,required=false){
+   const code=r.f[ax]
+   if(!code)return required?txt(axes[ax],missing):''
+   let tag=ax==='c'?basis[r.ec]:ax==='m'?basis[r.em]:ax==='h'&&r.hp?'Wikidata':''
+   return li(axes[ax],'<a href="'+home+'?achse='+ax+'&amp;gruppe='+code+'">'+esc(val(ax,code))+' ↗</a>'+(tag?'<small>'+esc(tag)+'</small>':''))
+  }
+  const sources=new Map()
+  for(const [url,name] of [[r.u,t('Werkquelle','Work record')],[r.source2,t('Zusatzbeleg','Supporting source')],[r.wd,'Wikidata'],[r.heritage,'UNESCO'],[r.f.tag?'https://github.com/ClevelandMuseumArt/openaccess':'',t('Schlagwörter · CMA','Tags · CMA')]]){
+   if(url&&!sources.has(url))sources.set(url,name)
+  }
+  const more=[r.o,r.period,r.dyn,r.polRecord].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · ')
+  return '<dl class="origin-proof">'+facet('c',true)+facet('m',true)+facet('h',true)+
+    txt(t('Namentlich erfasste Urheber','Named creators'),r.names?.join(' · '))+
+    facet('a')+txt(t('Rollen und Vorbehalte','Roles and qualifications'),[r.prefix,r.role,r.patron?t('Auftrag oder Förderung im Eintrag','Patronage mentioned'):null,r.uncertain?t('Zuschreibung oder Name unsicher','Attribution or name uncertain'):null].filter(Boolean).join(' · '))+
+    facet('b')+facet('tag')+(r.f.tag?txt(t('Zum Schlagwort','About this tag'),help.tag):'')+
+    txt(t('Zur Einordnung','Attribution note'),r.note)+
+    (r.copy?txt(t('Vorlage','Model'),t('Die ägyptische Einordnung bezieht sich auf die Vorlage dieser Reproduktion.','The Egyptian context refers to the model for this reproduction.')):'')+
+    txt(t('Katalogwortlaut','Catalogue wording'),more)+txt(t('Angabe im Chicagoer Katalog','Chicago catalogue label'),r.display)+
+    txt(t('Verknüpfter Eintrag','Linked record'),r.topic)+txt(t('Kontext des verknüpften Eintrags','Linked record context'),r.context)+
+    txt(t('Stil oder Strömung','Style or movement'),[pick(r.style),pick(r.movement)].filter(Boolean).join(' · '))+txt(t('Sprache','Language'),r.language)+
+    (r.hint?txt(t('Prüfhinweis, keine gesicherte Urheberschaft','Research lead, authorship unconfirmed'),pick(r.hint)+' · Wikidata '+r.prop):'')+
+    li(t('Quellen','Sources'),[...sources].map(([u,n])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(n)+' ↗</a>').join(' · '))+'</dl>'
+ }
+ return {rows,groups,val,get,options,match,ok,detail}
+}
+export const axisOptions=Object.entries(axes).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
+export function integrate(db,state,changed,yr){
+ const a=access(db),bar=$('#origin64'),axis=$('#axis64'),group=$('#group64'),link=$('#timeline64')
+ axis.innerHTML=axisOptions
+ axis.onchange=()=>{state.ax64=axis.value;state.g64='';sync();changed(true)}
+ group.onchange=()=>{state.g64=group.value;changed(true)}
+ function sync(){
+  const ax=state.ax64
+  if(axis.dataset.key!==ax){axis.dataset.key=axis.value=ax;group.innerHTML=a.options(ax);group.title=help[ax]}
+  group.value=state.g64;bar.classList.toggle('has64',!!state.g64)
+  const p=new URLSearchParams({achse:ax,von:yr(state.a),bis:yr(state.b)})
+  if(state.g64)p.set('gruppe',state.g64)
+  if(state.peak)p.set('auswahl','spitze')
+  if(state.g.size===1)p.set('fach',[...state.g][0])
+  link.href=home+'?'+p
+  $('#origin64note').textContent=state.g64?help[ax]:''
+ }
+ bar.hidden=false
+ return {...a,sync,restore(p){state.ax64=Object.hasOwn(axes,p.get('achse'))?p.get('achse'):'c';state.g64=a.ok(state.ax64,p.get('gruppe'))?p.get('gruppe'):''},
+  matches(x,s){return a.match(a.rows[x.id],s.ax64,s.g64)},
+  show(x){return '<details class="origin64-proof" open><summary>'+t('Urheber und kultureller Kontext','Creators and cultural context')+'</summary>'+a.detail(x.id)+'</details>'}}
+}

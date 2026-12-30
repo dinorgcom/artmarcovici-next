@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/kulturatlas/niveau.css">
   <link rel="modulepreload" href="/kulturatlas/en/niveau.js">
   <script defer src="/kulturatlas/static/d3.min.js"></script>
-  <script type="module" src="/kulturatlas/en/app.js?v=63"></script>
+  <script type="module" src="/kulturatlas/en/app.js?v=64"></script>
 <style>
 @media (min-width:701px) and (max-width:1220px){.mast-inner nav{gap:16px}.mast-inner nav a{font-size:13px;gap:5px}.mast-inner{gap:12px}.mast-inner .publisher{display:none}}
 @media (min-width:701px) and (max-width:950px){.mast-inner nav a .icon{display:none}.mast-inner nav{gap:12px}.mast-inner .wordmark{font-size:27px}}
@@ -25,6 +25,7 @@
 @media (max-width:555px){.mast-inner nav a .icon{display:none}.mast-inner nav a{font-size:clamp(11px,3vw,13px)}}
 @media (max-width:355px){.mast-inner nav a{font-size:10.4px}.mast-inner nav{gap:3px}}
 </style>
+<link rel="stylesheet" href="/kulturatlas/gruppen64.css">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -58,6 +59,12 @@
    <div class="total" id="total" aria-live="polite"></div>
    <button class="toolbtn" id="share" type="button" title="Link to view" aria-label="Copy link to view"><i data-i="link"></i></button>
   </section>
+  <div id="origin64" hidden>
+   <select id="axis64" aria-label="Compare by"></select>
+   <select id="group64" aria-label="Culture or group"></select>
+   <a id="timeline64" href="/kulturatlas/en/gruppen.html">Cultures and creators over time ↗</a>
+   <div id="origin64note"></div>
+  </div>
   <div id="exp-top"><div id="expedition" aria-label="Explore the collection"></div></div>
   <div id="exp-hint" hidden></div>
   <section id="selection" aria-label="Select works by achievement in their time">

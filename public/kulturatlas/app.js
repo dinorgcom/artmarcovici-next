@@ -1,3 +1,5 @@
+import {getData as originData,integrate as originInit} from '/kulturatlas/gruppen64.js'
+let provenance=null
 import {$,$$,cat,categories,clamp,fmt,year,date,span,ord,yr,lo,hi,esc,icon,art,tag,place,point,count,caption,sets,wiki,norm,external,at,csv,dateInfo,placeType,assessed,limitedReview,undecided,reviewStatus,visualLabel,verdicts,broadInfo} from './shared.js'
 import {assessment,geographyPanel,badge,geoMatch,levelSource,qualifies,dated,areaOf,configurePast,priorView,priorMatch,juxtaposed,rationale,verdictBrief,awardSources} from './niveau.js?v=63'
 import {area,globe} from './map.js'
@@ -11,7 +13,7 @@ import {timeBrief,reference} from './zeitblick.js'
 for(const el of $$('[data-i]'))el.outerHTML=icon(el.dataset.i)
 const base='/kulturatlas/'
 const wide={feature:'',periods:'',shifts:false,areas:false,peak:false,loose:false,direct:false,criterion:'alle'}
-const defaults=()=>({...wide,tab:'karte',a:lo,b:hi,q:'',region:'',source:'alle',geoKind:'alle',topic:'',reference:0,dating:'alle',linear:false,walk:'fenster',g:new Set(),scope:null,borders:false,list:false,sort:'asc',s:'kuppeln',id:'',subject:'',focus:'machu-picchu'})
+const defaults=()=>({...wide,ax64:'c',g64:'',tab:'karte',a:lo,b:hi,q:'',region:'',source:'alle',geoKind:'alle',topic:'',reference:0,dating:'alle',linear:false,walk:'fenster',g:new Set(),scope:null,borders:false,list:false,sort:'asc',s:'kuppeln',id:'',subject:'',focus:'machu-picchu'})
 let trails=[],routes=[],trip=0,stages=[],backtrack=[]
 const series=()=>routes.find(t=>t.code===state.topic)
 let state=defaults(),lookup=new Map(),entries=[],unrestricted=[],past,basePool=[],data=[],filtered=[],guide,regionsView,ordered=[],selected=null,chart,map,compare,years,modal=$('#detail'),loaded=false
@@ -25,6 +27,7 @@ function urlParams(){
  if(s.tab!=='karte')put('ansicht',s.tab)
  if(['karte','chronik'].includes(s.tab)){
   if(s.a!==lo)put('von',yr(s.a));if(s.b!==hi)put('bis',yr(s.b))
+  if(s.g64||s.ax64!=='c')put('achse',s.ax64);if(s.g64)put('gruppe',s.g64)
   if(s.q)put('suche',s.q)
   if(s.g.size)put('kategorien',[...s.g].join(''))
   if(s.source!=='alle')put('bestand',s.source)
@@ -81,6 +84,7 @@ function restore(){
  let s=state
  s.tab=['chronik','vergleich','quellen'].includes(p.get('ansicht'))?p.get('ansicht'):'karte'
  s.a=readYear('von',lo);s.b=readYear('bis',hi);if(s.a>s.b)[s.a,s.b]=[s.b,s.a]
+ provenance?.restore(p)
  s.q=(p.get('suche')||'').slice(0,180)
  if([...trails,...routes].some(t=>t.code===p.get('reihe')))s.topic=p.get('reihe')
  if(series())s.reference=compare.scope(+p.get('jahre'))
@@ -235,6 +239,7 @@ function filter(){
  $('#trail-bar').hidden=!topic
  if(topic)$('#trail-title').textContent=topic.name
  basePool=entries.filter(x=>
+  (!s.g64||provenance?.matches(x,s))&&
   (!s.scope||s.scope(x))&&(!s.region||x.cc===s.region||areaOf(x)===s.region)
   &&(s.geoKind==='alle'||geoMatch(x,s.geoKind,s)||placeType(x)===s.geoKind||s.geoKind==='entstehung'&&['werk','standort'].includes(placeType(x)))
   &&(!topic||topic.ids.includes(x.id))
@@ -288,7 +293,7 @@ function changed(fit=false){
  stopTrip()
  chart.stop();update(true,true)
  if(fit&&filtered.length&&state.tab==='karte'){
-  if(state.q||state.region)map.frame(filtered)
+  if(state.q||state.region||state.g64)map.frame(filtered)
   else map.back()
  }
 }
@@ -334,7 +339,8 @@ function update(filters=false,commit=true){
  s.focus=selected?.id||''
  $('.time-title').dataset.total=count(filtered.length)
  $('#total').innerHTML=`<strong>${fmt(filtered.length)}</strong>${filtered.length===entries.length?' Einträge':' von '+fmt(entries.length)}`
- $('#clear').hidden=!(s.areas||s.peak||s.criterion!=='alle'||s.q||s.region||s.g.size||s.source!=='alle'||s.a!==lo||s.b!==hi||s.scope||s.dating!=='alle'||s.geoKind!=='alle'||s.topic)
+ $('#clear').hidden=!(s.g64||s.areas||s.peak||s.criterion!=='alle'||s.q||s.region||s.g.size||s.source!=='alle'||s.a!==lo||s.b!==hi||s.scope||s.dating!=='alle'||s.geoKind!=='alle'||s.topic)
+ provenance?.sync()
  $('#asof').title='Kultur und Technik bis '+year(yr(s.b))
  $('#trail-play').disabled=!filtered.some(x=>!x.unplaced)
  expUpdate(s)
@@ -572,6 +578,7 @@ function detail(x,push=true,link=false){
   ${x.addition==='sammlung23'?attr('Sammlung',[x.collection,x.objectNo].filter(Boolean).join(' · '))+(x.medium?attr('Material',x.medium):'')+(x.dimensions?attr('Maße',x.dimensions):''):''}
   ${met?attr('Originaltitel',x.origTitle)+attr('Katalogdatum',x.original)+(x.medium?attr('Material laut Museum',x.medium):'')+(x.dimensions?attr('Maße laut Museum',x.dimensions):'')+(x.culture?attr('Katalogzuordnung',x.culture):'')+attr('Sammlung',x.collection+' · '+x.objectNo):''}
   </dl>
+  ${provenance?.show(x)||''}
   <span class="coord">${icon('map-pin',15)}${x.unplaced?'Ohne Kartenpunkt':x.marker==='Land'?'Landesmarkierung · Die Lage innerhalb des Landes ist offen.':x.marker?'Orientierungspunkt · '+esc(x.place):position+' · '+(x.where==='Standort'?'Kartenpunkt':'Orientierungspunkt')}</span>
   ${x.where==='Fundort'?'<small class="note">Der Fundort kann weit von der Werkstatt entfernt liegen.</small>':x.where==='Ungefähre Zuordnung'?'<small class="note">Der Punkt steht für eine mögliche Region. Der genaue Entstehungsort ist offen.</small>':x.where==='Bezugspunkt'?'<small class="note">Der Punkt bezeichnet einen Ort der Tätigkeit, Anwendung oder Überlieferung.</small>':''}
   <div class="detail-buttons">
@@ -864,10 +871,14 @@ async function start(){
    }
   }
  }
- const [db,geo,measures,topics,links,profiles,related,ratings,traces,decisions]=await Promise.all([
+ const [db,geo,measures,topics,links,profiles,related,ratings,traces,decisions,provenance64]=await Promise.all([
+
   ...['werke','welt','messwerte','themen','wege','einordnung','bezug','pruefung','spuren'].map(load),
-  load('weltspitze').catch(error=>{console.error(error);return null})
+  load('weltspitze').catch(error=>{console.error(error);return null}),
+  originData('belege').catch(error=>{console.error(error);return null})
  ])
+ if(provenance64)provenance=originInit(provenance64,state,changed,yr)
+ else { const warn=$('#origin64');warn.hidden=false;warn.textContent='Kulturangaben konnten nicht geladen werden. Die Karte zeigt alle Gruppen.' }
  entries=db.entries
  for(const x of entries){
   x.from=ord(x.start??x.end??hi+1);x.to=ord(x.end??hi+1)
@@ -876,6 +887,7 @@ async function start(){
   tighten(x,decisions)
   for(const key of (x.by||'').match(/\p{Lu}[\p{L}\p{M}]{2,}/gu)||[])exactWords.add(norm(key))
   x.search=norm([x.title,x.wiki,x.de,x.place,x.country,x.reg,x.level.region,x.by,x.origTitle,x.note,x.locNote,x.level.feature,x.model?.label,x.model?.kind,x.focus==='hellas'?'Griechenland griechisch ägäisch':x.focus==='rom'?'Rom römisch':'',x.keywords,x.culture,x.collection,x.objectNo,x.medium,x.audio?.title,x.audio?.artist,x.audio?'Hörbeispiel Musik hören Audio':'',x.event,x.periodNote,x.where,dateInfo(x),cat[x.g].name,cat[x.g].label,aliases(x)].filter(Boolean).join(' '))
+  if(provenance){const origin=provenance.rows[x.id];if(origin)x.search+=' '+norm(Object.keys(origin.f).map(key=>provenance.get(origin,key)).join(' '))}
   lookup.set(x.id,x)
  }
  if(verdicts.missing)console.warn('weltspitze.json · '+verdicts.missing)
