@@ -328,26 +328,141 @@
     label.append("small");
     groups.append("svg").attr("role", "img");
 
-    function sample(start) {
-      const points = [];
-      const from = +hours.value;
+    // Index each period once. Both views use the same pairs, bins and eligibility rule.
+    const bins = 17;
+    const minDays = 20;
+    const map = $("sun-map");
+    const compact = window.matchMedia("(max-width: 750px)");
+    const palette = d3.scaleLinear()
+      .domain([-6, -3, 0, 3, 6])
+      .range(["#91e5f6", "#326e94", "#303039", "#b44732", "#ffcb68"])
+      .clamp(true);
+    let matrix, peak, selected;
+
+    function period(start) {
+      const title = start + "–" + (start + 19);
+      const groups = Array.from({ length: 12 * bins }, () => ({ title, points: [] }));
       for (let year = start; year < start + 20; year++) {
-        const rows = data.get(year);
-        for (let day = 1; day <= 31; day++) {
-          const [t, s] = rows.get(+month.value * 32 + day) || [];
+        for (const [k, [t, s]] of data.get(year)) {
           if (t == null || s == null) continue;
-          if (from < 0 ? s === 0 : s > 0 && s >= from && s < from + 1) {
-            points.push({ t, s, date: date(year, +month.value, day) });
-          }
+          const m = Math.floor(k / 32);
+          const column = s === 0 ? 0 : Math.floor(s) + 1;
+          groups[m * bins + column].points.push({ t, s, date: date(year, m, k % 32) });
         }
       }
-      return { title: start + "–" + (start + 19), points, mean: d3.mean(points, p => p.t) };
+      for (const group of groups) group.mean = d3.mean(group.points, p => p.t);
+      return groups;
     }
 
-    function draw() {
+    function position(el, m, column) {
+      el.style.setProperty("--month", m + 2);
+      el.style.setProperty("--hour", column + 2);
+      map.append(el);
+    }
+
+    function inspect(cell) {
+      const values = cell.stats.map(g => {
+        const value = g.mean == null ? "" : temp(g.mean) + " · ";
+        return g.title + "  " + value + countText(g.points.length);
+      });
+      const heading = document.createElement("b");
+      heading.textContent = cell.name + "  ·  " + cell.difference;
+      $("sun-readout").replaceChildren(heading, ...values.map(text => {
+        const span = document.createElement("span");
+        span.textContent = text;
+        return span;
+      }));
+    }
+
+    function select(cell) {
+      if (selected) {
+        selected.button.tabIndex = -1;
+        selected.button.setAttribute("aria-pressed", "false");
+      }
+      selected = cell;
+      cell.button.tabIndex = 0;
+      cell.button.setAttribute("aria-pressed", "true");
+      month.value = cell.m;
+      hours.value = cell.column - 1;
+      inspect(cell);
+      draw();
+    }
+
+    function buildMap() {
       for (const o of before.options) o.disabled = +o.value + 20 > +after.value;
       for (const o of after.options) o.disabled = +o.value < +before.value + 20;
-      const stats = [sample(+before.value), sample(+after.value)];
+      const early = period(+before.value), late = period(+after.value);
+      map.replaceChildren();
+      const unit = document.createElement("span");
+      unit.textContent = "h";
+      position(unit, -1, -1);
+      months.forEach((d, m) => {
+        const label = document.createElement("span");
+        label.textContent = short.format(d).replace(".", "");
+        label.dataset.initial = label.textContent[0];
+        position(label, m, -1);
+      });
+      for (let c = 0; c < bins; c++) {
+        const label = document.createElement("span");
+        label.textContent = c === 0 ? "0" : c === 1 ? "<1" : (c - 1) + "–" + c;
+        position(label, -1, c);
+      }
+      matrix = early.map((a, i) => {
+        const b = late[i], m = Math.floor(i / bins), column = i % bins;
+        const name = long.format(months[m]) + " · " + hours.options[column].text;
+        const eligible = Math.min(a.points.length, b.points.length) >= minDays;
+        const empty = !a.points.length && !b.points.length;
+        const delta = eligible ? b.mean - a.mean : null;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.tabIndex = -1;
+        button.setAttribute("aria-pressed", "false");
+        let difference;
+        if (eligible) {
+          const value = Math.abs(delta) < 0.05 ? one.format(0) : sign(delta);
+          difference = value + " °C";
+          button.textContent = value;
+          const color = d3.color(palette(delta));
+          button.style.backgroundColor = color;
+          // Pick the higher-contrast foreground from black and white.
+          const linear = [color.r, color.g, color.b].map(n => n <= 10 ? n / 3294.6 : ((n / 255 + 0.055) / 1.055) ** 2.4);
+          const luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+          button.style.color = luminance > 0.179 ? "#000" : "#fff";
+        } else {
+          difference = empty ? L("Keine Beobachtungen", "No observations") : L("Zu wenige Tage", "Too few days");
+          button.className = empty ? "empty" : "sparse";
+        }
+        button.setAttribute("aria-label", [name, difference, a.title + " " + countText(a.points.length),
+          b.title + " " + countText(b.points.length)].join(", "));
+        const cell = { m, column, name, delta, difference, button, stats: [a, b] };
+        button.onclick = () => select(cell);
+        button.onpointerenter = event => { if (event.pointerType === "mouse") inspect(cell); };
+        button.onkeydown = event => {
+          const horizontal = compact.matches ? bins : 1;
+          const vertical = compact.matches ? 1 : bins;
+          const step = { ArrowRight: horizontal, ArrowLeft: -horizontal, ArrowDown: vertical, ArrowUp: -vertical }[event.key];
+          if (!step) return;
+          event.preventDefault();
+          const next = matrix[i + step];
+          if (!next || (Math.abs(step) === 1 && next.m !== m)) return;
+          select(next);
+          next.button.focus();
+        };
+        position(button, m, column);
+        return cell;
+      });
+      peak = d3.greatest(matrix.filter(c => c.delta !== null), c => Math.abs(c.delta));
+      $("sun-peak").hidden = !peak;
+      if (peak) $("sun-peak-label").textContent = peak.name + "  ·  " + peak.difference + " ↘";
+      select(!selected && peak ? peak : matrix[+month.value * bins + +hours.value + 1]);
+    }
+    $("sun-peak").onclick = () => select(peak);
+    map.onpointerleave = () => inspect(selected);
+    $("sun-periods").onchange = buildMap;
+    $("sun-tools").onchange = () => select(matrix[+month.value * bins + +hours.value + 1]);
+
+    function draw() {
+      const stats = selected.stats;
       const all = stats.flatMap(group => group.points.map(p => p.t));
       const domain = all.length ? [d3.min(all) - 2, d3.max(all) + 2] : [0, 40];
       groups.each(function (j) {
@@ -375,16 +490,14 @@
         svg.append("path").attr("d", "M-5,1H5L0,9Z").attr("transform", "translate(" + x(mean) + ",0)").attr("fill", "#fffbf0");
       });
       const [a, b] = stats;
-      const delta = b.mean - a.mean;
-      $("sun-result").textContent = stats.some(s => s.points.length < 20)
+      $("sun-result").textContent = selected.delta === null
         ? L("Zu wenige passende Tage für einen Vergleich. Wähle einen anderen Monat oder eine andere Sonnenscheindauer.",
           "Too few matching days to compare. Try another month or sunshine range.")
         : L("Differenz der mittleren Tageshöchstwerte von " + a.title + " zu " + b.title + " · ",
-          "Change in average daily highs from " + a.title + " to " + b.title + " · ") + sign(delta) + " °C";
+          "Change in average daily highs from " + a.title + " to " + b.title + " · ") + selected.difference;
     }
-    $("sun-tools").onchange = draw;
+    buildMap();
     new ResizeObserver(draw).observe(plot.node());
-    draw();
   }
 
   async function init() {

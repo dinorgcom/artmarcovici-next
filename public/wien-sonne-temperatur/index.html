@@ -31,7 +31,7 @@
     <meta name="twitter:image:alt" content="Wärmestreifen für Wien seit 1880, von kühl (blau) bis warm (rot)">
     <link rel="stylesheet" href="/shared/biest-brand.css">
     <link rel="stylesheet" href="/wien-sonne-temperatur/styles.css?v=20261014" />
-    <link rel="stylesheet" href="/wien-sonne-temperatur/explore.css?v=20261231" />
+    <link rel="stylesheet" href="/wien-sonne-temperatur/explore.css?v=20261231b" />
     <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script defer src="/wien-sonne-temperatur/data.js"></script>
     <script defer src="/wien-sonne-temperatur/annual-index-data.js"></script>
@@ -39,7 +39,7 @@
     <script defer src="/wien-sonne-temperatur/app.js?v=20261008"></script>
     <script defer src="/wien-sonne-temperatur/recent-data.js?v=20261231"></script>
     <script defer src="/wien-sonne-temperatur/recent.js?v=20261231"></script>
-    <script defer src="/wien-sonne-temperatur/explore.js?v=20261231"></script>
+    <script defer src="/wien-sonne-temperatur/explore.js?v=20261231b"></script>
   </head>
   <body>
     <div class="ambient" aria-hidden="true"></div>
@@ -148,12 +148,28 @@
         <section id="gleiche-sonne" class="study" aria-labelledby="sun-title">
           <p class="section-kicker" data-en-text="03 / COMPARING DAYS">03 / TAGE IM VERGLEICH</p>
           <h2 id="sun-title" data-en-text="Same sunshine, different temperature?">Gleiche Sonne, andere Temperatur?</h2>
-          <p class="study-intro" data-en-text="Compare daily highs in the same month with similar hours of sunshine. Each point represents a day. The vertical line marks the mean.">Vergleiche Tageshöchstwerte im selben Monat bei ähnlich langer Sonnenscheindauer. Jeder Punkt steht für einen Tag, der senkrechte Strich für den Mittelwert.</p>
+          <p class="study-intro" data-en-text="How much warmer or cooler were days with similar sunshine in the later period? Each cell shows the change in average daily highs. Select a cell to see the individual days below.">Wie viel wärmer oder kühler waren Tage mit ähnlich viel Sonne im späteren Zeitraum? Jedes Feld zeigt die Änderung des mittleren Tagesmaximums. Wähle ein Feld für die einzelnen Tage darunter.</p>
+          <div id="sun-periods" class="study-tools">
+            <label><span data-en-text="Earlier period">Früher</span><select id="sun-before"></select></label>
+            <label><span data-en-text="Later period">Später</span><select id="sun-after"></select></label>
+            <button type="button" id="sun-peak">
+              <span data-en-text="Largest difference">Größter Unterschied</span>
+              <b id="sun-peak-label"></b>
+            </button>
+          </div>
+          <div class="heat-key">
+            <div class="heat-scale"><span>−6 °C</span><span>0</span><span>+6 °C</span></div>
+            <span class="heat-low" data-en-text="Fewer than 20 days in either period">Unter 20 Tage in mindestens einem Zeitraum</span>
+            <span class="heat-empty" data-en-text="No observations">Keine Beobachtungen</span>
+          </div>
+          <div id="sun-map" role="group" aria-label="Temperaturdifferenz nach Monat und Sonnenstunden in °C" data-en-aria-label="Temperature difference by month and sunshine hours in °C"></div>
+          <div id="sun-readout"></div>
+          <p class="study-note" data-en-text="Sunshine hours include the lower bound and exclude the upper bound. Zero hours is a separate group. Colours saturate at ±6 °C. Select a cell with a tap, click or the arrow keys.">Die Stundenbereiche reichen von der unteren Grenze bis unter die obere. Tage ohne Sonne bilden eine eigene Gruppe. Ab ±6 °C bleibt die Farbe gleich. Wähle ein Feld per Klick, Touch oder Pfeiltasten.</p>
+          <h3 data-en-text="The individual days">Die einzelnen Tage</h3>
+          <p class="study-intro" data-en-text="Each point represents a day. The vertical line marks the mean.">Jeder Punkt steht für einen Tag, der senkrechte Strich für den Mittelwert.</p>
           <div class="study-tools" id="sun-tools">
             <label><span data-en-text="Month">Monat</span><select id="sun-month"></select></label>
             <label><span data-en-text="Hours of sunshine">Sonnenstunden</span><select id="sun-hours"></select></label>
-            <label><span data-en-text="Earlier period">Früher</span><select id="sun-before"></select></label>
-            <label><span data-en-text="Later period">Später</span><select id="sun-after"></select></label>
           </div>
           <div id="sun-plot"></div>
           <p class="study-result" id="sun-result" aria-live="polite"></p>
