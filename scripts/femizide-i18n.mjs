@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Englische Fassung des Dossiers biest.com/femizide pflegen.
 //
-// Das Dossier liegt nur als fertiger Vite-Build vor (public/femizide/index.html + assets/index-*.js).
-// Englisch kommt aus einer Übersetzungsschicht, die einen Neu-Build übersteht – das Bundle wird nie geändert:
+// Falldaten in public/femizide/data/cases.json, Anzeige in assets/archive.js.
 //   public/femizide/i18n/en-ui.js          Oberfläche, Regeln für zusammengesetzte Texte, Absätze
 //   public/femizide/i18n/en-cases-*.js     Falltexte (deutscher Text → Englisch)
 //   public/femizide/i18n/translate.js      übersetzt die Seite zur Laufzeit (nur bei ?lang=en)
@@ -57,25 +56,13 @@ function loadAcorn() {
   }
 }
 
-// AST-Literal → JS-Wert (nur für die Daten-Arrays/-Objekte im Bundle)
-function lit(n) {
-  switch (n.type) {
-    case "Literal": return n.value;
-    case "ArrayExpression": return n.elements.map(lit);
-    case "ObjectExpression": { const o = {}; for (const p of n.properties) o[p.key.type === "Identifier" ? p.key.name : p.key.value] = lit(p.value); return o; }
-    case "UnaryExpression": return n.operator === "!" ? !lit(n.argument) : n.operator === "-" ? -lit(n.argument) : undefined;
-    case "TemplateLiteral": return n.expressions.length ? undefined : n.quasis[0].value.cooked;
-    default: return undefined;
-  }
-}
-
 // sichtbare Felder der Fälle (siehe Detailansicht im Fallarchiv)
 const CASE_FIELDS = [
   "location.city", "location.district", "location.state",
   "victim.name", "victim.residence", "victim.birthplace", "victim.citizenship", "victim.origin", "victim.religion", "victim.age",
   "perpetrator.name", "perpetrator.relationship", "perpetrator.citizenship", "perpetrator.origin", "perpetrator.religion",
   "perpetrator.age", "perpetrator.outcome",
-  "method", "motive", "children_affected", "trial.court", "trial.verdict", "notes",
+  "method", "motive", "children_affected", "trial.court", "trial.verdict", "trial.scope", "notes",
   "analysis.motive_detail", "analysis.religion_context",
 ];
 const get = (o, p) => p.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
@@ -89,26 +76,15 @@ function extract() {
   const acorn = loadAcorn();
   const html = fs.readFileSync(INDEX, "utf8");
   const m = html.match(/<script[^>]*type="module"[^>]*src="\/femizide\/([^"]+)"/);
-  if (!m) { console.error("Modul-Script (assets/index-*.js) in index.html nicht gefunden."); process.exit(2); }
-  const bundleFile = path.join(DIR, m[1]);
+  if (!m) { console.error("Modul-Script (assets/archive.js) in index.html nicht gefunden."); process.exit(2); }
+  const bundleFile = path.join(DIR, m[1].split("?")[0]);
   const src = fs.readFileSync(bundleFile, "utf8");
   const ast = acorn.parse(src, { ecmaVersion: "latest", sourceType: "module" });
 
   const known = (s) => { const k = E.norm(s); return !k || !E.hasWork(k) || E.lookup(k) != null; };
   const report = { cases: { n: 0, missing: [] }, ui: { n: 0, missing: [] }, html: { n: 0, missing: [] } };
 
-  // 1) Falldaten: Array mit Objekten {id, date, victim, perpetrator …}
-  let caseNode = null;
-  (function find(n) {
-    if (!n || typeof n !== "object" || caseNode) return;
-    if (n.type === "ArrayExpression" && n.elements.length > 20 && n.elements[0] && n.elements[0].type === "ObjectExpression") {
-      const keys = n.elements[0].properties.map(p => p.key && (p.key.name || p.key.value));
-      if (keys.includes("victim") && keys.includes("perpetrator")) { caseNode = n; return; }
-    }
-    for (const k in n) if (k !== "loc" && n[k] && typeof n[k] === "object") find(n[k]);
-  })(ast);
-  if (!caseNode) { console.error("Fall-Array im Bundle nicht gefunden – Struktur geändert?"); process.exit(2); }
-  const cases = lit(caseNode);
+  const cases = JSON.parse(fs.readFileSync(path.join(DIR,"data/cases.json"),"utf8"));
   const seen = new Set();
   const checkCase = (c, field, v) => {
     if (typeof v !== "string") return;
@@ -151,7 +127,7 @@ function extract() {
     decode(s.replace(/<[^>]*>/g, "\u0000")).split(/\u0000|\n/).forEach(checkPiece);
   };
   (function walk(n, parentKey, inConsole) {
-    if (!n || typeof n !== "object" || n === caseNode) return;
+    if (!n || typeof n !== "object") return;
     if (Array.isArray(n)) { n.forEach(x => walk(x, parentKey, inConsole)); return; }
     if (n.type === "CallExpression" && n.callee && n.callee.type === "MemberExpression" && n.callee.object && n.callee.object.name === "console") inConsole = true;
     if (n.type === "Property") { const key = n.key && (n.key.name || n.key.value); walk(n.value, key, inConsole); return; }

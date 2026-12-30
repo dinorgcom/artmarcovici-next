@@ -391,6 +391,8 @@
     [/^Täter-Suizid nach der Tat \((\d+) Fälle?\)$/, function (m) { return "Perpetrator suicide after the crime (" + m[1] + " " + caseWord(m[1]) + ")"; }],
     [/^Partner oder Ex-Partner \((\d+) Fälle?\)$/, function (m) { return "Partner or ex-partner (" + m[1] + " " + caseWord(m[1]) + ")"; }],
 
+    [/^Beschuldigt (\d+|\?)$/, "Accused $1"],
+    [/^Fall (.+)$/, function (m,h) { return caseList(m[0],h); }],
     // Fallkarten
     [/^Opfer (\d+|\?)$/, "Victim $1"],
     [/^Täter (\d+|\?)$/, "Perpetrator $1"],
@@ -478,11 +480,11 @@
     "<span class=\"ri-badge ri-over\">&gt; 1 over-represented</span>\n        " +
     "<span class=\"ri-badge ri-under\">&lt; 1 under-represented</span>. ‘Unknown’ has no population base and therefore no RI.";
 
-  B["Methodik & Vorsicht bei der Interpretation: Kleine Fallzahlen — bei Gruppen mit einstelligen Fallzahlen über 8 Jahre (z. B. Syrien 5, Türkei 4) verändert ein einziger Fall den RI massiv; die Werte schwanken stark und sind keine stabilen Risikomaße. Staatsangehörigkeit ist nicht gleich Migrationshintergrund — Eingebürgerte zählen als „Österreich\", in den Ausländergruppen sind auch in Österreich Geborene enthalten. 65 von 203 Fällen (32,0 %) ohne bekannte Täterherkunft verzerren alle Anteile, falls sie nicht zufällig verteilt sind. Femizide sind Extremereignisse (~25/Jahr bei ~9 Mio. Einwohnern); Raten pro 100.000 beruhen auf einstelligen Jahresfallzahlen. Herkunftsangaben stammen aus Medienberichten/AÖF-Listen, nicht aus amtlichen Registern; es gilt die Unschuldsvermutung — die Tabelle beschreibt mutmaßliche bzw. verurteilte Täter laut Quellenlage. Quellen: Eurostat, Tabelle migr_pop1ctz (Bevölkerung am 1. Jänner nach Staatsangehörigkeit, 2019–2025; Werte von Statistik Austria geliefert) · Statistik Austria, Bevölkerungsstand 1.1.2026 (vorläufig). Details: data/population_methodik.md."] =
+  B["Methodik & Vorsicht bei der Interpretation: Kleine Fallzahlen — bei Gruppen mit einstelligen Fallzahlen über 8 Jahre (z. B. Syrien 5, Türkei 4) verändert ein einziger Fall den RI massiv; die Werte schwanken stark und sind keine stabilen Risikomaße. Staatsangehörigkeit ist nicht gleich Migrationshintergrund — Eingebürgerte zählen als „Österreich\", in den Ausländergruppen sind auch in Österreich Geborene enthalten. 67 von 206 Fällen (32,5 %) ohne bekannte Täterherkunft verzerren alle Anteile, falls sie nicht zufällig verteilt sind. Femizide sind Extremereignisse (~25/Jahr bei ~9 Mio. Einwohnern); Raten pro 100.000 beruhen auf einstelligen Jahresfallzahlen. Herkunftsangaben stammen aus Medienberichten/AÖF-Listen, nicht aus amtlichen Registern; es gilt die Unschuldsvermutung — die Tabelle beschreibt mutmaßliche bzw. verurteilte Täter laut Quellenlage. Quellen: Eurostat, Tabelle migr_pop1ctz (Bevölkerung am 1. Jänner nach Staatsangehörigkeit, 2019–2025; Werte von Statistik Austria geliefert) · Statistik Austria, Bevölkerungsstand 1.1.2026 (vorläufig). Details: data/population_methodik.md."] =
     "<strong>Methodology &amp; caution in interpretation:</strong> Small numbers — for groups with single-digit case numbers over " +
     "8 years (e.g. Syria 5, Turkey 4), a single case changes the RI massively; the values fluctuate strongly and are not stable " +
     "measures of risk. <strong>Citizenship is not the same as migration background</strong> — naturalised citizens count as " +
-    "‘Austria’, and the foreign groups also include people born in Austria. <strong>65 of 203 cases (32.0%) without a known " +
+    "‘Austria’, and the foreign groups also include people born in Austria. <strong>67 of 206 cases (32.5%) without a known " +
     "perpetrator origin</strong> distort all shares if they are not randomly distributed. Femicides are extreme events " +
     "(~25 a year in a population of ~9 million); rates per 100,000 rest on single-digit annual case numbers. Information on " +
     "origin comes from media reports/AÖF lists, not from official registers; <strong>the presumption of innocence " +
@@ -540,4 +542,41 @@
     "equivalent to the case list.\n      Comparison of male/female victims: <code>data/male_comparison.json</code> (male series " +
     "extracted from the FH Joanneum matrix, fig. 24, total 2002–2024 = 504 verified; 1970–2001 WHO Mortality Database) — no " +
     "case-by-case documentation of male victims exists.";
+  add({
+  "Gehört zum selben Tathergang wie": "Part of the same incident as",
+  "Recherche bis 30. Dezember 2026": "Research through 30 December 2026",
+  "AÖF-Liste vom 1. Dezember": "AÖF list of 1 December",
+  "21 mutmaßliche Femizide 2026": "21 suspected femicides in 2026",
+  "Änderungen im Archiv": "Archive changes",
+  "3 neue Fälle": "3 new cases",
+  "28 aktualisierte Einträge": "28 updated entries",
+  "Gerichtstermine": "Court dates",
+  "Die Falldaten konnten nicht geladen werden. Bitte laden Sie die Seite erneut.": "Case data could not be loaded. Please reload the page.",
+  "Die Auswertungen zählen pro Opfer einen Archiveintrag. Sie enthalten auch frühere Verdachtsfälle und Fälle, die die AÖF gesondert führt.": "Statistics count one archive entry per victim. They include earlier suspected cases and cases AÖF lists separately.",
+  "Abweichungen und Freisprüche ansehen": "View exceptions and acquittals",
+  "Urteil dokumentiert": "Verdict reported",
+  "Sonstiger Ausgang": "Other outcome",
+  "Archivstand": "Archive updates",
+  "Alle Einträge": "All entries",
+  "Neu aufgenommen": "Newly added",
+  "Aktualisiert": "Updated",
+  "Abweichungen und Freisprüche": "Exceptions and acquittals",
+  "Neu": "New",
+  "Vermisst seit": "Missing since",
+  "Funddatum": "Date found",
+  "AÖF-Datum": "AÖF date",
+  "Mordverdacht revidiert oder Freispruch": "Murder suspicion revised or acquittal",
+  "Von AÖF separat geführt": "Listed separately by AÖF",
+  "Direktlink": "Permalink",
+  "Aktualisiert am": "Updated on",
+  "Geplante Verhandlung": "Scheduled hearing",
+  "Betrifft": "Concerning",
+  "Aktueller Beleg": "Update source",
+  "Beschuldigte Person": "Accused person",
+  "Daten herunterladen": "Download data",
+  "Fallarchiv (JSON)": "Case archive (JSON)",
+  "Historische Zeitreihe (JSON)": "Historical series (JSON)",
+  "Geschlechtervergleich (JSON)": "Comparison by sex (JSON)",
+  "Methodik": "Methodology"
+});
 })(window);

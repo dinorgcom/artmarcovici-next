@@ -190,12 +190,12 @@ const dossiers: Dossier[] = [
   },
   {
     href: "/femizide/",
-    updated: "2026-10-04",
+    updated: "2026-12-30",
     kicker: "Case database · Austria 2019–2026",
     title: "FEMIZIDE IN ÖSTERREICH",
     body: (
       <>
-        203 documented femicide cases — victims, perpetrators, motives, trials, sources —
+        206 archive entries on suspected femicides, including later findings and court decisions,
         searchable and filterable, with year-by-year statistics, an interactive map of the
         nine Bundesländer, a population-adjusted comparison, and a 56-year historical view
         back to 1970. English · Deutsch.

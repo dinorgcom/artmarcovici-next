@@ -1,0 +1,373 @@
+{
+  "aggregat_2019_2026": {
+    "zeitraum": "2019-2026",
+    "gruppen": {
+      "at": {
+        "label": "Österreich",
+        "bevoelkerung_personenjahre": 59031508,
+        "bevoelkerungsanteil_pct": 81.59
+      },
+      "af": {
+        "label": "Afghanistan",
+        "bevoelkerung_personenjahre": 376067,
+        "bevoelkerungsanteil_pct": 0.52
+      },
+      "sy": {
+        "label": "Syrien",
+        "bevoelkerung_personenjahre": 612060,
+        "bevoelkerungsanteil_pct": 0.846
+      },
+      "tr": {
+        "label": "Türkei",
+        "bevoelkerung_personenjahre": 963393,
+        "bevoelkerungsanteil_pct": 1.332
+      },
+      "exyu": {
+        "label": "Ex-Jugoslawien",
+        "bevoelkerung_personenjahre": 3156052,
+        "bevoelkerungsanteil_pct": 4.362
+      },
+      "ausland": {
+        "label": "Sonstiges Ausland",
+        "bevoelkerung_personenjahre": 8212200,
+        "bevoelkerungsanteil_pct": 11.35
+      },
+      "unbekannt": {
+        "label": "Unbekannt",
+        "bevoelkerung_personenjahre": null,
+        "bevoelkerungsanteil_pct": null
+      }
+    }
+  },
+  "nach_jahr": {
+    "2019": {
+      "jahr": 2019,
+      "stichtag_bevoelkerung": "01.01.2019",
+      "gruppen": {
+        "at": {
+          "bevoelkerung": 7419852,
+          "bevoelkerungsanteil_pct": 83.757,
+          "label": "Österreich"
+        },
+        "af": {
+          "bevoelkerung": 44420,
+          "bevoelkerungsanteil_pct": 0.501,
+          "label": "Afghanistan"
+        },
+        "sy": {
+          "bevoelkerung": 49813,
+          "bevoelkerungsanteil_pct": 0.562,
+          "label": "Syrien"
+        },
+        "tr": {
+          "bevoelkerung": 117231,
+          "bevoelkerungsanteil_pct": 1.323,
+          "label": "Türkei"
+        },
+        "exyu": {
+          "bevoelkerung": 367686,
+          "bevoelkerungsanteil_pct": 4.151,
+          "label": "Ex-Jugoslawien"
+        },
+        "ausland": {
+          "bevoelkerung": 859773,
+          "bevoelkerungsanteil_pct": 9.705,
+          "label": "Sonstiges Ausland"
+        },
+        "unbekannt": {
+          "label": "Unbekannt",
+          "bevoelkerung": null,
+          "bevoelkerungsanteil_pct": null
+        }
+      }
+    },
+    "2020": {
+      "jahr": 2020,
+      "stichtag_bevoelkerung": "01.01.2020",
+      "gruppen": {
+        "at": {
+          "bevoelkerung": 7414841,
+          "bevoelkerungsanteil_pct": 83.303,
+          "label": "Österreich"
+        },
+        "af": {
+          "bevoelkerung": 43654,
+          "bevoelkerungsanteil_pct": 0.49,
+          "label": "Afghanistan"
+        },
+        "sy": {
+          "bevoelkerung": 51502,
+          "bevoelkerungsanteil_pct": 0.579,
+          "label": "Syrien"
+        },
+        "tr": {
+          "bevoelkerung": 117607,
+          "bevoelkerungsanteil_pct": 1.321,
+          "label": "Türkei"
+        },
+        "exyu": {
+          "bevoelkerung": 375319,
+          "bevoelkerungsanteil_pct": 4.217,
+          "label": "Ex-Jugoslawien"
+        },
+        "ausland": {
+          "bevoelkerung": 898141,
+          "bevoelkerungsanteil_pct": 10.09,
+          "label": "Sonstiges Ausland"
+        },
+        "unbekannt": {
+          "label": "Unbekannt",
+          "bevoelkerung": null,
+          "bevoelkerungsanteil_pct": null
+        }
+      }
+    },
+    "2021": {
+      "jahr": 2021,
+      "stichtag_bevoelkerung": "01.01.2021",
+      "gruppen": {
+        "at": {
+          "bevoelkerung": 7401592,
+          "bevoelkerungsanteil_pct": 82.86,
+          "label": "Österreich"
+        },
+        "af": {
+          "bevoelkerung": 44002,
+          "bevoelkerungsanteil_pct": 0.493,
+          "label": "Afghanistan"
+        },
+        "sy": {
+          "bevoelkerung": 55372,
+          "bevoelkerungsanteil_pct": 0.62,
+          "label": "Syrien"
+        },
+        "tr": {
+          "bevoelkerung": 117580,
+          "bevoelkerungsanteil_pct": 1.316,
+          "label": "Türkei"
+        },
+        "exyu": {
+          "bevoelkerung": 382661,
+          "bevoelkerungsanteil_pct": 4.284,
+          "label": "Ex-Jugoslawien"
+        },
+        "ausland": {
+          "bevoelkerung": 931457,
+          "bevoelkerungsanteil_pct": 10.428,
+          "label": "Sonstiges Ausland"
+        },
+        "unbekannt": {
+          "label": "Unbekannt",
+          "bevoelkerung": null,
+          "bevoelkerungsanteil_pct": null
+        }
+      }
+    },
+    "2022": {
+      "jahr": 2022,
+      "stichtag_bevoelkerung": "01.01.2022",
+      "gruppen": {
+        "at": {
+          "bevoelkerung": 7392220,
+          "bevoelkerungsanteil_pct": 82.329,
+          "label": "Österreich"
+        },
+        "af": {
+          "bevoelkerung": 45120,
+          "bevoelkerungsanteil_pct": 0.503,
+          "label": "Afghanistan"
+        },
+        "sy": {
+          "bevoelkerung": 68358,
+          "bevoelkerungsanteil_pct": 0.761,
+          "label": "Syrien"
+        },
+        "tr": {
+          "bevoelkerung": 117625,
+          "bevoelkerungsanteil_pct": 1.31,
+          "label": "Türkei"
+        },
+        "exyu": {
+          "bevoelkerung": 390610,
+          "bevoelkerungsanteil_pct": 4.35,
+          "label": "Ex-Jugoslawien"
+        },
+        "ausland": {
+          "bevoelkerung": 964996,
+          "bevoelkerungsanteil_pct": 10.747,
+          "label": "Sonstiges Ausland"
+        },
+        "unbekannt": {
+          "label": "Unbekannt",
+          "bevoelkerung": null,
+          "bevoelkerungsanteil_pct": null
+        }
+      }
+    },
+    "2023": {
+      "jahr": 2023,
+      "stichtag_bevoelkerung": "01.01.2023",
+      "gruppen": {
+        "at": {
+          "bevoelkerung": 7374952,
+          "bevoelkerungsanteil_pct": 81.001,
+          "label": "Österreich"
+        },
+        "af": {
+          "bevoelkerung": 47373,
+          "bevoelkerungsanteil_pct": 0.52,
+          "label": "Afghanistan"
+        },
+        "sy": {
+          "bevoelkerung": 82169,
+          "bevoelkerungsanteil_pct": 0.902,
+          "label": "Syrien"
+        },
+        "tr": {
+          "bevoelkerung": 119706,
+          "bevoelkerungsanteil_pct": 1.315,
+          "label": "Türkei"
+        },
+        "exyu": {
+          "bevoelkerung": 400803,
+          "bevoelkerungsanteil_pct": 4.402,
+          "label": "Ex-Jugoslawien"
+        },
+        "ausland": {
+          "bevoelkerung": 1079769,
+          "bevoelkerungsanteil_pct": 11.859,
+          "label": "Sonstiges Ausland"
+        },
+        "unbekannt": {
+          "label": "Unbekannt",
+          "bevoelkerung": null,
+          "bevoelkerungsanteil_pct": null
+        }
+      }
+    },
+    "2024": {
+      "jahr": 2024,
+      "stichtag_bevoelkerung": "01.01.2024",
+      "gruppen": {
+        "at": {
+          "bevoelkerung": 7357884,
+          "bevoelkerungsanteil_pct": 80.337,
+          "label": "Österreich"
+        },
+        "af": {
+          "bevoelkerung": 49818,
+          "bevoelkerungsanteil_pct": 0.544,
+          "label": "Afghanistan"
+        },
+        "sy": {
+          "bevoelkerung": 95180,
+          "bevoelkerungsanteil_pct": 1.039,
+          "label": "Syrien"
+        },
+        "tr": {
+          "bevoelkerung": 124068,
+          "bevoelkerungsanteil_pct": 1.355,
+          "label": "Türkei"
+        },
+        "exyu": {
+          "bevoelkerung": 409355,
+          "bevoelkerungsanteil_pct": 4.47,
+          "label": "Ex-Jugoslawien"
+        },
+        "ausland": {
+          "bevoelkerung": 1122445,
+          "bevoelkerungsanteil_pct": 12.255,
+          "label": "Sonstiges Ausland"
+        },
+        "unbekannt": {
+          "label": "Unbekannt",
+          "bevoelkerung": null,
+          "bevoelkerungsanteil_pct": null
+        }
+      }
+    },
+    "2025": {
+      "jahr": 2025,
+      "stichtag_bevoelkerung": "01.01.2025",
+      "gruppen": {
+        "at": {
+          "bevoelkerung": 7341794,
+          "bevoelkerungsanteil_pct": 79.826,
+          "label": "Österreich"
+        },
+        "af": {
+          "bevoelkerung": 50840,
+          "bevoelkerungsanteil_pct": 0.553,
+          "label": "Afghanistan"
+        },
+        "sy": {
+          "bevoelkerung": 104833,
+          "bevoelkerungsanteil_pct": 1.14,
+          "label": "Syrien"
+        },
+        "tr": {
+          "bevoelkerung": 124788,
+          "bevoelkerungsanteil_pct": 1.357,
+          "label": "Türkei"
+        },
+        "exyu": {
+          "bevoelkerung": 414809,
+          "bevoelkerungsanteil_pct": 4.51,
+          "label": "Ex-Jugoslawien"
+        },
+        "ausland": {
+          "bevoelkerung": 1160149,
+          "bevoelkerungsanteil_pct": 12.614,
+          "label": "Sonstiges Ausland"
+        },
+        "unbekannt": {
+          "label": "Unbekannt",
+          "bevoelkerung": null,
+          "bevoelkerungsanteil_pct": null
+        }
+      }
+    },
+    "2026": {
+      "jahr": 2026,
+      "stichtag_bevoelkerung": "01.01.2026",
+      "gruppen": {
+        "at": {
+          "bevoelkerung": 7328373,
+          "bevoelkerungsanteil_pct": 79.491,
+          "label": "Österreich"
+        },
+        "af": {
+          "bevoelkerung": 50840,
+          "bevoelkerungsanteil_pct": 0.551,
+          "label": "Afghanistan"
+        },
+        "sy": {
+          "bevoelkerung": 104833,
+          "bevoelkerungsanteil_pct": 1.137,
+          "label": "Syrien"
+        },
+        "tr": {
+          "bevoelkerung": 124788,
+          "bevoelkerungsanteil_pct": 1.354,
+          "label": "Türkei"
+        },
+        "exyu": {
+          "bevoelkerung": 414809,
+          "bevoelkerungsanteil_pct": 4.499,
+          "label": "Ex-Jugoslawien"
+        },
+        "ausland": {
+          "bevoelkerung": 1195470,
+          "bevoelkerungsanteil_pct": 12.967,
+          "label": "Sonstiges Ausland"
+        },
+        "unbekannt": {
+          "label": "Unbekannt",
+          "bevoelkerung": null,
+          "bevoelkerungsanteil_pct": null
+        }
+      },
+      "bevoelkerungsdaten_status": "vorlaeufig: Gesamt/Auslaender ab 1.1.2026 (Statistik Austria, PA 9.2.2026); Staatengruppen = Proxy mit Stand 1.1.2025 (Eurostat), da Detaildaten 2026 noch nicht maschinenlesbar verfuegbar"
+    }
+  }
+}
