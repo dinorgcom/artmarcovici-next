@@ -232,13 +232,22 @@ const dossiers = {
     svg += `<text x="${(isr.length * unit + 10).toFixed(1)}" y="65" font-size="22" font-weight="700" fill="#1a1a18">${isr.length}</text>`;
     svg += `<rect x="0" y="92" width="12" height="12" fill="#1f2a44"/><text x="18" y="103" font-size="13.5" fill="#2b2a26">${isrZ} Zivilisten</text><rect x="120" y="92" width="12" height="12" fill="#55617d"/><text x="138" y="103" font-size="13.5" fill="#2b2a26">${isrS} Sicherheitskräfte</text>`;
     // Two independent counts. The role of the person killed can be known even when attribution is open.
-    const attributed = palTotal - open;
+    const groups = [
+      [data.palestinians.filter((c) => c.cat.startsWith("K")).length, "zivil", "#2a6fb0", 0],
+      [data.palestinians.filter((c) => c.cat === "S").length, "Sicherheitskräfte", "#394a67", 86],
+      [data.palestinians.filter((c) => c.confidence === "probable").length, "wahrscheinlich", "#927244", 268],
+      [open, "offen", "#77736a", 444],
+    ];
     svg += `<text x="0" y="152" font-size="16" fill="#2b2a26">Palästinensische Liste · Zuordnung nach Quellenprüfung</text>`;
-    svg += `<rect x="0" y="164" width="${attributed * unit}" height="46" fill="#2a6fb0"/><rect x="${attributed * unit}" y="164" width="${open * unit}" height="46" fill="#77736a"/>`;
+    let offset = 0;
+    for (const [count, label, colour, x] of groups) {
+      svg += `<rect x="${offset}" y="164" width="${count * unit}" height="46" fill="${colour}"/>`;
+      svg += `<rect x="${x}" y="224" width="12" height="12" fill="${colour}"/><text x="${x + 18}" y="235" font-size="14" fill="#2b2a26">${count} ${label}</text>`;
+      offset += count * unit;
+    }
     svg += `<text x="${palTotal * unit + 10}" y="195" font-size="22" font-weight="700" fill="#1a1a18">${palTotal}</text>`;
-    svg += `<rect x="0" y="224" width="12" height="12" fill="#2a6fb0"/><text x="18" y="235" font-size="14" fill="#2b2a26">${attributed} zivile Zuordnung</text><rect x="235" y="224" width="12" height="12" fill="#77736a"/><text x="253" y="235" font-size="14" fill="#2b2a26">${open} Zuordnung offen</text>`;
     svg += `<text x="0" y="286" font-size="18" font-weight="700" fill="#1a1a18">${attackers.length} der ${palTotal} waren an Anschlägen beteiligt</text>`;
-    svg += `<text x="0" y="312" font-size="15" fill="#2b2a26">${attackers.length - openAttackers} bei ziviler Zuordnung · ${openAttackers} bei offener Zuordnung</text>`;
+    svg += `<text x="0" y="312" font-size="15" fill="#2b2a26">${attackers.filter((c) => c.cat.startsWith("K")).length} bei ziviler Zuordnung · ${openAttackers} bei offener Zuordnung</text>`;
     const [y0, y1] = data.period.map((d) => d.split("-").reverse().map(Number).join("."));
     svg += `<text x="0" y="${ch - 8}" font-size="13" fill="#77736a">${y0} bis ${y1} · ohne Ost-Jerusalem</text></svg>`;
     return {

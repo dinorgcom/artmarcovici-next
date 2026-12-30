@@ -48,7 +48,9 @@ je Opfer). Fehlt ein `_en`-Feld, zeigt die englische Seite den deutschen Text. `
 optional ab, `check` meldet Fälle ohne englische Fassung als Hinweis. Kategorien und Zählungen richten sich
 weiterhin nur nach den deutschen bzw. Code-Feldern (`cat`, `src`, `legal` mit „angeklagt“).
 
-Danach committen und auf `master` pushen – das geht direkt live.
+In der palästinensischen Liste beschreibt `role` das Verhalten der getöteten Person. Die Zuordnung des Schützen steht getrennt davon in `cat`. K1 bis K4 zählen zur zivilen Gruppe, S zu den Sicherheitskräften und U bleibt offen. PZ und PS zählen jeweils als eigene wahrscheinliche Zuordnungen. Die Felder `confidence` (high, probable oder disputed) und `attributionReview` (Prüfdatum) gehören zusammen. Ohne beide Felder zeigt die Seite „Nicht separat bewertet“. Das Feld `bt` bleibt die unabhängige Einordnung von B’Tselem. Bei reinen Nachprüfungen nur `updated` ändern und den geprüften Vorfallszeitraum in `period` beibehalten.
+
+Nach Änderungen an den Summen die statischen Vergleichstexte und die Vorschaugrafik (`node scripts/og/build-og.mjs js`) prüfen. Danach committen und auf `master` pushen – das geht direkt live.
 
 ## Femizide (/femizide) – englische Übersetzung
 

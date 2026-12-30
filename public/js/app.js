@@ -15,8 +15,23 @@
     K2: { label: L("Angriff behauptet", "Attack alleged"), short: L("behauptet", "alleged"), color: "#c98a12", desc: L("Ein Angriff wird berichtet. Andere Quellen widersprechen oder eine unabhängige Bestätigung fehlt.", "An attack is alleged. Other sources dispute it or independent confirmation is lacking.") },
     K3: { label: L("Konfrontation", "Confrontation"), short: L("Konfrontation", "confrontation"), color: "#7a4fa8", desc: L("Mindestens eine Quelle berichtet von einer Auseinandersetzung, etwa mit Steinwürfen. Die Rolle des Getöteten kann dabei offenbleiben.", "At least one source describes a confrontation, such as stone-throwing. The role of the person killed may be unclear.") },
     K4: { label: L("Überfall oder Beschuss", "Assault or shooting"), short: L("Überfall", "assault"), color: "#d6493d", desc: L("Die Berichte beschreiben einseitige Gewalt von Siedlern oder Wachleuten. Sie nennen keine Gewalthandlung des Getöteten.", "The accounts describe one-sided violence by settlers or guards and report no violent act by the person killed.") },
+    PZ: { label: L("Wahrscheinlich zivil", "Probably civilian"), color: "#538782", desc: L("Die Berichte sprechen eher für Zivilisten oder Wachleute. Der Treffer oder die Einsatzrolle ist nicht abschließend geklärt.", "The evidence favours civilians or guards, with uncertainty about the fatal shot or duty status.") },
+    S: { label: L("Sicherheitskräfte", "Security forces"), color: "#394a67", desc: L("Mehrere Berichte ordnen die tödlichen Treffer israelischen Sicherheitskräften zu. Die Fälle bleiben zum Vergleich sichtbar.", "Multiple accounts attribute the fatal shots to Israeli forces. These cases remain visible for comparison.") },
+    PS: { label: L("Wahrscheinlich Sicherheitskräfte", "Probably security forces"), color: "#927244", desc: L("B’Tselem nennt Sicherheitskräfte. Andere Berichte beschreiben auch Schüsse von Siedlern, ohne ihnen den Treffer zuzuordnen.", "B’Tselem identifies security forces. Other reports also describe settler fire without attributing the fatal shot to settlers.") },
     U: { label: L("Zuordnung offen", "Attribution open"), short: L("offen", "open"), color: "#807b71", desc: L("Schütze oder Einsatzrolle bleiben offen. Diese Kategorie kann auch dokumentierte Angreifer enthalten.", "The shooter or their role remains uncertain. This group may include documented attackers.") },
   };
+  const CONFIDENCE = {
+    high: L("Gut belegt", "Well supported"),
+    probable: L("Wahrscheinlich", "Probable"),
+    disputed: L("Widersprüchliche Angaben", "Conflicting accounts"),
+    unrated: L("Nicht separat bewertet", "Not assessed separately"),
+  };
+  const GROUPS = {
+    Z: L("Zivile Zuordnung", "Civilian attribution"),
+    PZ: CATS.PZ.label, S: CATS.S.label, PS: CATS.PS.label, U: CATS.U.label,
+  };
+  const groupOf = (c) => c.cat.startsWith("K") ? "Z" : c.cat;
+  const REVIEW = "2026-12-31";
   const ROLES = {
     A: L("Anschlag belegt", "Documented attacker"),
     M: L("Messerangriff behauptet", "Alleged knife attack"),
@@ -46,7 +61,7 @@
   let UNTIL;
   const UPDATE_FROM = "2026-10-05";
   const BT_UNTIL = "2026-10-31";
-  const CAT_ORDER = ["K1", "K2", "K3", "K4", "U"];
+  const CAT_ORDER = Object.keys(CATS);
   const YEARS = ["2023", "2024", "2025", "2026"];
   const STATUS = { Z: L("Zivilist", "Civilian"), S: L("Sicherheitskraft", "Security personnel") };
   const STATUS_PL = { Z: L("Zivilisten", "Civilians"), S: L("Sicherheitskräfte", "Security personnel") };
@@ -75,7 +90,7 @@
   const de = (v) => v.toLocaleString(NUM_LOCALE);
   const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return EN ? `${+d} ${MON_EN[+m - 1]} ${y}` : `${+d}.${+m}.${y}`; };
   const HOSTS = {
-    "aurdip.org": "DCIP", "streetinsider.com": "Reuters", "yahoo.com": "AP", "washingtonpost.com": "Washington Post",
+    "aurdip.org": "DCIP", "wvtf.org": "NPR / WVTF", "streetinsider.com": "Reuters", "yahoo.com": "AP", "washingtonpost.com": "Washington Post",
     "timesofisrael.com": "Times of Israel", "haaretz.com": "Haaretz", "ynetnews.com": "Ynet", "ynet.co.il": "Ynet",
     "jpost.com": "Jerusalem Post", "jns.org": "JNS", "israelnationalnews.com": "Arutz 7", "israelhayom.com": "Israel Hayom",
     "tps.co.il": "TPS", "t.me": "IDF (Telegram)", "terrorism-info.org.il": "ITIC", "jewishpress.com": "Jewish Press",
@@ -126,7 +141,7 @@
     pal.forEach((c) => (tot[c.cat] += c.n));
     $("#cat-grid").innerHTML = CAT_ORDER.map((k, i) => `
       <article class="cat-card" style="--cat:${CATS[k].color}">
-        <span class="cat-num">${k === "U" ? "?" : i + 1}</span>
+        <span class="cat-num">${k.startsWith("K") ? L("Zivil", "Civilian") + " · " + (i + 1) : L("Zuordnung", "Attribution")}</span>
         <h3>${CATS[k].label}</h3>
         <strong>${tot[k]}</strong>
         <p>${CATS[k].desc}</p>
@@ -188,6 +203,10 @@
     const role = $("#pal-role");
     const recent = $("#pal-recent");
     const attribution = $("#pal-attribution");
+    const confidence = $("#pal-confidence");
+    const reviewed = $("#pal-reviewed");
+    Object.entries(GROUPS).forEach(([code, label]) => attribution.add(new Option(label, code)));
+    Object.entries(CONFIDENCE).forEach(([code, label]) => confidence.add(new Option(label, code)));
     Object.entries(ROLES).forEach(([code, label]) => role.add(new Option(label, code)));
     const tbody = $("#pal-cases tbody");
     tbody.innerHTML = pal.map((c) => `
@@ -195,8 +214,9 @@
         <td data-label="${L("Datum / Ort", "Date / place")}"><div><strong>${fmtDate(c.date)}</strong><br />${esc(tx(c, "place"))}${c.deathDate ? `<small class="bt-info">${L("Gestorben am", "Died")} ${fmtDate(c.deathDate)}</small>` : ""}</div></td>
         <td data-label="${L("Getötete", "Killed")}"><div>${esc(tx(c, "victims"))}${c.n > 1 ? `<br /><span class="wb-n">${DEAD(c.n)}</span>` : ""}</div></td>
         <td data-label="${L("Rolle der Person", "Person’s role")}"><div><span class="role-badge">${ROLES[c.role]}</span>${esc(tx(c,"roleNote"))}</div></td>
-        <td data-label="${L("Schütze / Todesursache", "Shooter / cause of death")}"><div><b>${esc(tx(c, "shooter"))}</b><small class="attribution">${c.cat === "U" ? L("BIEST · Zuordnung offen", "BIEST · Attribution open") : L("BIEST · Zivile Zuordnung", "BIEST · Civilian attribution")}</small>${c.bt ? `<small class="bt-info">B’Tselem · ${BT[c.bt]}</small>` : ""}</div></td>
-        <td data-label="${L("Hergang / Verfahren", "Events / proceedings")}"><div><span class="cat-badge" style="--cat:${CATS[c.cat].color}">${CATS[c.cat].label}</span> ${esc(tx(c, "context"))}${c.legal !== "–" ? `<small class="legal">${esc(tx(c,"legal"))}</small>` : ""}</div></td>
+        <td data-label="${L("Schütze / Todesursache", "Shooter / cause of death")}"><div><b>${esc(tx(c, "shooter"))}</b><small class="attribution">BIEST · ${GROUPS[groupOf(c)]}</small>${c.bt ? `<small class="bt-info">B’Tselem · ${BT[c.bt]}</small>` : ""}</div></td>
+        <td data-label="${L("Sicherheit der Zuordnung", "Confidence in attribution")}"><div><span class="confidence ${c.confidence || "unrated"}">${CONFIDENCE[c.confidence || "unrated"]}</span>${c.attributionReview ? `<small class="reviewed-date">${fmtDate(c.attributionReview)}</small>` : ""}</div></td>
+        <td data-label="${L("Hergang / Verfahren", "Events / proceedings")}"><div>${groupOf(c) === "Z" ? `<span class="cat-badge" style="--cat:${CATS[c.cat].color}">${CATS[c.cat].label}</span> ` : ""}${esc(tx(c, "context"))}${c.legal !== "–" ? `<small class="legal">${esc(tx(c,"legal"))}</small>` : ""}</div></td>
         <td data-label="${L("Belege", "Sources")}"><div><span class="src-badge ${SRC[c.src].cls}" title="${SRC[c.src].label}">${SRC[c.src].short}</span><br />${linkList(c.links)}</div></td>
       </tr>`).join("");
     const rows = [...tbody.rows];
@@ -210,37 +230,41 @@
       rows.forEach((row, i) => {
         const show = (!role.value || pal[i].role === role.value)
           && (!recent.checked || pal[i].date >= UPDATE_FROM)
-          && (!attribution.value || (pal[i].cat === "U") === (attribution.value === "U"))
+          && (!reviewed.checked || pal[i].attributionReview === REVIEW)
+          && (!confidence.value || (pal[i].confidence || "unrated") === confidence.value)
+          && (!attribution.value || groupOf(pal[i]) === attribution.value)
           && (!bt || pal[i].bt === bt) && (!q || row.textContent.toLocaleLowerCase(BIEST_LC).includes(q)) && (!cat || row.dataset.cat === cat) && (!year || row.dataset.year === year) && (!src || (src === "IL" ? "AMN".includes(row.dataset.src) : row.dataset.src === src));
         row.hidden = !show;
         if (show) dead += pal[i].n;
       });
       $("#pal-count").textContent = L(`${dead} von ${rows.length} Personen`, `${dead} of ${rows.length} people`);
     };
-    const controls = ["#pal-q","#pal-cat","#pal-year","#pal-src","#pal-bt","#pal-role","#pal-attribution"].map($);
+    const controls = ["#pal-q","#pal-cat","#pal-year","#pal-src","#pal-bt","#pal-role","#pal-attribution","#pal-confidence"].map($);
     controls.forEach((el) => el.addEventListener(el.type === "search" ? "input" : "change", () => {
       if (el === sel && sel.value) attribution.value = "";
       if (el === attribution && attribution.value) sel.value = "";
       filter();
     }));
-    const apply = (code = "", group = "") => {
+    const apply = (code = "", group = "", level = "", review = "") => {
       controls.forEach((el) => { el.value = ""; });
       recent.checked = false;
+      reviewed.checked = review === REVIEW;
+      confidence.value = level;
       role.value = code;
       attribution.value = group;
       filter();
     };
     $("#pal-reset").addEventListener("click", () => apply());
     const cell = (code, group) => {
-      const n = pal.filter((c) => (!code || c.role === code) && (!group || (c.cat === "U") === (group === "U"))).length;
-      const title = [ROLES[code] || L("Alle Rollen", "All roles"), group === "U" ? L("offen","open") : group === "Z" ? L("zivil","civilian") : L("gesamt","total"), n].join(" · ");
+      const n = pal.filter((c) => (!code || c.role === code) && (!group || groupOf(c) === group)).length;
+      const title = [ROLES[code] || L("Alle Rollen", "All roles"), GROUPS[group] || L("gesamt","total"), n].join(" · ");
       return n ? `<td><a href="?lang=${EN ? "en" : "de"}&amp;rolle=${code}&amp;zuordnung=${group}#pal-count" aria-label="${title}" data-role="${code}" data-group="${group}">${n}</a></td>` : "<td>0</td>";
     };
     $("#role-summary").innerHTML = [...Object.entries(ROLES), ["", L("Gesamt", "Total")]].map(([code, label]) =>
-      `<tr><th scope="row">${label}</th>${cell(code,"Z")}${cell(code,"U")}${cell(code,"")}</tr>`).join("");
+      `<tr><th scope="row">${label}</th>${Object.keys(GROUPS).map((group) => cell(code, group)).join("")}${cell(code,"")}</tr>`).join("");
     const loadSelection = () => {
       const q = new URLSearchParams(location.search);
-      apply(q.get("rolle") || "", q.get("zuordnung") || "");
+      apply(q.get("rolle") || "", q.get("zuordnung") || "", q.get("sicherheit") || "", q.get("pruefung") || "");
       if (q.has("person")) {
         $("#pal-q").value = q.get("person");
         filter();
@@ -251,7 +275,7 @@
       const url = new URL(location.href);
       if (url.hash === "#pal-neu" && !recent.checked) url.hash = "pal-count";
       url.searchParams.delete("person");
-      for (const [key, val] of [["rolle",role.value],["zuordnung",attribution.value]]) {
+      for (const [key, val] of [["rolle",role.value],["zuordnung",attribution.value],["sicherheit",confidence.value],["pruefung",reviewed.checked ? REVIEW : ""]]) {
         if (val) url.searchParams.set(key, val);
         else url.searchParams.delete(key);
       }
@@ -260,6 +284,7 @@
     controls.forEach((el) => el.addEventListener("change", updateURL));
     $("#pal-reset").addEventListener("click", updateURL);
     recent.addEventListener("change", updateURL);
+    reviewed.addEventListener("change", () => { filter(); updateURL(); });
     $("#role-summary").addEventListener("click", (e) => {
       const a = e.target.closest("a[data-role]");
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -391,11 +416,16 @@
       "isr-s": isrA.filter((v) => v.status === "S").length,
       "pal-cases": pal.length,
       "pal-dead": sum(pal),
-      "pal-clear": sum(pal.filter((c) => c.cat !== "U")),
+      "pal-clear": sum(pal.filter((c) => groupOf(c) === "Z")),
+      "pal-sec": sum(pal.filter((c) => c.cat === "S")),
+      "pal-pz": sum(pal.filter((c) => c.cat === "PZ")),
+      "pal-ps": sum(pal.filter((c) => c.cat === "PS")),
+      "pal-probable": sum(pal.filter((c) => c.confidence === "probable")),
+      "pal-reviewed": sum(pal.filter((c) => c.attributionReview === REVIEW)),
       "pal-u": sum(pal.filter((c) => c.cat === "U")),
       "pal-attacks": sum(pal.filter((c) => c.role === "A")),
       "pal-open-attacks": sum(pal.filter((c) => c.cat === "U" && c.role === "A")),
-      "pal-k1": sum(pal.filter((c) => c.cat !== "U" && c.role === "A")),
+      "pal-k1": sum(pal.filter((c) => groupOf(c) === "Z" && c.role === "A")),
       indicted: pal.filter((c) => /angeklagt/i.test(c.legal)).length, // deutsches Feld ist maßgeblich
     };
     document.querySelectorAll("[data-stat]").forEach((el) => {
@@ -518,7 +548,7 @@
   groupedBars($("#settler-chart"), $("#settler-legend"), SETTLER_INC);
   groupedBars($("#attack-chart"), $("#attack-legend"), PAL_ATTACKS);
 
-  fetch("/js/data/cases.json?v=20261230")
+  fetch("/js/data/cases.json?v=20261231a")
     .then((r) => r.json())
     .then((data) => {
       renderStats(data);

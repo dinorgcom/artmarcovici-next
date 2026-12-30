@@ -24,8 +24,13 @@ const CATS = {
   K2: "Angriff behauptet – bestritten oder unabhängig nicht bestätigt",
   K3: "Konfrontation – z. B. Steinwürfe oder Handgemenge berichtet",
   K4: "Überfall oder Beschuss – keine eigene Gewalt der getöteten Person in den ausgewerteten Berichten",
+  PZ: "Wahrscheinlich zivil",
+  S: "Sicherheitskräfte",
+  PS: "Wahrscheinlich Sicherheitskräfte",
   U: "Zuordnung offen – Schütze oder Einsatzrolle unklar, auch bei dokumentierten Angriffen",
 };
+// An assessment is separate from the source type, B’Tselem code and victim’s actions.
+const confidenceFor = (cat) => ({ PZ: "probable", PS: "probable", S: "high", U: "disputed" }[cat] ?? "high");
 const ROLES = {
   A: "Anschlag belegt", M: "Messerangriff behauptet", V: "Anderer Angriff strittig",
   S: "Steinwurf berichtet", H: "Handgemenge", R: "Abwehr oder Straßensperre",
@@ -107,9 +112,12 @@ function stats() {
   console.table(rows);
   console.table(Object.entries(ROLES).map(([code, Rolle]) => {
     const people = pal.filter((c) => c.role === code);
-    const Offen = sum(people.filter((c) => c.cat === "U"));
-    return { Rolle, Zivil: sum(people) - Offen, Offen, Gesamt: sum(people) };
+    const count = (cat) => sum(people.filter((c) => c.cat === cat));
+    return { Rolle, Zivil: sum(people.filter((c) => c.cat.startsWith("K"))), PZ: count("PZ"), Sicherheitskräfte: count("S"), PS: count("PS"), Offen: count("U"), Gesamt: sum(people) };
   }));
+  console.table(["high", "probable", "disputed", "unrated"].map((confidence) => ({
+    Sicherheit: confidence, Personen: sum(pal.filter((c) => (c.confidence ?? "unrated") === confidence)),
+  })));
   console.table(Object.keys(SRC).map((k) => ({ Quellenlage: SRC[k], Einträge: pal.filter((c) => c.src === k).length, Tote: sum(pal.filter((c) => c.src === k)) })));
   const isr = d.israelis;
   console.log("ISRAELISCHE LISTEN (einschließlich Sonderfällen)");
@@ -139,7 +147,12 @@ async function check(withLinks) {
     if (c.n !== 1) errors.push(`${id}: Pro Person einen eigenen Eintrag anlegen`);
     if (!Object.hasOwn(ROLES, c.role) || !c.roleNote?.trim()) errors.push(`${id}: Rolle oder Begründung fehlt`);
     if (c.deathDate && (!isDate(c.deathDate) || c.deathDate < c.date)) errors.push(`${id}: Todestag ungültig`);
-    if (c.cat !== "U" && (c.cat === "K1") !== (c.role === "A")) errors.push(`${id}: Kategorie und Rolle widersprechen sich`);
+    if (c.cat?.startsWith("K") && (c.cat === "K1") !== (c.role === "A")) errors.push(`${id}: Kategorie und Rolle widersprechen sich`);
+    if (c.confidence || c.attributionReview || ["S", "PZ", "PS"].includes(c.cat)) {
+      if (c.confidence !== confidenceFor(c.cat)) errors.push(`${id}: Sicherheit und Zuordnung widersprechen sich`);
+      if (!isDate(c.attributionReview) || c.attributionReview < c.date || c.attributionReview > d.updated) errors.push(`${id}: Ungültiges Prüfdatum`);
+      if (!c.context_en?.trim() || !c.shooter_en?.trim()) errors.push(`${id}: Englische Zuordnung oder Begründung fehlt`);
+    }
     if (!c.links?.length) errors.push(`${id}: keine Links`);
     c.links?.forEach((u) => { if (!host(u)) errors.push(`${id}: Link ungültig: ${u}`); });
     const s = suggestSrc(c.links || []);
@@ -267,6 +280,10 @@ async function add() {
     c.roleNote = await askReq("Welche eigene Handlung ist belegt oder strittig?");
     c.shooter = await askReq("Schütze (z. B. Siedler, Wachmann der Siedlung, Soldat außer Dienst, Siedler-Reservist, unklar)");
     c.cat = await askChoice("Kategorie", CATS);
+    if (["S", "PZ", "PS"].includes(c.cat)) {
+      c.confidence = confidenceFor(c.cat);
+      c.attributionReview = today();
+    }
     c.context = await askReq("Hergang nach beiden Seiten (israelische UND palästinensische Darstellung)");
     c.legal = await ask("Schütze / Verfahren: Festnahme, Ermittlung, Anklage", "keine bekannt");
     c.links = await askLinks();
