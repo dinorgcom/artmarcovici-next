@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import jsCases from "../../public/js/data/cases.json";
 
 // Angeheftete Dossiers zuerst, danach nach Aktualität. Rot markiert ist das jüngste Update.
 type Dossier = {
@@ -216,7 +217,7 @@ const dossiers: Dossier[] = [
   },
   {
     href: "/js/",
-    updated: "2026-10-05",
+    updated: jsCases.updated,
     kicker: "Data & sources · Judea & Samaria 2023–2026",
     title: (
       <>
@@ -225,10 +226,9 @@ const dossiers: Dossier[] = [
     ),
     body: (
       <>
-        Every killing between Israeli civilians and Palestinians since 7 October 2023, case
-        by case: attacker stopped, attack alleged, confrontation or raid — with both
-        sides&apos; accounts, prosecution data and a comparison of Israeli, Palestinian and
-        UN sources. English · Deutsch.
+        Israeli and Palestinian deaths in the West Bank since 7 October 2023. Each entry
+        separates who fired from the actions of the person killed. Compare accounts from
+        Israeli, Palestinian and UN sources. English · Deutsch.
       </>
     ),
     cta: "Open the research",

@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-30",
  "period": [
   "2023-10-07",
-  "2026-12-21"
+  "2026-12-30"
  ],
  "palestinians": [
   {
@@ -1733,11 +1733,11 @@
    "victims": "Mashhour Yassin (51)",
    "victims_en": "Mashhour Yassin (51)",
    "n": 1,
-   "shooter": "Soldaten laut Armee, Siedler laut PCHR",
-   "shooter_en": "Soldiers per the military, settlers per PCHR",
+   "shooter": "Wachmann eines Außenpostens laut B’Tselem, Siedler laut PCHR. Die Armee meldet Schüsse von Soldaten.",
+   "shooter_en": "An outpost guard according to B’Tselem, settlers according to PCHR. The army reports that soldiers fired.",
    "cat": "U",
-   "context": "Palästinensisch: Siedler aus Havat Anton. IDF: Soldaten schossen auf Steinewerfer.",
-   "context_en": "Palestinian side: settlers from Havat Anton. IDF: soldiers fired at stone-throwers.",
+   "context": "Angriff auf das Haus der Familie. Laut Armee schossen Soldaten auf Steinwerfer. Nach B’Tselems Recherche trafen die Soldaten erst nach dem tödlichen Schuss ein.",
+   "context_en": "Attack on the family home. The army says soldiers fired at stone throwers. B’Tselem reports that the soldiers arrived after the fatal shot.",
    "legal": "Ermittlung angekündigt (unbestätigt)",
    "legal_en": "investigation announced (unconfirmed)",
    "src": "A",
@@ -1745,12 +1745,13 @@
     "https://pchrgaza.org/palestinian-killed-and-another-injured-by-settler-fire-in-salfit/",
     "https://www.timesofisrael.com/palestinian-reportedly-shot-dead-by-settlers-in-west-bank-amid-olive-harvest-clashes/",
     "https://english.wafa.ps/Pages/Details/175370",
-    "https://www.timesofisrael.com/liveblog_entry/idf-on-shooting-of-51-year-old-palestinian-soldiers-opened-fire-at-stone-throwers"
+    "https://www.timesofisrael.com/liveblog_entry/idf-on-shooting-of-51-year-old-palestinian-soldiers-opened-fire-at-stone-throwers",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank"
    ],
-   "bt": "T",
+   "bt": "Z",
    "role": "S",
-   "roleNote": "PCHR zählt den Hausbesitzer und seinen Neffen zu den Anwohnern, die bei der Abwehr Steine warfen. Vorname, Alter, Ort, Datum und verletzter Neffe passen, der Nachname lautet dort Theeb statt Yassin. Die Zuordnung ist deshalb weniger sicher.",
-   "roleNote_en": "PCHR describes the homeowner and his nephew throwing stones to defend the house. The given name, age, date, place and injured nephew match, but the surname is Theeb rather than Yassin. Identification is less certain."
+   "roleNote": "PCHR berichtet von Steinwürfen zur Abwehr und nennt den Hausbesitzer Theeb. Vorname, Alter, Ort und verletzter Neffe passen. B’Tselem nennt ihn Yasin und beschreibt, wie er die Angreifer zum Aufhören aufforderte. Ein eigener Steinwurf bleibt unsicher.",
+   "roleNote_en": "PCHR reports defensive stone-throwing and names the homeowner Theeb. The first name, age, location and injured nephew match. B’Tselem names him Yasin and says he asked the attackers to stop. His own involvement in stone-throwing remains uncertain."
   },
   {
    "date": "2026-10-02",
@@ -1759,22 +1760,24 @@
    "victims": "Bahaa al-Natsheh (19)",
    "victims_en": "Bahaa al-Natsheh (19)",
    "n": 1,
-   "shooter": "Bewaffneter des Außenpostens",
-   "shooter_en": "Armed man from the outpost",
+   "shooter": "Bewaffneter aus dem Außenposten Eretz Hazvi laut B’Tselem",
+   "shooter_en": "Armed man from the Eretz Hazvi outpost according to B’Tselem",
    "cat": "K2",
-   "context": "Israelisch: Molotowcocktails auf Außenposten. Palästinensisch: Siedler griffen Jugendliche an, Armee schoss.",
-   "context_en": "Israeli side: Molotov cocktails thrown at the outpost. Palestinian side: settlers attacked youths, the army fired.",
+   "context": "Sein Begleiter berichtete B’Tselem, al-Natsheh habe am Tor fotografiert. Als Schüsse fielen, seien beide geflohen. B’Tselem und PCHR schreiben den Schuss Siedlern zu.",
+   "context_en": "His companion told B’Tselem that al-Natsheh was taking photos at a gate and both ran when shots were fired. B’Tselem and PCHR attribute the shooting to settlers.",
    "legal": "–",
    "legal_en": "–",
    "src": "M",
    "links": [
     "https://www.timesofisrael.com/liveblog_entry/pa-19-year-old-killed-by-settler-gunfire-in-west-bank-body-confiscated-by-idf",
-    "https://english.wafa.ps/Pages/Details/175397"
+    "https://english.wafa.ps/Pages/Details/175397",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-civ/west-bank",
+    "https://pchrgaza.org/two-palestinians-killed-by-settler-militia-gunfire-in-two-separate-attacks-in-the-west-bank/"
    ],
-   "bt": "T",
+   "bt": "Z",
    "role": "V",
-   "roleNote": "Israelische Quellen melden Brandsätze. Palästinensische Quellen widersprechen.",
-   "roleNote_en": "Israeli sources report incendiary devices. Palestinian sources dispute the account."
+   "roleNote": "Erste Meldungen behaupteten einen Angriff mit Brandsätzen. Laut B’Tselem ergab eine von Haaretz zitierte Militärprüfung, dass die beiden Männer Glasflaschen dabeihatten und nichts warfen.",
+   "roleNote_en": "Early reports alleged a firebomb attack. According to B’Tselem, a military inquiry cited by Haaretz found that the two men were carrying glass bottles and threw nothing."
   },
   {
    "date": "2026-10-07",
@@ -1783,20 +1786,21 @@
    "victims": "Ali Hasan al-Bazari (44)",
    "victims_en": "Ali Hasan al-Bazari (44)",
    "n": 1,
-   "shooter": "Tödlicher Schuss laut Armee durch einen Kommandeur, laut PCHR durch einen Siedler",
-   "shooter_en": "The army attributes the shooting to a commander, PCHR to a settler",
+   "shooter": "Soldat laut B’Tselem, Kommandeur laut Armee, Siedler laut PCHR",
+   "shooter_en": "Soldier according to B’Tselem, commander according to the army, settler according to PCHR",
    "cat": "U",
-   "context": "Bei der Olivenernte kam es zu Gewalt. Laut Armee schossen auch ein Sicherheitsbeamter und ein weiterer Israeli. Ein Zeuge beschreibt einen Angriff auf die Erntehelfer.",
-   "context_en": "Violence broke out during the olive harvest. The army said a security officer and another Israeli also fired. A witness described an attack on the harvesters.",
+   "context": "Bei einem Angriff auf Olivenpflücker schossen laut B’Tselem sowohl Siedler als auch Soldaten. PCHR und B’Tselem widersprechen sich beim tödlichen Schuss. Die berichteten Steinwürfe aus einer Gruppe sind ihm persönlich nicht zuzuordnen.",
+   "context_en": "B’Tselem reports that settlers and soldiers fired during an attack on olive pickers. PCHR and B’Tselem disagree about the fatal shot. Reports of stones thrown by a group do not establish that he threw any.",
    "legal": "–",
    "legal_en": "–",
    "src": "A",
    "links": [
     "https://www.timesofisrael.com/palestinians-say-man-killed-as-settlers-raid-west-bank-village-accompanied-by-idf/",
     "https://pchrgaza.org/two-palestinians-killed-by-settler-militia-gunfire-in-two-separate-attacks-in-the-west-bank/",
-    "https://www.ochaopt.org/content/humanitarian-situation-report-15-october-2026"
+    "https://www.ochaopt.org/content/humanitarian-situation-report-15-october-2026",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
-   "bt": "T",
+   "bt": "S",
    "role": "V",
    "roleNote": "Offizier der palästinensischen Sicherheitskräfte. Laut Armee lief er mit einem verdächtigen Gegenstand auf einen Kommandeur zu. Ein Angriff ist nicht unabhängig bestätigt.",
    "roleNote_en": "Palestinian security officer. The army says he ran towards a commander carrying a suspicious object. An attack has not been independently confirmed."
@@ -2912,7 +2916,8 @@
      "age_en": "23",
      "status": "S",
      "role": "Gruppenführer des 775. Bataillons im Dienst am Kontrollpunkt",
-     "role_en": "Squad commander in the 775th Battalion on duty at the checkpoint"
+     "role_en": "Squad commander in the 775th Battalion on duty at the checkpoint",
+     "btMatch": true
     },
     {
      "name": "Yuval Shai Svilem",
@@ -2920,13 +2925,14 @@
      "age_en": "20",
      "status": "S",
      "role": "Soldat des 775. Bataillons im Dienst am Kontrollpunkt",
-     "role_en": "Soldier in the 775th Battalion on duty at the checkpoint"
+     "role_en": "Soldier in the 775th Battalion on duty at the checkpoint",
+     "btMatch": true
     }
    ],
    "type": "Schusswaffenangriff auf den Kontrollpunkt",
    "type_en": "Shooting attack on the checkpoint",
-   "perp": "Mohammad Jaaba und Firas Jaaba",
-   "perp_en": "Mohammad Jaaba and Firas Jaaba",
+   "perp": "Zwei palästinensische Schützen aus Hebron",
+   "perp_en": "Two Palestinian gunmen from Hebron",
    "affiliation": "Keine Gruppenzugehörigkeit belegt",
    "affiliation_en": "No group affiliation established",
    "outcome": "Israelische Soldaten erschossen beide Angreifer im Feuergefecht.",
@@ -2935,16 +2941,18 @@
     "https://www.timesofisrael.com/liveblog_entry/2-soldiers-killed-in-shooting-attack-at-west-bank-checkpoint-this-morning-idf-says/",
     "https://www.timesofisrael.com/liveblog_entry/idf-troops-seal-homes-of-2-gunmen-who-killed-2-soldiers-near-hebron/",
     "https://www.terrorism-info.org.il/en/spotlight-on-terrorism-and-the-israeli-palestinian-conflict-october-20-28-2026/",
-    "https://www.ochaopt.org/content/humanitarian-situation-report-29-october-2026"
+    "https://www.ochaopt.org/content/humanitarian-situation-report-29-october-2026",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/israel-sec-by-pal/west-bank",
+    "https://statistics.btselem.org/en/stats/since-cast-lead/by-date-of-incident/pal-by-israel-sec/west-bank"
    ],
    "flags": [
-    "Welcher Schütze welchen Soldaten tödlich traf, ist nicht belegt."
+    "Die Times of Israel nennt Mohammad und Firas Jaaba, B’Tselem Ahmad und Hamuda al-Ju’beh. Die Vornamen und die Zuordnung der tödlichen Schüsse bleiben offen."
    ],
    "flags_en": [
-    "The sources do not establish which gunman killed each soldier."
+    "The Times of Israel names Mohammad and Firas Jaaba, B’Tselem names Ahmad and Hamuda al-Ju’beh. The first names and the attribution of each fatal shot remain unresolved."
    ],
-   "shooter": "Mohammad Jaaba und Firas Jaaba",
-   "shooter_en": "Mohammad Jaaba and Firas Jaaba"
+   "shooter": "Zwei palästinensische Schützen aus Hebron",
+   "shooter_en": "Two Palestinian gunmen from Hebron"
   },
   {
    "id": "B01",

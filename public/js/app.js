@@ -45,7 +45,7 @@
   const BIEST_LC = EN ? "en" : "de";
   let UNTIL;
   const UPDATE_FROM = "2026-10-05";
-  const BT_UNTIL = "2026-09-30";
+  const BT_UNTIL = "2026-10-31";
   const CAT_ORDER = ["K1", "K2", "K3", "K4", "U"];
   const YEARS = ["2023", "2024", "2025", "2026"];
   const STATUS = { Z: L("Zivilist", "Civilian"), S: L("Sicherheitskraft", "Security personnel") };
@@ -518,7 +518,7 @@
   groupedBars($("#settler-chart"), $("#settler-legend"), SETTLER_INC);
   groupedBars($("#attack-chart"), $("#attack-legend"), PAL_ATTACKS);
 
-  fetch("/js/data/cases.json?v=20261221b")
+  fetch("/js/data/cases.json?v=20261230")
     .then((r) => r.json())
     .then((data) => {
       renderStats(data);
