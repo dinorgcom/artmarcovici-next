@@ -1,4 +1,4 @@
-import {getData as originData,integrate as originInit} from '/kulturatlas/gruppen65.js'
+import {getData as originData,integrate as originInit} from '/kulturatlas/gruppen66.js'
 let provenance=null
 import {$,$$,cat,categories,clamp,fmt,year,date,span,ord,yr,lo,hi,esc,icon,art,tag,place,point,count,caption,sets,wiki,norm,external,at,csv,dateInfo,placeType,assessed,limitedReview,undecided,reviewStatus,visualLabel,verdicts,broadInfo} from './shared.js'
 import {assessment,geographyPanel,badge,geoMatch,levelSource,qualifies,dated,areaOf,configurePast,priorView,priorMatch,juxtaposed,rationale,verdictBrief,awardSources} from './niveau.js?v=63'
@@ -13,7 +13,7 @@ import {timeBrief,reference} from './zeitblick.js'
 for(const el of $$('[data-i]'))el.outerHTML=icon(el.dataset.i)
 const base='/kulturatlas/'
 const wide={feature:'',periods:'',shifts:false,areas:false,peak:false,loose:false,direct:false,criterion:'alle'}
-const defaults=()=>({...wide,ax64:'c',g64:'',tab:'karte',a:lo,b:hi,q:'',region:'',source:'alle',geoKind:'alle',topic:'',reference:0,dating:'alle',linear:false,walk:'fenster',g:new Set(),scope:null,borders:false,list:false,sort:'asc',s:'kuppeln',id:'',subject:'',focus:'machu-picchu'})
+const defaults=()=>({...wide,ax64:'c',g64:'',review66:false,tab:'karte',a:lo,b:hi,q:'',region:'',source:'alle',geoKind:'alle',topic:'',reference:0,dating:'alle',linear:false,walk:'fenster',g:new Set(),scope:null,borders:false,list:false,sort:'asc',s:'kuppeln',id:'',subject:'',focus:'machu-picchu'})
 let trails=[],routes=[],trip=0,stages=[],backtrack=[]
 const series=()=>routes.find(t=>t.code===state.topic)
 let state=defaults(),lookup=new Map(),entries=[],unrestricted=[],past,basePool=[],data=[],filtered=[],guide,regionsView,ordered=[],selected=null,chart,map,compare,years,modal=$('#detail'),loaded=false
@@ -27,7 +27,7 @@ function urlParams(){
  if(s.tab!=='karte')put('ansicht',s.tab)
  if(['karte','chronik'].includes(s.tab)){
   if(s.a!==lo)put('von',yr(s.a));if(s.b!==hi)put('bis',yr(s.b))
-  if(s.g64||s.ax64!=='c')put('achse',s.ax64);if(s.g64)put('gruppe',s.g64)
+  if(s.review66)put('pruefung','199');if(s.g64||s.ax64!=='c')put('achse',s.ax64);if(s.g64)put('gruppe',s.g64)
   if(s.q)put('suche',s.q)
   if(s.g.size)put('kategorien',[...s.g].join(''))
   if(s.source!=='alle')put('bestand',s.source)
@@ -239,7 +239,7 @@ function filter(){
  $('#trail-bar').hidden=!topic
  if(topic)$('#trail-title').textContent=topic.name
  basePool=entries.filter(x=>
-  (!s.g64||provenance?.matches(x,s))&&
+  (!(s.g64||s.review66)||provenance?.matches(x,s))&&
   (!s.scope||s.scope(x))&&(!s.region||x.cc===s.region||areaOf(x)===s.region)
   &&(s.geoKind==='alle'||geoMatch(x,s.geoKind,s)||placeType(x)===s.geoKind||s.geoKind==='entstehung'&&['werk','standort'].includes(placeType(x)))
   &&(!topic||topic.ids.includes(x.id))
@@ -293,7 +293,7 @@ function changed(fit=false){
  stopTrip()
  chart.stop();update(true,true)
  if(fit&&filtered.length&&state.tab==='karte'){
-  if(state.q||state.region||state.g64)map.frame(filtered)
+  if(state.q||state.region||state.g64||state.review66)map.frame(filtered)
   else map.back()
  }
 }
@@ -339,7 +339,7 @@ function update(filters=false,commit=true){
  s.focus=selected?.id||''
  $('.time-title').dataset.total=count(filtered.length)
  $('#total').innerHTML=`<strong>${fmt(filtered.length)}</strong>${filtered.length===entries.length?' Einträge':' von '+fmt(entries.length)}`
- $('#clear').hidden=!(s.g64||s.areas||s.peak||s.criterion!=='alle'||s.q||s.region||s.g.size||s.source!=='alle'||s.a!==lo||s.b!==hi||s.scope||s.dating!=='alle'||s.geoKind!=='alle'||s.topic)
+ $('#clear').hidden=!(s.review66||s.g64||s.areas||s.peak||s.criterion!=='alle'||s.q||s.region||s.g.size||s.source!=='alle'||s.a!==lo||s.b!==hi||s.scope||s.dating!=='alle'||s.geoKind!=='alle'||s.topic)
  provenance?.sync()
  $('#asof').title='Kultur und Technik bis '+year(yr(s.b))
  $('#trail-play').disabled=!filtered.some(x=>!x.unplaced)
