@@ -36,8 +36,8 @@
     <script defer src="/wien-sonne-temperatur/annual-index-data.js"></script>
     <script defer src="/wien-sonne-temperatur/co2-data.js"></script>
     <script defer src="/wien-sonne-temperatur/app.js?v=20261008"></script>
-    <script defer src="/wien-sonne-temperatur/recent-data.js?v=20261004"></script>
-    <script defer src="/wien-sonne-temperatur/recent.js?v=20261008"></script>
+    <script defer src="/wien-sonne-temperatur/recent-data.js?v=20261230"></script>
+    <script defer src="/wien-sonne-temperatur/recent.js?v=20261230"></script>
   </head>
   <body>
     <div class="ambient" aria-hidden="true"></div>
@@ -280,7 +280,7 @@
         </noscript>
       </section>
 
-      <section class="recent" aria-labelledby="recent-title">
+      <section id="aktuell" class="recent" aria-labelledby="recent-title">
         <div class="recent-heading">
           <h2 id="recent-title"><span data-lang="de">2025 bis heute, Tag für Tag.</span><span data-lang="en">2025 to today, day by day.</span></h2>
           <p>
@@ -297,17 +297,15 @@
             <small id="recent-peak-date"><span data-lang="de">4. August 2026</span><span data-lang="en">4 August 2026</span></small>
           </div>
           <div>
-            <span data-lang="de">Sonnenstunden 2025</span>
-            <span data-lang="en">Sunshine hours 2025</span>
-            <strong id="recent-sun-2025"><span data-lang="de">2.032 h</span><span data-lang="en">2,032 h</span></strong>
-            <small data-lang="de">vollständiges Kalenderjahr</small>
-            <small data-lang="en">complete calendar year</small>
+            <span id="recent-sun-label"><span data-lang="de">Sonnenstunden 2026</span><span data-lang="en">Sunshine hours 2026</span></span>
+            <strong id="recent-sun-total"><span data-lang="de">2.184,8 h</span><span data-lang="en">2,184.8 h</span></strong>
+            <small id="recent-sun-period"><span data-lang="de">1. Jänner bis 29. Dezember</span><span data-lang="en">1 January – 29 December</span></small>
           </div>
           <div>
             <span data-lang="de">Datenstand</span>
             <span data-lang="en">Latest data</span>
-            <strong id="recent-latest-date"><span data-lang="de">3. Okt 2026</span><span data-lang="en">3 Oct 2026</span></strong>
-            <small id="recent-live-status"><span data-lang="de">wird automatisch aktualisiert</span><span data-lang="en">updated automatically</span></small>
+            <strong id="recent-latest-date"><span data-lang="de">30. Dez 2026</span><span data-lang="en">30 Dec 2026</span></strong>
+            <small id="recent-live-status"><span data-lang="de">Gespeicherte Messwerte</span><span data-lang="en">Saved observations</span></small>
           </div>
         </div>
 
@@ -316,23 +314,23 @@
             <button type="button" data-recent-mode="week" aria-pressed="true"><span data-lang="de">Wöchentlich</span><span data-lang="en">Weekly</span></button>
             <button type="button" data-recent-mode="day" aria-pressed="false"><span data-lang="de">Täglich</span><span data-lang="en">Daily</span></button>
           </div>
-          <p id="recent-freshness"><span data-lang="de">Temperatur bis 3. Oktober 2026, Sonne bis 3. Oktober 2026</span><span data-lang="en">Temperature up to 3 October 2026, sunshine up to 3 October 2026</span></p>
+          <p id="recent-freshness"><span data-lang="de">Temperatur bis 30. Dezember 2026, Sonne bis 29. Dezember 2026</span><span data-lang="en">Temperature up to 30 December 2026, sunshine up to 29 December 2026</span></p>
         </div>
 
         <div class="recent-reader" aria-live="polite">
           <div>
             <span id="recent-period-label"><span data-lang="de">Ausgewählte Woche</span><span data-lang="en">Selected week</span></span>
-            <strong id="recent-period"><span data-lang="de">28. September bis 4. Oktober 2026</span><span data-lang="en">28 September – 4 October 2026</span></strong>
+            <strong id="recent-period"><span data-lang="de">28. Dezember 2026 bis 3. Jänner 2027</span><span data-lang="en">28 December 2026 – 3 January 2027</span></strong>
           </div>
           <div>
             <span id="recent-temperature-label"><span data-lang="de">Wochenmaximum</span><span data-lang="en">Weekly maximum</span></span>
-            <strong class="recent-temperature-value" id="recent-temperature"><span data-lang="de">25,6 °C</span><span data-lang="en">25.6 °C</span></strong>
-            <small id="recent-temperature-detail"><span data-lang="de">am 30. September</span><span data-lang="en">on 30 September</span></small>
+            <strong class="recent-temperature-value" id="recent-temperature"><span data-lang="de">10,9 °C</span><span data-lang="en">10.9 °C</span></strong>
+            <small id="recent-temperature-detail"><span data-lang="de">am 29. Dezember</span><span data-lang="en">on 29 December</span></small>
           </div>
           <div>
             <span id="recent-sunshine-label"><span data-lang="de">Sonne in der Woche</span><span data-lang="en">Weekly sunshine</span></span>
-            <strong class="recent-sunshine-value" id="recent-sunshine"><span data-lang="de">63,4 h</span><span data-lang="en">63.4 h</span></strong>
-            <small id="recent-sunshine-detail"><span data-lang="de">6 von 7 Tageswerten verfügbar</span><span data-lang="en">6 of 7 daily values available</span></small>
+            <strong class="recent-sunshine-value" id="recent-sunshine"><span data-lang="de">2,8 h</span><span data-lang="en">2.8 h</span></strong>
+            <small id="recent-sunshine-detail"><span data-lang="de">2 von 7 Tageswerten verfügbar</span><span data-lang="en">2 of 7 daily values available</span></small>
           </div>
         </div>
 
@@ -350,10 +348,8 @@
           </svg>
         </div>
         <p class="recent-note">
-          <span data-lang="de">2026 ist ein laufendes Jahr und bleibt deshalb aus der Jahresgrafik oben ausgeschlossen. Die aktuelle Woche
-          kann unvollständig sein.</span>
-          <span data-lang="en">2026 is still in progress and is therefore excluded from the annual chart above. The current week
-          may be incomplete.</span>
+          <span data-lang="de">Die Jahresgrafik reicht bis Ende 2025. Neuere Messwerte können sich noch ändern. In der aktuellen Woche sind nur bereits verfügbare Tage enthalten.</span>
+          <span data-lang="en">The annual chart runs through 2025. Recent observations may be revised. The current week includes only days with available readings.</span>
         </p>
         <div class="recent-error" role="status" hidden>
           <span data-lang="de">Die aktuelle Detailgrafik konnte nicht geladen werden. Bitte die Seite neu laden.</span>

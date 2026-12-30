@@ -46,7 +46,9 @@
   const elements = {
     peakTemperature: document.getElementById("recent-peak-temperature"),
     peakDate: document.getElementById("recent-peak-date"),
-    sun2025: document.getElementById("recent-sun-2025"),
+    sunLabel: document.getElementById("recent-sun-label"),
+    sunTotal: document.getElementById("recent-sun-total"),
+    sunPeriod: document.getElementById("recent-sun-period"),
     latestDate: document.getElementById("recent-latest-date"),
     liveStatus: document.getElementById("recent-live-status"),
     freshness: document.getElementById("recent-freshness"),
@@ -137,17 +139,21 @@
     const temperatureRows = daily.filter((row) => row.temperature !== null);
     const sunshineRows = daily.filter((row) => row.sunshine !== null);
     const peak = d3.greatest(temperatureRows, (row) => row.temperature);
-    const sun2025 = d3.sum(
-      sunshineRows.filter((row) => row.date.getUTCFullYear() === 2025),
-      (row) => row.sunshine
-    );
     const lastTemperature = temperatureRows.at(-1);
     const lastSunshine = sunshineRows.at(-1);
     const latest = lastTemperature.date > lastSunshine.date ? lastTemperature : lastSunshine;
+    const year = lastSunshine.date.getUTCFullYear();
+    const yearStart = d3.utcYear.floor(lastSunshine.date);
+    const days = sunshineRows.filter((row) => row.date >= yearStart);
+    const complete = days.length === d3.utcDay.count(yearStart, lastSunshine.date) + 1;
 
     elements.peakTemperature.textContent = `${numberOne.format(peak.temperature)} °C`;
     elements.peakDate.textContent = fullDate.format(peak.date);
-    elements.sun2025.textContent = `${numberZero.format(sun2025)} h`;
+    elements.sunLabel.textContent = L(`Sonnenstunden ${year}`, `Sunshine hours ${year}`);
+    elements.sunTotal.textContent = `${numberOne.format(d3.sum(days, (row) => row.sunshine))} h`;
+    elements.sunPeriod.textContent = complete
+      ? dayMonth.formatRange(yearStart, lastSunshine.date)
+      : L(`Teilsumme aus ${days.length} Tagen`, `Partial sum for ${days.length} days`);
     elements.latestDate.textContent = shortDate.format(latest.date);
     elements.freshness.textContent = L(
       `Temperatur bis ${fullDate.format(lastTemperature.date)}, Sonne bis ${fullDate.format(lastSunshine.date)}`,
@@ -156,21 +162,24 @@
   }
 
   function updateReader(item) {
-    selectedDate = item.date;
+    // Keep the selected day when switching to its week and back.
+    if (mode === "day" || selectedDate < item.date || selectedDate > item.end) {
+      selectedDate = item.date;
+    }
 
     if (mode === "day") {
       elements.periodLabel.textContent = L("Ausgewählter Tag", "Selected day");
       elements.period.textContent = fullDate.format(item.date);
       elements.temperatureLabel.textContent = L("Tagesmaximum", "Daily maximum");
       elements.temperature.textContent = item.temperature === null
-        ? L("in Prüfung", "under review")
+        ? "–"
         : `${numberOne.format(item.temperature)} °C`;
       elements.temperatureDetail.textContent = item.temperature === null
         ? L("noch nicht verfügbar", "not yet available")
         : L("Maximaltemperatur in 2 m Höhe", "Maximum temperature at 2 m height");
       elements.sunshineLabel.textContent = L("Sonnenstunden", "Sunshine hours");
       elements.sunshine.textContent = item.sunshine === null
-        ? L("in Prüfung", "under review")
+        ? "–"
         : `${numberOne.format(item.sunshine)} h`;
       elements.sunshineDetail.textContent = item.sunshine === null
         ? L("noch nicht verfügbar", "not yet available")
@@ -260,7 +269,7 @@
       Math.min(mode === "day" ? 3 : 13, (innerWidth / values.length) * 0.68)
     );
 
-    svg.selectAll("*").remove();
+    svg.selectAll(":scope > :not(title, desc)").remove();
     svg.attr("viewBox", `0 0 ${width} ${height}`);
 
     svg
@@ -294,19 +303,20 @@
           .y((item) => yTemperature(item.temperature))
       );
 
-    const xAxis = svg
+    const months = d3.utcMonth.count(...x.domain());
+    const tickMonths = [1, 2, 3, 6, 12, 24].find((step) => innerWidth * step >= months * 60) || 36;
+    svg
       .append("g")
       .attr("class", "axis")
       .attr("transform", `translate(0,${height - margin.bottom})`)
       .call(
         d3
           .axisBottom(x)
-          .ticks(compact ? 5 : 9)
+          .ticks(d3.utcMonth.every(tickMonths))
           .tickSize(0)
           .tickPadding(12)
           .tickFormat((date) => monthYear.format(date))
       );
-    xAxis.selectAll("text").attr("text-anchor", compact ? "middle" : "middle");
 
     svg
       .append("g")
@@ -380,7 +390,7 @@
         updateSelection(values[index], index);
       });
 
-    const selectedIndex = bisector(values, selectedDate);
+    const selectedIndex = bisector(values, mode === "week" ? d3.utcMonday.floor(selectedDate) : selectedDate);
     updateSelection(values[selectedIndex], selectedIndex);
 
     if (!reduceMotion) {
@@ -406,19 +416,11 @@
     ]);
   }
 
-  function localIsoDate() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-  }
-
   async function refreshFromGeoSphere() {
     const query = new URLSearchParams({
       parameters: "tlmax,so_h",
       start: "2025-01-01",
-      end: localIsoDate(),
+      end: new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Vienna" }).format(new Date()),
       station_ids: "105",
       output_format: "geojson",
     });
@@ -430,11 +432,16 @@
       const payload = await response.json();
       const rows = rowsFromApi(payload);
       const refreshed = normaliseRows(rows);
-      if (!refreshed.length) throw new Error("Keine Messwerte");
+      // A stale or truncated API response must not replace the saved observations.
+      if (daily.some((row, i) => row.dateKey !== refreshed[i]?.dateKey
+        || (row.temperature !== null && refreshed[i].temperature === null)
+        || (row.sunshine !== null && refreshed[i].sunshine === null))) {
+        throw new Error("Unvollständige Messreihe");
+      }
 
       const previousLatest = daily.at(-1).date;
       daily = refreshed;
-      if (daily.at(-1).date > previousLatest) selectedDate = daily.at(-1).date;
+      if (+selectedDate === +previousLatest) selectedDate = daily.at(-1).date;
       elements.liveStatus.textContent = L("aktuell aus GeoSphere geladen", "loaded live from GeoSphere");
       updateSummary();
       render();
