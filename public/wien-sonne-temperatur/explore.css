@@ -1,0 +1,139 @@
+.study-nav, .study-row, .study-tools, .calendar-read, .calendar-scale, #calendar-values {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.study-nav {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.study-nav a { text-decoration: none; }
+.study-nav a::before { content: "↓"; margin-right: 8px; color: var(--accent); }
+.study-nav a:hover { color: var(--accent); }
+.study {
+  padding: clamp(54px, 6vw, 92px) 0;
+  border-bottom: 1px solid var(--line);
+  --metric: #f1bc60;
+  --cool: #85c4cd;
+}
+.study h2 {
+  margin: 14px 0 20px;
+  max-width: 1050px;
+  font: normal clamp(38px, 5vw, 72px)/1.02 var(--serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.study-intro { max-width: 670px; color: #bdb9b1; line-height: 1.65; }
+.study-note { max-width: 850px; color: #aca89f; font-size: 13px; line-height: 1.65; margin: 20px 0 0; }
+.study-result { font: normal clamp(21px, 2.2vw, 32px)/1.3 var(--serif); color: var(--metric); margin: 28px 0 0; text-wrap: pretty; }
+.study-tools { margin: 32px 0 24px; }
+.study-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+.study button, .study select, .study input[type=date] {
+  border: 1px solid #44413c;
+  border-radius: 3px;
+  background: #10100f;
+  font: 500 13px var(--sans);
+  color: var(--ink);
+  padding: 0 14px;
+  min-height: 42px;
+  cursor: pointer;
+}
+.study button[aria-pressed=true] { background: var(--metric); color: #080808; border-color: var(--metric); }
+.study button:hover, .study select:hover { border-color: var(--metric); }
+.study :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.study label { display: flex; gap: 12px; align-items: center; color: #bdb9b0; font-size: 13px; }
+.study select { min-width: 98px; }
+.study option:disabled { color: #777; }
+#explore-status { margin-block: 36px; }
+.year-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--line);
+  padding: 22px 0;
+  gap: 6px;
+}
+.year-values > div:first-child { color: var(--metric); }
+.year-values > div:nth-child(2) { color: var(--cool); }
+.year-values > div:last-child { color: #bcbab2; }
+.year-values span, .sun-group span, .sun-group small { font-size: 12px; letter-spacing: .06em; }
+.year-values span::before { content: ""; display: inline-block; vertical-align: middle; width: 22px; border-bottom: 3px solid; margin-right: 9px; }
+.year-values div:last-child span::before { border-bottom: 2px dashed; }
+.study strong {
+  display: block;
+  font: normal clamp(28px, 3.8vw, 54px)/1.1 var(--serif);
+  margin: 8px 0;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.study svg { display: block; width: 100%; }
+.study svg text { fill: #bcb8b0; font: 11px var(--sans); }
+.study svg .tick line { stroke: #ffffff20; }
+.study svg .domain { display: none; }
+#year-plot { height: clamp(265px, 34vh, 430px); margin-top: 16px; }
+#year-plot, #calendar { touch-action: pan-y; cursor: crosshair; }
+#cutoff { width: 100%; margin: 10px 0 14px; cursor: pointer; accent-color: var(--metric); }
+#cutoff-label { font-size: 14px; }
+.calendar-scale { justify-content: flex-start; font-size: 12px; color: #ccc8bd; margin: 18px 0; gap: 7px 18px; }
+.calendar-scale span::before {
+  content: ""; display: inline-block; width: 16px; height: 12px; margin-right: 6px;
+  background: var(--swatch); vertical-align: middle; border: 1px solid #ffffff25;
+}
+.calendar-read {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #0e0e0d;
+  border-block: 1px solid var(--line);
+  padding: 12px;
+}
+#calendar-values { font-size: 15px; color: #ccc8bd; gap: 10px 28px; font-variant-numeric: tabular-nums; }
+#calendar-values .active { color: #ffd58a; }
+.calendar-plot { position: relative; overflow: hidden; margin-top: 10px; }
+#calendar { display: block; width: 100%; height: clamp(570px, 51vw, 820px); }
+#calendar:focus-visible { outline-offset: -2px; }
+#calendar-cross {
+  pointer-events: none; position: absolute; width: 11px; height: 11px; border-radius: 50%;
+  border: 2px solid white; box-shadow: 0 0 0 1px black; transform: translate(-50%,-50%);
+}
+#calendar-cross::before, #calendar-cross::after {
+  content: ""; position: absolute; background: #fff9; box-shadow: 0 0 1px #0008;
+}
+#calendar-cross::before { width: 1px; height: 2000px; top: -1000px; left: 3px; }
+#calendar-cross::after { height: 1px; width: 3000px; top: 3px; left: -1500px; }
+#sun-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+#sun-tools label { display: grid; gap: 6px; }
+.sun-group {
+  display: grid; grid-template-columns: clamp(155px, 20%, 240px) minmax(0, 1fr);
+  align-items: center; border-top: 1px solid var(--line); padding-block: 26px; color: var(--cool);
+}
+.sun-group:last-child { border-bottom: 1px solid var(--line); color: #ff8768; }
+.sun-group svg { height: 120px; }
+.sun-group :is(span, small) { color: #cbc7bd; }
+@media (max-width: 750px) {
+  .study-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 4px; font-size: 12px; }
+  .study-intro { font-size: 15px; }
+  .study-tools { margin-top: 24px; }
+  .study-switch { width: 100%; display: grid; grid-template-columns: auto auto auto; gap: 4px; }
+  .study button { padding: 0 5px; font-size: clamp(11px, 3vw, 13px); }
+  .study select, .study input[type=date] { padding: 0 7px; font-size: 14px; }
+  .study-tools label { width: 100%; justify-content: space-between; }
+  .year-values { padding: 14px 0; gap: 2px; }
+  .year-values span { font-size: 10px; letter-spacing: 0; }
+  .year-values span::before { width: 10px; margin-right: 4px; }
+  .year-values strong { font-size: clamp(18px, 5.6vw, 34px); }
+  .calendar-scale { gap: 6px 12px; font-size: 11px; }
+  .calendar-read { padding: 8px 0; gap: 6px; }
+  #calendar-values { gap: 10px; font-size: 12px; flex-grow: 1; justify-content: space-evenly; }
+  #sun-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #sun-tools label { justify-content: stretch; }
+  #sun-tools select { width: 100%; }
+  .sun-group { grid-template-columns: minmax(0, 1fr); padding: 14px 0; gap: 12px; }
+  .sun-group div { display: flex; align-items: center; justify-content: space-between; }
+  .sun-group strong { font-size: 24px; }
+  .sun-group span, .sun-group small { font-size: 11px; }
+  #cutoff-label { font-size: 12px; }
+}

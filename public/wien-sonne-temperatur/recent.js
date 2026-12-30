@@ -413,12 +413,13 @@
       stamp.slice(0, 10),
       parameters.tlmax.data[index],
       parameters.so_h.data[index],
+      parameters.rr?.data[index] ?? null,
     ]);
   }
 
   async function refreshFromGeoSphere() {
     const query = new URLSearchParams({
-      parameters: "tlmax,so_h",
+      parameters: "tlmax,so_h,rr",
       start: "2025-01-01",
       end: new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Vienna" }).format(new Date()),
       station_ids: "105",
@@ -441,6 +442,8 @@
 
       const previousLatest = daily.at(-1).date;
       daily = refreshed;
+      window.VIENNA_RECENT_DAILY = rows;
+      window.dispatchEvent(new Event("vienna-readings"));
       if (+selectedDate === +previousLatest) selectedDate = daily.at(-1).date;
       elements.liveStatus.textContent = L("aktuell aus GeoSphere geladen", "loaded live from GeoSphere");
       updateSummary();

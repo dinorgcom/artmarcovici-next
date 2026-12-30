@@ -31,13 +31,15 @@
     <meta name="twitter:image:alt" content="Wärmestreifen für Wien seit 1880, von kühl (blau) bis warm (rot)">
     <link rel="stylesheet" href="/shared/biest-brand.css">
     <link rel="stylesheet" href="/wien-sonne-temperatur/styles.css?v=20261014" />
+    <link rel="stylesheet" href="/wien-sonne-temperatur/explore.css?v=20261231" />
     <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script defer src="/wien-sonne-temperatur/data.js"></script>
     <script defer src="/wien-sonne-temperatur/annual-index-data.js"></script>
     <script defer src="/wien-sonne-temperatur/co2-data.js"></script>
     <script defer src="/wien-sonne-temperatur/app.js?v=20261008"></script>
-    <script defer src="/wien-sonne-temperatur/recent-data.js?v=20261230"></script>
-    <script defer src="/wien-sonne-temperatur/recent.js?v=20261230"></script>
+    <script defer src="/wien-sonne-temperatur/recent-data.js?v=20261231"></script>
+    <script defer src="/wien-sonne-temperatur/recent.js?v=20261231"></script>
+    <script defer src="/wien-sonne-temperatur/explore.js?v=20261231"></script>
   </head>
   <body>
     <div class="ambient" aria-hidden="true"></div>
@@ -53,10 +55,19 @@
         <p class="eyebrow"><span data-lang="de">DATENARBEIT / 1880 BIS 2025 / GEOSPHERE AUSTRIA</span><span data-lang="en">DATA WORK / 1880 TO 2025 / GEOSPHERE AUSTRIA</span></p>
         <h1 id="page-title"><span data-lang="de">146 Jahre</span><span data-lang="en">146 years</span> <span class="title-rest" data-lang="de">Wien im Licht.</span><span class="title-rest" data-lang="en">Vienna in light.</span></h1>
         <p class="hero-copy">
-          <span data-lang="de">Jährliche Sonnenscheindauer und der heißeste Tag jedes Jahres. Eine Stadt, zwei Klimaspuren.</span>
-          <span data-lang="en">Annual sunshine duration and the hottest day of every year. One city, two climate traces.</span>
+          <span data-lang="de">Wie verändert sich das Wetter in Wien? Sonnenstunden, Hitze und Niederschlag an der Hohen Warte, Tag für Tag seit 1880.</span>
+          <span data-lang="en">How is Vienna’s weather changing? Sunshine, heat and precipitation at Hohe Warte, day by day since 1880.</span>
         </p>
       </section>
+
+      <nav class="study-nav" aria-label="Zum Abschnitt" data-en-aria-label="Jump to section">
+        <a href="#jahresvergleich" data-en-text="Yearly comparison">Jahresvergleich</a>
+        <a href="#klimakalender" data-en-text="Climate calendar">Klimakalender</a>
+        <a href="#gleiche-sonne" data-en-text="Same sunshine">Gleiche Sonne</a>
+        <a href="#video">Video</a>
+        <a href="#zeitreihe" data-en-text="Annual records">Jahreswerte</a>
+        <a href="#aktuell" data-en-text="Latest readings">Aktuelle Messwerte</a>
+      </nav>
 
       <section class="facts" aria-label="Kennzahlen der Auswertung" data-en-aria-label="Key figures of the analysis">
         <div class="fact">
@@ -83,7 +94,75 @@
         </div>
       </section>
 
-      <section class="video" aria-labelledby="video-title">
+      <div id="explore">
+        <p id="explore-status" role="status" data-en-text="Loading daily observations…">Tageswerte werden geladen …</p>
+
+        <section id="jahresvergleich" class="study" aria-labelledby="years-title">
+          <p class="section-kicker" data-en-text="01 / YEARLY COMPARISON">01 / JAHRESVERGLEICH</p>
+          <h2 id="years-title" data-en-text="How does this year compare?">Wie liegt Wien im Vergleich?</h2>
+          <p class="study-intro" data-en-text="Follow sunshine and hot days from January onwards. Move the marker to compare the same date across years.">Wie viel Sonne, wie viele heiße Tage hat Wien seit Jänner erlebt? Verschiebe die Linie und vergleiche die Jahre am selben Stichtag.</p>
+          <div class="study-tools">
+            <div class="study-switch" id="year-metric">
+              <button type="button" aria-pressed="true" data-en-text="Sunshine hours">Sonnenstunden</button>
+              <button type="button" aria-pressed="false" data-en-text="Days ≥ 30 °C">Tage ≥ 30 °C</button>
+              <button type="button" aria-pressed="false" data-en-text="Days ≥ 35 °C">Tage ≥ 35 °C</button>
+            </div>
+            <label><span data-en-text="Year">Jahr</span><select id="target-year"></select></label>
+          </div>
+          <div class="year-values">
+            <div><span></span><strong></strong></div>
+            <div><span></span><strong></strong></div>
+            <div><span>Ø 1991–2020</span><strong></strong></div>
+          </div>
+          <svg id="year-plot" role="img" aria-labelledby="years-title"></svg>
+          <input type="range" min="0" max="364" id="cutoff" aria-label="Stichtag" data-en-aria-label="Cut-off date">
+          <div class="study-row"><output for="cutoff" id="cutoff-label"></output><button type="button" id="cutoff-end" data-en-text="Last reading →">Letzter Messwert →</button></div>
+          <p class="study-result" id="year-result"></p>
+          <p class="study-note" data-en-text="Each line adds up daily readings from 1 January. The dashed line is the 1991–2020 average. Leap days are omitted from all three lines. Totals stop at the first missing reading. Recent values may be revised.">Die Linien summieren die Tageswerte ab 1. Jänner. Gestrichelt ist der Durchschnitt 1991–2020. Der 29. Februar entfällt in allen drei Reihen. Die Summen enden vor der ersten Messlücke. Aktuelle Werte sind vorläufig.</p>
+        </section>
+
+        <section id="klimakalender" class="study" aria-labelledby="calendar-title">
+          <p class="section-kicker" data-en-text="02 / DAILY OBSERVATIONS SINCE 1880">02 / TAGESWERTE SEIT 1880</p>
+          <h2 id="calendar-title" data-en-text="Vienna’s climate calendar">Wiens Klimakalender</h2>
+          <p class="study-intro" data-en-text="One row per year, one square per day. Select a month to zoom in. Tap a square or use the arrow keys to explore individual readings.">Eine Zeile pro Jahr, ein Feld pro Tag. Wähle einen Monat zum Vergrößern. Tippe auf ein Feld oder nutze die Pfeiltasten für einzelne Messwerte.</p>
+          <div class="study-tools">
+            <div class="study-switch" id="calendar-metric">
+              <button type="button" aria-pressed="true" data-en-text="Daily high">Tagesmaximum</button>
+              <button type="button" aria-pressed="false" data-en-text="Sunshine">Sonne</button>
+              <button type="button" aria-pressed="false" data-en-text="Precipitation">Niederschlag</button>
+            </div>
+            <label><span data-en-text="View">Ansicht</span><select id="calendar-month"><option value="-1" data-en-text="Full year">Ganzes Jahr</option></select></label>
+          </div>
+          <div class="calendar-scale" id="calendar-legend"></div>
+          <div class="calendar-read">
+            <input id="calendar-date" type="date" min="1880-01-01" value="2025-07-03" aria-label="Datum" data-en-aria-label="Date">
+            <output id="calendar-values" for="calendar-date"></output>
+          </div>
+          <div class="calendar-plot">
+            <canvas tabindex="0" id="calendar" role="img" aria-labelledby="calendar-title" aria-describedby="calendar-values"></canvas>
+            <div id="calendar-cross" aria-hidden="true"></div>
+          </div>
+          <p class="study-note" id="calendar-note"></p>
+        </section>
+
+        <section id="gleiche-sonne" class="study" aria-labelledby="sun-title">
+          <p class="section-kicker" data-en-text="03 / COMPARING DAYS">03 / TAGE IM VERGLEICH</p>
+          <h2 id="sun-title" data-en-text="Same sunshine, different temperature?">Gleiche Sonne, andere Temperatur?</h2>
+          <p class="study-intro" data-en-text="Compare daily highs in the same month with similar hours of sunshine. Each point represents a day. The vertical line marks the mean.">Vergleiche Tageshöchstwerte im selben Monat bei ähnlich langer Sonnenscheindauer. Jeder Punkt steht für einen Tag, der senkrechte Strich für den Mittelwert.</p>
+          <div class="study-tools" id="sun-tools">
+            <label><span data-en-text="Month">Monat</span><select id="sun-month"></select></label>
+            <label><span data-en-text="Hours of sunshine">Sonnenstunden</span><select id="sun-hours"></select></label>
+            <label><span data-en-text="Earlier period">Früher</span><select id="sun-before"></select></label>
+            <label><span data-en-text="Later period">Später</span><select id="sun-after"></select></label>
+          </div>
+          <div id="sun-plot"></div>
+          <p class="study-result" id="sun-result" aria-live="polite"></p>
+          <p class="study-note" data-en-text="Only days with both readings count. We show a difference only with at least 20 matching days per period. Sunshine duration does not measure solar energy. Wind, humidity, weather patterns and changes in instrumentation can also affect the comparison. It cannot establish a cause.">Es zählen nur Tage mit beiden Messwerten. Eine Differenz zeigen wir ab 20 passenden Tagen pro Zeitraum. Die Sonnenscheindauer misst keine Strahlungsenergie. Wind, Feuchtigkeit, Wetterlage und Änderungen der Messtechnik können den Vergleich beeinflussen. Daraus lässt sich keine Ursache ableiten.</p>
+        </section>
+      </div>
+
+
+      <section id="video" class="video" aria-labelledby="video-title">
         <div class="video-heading">
           <p class="section-kicker"><span data-lang="de">VIDEO / 24 MINUTEN</span><span data-lang="en">VIDEO / 24 MINUTES</span></p>
           <h2 id="video-title"><span data-lang="de">Wetter, Temperatur und CO₂ im Datencheck.</span><span data-lang="en">Weather, temperature and CO₂: a data check.</span></h2>
@@ -102,7 +181,7 @@
         </figure>
       </section>
 
-      <section class="visual" aria-labelledby="visual-title">
+      <section id="zeitreihe" class="visual" aria-labelledby="visual-title">
         <div class="visual-heading">
           <div>
             <p class="section-kicker"><span data-lang="de">ZEITREIHE</span><span data-lang="en">TIME SERIES</span></p>
@@ -348,8 +427,8 @@
           </svg>
         </div>
         <p class="recent-note">
-          <span data-lang="de">Die Jahresgrafik reicht bis Ende 2025. Neuere Messwerte können sich noch ändern. In der aktuellen Woche sind nur bereits verfügbare Tage enthalten.</span>
-          <span data-lang="en">The annual chart runs through 2025. Recent observations may be revised. The current week includes only days with available readings.</span>
+          <span data-lang="de">Die historische Jahresgrafik reicht bis Ende 2025. Neuere Messwerte können sich noch ändern. In der aktuellen Woche sind nur bereits verfügbare Tage enthalten.</span>
+          <span data-lang="en">The historical annual chart runs through 2025. Recent observations may be revised. The current week includes only days with available readings.</span>
         </p>
         <div class="recent-error" role="status" hidden>
           <span data-lang="de">Die aktuelle Detailgrafik konnte nicht geladen werden. Bitte die Seite neu laden.</span>
@@ -421,6 +500,7 @@
             in 1959; the correlation with the temperature–sunshine ratio therefore covers 67 shared years up to 2025.</span>
           </p>
         </div>
+        <p class="study-note" data-en-text="The climate calendar and comparisons use GeoSphere Austria daily station data (105, Wien Hohe Warte). Daily highs cover 18:10 UTC the previous day to 18:00 UTC, sunshine 23:00 to 23:00 UTC, and precipitation 06:01 to 06:00 UTC the following day. The readings refer to the same observation date but different time windows.">Kalender und Vergleiche verwenden GeoSphere-Tageswerte der Station 105, Wien Hohe Warte. Das Tagesmaximum umfasst 18:10 Uhr des Vortags bis 18:00 Uhr, die Sonne 23:00 Uhr des Vortags bis 23:00 Uhr und der Niederschlag 06:01 Uhr bis 06:00 Uhr des Folgetags (jeweils UTC). Die Messwerte beziehen sich auf dasselbe Stationsdatum, aber unterschiedliche Zeitfenster.</p>
         <div class="source-line">
           <span data-lang="de">Quellen: GeoSphere Austria, Stationsdaten v2, CC BY 4.0; NOAA Global Monitoring Laboratory</span>
           <span data-lang="en">Sources: GeoSphere Austria (Austria’s national weather and geological service, formerly ZAMG), station data v2, CC BY 4.0; NOAA Global Monitoring Laboratory</span>
