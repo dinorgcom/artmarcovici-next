@@ -1,4 +1,4 @@
-import {getData as originData,integrate as originInit} from '/kulturatlas/gruppen66.js'
+import {getData as originData,integrate as originInit} from '/kulturatlas/gruppen67.js'
 let provenance=null
 import {$,$$,cat,categories,clamp,fmt,year,date,span,ord,yr,lo,hi,esc,icon,art,tag,place,point,count,caption,sets,wiki,norm,external,at,csv,dateInfo,placeType,assessed,limitedReview,undecided,reviewStatus,visualLabel,verdicts,broadInfo} from './shared.js'
 import {assessment,geographyPanel,badge,geoMatch,levelSource,qualifies,dated,areaOf,configurePast,priorView,priorMatch,juxtaposed,rationale,verdictBrief,awardSources} from './niveau.js?v=63'
@@ -27,7 +27,7 @@ function urlParams(){
  if(s.tab!=='karte')put('ansicht',s.tab)
  if(['karte','chronik'].includes(s.tab)){
   if(s.a!==lo)put('von',yr(s.a));if(s.b!==hi)put('bis',yr(s.b))
-  if(s.review66)put('pruefung','199');if(s.g64||s.ax64!=='c')put('achse',s.ax64);if(s.g64)put('gruppe',s.g64)
+  if(s.review66)put('pruefung',s.review66);if(s.g64||s.ax64!=='c')put('achse',s.ax64);if(s.g64)put('gruppe',s.g64)
   if(s.q)put('suche',s.q)
   if(s.g.size)put('kategorien',[...s.g].join(''))
   if(s.source!=='alle')put('bestand',s.source)
