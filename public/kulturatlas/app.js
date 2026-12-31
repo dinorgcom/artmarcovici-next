@@ -1,4 +1,4 @@
-import {getData as originData,integrate as originInit} from '/kulturatlas/gruppen70.js'
+import {getData as originData,integrate as originInit} from '/kulturatlas/gruppen71.js'
 let provenance=null
 import {$,$$,cat,categories,clamp,fmt,year,date,span,ord,yr,lo,hi,esc,icon,art,tag,place,point,count,caption,sets,wiki,norm,external,at,csv,dateInfo,placeType,assessed,limitedReview,undecided,reviewStatus,visualLabel,verdicts,broadInfo} from './shared.js'
 import {assessment,geographyPanel,badge,geoMatch,levelSource,qualifies,dated,areaOf,configurePast,priorView,priorMatch,juxtaposed,rationale,verdictBrief,awardSources} from './niveau.js?v=63'
