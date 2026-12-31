@@ -1,6 +1,6 @@
 // Extracted from the original standalone Vite build. All counts use one archive.
 async function dataset(name) {
-  const response = await fetch("/femizide/data/" + name + ".json?v=20261231");
+  const response = await fetch("/femizide/data/" + name + ".json?v=20261231b");
   if (!response.ok) throw new Error(name + " " + response.status);
   return response.json();
 }
@@ -261,7 +261,8 @@ function Be() {
     if (
       (k.revision === "changed" && !t.audit?.changed.length) ||
       (k.revision === "trials" && !t.audit?.changed.includes("trial")) ||
-      (k.revision === "limited" && !t.audit?.unavailable?.length) ||
+      (k.revision === "limited" && !t.audit?.followup) ||
+      (k.revision === "open" && !t.audit?.followup?.open) ||
       (k.revision === "review" && !t.review) ||
       (k.revision === "scheduled" && !t.trial?.scheduled?.length) ||
       (["new", "update"].includes(k.revision) &&
@@ -300,6 +301,8 @@ function Be() {
           t.trial?.date,
           t.trial?.scope,
           t.audit?.list?.date,
+          t.audit?.followup?.finding,
+          t.audit?.followup?.open,
           reviewLabels[t.review],
           ...(t.trial?.scheduled || []),
           t.location && t.location.city,
@@ -474,6 +477,32 @@ function He(e) {
   </div>`
     : "";
 }
+const decisionNames = {
+  "JJT_20260903_OLG0009_0180BS00181_26P0000_000.html": "OLG Wien · 18 Bs 181/26p",
+  "JJT_20260528_OLG0009_0230BS00132_26V0000_000.html": "OLG Wien · 23 Bs 132/26v",
+  "JJT_20260422_OGH0002_0130OS00020_26D0000_000.html": "OGH · 13 Os 20/26d",
+  "JJT_20250513_OGH0002_0140OS00033_25X0000_000.html": "OGH · 14 Os 33/25x",
+  "JJT_20210201_OGH0002_0110OS00126_20V0000_000.html": "OGH · 11 Os 126/20v",
+  "JJT_20230531_OGH0002_0130OS00014_23T0000_001.html": "OGH · 13 Os 14/23t (1)",
+  "JJT_20230531_OGH0002_0130OS00014_23T0000_000.html": "OGH · 13 Os 14/23t (2)",
+  "JJT_20230228_OGH0002_0140OS00010_23M0000_000.html": "OGH · 14 Os 10/23m"
+};
+function sourceName(href) {
+  const url = new URL(href);
+  return decisionNames[url.pathname.split("/").pop()] || url.hostname.replace(/^www[.]/, "");
+}
+function followupPanel(v) {
+  if (!v) return "";
+  const links = v.sources.map((href) =>
+    `<a target="_blank" rel="noopener noreferrer" href="${f(href)}">${f(sourceName(href))} ↗</a>`
+  ).join(" · ");
+  return `<div class="recheck">
+    <h4>Nachprüfung</h4>
+    <div>${f(v.finding)}</div>
+    ${v.open ? '<div class="open-question"><strong>Offene Frage</strong> <span>' + f(v.open) + '</span></div>' : ""}
+    <div><span>Neue Belege</span> ${links}</div>
+  </div>`;
+}
 function auditPanel(e) {
   const audit = e.audit;
   if (!audit) return "";
@@ -490,7 +519,7 @@ function auditPanel(e) {
       · <span>Datumsangabe</span> <span>${f(list.date)}</span>
       · <span>Alter laut Liste</span> <span>${f(list.ages)}</span></div>`
       : "<div>Ergänzung außerhalb der AÖF-Jahresliste.</div>"}
-    ${audit.unavailable?.length ? "<div>Einzelne ältere Links waren beim Abruf gesperrt oder nicht erreichbar.</div>" : ""}
+    ${followupPanel(audit.followup)}
   </div>`;
 }
 function Pe(e) {
@@ -589,7 +618,7 @@ function Pe(e) {
     <div class="block full">
       <h4>Quellen</h4>
       <ul class="sources">
-        ${d.map((s) => `<li><a href="${f(s)}" target="_blank" rel="noopener noreferrer" title="${f(s)}">${f(new URL(s).hostname.replace(/^www[.]/, ""))} <span>↗</span></a>${e.audit?.unavailable?.includes(s) ? ' <small class="update-label">Abruf offen</small>' : e.audit?.sources.includes(s) ? ' <small class="update-label">Zusätzliche Quelle</small>' : e.revision?.sources.includes(s) ? ' <small class="update-label">Aktueller Beleg</small>' : ""}</li>`).join("")}
+        ${d.map((s) => `<li><a href="${f(s)}" target="_blank" rel="noopener noreferrer" title="${f(s)}">${f(sourceName(s))} <span>↗</span></a>${e.audit?.followup?.sources.includes(s) ? ' <small class="update-label">Nachprüfung</small>' : e.audit?.followup?.restored?.includes(s) ? ' <small class="update-label">Wieder erreichbar</small>' : e.audit?.sources.includes(s) ? ' <small class="update-label">Zusätzliche Quelle</small>' : e.revision?.sources.includes(s) ? ' <small class="update-label">Aktueller Beleg</small>' : ""}</li>`).join("")}
       </ul>
     </div>
   </div>`;
@@ -1526,6 +1555,7 @@ function navigateArchive() {
     nachtraege: "changed",
     verfahren: "trials",
     quellenlage: "limited",
+    offen: "open",
   }[id];
   const reset = document.getElementById("f-reset");
   if (preset) {

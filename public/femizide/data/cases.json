@@ -98,7 +98,7 @@
       "citizenship": "Österreich",
       "origin": "Österreich",
       "religion": null,
-      "outcome": "Festnahme; verurteilt zu lebenslanger Haft und Einweisung (Juni 2019), nicht rechtskräftig (Stand Ende 2019)",
+      "outcome": "Erstinstanzlich lebenslange Haft und Unterbringung im Juni 2019.",
       "residence_status": "staatsbuerger",
       "psychiatric_evaluation": "zurechnungsfaehig"
     },
@@ -116,7 +116,9 @@
       "https://www.derstandard.at/story/2000100746028/Ex-Partnerin-in-NOe-erstochen-Verdaechtiger-ist-zurechnungsfaehig",
       "https://burgenland.orf.at/v2/news/stories/2959847/",
       "https://orf.at/stories/3128062/",
-      "https://noe.orf.at/stories/3001952/"
+      "https://noe.orf.at/stories/3001952/",
+      "https://www.diepresse.com/5649857/ex-partnerin-in-krumbach-erstochen-lebenslange-haft-und-einweisung",
+      "https://noe.orf.at/v2/news/stories/2958206/"
     ],
     "notes": "Die Frau hatte aus Angst vor ihrem Ex-Partner eine Kamera installiert, die den Angriff aufzeichnete. Die AÖF nennt für den Mann 42 Jahre, der ORF beim Prozess 43.",
     "analysis": {
@@ -134,6 +136,7 @@
       "date": "2026-12-31",
       "changed": [
         "trial",
+        "perpetrator",
         "notes"
       ],
       "sources": [
@@ -147,10 +150,22 @@
         "ages": "50 / 42",
         "page": 1
       },
-      "unavailable": [
-        "https://burgenland.orf.at/v2/news/stories/2959847/"
-      ],
-      "removed": 1
+      "removed": 1,
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.diepresse.com/5649857/ex-partnerin-in-krumbach-erstochen-lebenslange-haft-und-einweisung",
+          "https://noe.orf.at/v2/news/stories/2958206/"
+        ],
+        "finding": "Der ORF-Bericht aus dem Burgenland ist wieder abrufbar. Die Verteidigung meldete nach dem Urteil Nichtigkeitsbeschwerde und Berufung an.",
+        "open": "Eine spätere Entscheidung über die Rechtsmittel ist nicht belegt.",
+        "restored": [
+          "https://burgenland.orf.at/v2/news/stories/2959847/"
+        ],
+        "changed": [
+          "perpetrator"
+        ]
+      }
     }
   },
   {
@@ -795,26 +810,28 @@
       "citizenship": "Deutschland",
       "origin": "Deutschland",
       "religion": null,
-      "outcome": "Festnahme (31.7.2019); verurteilt zu lebenslanger Haft, nicht rechtskräftig (Stand September 2020)",
+      "outcome": "Schuldspruch wegen Mordes und schweren Raubes. Erstinstanzlich lebenslange Haft.",
       "residence_status": "unbekannt",
-      "psychiatric_evaluation": null
+      "psychiatric_evaluation": "zurechnungsfaehig"
     },
-    "method": null,
+    "method": "Der OGH nennt Würgen, Verschluss der Atemwege und die Folgen einer Schnittverletzung als zusammenwirkende Todesursachen.",
     "motive": "Motiv im Prozess offen geblieben; Anklage wegen Mordes und schweren Raubs; mutmaßliche Geldnot des Täters",
     "children_affected": null,
     "trial": {
       "court": "Landesgericht St. Pölten (Geschworene)",
       "date": "2020-09-01",
-      "verdict": "Lebenslange Haft wegen Mordes und schweren Raubs (einstimmig), nicht rechtskräftig (Nichtigkeitsbeschwerde und Strafberufung angemeldet)"
+      "verdict": "Das Landesgericht verhängte lebenslange Haft. Am 1. Februar 2021 wies der OGH die Nichtigkeitsbeschwerde zurück und leitete die Berufung an das Oberlandesgericht Wien weiter (11 Os 126/20v)."
     },
     "sources": [
       "https://noe.orf.at/stories/3064688/",
       "https://www.meinbezirk.at/perg/c-lokales/mord-in-greinsfurth-39-jaehriger-deutscher-festgenommen_a3545976",
-      "https://www.sn.at/panorama/oesterreich/obdachloser-nach-raubmord-in-u-haft-art-314393",
-      "https://www.noen.at/amstetten/mordfall-greinsfurth-obdachloser-deutscher-ist-tatverdaechtig-greinsfurth-ermittlung-mord-156865323",
-      "https://www.tips.at/nachrichten/amstetten/blaulicht/515210-mord-an-52-jaehriger-in-amstetten-lebenslange-freiheitsstrafe"
+      "https://www.tips.at/nachrichten/amstetten/blaulicht/515210-mord-an-52-jaehriger-in-amstetten-lebenslange-freiheitsstrafe",
+      "https://noe.orf.at/stories/3006762/",
+      "https://noe.orf.at/stories/3024551/",
+      "https://www.tt.com/artikel/17289031/lebenslange-haft-fuer-deutschen-wegen-mordes-in-amstetten",
+      "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20210201_OGH0002_0110OS00126_20V0000_000/JJT_20210201_OGH0002_0110OS00126_20V0000_000.html"
     ],
-    "notes": "Nicht in der AÖF-Medienliste 2019 enthalten (diese umfasst nur Taten durch (Ex-)Partner, Familienmitglieder oder Personen mit Naheverhältnis); ergänzt auf Basis von Medienberichten im Kontext der BKA-Gesamtzahl von 39 Morden an Frauen 2019. Die 52-jährige Supermarktangestellte aus Oberösterreich wurde laut Ermittlern am 28.5.2019 gegen 20:30 Uhr getötet; ihre Leiche wurde am selben Abend in einem Gebüsch neben dem Parkplatz des Einkaufszentrums WestSide City gefunden. Der zuletzt obdachlose deutsche Staatsbürger wurde rund zwei Monate später festgenommen; bei ihm wurde das Handy des Opfers gefunden, DNA-Spuren belasteten ihn. Er bestritt die Tat ('Das ist eine Lüge'). Genaues Tötungsdelikt/Todesursache in den berichteten Quellen nicht genannt; Gericht wertete das Vorgehen als 'besonders heimtückisch' und die Tat als 'bestialisch'. Täter zum Tatzeitpunkt 39, bei Verurteilung 40 Jahre alt.",
+    "notes": "Die Frau wurde nach der Arbeit auf dem Weg zu ihrem Auto angegriffen. Der Mann war bei der Anklage 39 und beim Prozess 40 Jahre alt. Dieser Fall ergänzt die AÖF-Liste 2019.",
     "analysis": {
       "motive_category": "finanziell",
       "motive_basis": "urteil",
@@ -828,15 +845,37 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial",
+        "perpetrator",
+        "method",
+        "notes"
+      ],
       "sources": [
         "https://www.tips.at/nachrichten/amstetten/blaulicht/515210-mord-an-52-jaehriger-in-amstetten-lebenslange-freiheitsstrafe"
       ],
       "list": null,
-      "unavailable": [
-        "https://www.sn.at/panorama/oesterreich/obdachloser-nach-raubmord-in-u-haft-art-314393",
-        "https://www.noen.at/amstetten/mordfall-greinsfurth-obdachloser-deutscher-ist-tatverdaechtig-greinsfurth-ermittlung-mord-156865323"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://noe.orf.at/stories/3006762/",
+          "https://noe.orf.at/stories/3024551/",
+          "https://www.tt.com/artikel/17289031/lebenslange-haft-fuer-deutschen-wegen-mordes-in-amstetten",
+          "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20210201_OGH0002_0110OS00126_20V0000_000/JJT_20210201_OGH0002_0110OS00126_20V0000_000.html"
+        ],
+        "finding": "Der Oberste Gerichtshof dokumentiert die Todesursache und den Schuldspruch wegen Mordes und schweren Raubes.",
+        "open": "Die Entscheidung des Oberlandesgerichts über die Strafhöhe ist nicht belegt.",
+        "replaced": [
+          "https://www.sn.at/panorama/oesterreich/obdachloser-nach-raubmord-in-u-haft-art-314393",
+          "https://www.noen.at/amstetten/mordfall-greinsfurth-obdachloser-deutscher-ist-tatverdaechtig-greinsfurth-ermittlung-mord-156865323"
+        ],
+        "changed": [
+          "trial",
+          "perpetrator",
+          "method",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -1540,13 +1579,14 @@
     "sources": [
       "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2019_Liste-AOEF.pdf",
       "https://www.derstandard.at/story/2000109547486/polizei-ermittelt-in-kitzbuehel-wegen-fuenffachen-mordes",
-      "https://de.wikipedia.org/wiki/F%C3%BCnffachmord_in_Kitzb%C3%BChel",
       "https://tirol.orf.at/stories/3062001/",
       "https://www.derstandard.at/story/2000119316338/angeklagter-im-fuenffachmord-in-kitzbuehel-bekannte-sich-schuldig",
       "https://tirol.orf.at/stories/3062923/",
-      "https://orf.at/stories/3139900/"
+      "https://orf.at/stories/3139900/",
+      "https://www.tt.com/artikel/30747773/fuenffachmord-in-kitzbuehel-urteil-gegen-26-jaehrigen-ist-rechtskraeftig",
+      "https://www.tt.com/artikel/17228796/fuenffachmord-in-kitzbuehel-lebenslaenglich-fuer-26-jaehrigen"
     ],
-    "notes": "Fünffachmord von Kitzbühel: Andreas E. erschoss am 6.10.2019 gegen 5:30 Uhr seine Ex-Freundin Nadine H. (19), deren Vater, Mutter (51, Fall 2019-18) und Bruder (25) sowie deren neuen Freund, den Eishockeytorwart Florian Janny. Die männlichen Opfer sind nicht Teil dieser Datenbank. Tatwaffe gehörte dem Bruder des Täters; insgesamt 13 Schüsse. Täter stellte sich um 6 Uhr selbst.",
+    "notes": "Bei der Tat in Kitzbühel starben die 19-Jährige, ihre Eltern, ihr Bruder und ihr neuer Freund. Das Archiv führt die beiden weiblichen Opfer einzeln, siehe auch 2019-18. Der Mann stellte sich am Morgen selbst.",
     "analysis": {
       "motive_category": "trennung_eifersucht",
       "motive_basis": "urteil",
@@ -1564,7 +1604,8 @@
     "audit": {
       "date": "2026-12-31",
       "changed": [
-        "trial"
+        "trial",
+        "notes"
       ],
       "sources": [
         "https://tirol.orf.at/stories/3062923/",
@@ -1577,9 +1618,20 @@
         "ages": "51 und 19 / 24",
         "page": 3
       },
-      "unavailable": [
-        "https://de.wikipedia.org/wiki/F%C3%BCnffachmord_in_Kitzb%C3%BChel"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.tt.com/artikel/30747773/fuenffachmord-in-kitzbuehel-urteil-gegen-26-jaehrigen-ist-rechtskraeftig",
+          "https://www.tt.com/artikel/17228796/fuenffachmord-in-kitzbuehel-lebenslaenglich-fuer-26-jaehrigen"
+        ],
+        "finding": "Das Landesgericht Innsbruck bestätigte, dass der Verurteilte weder Nichtigkeitsbeschwerde noch Berufung anmeldete.",
+        "replaced": [
+          "https://de.wikipedia.org/wiki/F%C3%BCnffachmord_in_Kitzb%C3%BChel"
+        ],
+        "changed": [
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -1621,12 +1673,13 @@
     "sources": [
       "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2019_Liste-AOEF.pdf",
       "https://www.derstandard.at/story/2000109547486/polizei-ermittelt-in-kitzbuehel-wegen-fuenffachen-mordes",
-      "https://de.wikipedia.org/wiki/F%C3%BCnffachmord_in_Kitzb%C3%BChel",
       "https://tirol.orf.at/stories/3062001/",
       "https://tirol.orf.at/stories/3062923/",
-      "https://orf.at/stories/3139900/"
+      "https://orf.at/stories/3139900/",
+      "https://www.tt.com/artikel/30747773/fuenffachmord-in-kitzbuehel-urteil-gegen-26-jaehrigen-ist-rechtskraeftig",
+      "https://www.tt.com/artikel/17228796/fuenffachmord-in-kitzbuehel-lebenslaenglich-fuer-26-jaehrigen"
     ],
-    "notes": "Zweites weibliches Opfer des Fünffachmords von Kitzbühel (siehe Fall 2019-17): die 51-jährige Mutter der Ex-Freundin, im Elternschlafzimmer erschossen.",
+    "notes": "Die 51-Jährige war die Mutter der 19-Jährigen im Eintrag 2019-17. Für beide Einträge gilt dasselbe Urteil wegen fünffachen Mordes.",
     "analysis": {
       "motive_category": "trennung_eifersucht",
       "motive_basis": "urteil",
@@ -1644,7 +1697,8 @@
     "audit": {
       "date": "2026-12-31",
       "changed": [
-        "trial"
+        "trial",
+        "notes"
       ],
       "sources": [
         "https://tirol.orf.at/stories/3062923/",
@@ -1657,9 +1711,20 @@
         "ages": "51 und 19 / 24",
         "page": 3
       },
-      "unavailable": [
-        "https://de.wikipedia.org/wiki/F%C3%BCnffachmord_in_Kitzb%C3%BChel"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.tt.com/artikel/30747773/fuenffachmord-in-kitzbuehel-urteil-gegen-26-jaehrigen-ist-rechtskraeftig",
+          "https://www.tt.com/artikel/17228796/fuenffachmord-in-kitzbuehel-lebenslaenglich-fuer-26-jaehrigen"
+        ],
+        "finding": "Das Landesgericht Innsbruck bestätigte, dass der Verurteilte weder Nichtigkeitsbeschwerde noch Berufung anmeldete.",
+        "replaced": [
+          "https://de.wikipedia.org/wiki/F%C3%BCnffachmord_in_Kitzb%C3%BChel"
+        ],
+        "changed": [
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -1971,7 +2036,7 @@
   },
   {
     "id": "2020-01",
-    "date": "2020-01-16",
+    "date": "2020-01-15",
     "location": {
       "city": "Ybbs an der Donau",
       "district": "Melk",
@@ -1993,12 +2058,12 @@
       "citizenship": "Österreich (eingebürgert, urspr. Rumänien)",
       "origin": "Rumänien",
       "religion": null,
-      "outcome": "Der Beschuldigte starb nach einem Suizidversuch in Haft im Krankenhaus.",
+      "outcome": "Der Beschuldigte starb nach einem Suizidversuch in Haft im Krankenhaus. Das Verfahren wurde eingestellt.",
       "residence_status": "staatsbuerger",
       "psychiatric_evaluation": null
     },
     "method": "Messer (mehrere Stiche)",
-    "motive": "Laut oe24 'schlechte Stimmung'; genaues Motiv nicht öffentlich geklärt",
+    "motive": "Die Verteidigung nannte Eifersucht. Das Verfahren endete ohne Urteil.",
     "children_affected": 2,
     "trial": {
       "court": null,
@@ -2010,16 +2075,17 @@
       "https://noe.orf.at/stories/3030179/",
       "https://www.derstandard.at/story/2000113356852/42-jaehrige-frau-in-ybbs-erstochen",
       "https://kurier.at/chronik/niederoesterreich/mordalarm-in-ybbs-an-der-donau-42-jaehrige-erstochen/400727490",
-      "https://www.noen.at/melk/ehemann-gestaendig-frau-in-ybbs-erstochen-u-haft-verhaengt-ybbs-an-der-donau-ermittlung-niederoesterreich-mord-frauenmorde-gewalt-gegen-frauen-184671014",
       "https://www.oe24.at/oesterreich/chronik/niederoesterreich/schlechte-stimmung-sein-unfassbares-mord-motiv-nach-mord-an-ehefrau-in-ybbs/413423237",
       "https://orf.at/stories/3151342/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf",
+      "https://noe.orf.at/stories/3030398/",
+      "https://www.krone.at/2195387"
     ],
-    "notes": "Die AÖF führt den 16. Jänner. Laut Medienberichten ereignete sich die Tat am Abend des 15. Jänner 2020.",
+    "notes": "Die AÖF nennt den 16. Jänner. Die Berichte über die Untersuchungshaft und die spätere Einstellung des Verfahrens beziehen sich auf den Vorabend.",
     "analysis": {
       "motive_category": "beziehungskonflikt",
       "motive_basis": "medienbericht",
-      "motive_detail": "Motiv nicht öffentlich geklärt; oe24 zitierte 'schlechte Stimmung', Tat im Ehekonflikt vor den gemeinsamen Kindern.",
+      "motive_detail": "Die Verteidigung nannte Eifersucht. Das Verfahren endete ohne Urteil.",
       "religion_reported": false,
       "religion_context": null,
       "religion_inferred": "mutmasslich_christlich",
@@ -2036,7 +2102,13 @@
     "status": "suizid",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "perpetrator",
+        "date",
+        "analysis",
+        "motive",
+        "notes"
+      ],
       "sources": [
         "https://orf.at/stories/3151342/"
       ],
@@ -2047,9 +2119,24 @@
         "ages": "42 / 50",
         "page": 1
       },
-      "unavailable": [
-        "https://www.noen.at/melk/ehemann-gestaendig-frau-in-ybbs-erstochen-u-haft-verhaengt-ybbs-an-der-donau-ermittlung-niederoesterreich-mord-frauenmorde-gewalt-gegen-frauen-184671014"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://noe.orf.at/stories/3030398/",
+          "https://www.krone.at/2195387"
+        ],
+        "finding": "Die Tat ereignete sich am Abend des 15. Jänner. Am 17. Jänner verhängte das Gericht die Untersuchungshaft.",
+        "replaced": [
+          "https://www.noen.at/melk/ehemann-gestaendig-frau-in-ybbs-erstochen-u-haft-verhaengt-ybbs-an-der-donau-ermittlung-niederoesterreich-mord-frauenmorde-gewalt-gegen-frauen-184671014"
+        ],
+        "changed": [
+          "perpetrator",
+          "date",
+          "analysis",
+          "motive",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -2468,15 +2555,16 @@
     "trial": {
       "court": "Landesgericht Steyr (Geschworene)",
       "date": "2020-10-22",
-      "verdict": "Schuldunfähig (Zurechnungsunfähigkeit); bedingte Einweisung mit Facharztkontrollen und Bewährungshelfer"
+      "verdict": "Die Geschworenen bejahten die Anlasstat einstimmig. Der Mann war nicht zurechnungsfähig. Die Unterbringung wurde unter Auflagen bedingt nachgesehen. Die Entscheidung war zunächst nicht rechtskräftig."
     },
     "sources": [
       "https://www.derstandard.at/story/2000117114528/81-jaehrige-in-oberoesterreich-erschossen",
       "https://ooe.orf.at/stories/3072562/",
       "https://www.krone.at/2208786",
-      "https://www.sn.at/panorama/oesterreich/mutter-erschossen-bedingte-einweisung-angeordnet-art-375864",
       "https://ooe.orf.at/stories/3061784/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf",
+      "https://www.meinbezirk.at/enns/c-lokales/taeter-war-zum-tatzeitpunkt-unzurechnungsfaehig_a4310650",
+      "https://www.kleinezeitung.at/artikel/16678616/Mutter-erschossen_Gericht-in-Steyr-entschied-bedingte-Einweisung"
     ],
     "notes": "Der Landwirt rief nach der Tat selbst den Notruf und ließ sich widerstandslos festnehmen. Wenige Stunden vor der Tat war er nach einem auffälligen Vorfall (nackt unterwegs, wollte 'Urlaub in den USA' machen) einem Amtsarzt vorgeführt, aber nicht als Gefahr eingestuft worden.",
     "analysis": {
@@ -2502,7 +2590,9 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial"
+      ],
       "sources": [
         "https://ooe.orf.at/stories/3061784/"
       ],
@@ -2513,9 +2603,21 @@
         "ages": "81 / 46",
         "page": 2
       },
-      "unavailable": [
-        "https://www.sn.at/panorama/oesterreich/mutter-erschossen-bedingte-einweisung-angeordnet-art-375864"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.meinbezirk.at/enns/c-lokales/taeter-war-zum-tatzeitpunkt-unzurechnungsfaehig_a4310650",
+          "https://www.kleinezeitung.at/artikel/16678616/Mutter-erschossen_Gericht-in-Steyr-entschied-bedingte-Einweisung"
+        ],
+        "finding": "Das Gericht setzte die Unterbringung unter Auflagen aus. Die Staatsanwaltschaft erbat Bedenkzeit.",
+        "open": "Die spätere Rechtskraft ist nicht belegt.",
+        "replaced": [
+          "https://www.sn.at/panorama/oesterreich/mutter-erschossen-bedingte-einweisung-angeordnet-art-375864"
+        ],
+        "changed": [
+          "trial"
+        ]
+      }
     }
   },
   {
@@ -2763,7 +2865,7 @@
       "citizenship": "Türkei (laut AÖF: 'türkische Community')",
       "origin": "Türkei",
       "religion": null,
-      "outcome": "Festnahme nach Geständnis; verurteilt zu 20 Jahren Haft",
+      "outcome": "Erstinstanzlich 20 Jahre Haft wegen Mordes.",
       "residence_status": "unbekannt",
       "psychiatric_evaluation": "zurechnungsfaehig"
     },
@@ -2779,9 +2881,10 @@
       "https://www.derstandard.at/story/2000118363569/frau-in-tirol-erwuergt-und-in-inn-geworfen-ehemann-tatverdaechtig",
       "https://tirol.orf.at/stories/3055249/",
       "https://tirol.orf.at/stories/3109659/",
-      "https://www.sn.at/panorama/oesterreich/20-jahre-haft-bei-mordprozess-in-innsbruck-fuer-ehemann-art-408565",
       "https://orf.at/stories/3218523/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf",
+      "https://www.derstandard.at/story/2000127660923/20-jahre-haft-fuer-tischler-wegen-ermordung-seiner-ehefrau",
+      "https://www.meinbezirk.at/imst/c-lokales/20-jahre-haft-nach-mord-in-imst_a4723061"
     ],
     "notes": "Täter meldete die Frau zunächst als vermisst und verschickte von ihrem Handy Nachrichten, die einen Suizid vortäuschen sollten; Leiche erst über eine Woche später im Inn gefunden. Täter einschlägig vorbestraft. Todesursächlich war laut Anklage das Ersticken (Polster), nicht das Würgen. Alter Täter zum Prozess 34.",
     "analysis": {
@@ -2815,7 +2918,9 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "perpetrator"
+      ],
       "sources": [
         "https://orf.at/stories/3218523/"
       ],
@@ -2826,9 +2931,21 @@
         "ages": "31 / 33",
         "page": 3
       },
-      "unavailable": [
-        "https://www.sn.at/panorama/oesterreich/20-jahre-haft-bei-mordprozess-in-innsbruck-fuer-ehemann-art-408565"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.derstandard.at/story/2000127660923/20-jahre-haft-fuer-tischler-wegen-ermordung-seiner-ehefrau",
+          "https://www.meinbezirk.at/imst/c-lokales/20-jahre-haft-nach-mord-in-imst_a4723061"
+        ],
+        "finding": "Der Angeklagte gestand die Tat in Imst. Er war zur Tatzeit 33 Jahre alt und beim Prozess in Innsbruck 34.",
+        "open": "Die spätere Rechtskraft ist nicht belegt.",
+        "replaced": [
+          "https://www.sn.at/panorama/oesterreich/20-jahre-haft-bei-mordprozess-in-innsbruck-fuer-ehemann-art-408565"
+        ],
+        "changed": [
+          "perpetrator"
+        ]
+      }
     }
   },
   {
@@ -3165,7 +3282,7 @@
     "perpetrator": {
       "name": null,
       "age": 88,
-      "relationship": "Ehemann/Lebensgefährte",
+      "relationship": "Ehemann laut Polizei und Prozessbericht",
       "citizenship": "Österreich",
       "origin": "Österreich (Weinviertel)",
       "religion": null,
@@ -3185,12 +3302,13 @@
       "https://kurier.at/chronik/niederoesterreich/mordalarm-im-weinviertel-frau-von-partner-erstochen/400992785",
       "https://noe.orf.at/stories/3061140/",
       "https://noe.orf.at/stories/3085674/",
-      "https://www.noen.at/mistelbach/prozess-bluttat-in-ladendorf-einweisung-fuer-89-jaehriger-ladendorf-prozess-urteil-244101560",
       "https://www.vienna.at/88-jaehriger-stach-auf-frau-ein-prozess-um-einweisung/6862824",
       "https://www.derstandard.de/story/2000119202497/im-bezirk-mistelbach-soll-eine-frau-erstochen-worden-sein",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf",
+      "https://www.meinbezirk.at/mistelbach/c-lokales/ladendorfer-war-teilweise-nicht-zurechnungsfaehig_a4443561",
+      "https://orf.at/stories/3197954/"
     ],
-    "notes": "Tat in den frühen Morgenstunden im gemeinsamen Wohnhaus. Täter zum Prozesszeitpunkt 89 Jahre alt. AÖF bezeichnet die Beziehung als 'Lebensgefährtin', ORF/NÖN als Ehefrau.",
+    "notes": "Die AÖF nennt einen 87-jährigen Lebensgefährten. Polizei und Gerichtsberichterstattung bezeichnen das Paar als verheiratet.",
     "analysis": {
       "motive_category": "psychische_erkrankung",
       "motive_basis": "urteil",
@@ -3204,7 +3322,10 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "perpetrator",
+        "notes"
+      ],
       "sources": [
         "https://www.derstandard.de/story/2000119202497/im-bezirk-mistelbach-soll-eine-frau-erstochen-worden-sein"
       ],
@@ -3215,9 +3336,21 @@
         "ages": "80 / 87",
         "page": 4
       },
-      "unavailable": [
-        "https://www.noen.at/mistelbach/prozess-bluttat-in-ladendorf-einweisung-fuer-89-jaehriger-ladendorf-prozess-urteil-244101560"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.meinbezirk.at/mistelbach/c-lokales/ladendorfer-war-teilweise-nicht-zurechnungsfaehig_a4443561",
+          "https://orf.at/stories/3197954/"
+        ],
+        "finding": "Der ORF nennt unter Berufung auf die Polizei 88 Jahre bei der Tat. Die Gerichtsberichte nennen 89 Jahre beim Prozess.",
+        "replaced": [
+          "https://www.noen.at/mistelbach/prozess-bluttat-in-ladendorf-einweisung-fuer-89-jaehriger-ladendorf-prozess-urteil-244101560"
+        ],
+        "changed": [
+          "perpetrator",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -3239,14 +3372,15 @@
     },
     "perpetrator": {
       "name": null,
-      "age": 62,
+      "age": null,
       "relationship": "Nachbar",
-      "citizenship": "Österreich (vermutl.)",
-      "origin": null,
+      "citizenship": null,
+      "origin": "Österreich (Oberösterreich laut ORF)",
       "religion": null,
-      "outcome": "Festnahme im September 2021; verurteilt zu 20 Jahren Haft",
-      "residence_status": "staatsbuerger",
-      "psychiatric_evaluation": "zurechnungsfaehig"
+      "outcome": "Der Schuldspruch ist rechtskräftig. Die dokumentierten 20 Jahre betreffen die erste Instanz.",
+      "residence_status": "unbekannt",
+      "psychiatric_evaluation": "zurechnungsfaehig",
+      "age_at_trial": 62
     },
     "method": "Messer (28 Stichverletzungen)",
     "motive": null,
@@ -3254,18 +3388,20 @@
     "trial": {
       "court": "Landesgericht Salzburg (Geschworene)",
       "date": "2022-11-08",
-      "verdict": "Erstinstanzlich 20 Jahre Haft. Der Schuldspruch ist rechtskräftig. Im März 2023 stand die Entscheidung des Oberlandesgerichts Linz über die Strafhöhe noch aus."
+      "verdict": "Das Landesgericht verhängte 20 Jahre Haft. Der OGH wies die Nichtigkeitsbeschwerde am 28. Februar 2023 zurück (14 Os 10/23m). Die Berufungen von Staatsanwaltschaft und Angeklagtem zum Strafmaß gingen an das Oberlandesgericht Linz."
     },
     "sources": [
       "https://salzburg.orf.at/stories/3064964/",
       "https://www.derstandard.at/story/2000119709880/81-jaehrige-erstochen-in-salzburg-aufgefunden",
       "https://salzburg.orf.at/stories/3120841/",
       "https://www.salzburg24.at/news/salzburg/stadt/pensionistin-in-maxglan-getoetet-20-jahre-haft-art-259327",
-      "https://www.sn.at/salzburg/chronik/mordprozess-in-salzburg-angeklagter-spricht-von-eingeschleuster-dna-art-470633",
       "https://salzburg.orf.at/stories/3198947/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf",
+      "https://salzburg.orf.at/stories/3181041/",
+      "https://salzburg.orf.at/stories/3181266/",
+      "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20230228_OGH0002_0140OS00010_23M0000_000/JJT_20230228_OGH0002_0140OS00010_23M0000_000.html"
     ],
-    "notes": "Die Pensionistin wurde am Sonntag, 30.8.2020, in ihrer Wohnung im Mehrparteienhaus aufgefunden; Tathergang zunächst ungeklärt (AÖF führte den Fall mit 'Täter nicht bekannt'). Der 62-jährige Nachbar wurde erst über ein Jahr später festgenommen und bestritt die Tat (Behauptung 'eingeschleuster DNA').",
+    "notes": "Der Nachbar war bei der Festnahme im September 2021 laut ORF 61 Jahre alt und beim Prozess im November 2022 bereits 62. Er bestritt die Tat.",
     "analysis": {
       "motive_category": "unbekannt",
       "motive_basis": "unbekannt",
@@ -3292,8 +3428,11 @@
       "date": "2026-12-31",
       "changed": [
         "trial",
+        "perpetrator",
         "date_basis",
-        "analysis"
+        "analysis",
+        "notes",
+        "attack_date_range"
       ],
       "sources": [
         "https://salzburg.orf.at/stories/3198947/"
@@ -3305,10 +3444,30 @@
         "ages": "81 / ?",
         "page": 4
       },
-      "unavailable": [
-        "https://www.sn.at/salzburg/chronik/mordprozess-in-salzburg-angeklagter-spricht-von-eingeschleuster-dna-art-470633"
-      ]
-    }
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://salzburg.orf.at/stories/3181041/",
+          "https://salzburg.orf.at/stories/3181266/",
+          "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20230228_OGH0002_0140OS00010_23M0000_000/JJT_20230228_OGH0002_0140OS00010_23M0000_000.html"
+        ],
+        "finding": "Laut OGH geschah die Tat zwischen dem 27. und 28. August 2020. Der 30. August war der Fundtag. Der Schuldspruch ist rechtskräftig.",
+        "open": "Das endgültige Strafmaß nach der Berufung ist nicht belegt.",
+        "replaced": [
+          "https://www.sn.at/salzburg/chronik/mordprozess-in-salzburg-angeklagter-spricht-von-eingeschleuster-dna-art-470633"
+        ],
+        "changed": [
+          "trial",
+          "perpetrator",
+          "notes",
+          "attack_date_range"
+        ]
+      }
+    },
+    "attack_date_range": [
+      "2020-08-27",
+      "2020-08-28"
+    ]
   },
   {
     "id": "2020-18",
@@ -3329,7 +3488,7 @@
     },
     "perpetrator": {
       "name": null,
-      "age": 57,
+      "age": 56,
       "relationship": "Ehemann",
       "citizenship": "Österreich",
       "origin": "Österreich (Niederösterreich)",
@@ -3344,15 +3503,15 @@
     "trial": {
       "court": "Landesgericht Korneuburg (Geschworene)",
       "date": "2021-03-03",
-      "verdict": "Zurechnungsunfähig; Einweisung in eine Anstalt für geistig abnorme Rechtsbrecher"
+      "verdict": "Wegen Zurechnungsunfähigkeit ordnete das Gericht die unbedingte Unterbringung an. Die Entscheidung war am 3. März 2021 noch nicht rechtskräftig."
     },
     "sources": [
       "https://www.derstandard.at/story/2000120200831/55-jaehrige-in-schwechat-erstochen-ehemann-tatverdaechtig",
       "https://noe.orf.at/stories/3068155/",
       "https://noe.orf.at/stories/3093142/",
-      "https://www.noen.at/schwechat/schwechat-kledering-ehefrau-erstochen-57-jaehriger-in-anstalt-eingewiesen-korneuburg-justiz-niederoesterreich-prozess-urteil-251787477",
       "https://noe.orf.at/stories/3068427/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2020_Liste-AOEF.pdf",
+      "https://www.tt.com/artikel/17367118/56-jaehriger-soll-in-schwechat-ehefrau-erstochen-haben"
     ],
     "notes": "Tat in der Nacht auf den 23.9.2020 im Einfamilienhaus des Paares; die Frau wurde schwer verletzt in ein Wiener Spital gebracht und erlag dort ihren Verletzungen.",
     "analysis": {
@@ -3368,7 +3527,10 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial",
+        "perpetrator"
+      ],
       "sources": [
         "https://noe.orf.at/stories/3068427/"
       ],
@@ -3379,9 +3541,21 @@
         "ages": "55 / 56",
         "page": 4
       },
-      "unavailable": [
-        "https://www.noen.at/schwechat/schwechat-kledering-ehefrau-erstochen-57-jaehriger-in-anstalt-eingewiesen-korneuburg-justiz-niederoesterreich-prozess-urteil-251787477"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.tt.com/artikel/17367118/56-jaehriger-soll-in-schwechat-ehefrau-erstochen-haben"
+        ],
+        "finding": "Im Polizeibericht war der Mann 56 Jahre alt, beim Prozess 57. Der ORF dokumentiert die Entscheidung zur Unterbringung.",
+        "open": "Die spätere Rechtskraft ist nicht belegt.",
+        "replaced": [
+          "https://www.noen.at/schwechat/schwechat-kledering-ehefrau-erstochen-57-jaehriger-in-anstalt-eingewiesen-korneuburg-justiz-niederoesterreich-prozess-urteil-251787477"
+        ],
+        "changed": [
+          "trial",
+          "perpetrator"
+        ]
+      }
     }
   },
   {
@@ -4914,20 +5088,19 @@
       "citizenship": "Afghanistan (Asylwerber)",
       "origin": "Afghanistan",
       "religion": null,
-      "outcome": "Verurteilt (2.12.2022, LG Wien): Haupttäter lebenslange Haft wegen Mordes und Vergewaltigung; zwei Mittäter 20 bzw. 19 Jahre wegen Mordes durch Unterlassen und Vergewaltigung (JGG); OGH bestätigte Urteile am 31.5.2023 (rechtskräftig)",
+      "outcome": "Der OGH verwarf die Nichtigkeitsbeschwerde und gab zwei Berufungen nicht Folge. Die dritte Berufung wies er wegen eines vorangegangenen Rechtsmittelverzichts zurück.",
       "residence_status": "asyl_abgelehnt",
       "psychiatric_evaluation": "zurechnungsfaehig"
     },
-    "method": "Mit Ecstasy unter Drogen gesetzt, vergewaltigt und erstickt; Leiche zwischen Bahngleisen abgelegt",
+    "method": "Die 13-Jährige starb infolge einer Suchtmittelvergiftung und erstickte. Das Gericht stellte auch eine Vergewaltigung fest.",
     "motive": "Sexuelle Missbrauchsabsicht; laut Gericht 'auffällige Gleichgültigkeit' gegenüber dem Opfer, Opfer 'wie ein Objekt benutzt'",
     "children_affected": "Opfer war selbst ein Kind (13)",
     "trial": {
       "court": "Landesgericht für Strafsachen Wien (Geschworenengericht); OGH",
       "date": "2022-12-02",
-      "verdict": "Haupttäter: lebenslang (Mord, Vergewaltigung); Mittäter: 20 und 19 Jahre (Mord durch Unterlassen, Vergewaltigung); Schmerzensgeld 140.000 Euro an die Familie; rechtskräftig seit 31.5.2023"
+      "verdict": "Rechtskräftig lebenslange Haft, 20 Jahre und 19 Jahre wegen Mordes und Vergewaltigung. Bei zwei Männern stellte das Gericht Mord durch Unterlassen fest (OGH 13 Os 14/23t)."
     },
     "sources": [
-      "https://de.wikipedia.org/wiki/Mordfall_Leonie_W._in_Wien_2021",
       "https://www.derstandard.at/story/2000128241314/getoetete-13-jaehrige-u-haft-fuer-drei-verdaechtige-im-fall",
       "https://wien.orf.at/stories/3184595/",
       "https://wien.orf.at/stories/3110234/",
@@ -4936,13 +5109,16 @@
       "https://wien.orf.at/stories/3209630/",
       "https://www.derstandard.at/story/3000000172365/fall-leonie-zwei-verurteilte-wollen-ihr-strafmass-druecken",
       "https://www.w24.at/News/2023/5/Fall-Leonie-Es-bleibt-bei-lebenslang-und-19-Jah",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf",
+      "https://www.krone.at/3019933",
+      "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20230531_OGH0002_0130OS00014_23T0000_001/JJT_20230531_OGH0002_0130OS00014_23T0000_001.html",
+      "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20230531_OGH0002_0130OS00014_23T0000_000/JJT_20230531_OGH0002_0130OS00014_23T0000_000.html"
     ],
-    "notes": "Tatort (Wohnung in Wien-Donaustadt) und Fundort (Grünfläche bei Bahngleisen) nicht ident. Ein vierter Verdächtiger (23, Drogenlieferant) schied als unmittelbarer Mittäter aus. Fall löste bundesweite Debatte über Asyl/Abschiebung aus. ERGAENZUNG (Tiefenrecherche Prozess/OGH): Haupttäter Rasuili Z. kam 2015 als unbegleiteter minderjähriger Flüchtling; Asylantrag im Oktober 2017 negativ beschieden, Rückkehrentscheidung erlassen; Juni 2018 Verlust des Aufenthaltsrechts wegen Straffälligkeit per Verfahrensanordnung (BVwG-Beschwerde, Ausgang unbekannt); dreimal verurteilt, Haft bis Mai 2021, danach Einzug in die Tatwohnung. Flucht per Flüchtlingsboot nach Großbritannien, dort Asylantrag unter falschem Namen; Festnahme 29.7.2021 (europäischer Haftbefehl), Auslieferung an Österreich am 23.3.2022. Mittäter Ibraulhaq A. (Wohnungsmieter): 2016 subsidiärer Schutz, Oktober 2019 wegen Straffälligkeit/Gemeingefahr aberkannt, Rückkehrentscheidung mit sechsjährigem Einreiseverbot; Berufung beim BVwG zum Tatzeitpunkt anhängig (als Minderjähriger EMRK-bedingt nicht abschiebbar). Mittäter Ali H.: erst April 2021 eingereist, Asylantrag anhängig, unbescholten; forensische Altersdiagnostik ergab Volljährigkeit (18,95–20,55 Jahre), Verurteilung dennoch nach JGG (unter 21). Ein vierter Afghane (Sahel S., mutmaßlicher Drogenlieferant) schied als unmittelbarer Mittäter aus. Im Prozess (7 Verhandlungstage, 27.9.–2.12.2022, Vorsitz Richterin Anna Marchart) wurden Videos des Todeskampfs unter Ausschluss der Öffentlichkeit vorgespielt. OGH (Senatspräsident Rudolf Lässig) wies Nichtigkeitsbeschwerde und Berufungen am 31.5.2023 ab: Urteile rechtskräftig. Anklage 14.7.2022: Vergewaltigung mit Todesfolge und schwerer sexueller Missbrauch von Unmündigen mit Todesfolge; StA sah Anhaltspunkte für Mordvorsatz. Privatbeteiligtenvertreter: Johannes Öhlböck und Florian Höllwarth.",
+    "notes": "Die Tat geschah in einer Wohnung in der Donaustadt. Am 26. Juni fanden Passanten das Mädchen auf einem Grünstreifen. Die Strafurteile vom Dezember 2022 sind rechtskräftig.",
     "analysis": {
       "motive_category": "sexualdelikt",
       "motive_basis": "urteil",
-      "motive_detail": "Motiv laut Anklage/Urteil: gemeinschaftliche Vergewaltigung in Missbrauchsabsicht. Das 13-jährige Opfer wurde mit mindestens sechs Ecstasy-Tabletten (MDA) unter Drogen gesetzt – laut toxikologischem Gutachter Günter Gmeiner eine dreifach letale Dosis – und von allen drei Angeklagten vergewaltigt; Todesursache laut Gerichtsmediziner Nikolaus Klupp: Suchtmittelvergiftung (Hyponatriämie/Hyperthermie) und Ersticken. Richterin Anna Marchart: Opfer 'wie ein Objekt benutzt', 'auffällige Gleichgültigkeit'. OGH-Senatspräsident Rudolf Lässig (31.5.2023): Opfer zur 'Sache' degradiert, 'so hoher Grad an Schuld' den Richtern kaum je untergekommen. Gutachten: Toxikologie (Gmeiner), Gerichtsmedizin (Klupp), Gynäkologie (Sigrid Schmidl-Amann), forensische Altersdiagnostik (Ali H. zum Tatzeitpunkt 18,95–20,55 Jahre alt, dennoch nach JGG verurteilt, da unter 21). Kein psychiatrisches Gutachten zur Zurechnungsunfähigkeit öffentlich bekannt; Verurteilung zu Haftstrafen ohne Einweisung. THC/Drogen: Haaranalyse des Opfers zeigte wiederholten MDA-Konsum; das Mädchen soll wenige Stunden vor der Tat Cannabis geraucht haben (kaum Alkohol, dafür Koffein/Nikotin). Die Verteidigung des Drittangeklagten behauptete, Leonie habe Interesse nur vorgetäuscht, 'um an Drogen zu kommen' – vom Gericht verworfen.",
+      "motive_detail": "Laut OGH wurden dem Mädchen unbemerkt sieben Ecstasy-Tabletten verabreicht. Zwei Beteiligte unterließen trotz erkannter Lebensgefahr die erforderliche Hilfe.",
       "religion_reported": true,
       "religion_context": "Religion wurde im Prozess am Rand thematisiert: Der Verteidiger des Zweitangeklagten sprach im Schlussplädoyer von einem 'Missverständnis der Religionen' (berichtet von heute.at, 2.12.2022). In Anklage und Urteil spielte Religion keine Rolle; die Täter waren afghanische Staatsbürger, mehrheitlich muslimischer Herkunftskontext (Annahme, keine Tatsachenbehauptung).",
       "religion_inferred": "mutmasslich_muslimisch",
@@ -4995,7 +5171,13 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial",
+        "perpetrator",
+        "analysis",
+        "method",
+        "notes"
+      ],
       "sources": [
         "https://www.w24.at/News/2023/5/Fall-Leonie-Es-bleibt-bei-lebenslang-und-19-Jah"
       ],
@@ -5006,9 +5188,25 @@
         "ages": "13 / 16, 18, 23 bzw. 22",
         "page": 4
       },
-      "unavailable": [
-        "https://de.wikipedia.org/wiki/Mordfall_Leonie_W._in_Wien_2021"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.krone.at/3019933",
+          "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20230531_OGH0002_0130OS00014_23T0000_001/JJT_20230531_OGH0002_0130OS00014_23T0000_001.html",
+          "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20230531_OGH0002_0130OS00014_23T0000_000/JJT_20230531_OGH0002_0130OS00014_23T0000_000.html"
+        ],
+        "finding": "Die beiden OGH-Entscheidungen vom 31. Mai 2023 zeigen, warum die drei Strafen bestehen blieben.",
+        "replaced": [
+          "https://de.wikipedia.org/wiki/Mordfall_Leonie_W._in_Wien_2021"
+        ],
+        "changed": [
+          "trial",
+          "perpetrator",
+          "analysis",
+          "method",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -5165,7 +5363,7 @@
       "age": 44,
       "residence": null,
       "birthplace": null,
-      "citizenship": "Bosnien und Herzegowina",
+      "citizenship": "Österreich",
       "origin": "Bosnien und Herzegowina",
       "religion": null
     },
@@ -5180,7 +5378,7 @@
       "residence_status": "unbekannt",
       "psychiatric_evaluation": null
     },
-    "method": "Leiche mit Verletzungen in Waldgebiet neben Forststraße gefunden; Tötungsdelikt laut Ermittlern",
+    "method": "Laut Obduktion mit einem Schraubenzieher erstochen.",
     "motive": null,
     "children_affected": null,
     "trial": {
@@ -5189,18 +5387,18 @@
       "verdict": null
     },
     "sources": [
-      "https://www.sn.at/salzburg/chronik/suche-nach-vermisstem-ex-paar-frauenleiche-zwischen-fuerstenbrunn-und-grossgmain-gefunden-108648271",
       "https://salzburg.orf.at/stories/3118846/",
-      "https://www.sn.at/salzburg/chronik/frau-umgebracht-tatverdaechtiger-ex-mann-tot-in-zederhaus-gefunden-art-417837",
       "https://www.heute.at/s/nach-frauenmord-in-salzburg-nun-auch-verdaechtiger-tot-100161882",
       "https://salzburg.orf.at/stories/3120412/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf",
+      "https://salzburg.orf.at/stories/3119292/",
+      "https://orf.at/stories/3227740/"
     ],
-    "notes": "Ex-Ehepaar war zuvor gemeinsam als vermisst gemeldet; Haftbefehl gegen den Ex-Mann ergangen, bevor er tot aufgefunden wurde.",
+    "notes": "Die Frau wurde am 28. August bei Großgmain gefunden. Gegen ihren Ex-Mann erging ein Haftbefehl. Am 7. September wurde er bei Zederhaus tot aufgefunden.",
     "analysis": {
       "motive_category": "unbekannt",
       "motive_basis": "unbekannt",
-      "motive_detail": "Motiv unklar; Ex-Ehemann tatverdächtig, nach Fahndung tot aufgefunden (mutmaßlich Suizid); kein Verfahren.",
+      "motive_detail": "Der Ex-Mann stand unter Tatverdacht und wurde später tot aufgefunden. Ein Motiv ist nicht gesichert.",
       "religion_reported": false,
       "religion_context": null,
       "religion_inferred": "mutmasslich_muslimisch",
@@ -5210,7 +5408,13 @@
     "status": "suizid",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "date_basis",
+        "victim",
+        "analysis",
+        "method",
+        "notes"
+      ],
       "sources": [
         "https://salzburg.orf.at/stories/3120412/"
       ],
@@ -5221,11 +5425,27 @@
         "ages": "44 / 47",
         "page": 5
       },
-      "unavailable": [
-        "https://www.sn.at/salzburg/chronik/suche-nach-vermisstem-ex-paar-frauenleiche-zwischen-fuerstenbrunn-und-grossgmain-gefunden-108648271",
-        "https://www.sn.at/salzburg/chronik/frau-umgebracht-tatverdaechtiger-ex-mann-tot-in-zederhaus-gefunden-art-417837"
-      ]
-    }
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://salzburg.orf.at/stories/3119292/",
+          "https://orf.at/stories/3227740/"
+        ],
+        "finding": "Die Obduktion klärte die Todesursache. Der ORF unterscheidet in späteren Berichten zwischen österreichischer Staatsbürgerschaft und bosnischer Herkunft.",
+        "replaced": [
+          "https://www.sn.at/salzburg/chronik/suche-nach-vermisstem-ex-paar-frauenleiche-zwischen-fuerstenbrunn-und-grossgmain-gefunden-108648271",
+          "https://www.sn.at/salzburg/chronik/frau-umgebracht-tatverdaechtiger-ex-mann-tot-in-zederhaus-gefunden-art-417837"
+        ],
+        "changed": [
+          "date_basis",
+          "victim",
+          "analysis",
+          "method",
+          "notes"
+        ]
+      }
+    },
+    "date_basis": "found"
   },
   {
     "id": "2021-19",
@@ -5316,7 +5536,7 @@
     },
     "victim": {
       "name": null,
-      "age": 35,
+      "age": 37,
       "residence": "Wien",
       "birthplace": null,
       "citizenship": "Somalia",
@@ -5334,24 +5554,25 @@
       "residence_status": "unbekannt",
       "psychiatric_evaluation": "zurechnungsfaehig"
     },
-    "method": "Erstochen bzw. mit Nudelholz (Nudelwalker) erschlagen",
+    "method": "Angriff mit einem Nudelholz und einem Messer",
     "motive": "Beziehungsmotiv; laut AÖF war Täter zuvor auffällig, Verdacht einer Psychose; in Frühberichten als unbescholten beschrieben",
     "children_affected": "Ein vierjähriges Kind blieb zurück",
     "trial": {
       "court": "Landesgericht für Strafsachen Wien",
       "date": "2022-07-04",
-      "verdict": "Mord (Doppelmord), lebenslange Freiheitsstrafe"
+      "verdict": "Lebenslange Haft wegen zweifachen Mordes und versuchten Mordes. Der Angeklagte meldete Berufung an. Das Urteil war bei der Berichterstattung noch nicht rechtskräftig."
     },
     "sources": [
       "https://www.derstandard.at/story/2000129627156/28-jaehriger-soll-zwei-frauen-in-wien-favoriten-getoetet-haben",
       "https://wien.orf.at/stories/3121243/",
       "https://wien.orf.at/stories/3163286/",
-      "https://www.noen.at/in-ausland/lebenslang-fuer-brutale-toetung-von-zwei-frauen-in-wien-gericht-primavista-toetung-wien-327983757",
-      "https://www.sn.at/panorama/oesterreich/prozess-um-doppelmord-am-montag-in-wien-art-454946",
       "https://orf.at/stories/3274506/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf",
+      "https://www.vienna.at/bluttat-in-wien-favoriten-28-jaehriger-wollte-weitere-person-toeten/7125015",
+      "https://www.vienna.at/doppelmord-prozess-startet-am-montag-in-wien/7514899",
+      "https://www.diepresse.com/6161182/doppelmord-in-wien-lebenslange-haftstrafe-fuer-angeklagten"
     ],
-    "notes": "Doppelmord: Ex-Frau (35) und deren Freundin (37, Fall 2021-21) in derselben Wohnung getötet.",
+    "notes": "Die Ex-Frau war die Mutter des gemeinsamen Kindes. Einige spätere Prozessberichte nennen für sie 38 Jahre. Die Altersangabe im Archiv folgt der Polizeiangabe zur Tatzeit. Siehe auch 2021-21.",
     "analysis": {
       "motive_category": "beziehungskonflikt",
       "motive_basis": "urteil",
@@ -5368,7 +5589,12 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial",
+        "victim",
+        "method",
+        "notes"
+      ],
       "sources": [
         "https://orf.at/stories/3274506/"
       ],
@@ -5379,10 +5605,26 @@
         "ages": "35 und 37 / 28",
         "page": 5
       },
-      "unavailable": [
-        "https://www.noen.at/in-ausland/lebenslang-fuer-brutale-toetung-von-zwei-frauen-in-wien-gericht-primavista-toetung-wien-327983757",
-        "https://www.sn.at/panorama/oesterreich/prozess-um-doppelmord-am-montag-in-wien-art-454946"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.vienna.at/bluttat-in-wien-favoriten-28-jaehriger-wollte-weitere-person-toeten/7125015",
+          "https://www.vienna.at/doppelmord-prozess-startet-am-montag-in-wien/7514899",
+          "https://www.diepresse.com/6161182/doppelmord-in-wien-lebenslange-haftstrafe-fuer-angeklagten"
+        ],
+        "finding": "Die Berichte zur Polizeivernehmung nennen die Ex-Frau mit 37 und ihre Freundin mit 35 Jahren. Die Altersangaben wurden den beiden Einträgen entsprechend zugeordnet.",
+        "open": "Eine spätere Entscheidung über die Rechtsmittel ist nicht belegt.",
+        "replaced": [
+          "https://www.noen.at/in-ausland/lebenslang-fuer-brutale-toetung-von-zwei-frauen-in-wien-gericht-primavista-toetung-wien-327983757",
+          "https://www.sn.at/panorama/oesterreich/prozess-um-doppelmord-am-montag-in-wien-art-454946"
+        ],
+        "changed": [
+          "trial",
+          "victim",
+          "method",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -5395,7 +5637,7 @@
     },
     "victim": {
       "name": null,
-      "age": 37,
+      "age": 35,
       "residence": "Wien",
       "birthplace": null,
       "citizenship": "Somalia",
@@ -5413,23 +5655,25 @@
       "residence_status": "unbekannt",
       "psychiatric_evaluation": "zurechnungsfaehig"
     },
-    "method": "Erstochen bzw. mit Nudelholz (Nudelwalker) erschlagen",
+    "method": "Angriff mit einem Nudelholz und einem Messer",
     "motive": "Beziehungsmotiv des Täters gegenüber seiner Ex-Frau; Opfer hielt sich in der Wohnung auf",
     "children_affected": null,
     "trial": {
       "court": "Landesgericht für Strafsachen Wien",
       "date": "2022-07-04",
-      "verdict": "Mord (Doppelmord), lebenslange Freiheitsstrafe"
+      "verdict": "Lebenslange Haft wegen zweifachen Mordes und versuchten Mordes. Der Angeklagte meldete Berufung an. Das Urteil war bei der Berichterstattung noch nicht rechtskräftig."
     },
     "sources": [
       "https://www.derstandard.at/story/2000129627156/28-jaehriger-soll-zwei-frauen-in-wien-favoriten-getoetet-haben",
       "https://wien.orf.at/stories/3163286/",
       "https://www.tt.com/artikel/30800870/zwei-frauen-in-wien-getoetet-verdaechtiger-galt-bisher-als-unbescholten",
-      "https://www.sn.at/panorama/oesterreich/prozess-um-doppelmord-am-montag-in-wien-art-454946",
       "https://orf.at/stories/3274506/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf",
+      "https://www.vienna.at/bluttat-in-wien-favoriten-28-jaehriger-wollte-weitere-person-toeten/7125015",
+      "https://www.vienna.at/doppelmord-prozess-startet-am-montag-in-wien/7514899",
+      "https://www.diepresse.com/6161182/doppelmord-in-wien-lebenslange-haftstrafe-fuer-angeklagten"
     ],
-    "notes": "Zweites Opfer des Doppelmords von Wien-Favoriten (Freundin der Ex-Frau des Täters).",
+    "notes": "Die Freundin kam laut Polizei erst später in die Wohnung der Ex-Frau. Beide Einträge beziehen sich auf dasselbe Verfahren. Siehe auch 2021-20.",
     "analysis": {
       "motive_category": "beziehungskonflikt",
       "motive_basis": "urteil",
@@ -5446,7 +5690,12 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial",
+        "victim",
+        "method",
+        "notes"
+      ],
       "sources": [
         "https://orf.at/stories/3274506/"
       ],
@@ -5457,9 +5706,25 @@
         "ages": "35 und 37 / 28",
         "page": 5
       },
-      "unavailable": [
-        "https://www.sn.at/panorama/oesterreich/prozess-um-doppelmord-am-montag-in-wien-art-454946"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.vienna.at/bluttat-in-wien-favoriten-28-jaehriger-wollte-weitere-person-toeten/7125015",
+          "https://www.vienna.at/doppelmord-prozess-startet-am-montag-in-wien/7514899",
+          "https://www.diepresse.com/6161182/doppelmord-in-wien-lebenslange-haftstrafe-fuer-angeklagten"
+        ],
+        "finding": "Die Berichte zur Polizeivernehmung nennen die Ex-Frau mit 37 und ihre Freundin mit 35 Jahren. Die Altersangaben wurden den beiden Einträgen entsprechend zugeordnet.",
+        "open": "Eine spätere Entscheidung über die Rechtsmittel ist nicht belegt.",
+        "replaced": [
+          "https://www.sn.at/panorama/oesterreich/prozess-um-doppelmord-am-montag-in-wien-art-454946"
+        ],
+        "changed": [
+          "trial",
+          "victim",
+          "method",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -5929,11 +6194,12 @@
       "https://www.derstandard.at/story/2000131338491/ermittlungen-nach-tod-einer-49-jaehrigen-im-bezirk-mistelbach",
       "https://www.vienna.at/tote-49-jaehrige-in-noe-u-haft-verhaengung-beantragt/7206203",
       "https://www.heute.at/s/freundin-mit-auto-gerammt-und-getoetet-5-monate-haft-100227078",
-      "https://www.noen.at/mistelbach/bezirk-mistelbach-frau-mit-auto-erfasst-und-getoetet-prozess-am-9-september-grossebersdorf-justiz-niederoesterreich-prozess-vorschau-334288181",
       "https://www.derstandard.at/story/2000138668521/frau-in-noe-mit-pkw-erfasst-und-getoetet-prozess-am",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf",
+      "https://noe.orf.at/stories/3131699/",
+      "https://noe.orf.at/stories/3132398/"
     ],
-    "notes": "AÖF zählt den Fall als mutmaßlichen Femizid; das Gericht verurteilte nur wegen grob fahrlässiger Tötung, nicht wegen Mordes.",
+    "notes": "Der Prozess begann am 9. September 2022 in Korneuburg. Von 15 Monaten Haft waren zehn bedingt und fünf unbedingt. Das Urteil ist rechtskräftig.",
     "analysis": {
       "motive_category": "unbekannt",
       "motive_basis": "urteil",
@@ -5949,7 +6215,8 @@
     "audit": {
       "date": "2026-12-31",
       "changed": [
-        "review"
+        "review",
+        "notes"
       ],
       "sources": [
         "https://www.derstandard.at/story/2000138668521/frau-in-noe-mit-pkw-erfasst-und-getoetet-prozess-am"
@@ -5961,9 +6228,20 @@
         "ages": "49 / 55",
         "page": 7
       },
-      "unavailable": [
-        "https://www.noen.at/mistelbach/bezirk-mistelbach-frau-mit-auto-erfasst-und-getoetet-prozess-am-9-september-grossebersdorf-justiz-niederoesterreich-prozess-vorschau-334288181"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://noe.orf.at/stories/3131699/",
+          "https://noe.orf.at/stories/3132398/"
+        ],
+        "finding": "Obduktion und Ermittlungen klärten, dass die Frau vom Fahrzeug erfasst wurde. Nach der Haftprüfung bestand kein dringender Mordverdacht mehr.",
+        "replaced": [
+          "https://www.noen.at/mistelbach/bezirk-mistelbach-frau-mit-auto-erfasst-und-getoetet-prozess-am-9-september-grossebersdorf-justiz-niederoesterreich-prozess-vorschau-334288181"
+        ],
+        "changed": [
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -6061,7 +6339,7 @@
       "citizenship": "Kanada und Iran",
       "origin": "Iran",
       "religion": null,
-      "outcome": "Flüchtig, mutmaßlich in den Iran abgesetzt; Fahndung eingeleitet",
+      "outcome": "Im November 2021 suchte die Polizei nach dem Lebensgefährten.",
       "residence_status": "unbekannt",
       "psychiatric_evaluation": null
     },
@@ -6078,16 +6356,17 @@
       "https://wien.orf.at/stories/3132490/",
       "https://www.derstandard.at/story/2000131562011/nach-leichenfund-im-kellerabteil-angehoerige-werfen-polizei-schwere-ermittlungsfehler-vor",
       "https://www.kleinezeitung.at/artikel/17015025/Wien_Frau-lag-erstickt-im-Keller_Auto-des-Lebensgefaehrten-am",
-      "https://www.sn.at/panorama/oesterreich/frauenleiche-in-keller-partner-unter-verdacht-art-428167",
       "https://www.vienna.at/frauenleiche-in-wiener-keller-entdeckt-opfer-wurde-erstickt/7213554",
       "https://www.w24.at/News/2021/12/Mord-Frau-in-der-Brigittenau-wurde-erstickt",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde_2021_Liste-AOEF.pdf",
+      "https://www.ots.at/presseaussendung/OTS_20211130_OTS0222/frau-tot-in-kellerabteil-aufgefunden-fremdverschulden-anzunehmen",
+      "https://www.krone.at/2571123"
     ],
-    "notes": "Angehörige warfen der Polizei schwere Ermittlungsfehler und zögerliche Fahndung vor. Kein Prozess öffentlich berichtet.",
+    "notes": "Der 30. November ist das Funddatum. Laut ORF ergab die Obduktion Tod durch Ersticken. Die Polizei vermutete, dass der Verdächtige ins Ausland gereist war.",
     "analysis": {
       "motive_category": "unbekannt",
       "motive_basis": "unbekannt",
-      "motive_detail": "Motiv unklar; Täter flüchtig – laut Polizei Flugticket in den Iran gekauft und Reise mutmaßlich angetreten (Auto am Flughafen Schwechat); Fahndung läuft.",
+      "motive_detail": "Das Motiv blieb ungeklärt. Die Polizei meldete 2021 einen Tatverdacht.",
       "religion_reported": false,
       "religion_context": null,
       "religion_inferred": "mutmasslich_muslimisch",
@@ -6097,7 +6376,12 @@
     "status": "laufend",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "perpetrator",
+        "date_basis",
+        "analysis",
+        "notes"
+      ],
       "sources": [
         "https://www.w24.at/News/2021/12/Mord-Frau-in-der-Brigittenau-wurde-erstickt"
       ],
@@ -6108,10 +6392,26 @@
         "ages": "60 / 64",
         "page": 8
       },
-      "unavailable": [
-        "https://www.sn.at/panorama/oesterreich/frauenleiche-in-keller-partner-unter-verdacht-art-428167"
-      ]
-    }
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.ots.at/presseaussendung/OTS_20211130_OTS0222/frau-tot-in-kellerabteil-aufgefunden-fremdverschulden-anzunehmen",
+          "https://www.krone.at/2571123"
+        ],
+        "finding": "Die Landespolizeidirektion Wien bestätigte den Fund im Keller und die damalige Fahndung nach dem Lebensgefährten.",
+        "open": "Eine spätere Festnahme, ein Prozess oder der heutige Fahndungsstand sind nicht belegt.",
+        "replaced": [
+          "https://www.sn.at/panorama/oesterreich/frauenleiche-in-keller-partner-unter-verdacht-art-428167"
+        ],
+        "changed": [
+          "perpetrator",
+          "date_basis",
+          "analysis",
+          "notes"
+        ]
+      }
+    },
+    "date_basis": "found"
   },
   {
     "id": "2021-31",
@@ -6693,7 +6993,7 @@
   },
   {
     "id": "2022-07",
-    "date": "2022-03-04",
+    "date": "2022-03-03",
     "location": {
       "city": "Lustenau",
       "district": "Dornbirn",
@@ -6715,7 +7015,7 @@
       "citizenship": "österreichisch",
       "origin": "Österreich",
       "religion": null,
-      "outcome": "Festnahme; Haupttäter verurteilt",
+      "outcome": "Lebenslange Haft für den Hauptangeklagten nach Berufung bestätigt.",
       "residence_status": "staatsbuerger",
       "psychiatric_evaluation": "zurechnungsfaehig"
     },
@@ -6725,17 +7025,19 @@
     "trial": {
       "court": "Landesgericht Feldkirch",
       "date": "2024-07-31",
-      "verdict": "Erstinstanzlich lebenslange Haft. Im Mai 2025 war der Schuldspruch rechtskräftig. Über das Strafmaß hatte laut damaligen Berichten noch das Oberlandesgericht Innsbruck zu entscheiden."
+      "verdict": "Das Landesgericht verurteilte den Hauptangeklagten wegen Mordes und Verleumdung. Der OGH wies die Nichtigkeitsbeschwerde am 13. Mai 2025 zurück (14 Os 33/25x). Die lebenslange Haft blieb im Berufungsverfahren bestehen."
     },
     "sources": [
       "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde-2022_Liste-AOEF.pdf",
       "https://www.derstandard.at/story/2000133922117/tote-frau-in-lustenauobduktion-ergab-hinweise-auf-fremdverschulden",
-      "https://www.sn.at/panorama/oesterreich/mordprozess-in-vorarlberg-lebenslange-haft-fuer-28-jaehrigen-art-553300",
       "https://vorarlberg.orf.at/stories/3306619/",
       "https://www.vol.at/janine-g-mordprozess-angeklagter-agierte-wie-ein-eiskalter-killer/8869360",
-      "https://www.vol.at/mordfall-janine-g-urteil-ist-rechtskraeftig/9423470"
+      "https://www.vol.at/mordfall-janine-g-urteil-ist-rechtskraeftig/9423470",
+      "https://vorarlberg.orf.at/stories/3267338/",
+      "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20250513_OGH0002_0140OS00033_25X0000_000/JJT_20250513_OGH0002_0140OS00033_25X0000_000.html",
+      "https://www.vol.at/bleibt-es-bei-lebenslanger-haftstrafe-fuer-den-moerder-von-janine-g-so-entschied-heute-das-oberlandesgericht/9581336"
     ],
-    "notes": "Name des Opfers ('Janine G.') von vol.at öffentlich berichtet. AÖF listete zwei tatverdächtige Bekannte (19 und 25 Jahre); im Prozess beschuldigten sich die beiden Angeklagten gegenseitig, verurteilt wurde der Ältere. Angaben zu Alter der Verdächtigen weichen in späteren Prozessberichten leicht ab (Verurteilter zur Tatzeit 25/26, zur Urteilszeit 28).",
+    "notes": "Der zweite Angeklagte erhielt in erster Instanz zwei Monate bedingte Haft, weil er die Tat nicht verhindert hatte. Die AÖF führt den 4. März.",
     "analysis": {
       "motive_category": "finanziell",
       "motive_basis": "ermittlungen",
@@ -6751,7 +7053,9 @@
       "date": "2026-12-31",
       "changed": [
         "trial",
-        "perpetrator"
+        "perpetrator",
+        "date",
+        "notes"
       ],
       "sources": [
         "https://www.vol.at/mordfall-janine-g-urteil-ist-rechtskraeftig/9423470"
@@ -6763,9 +7067,24 @@
         "ages": "30 / 19 bzw. 25",
         "page": 3
       },
-      "unavailable": [
-        "https://www.sn.at/panorama/oesterreich/mordprozess-in-vorarlberg-lebenslange-haft-fuer-28-jaehrigen-art-553300"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://vorarlberg.orf.at/stories/3267338/",
+          "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20250513_OGH0002_0140OS00033_25X0000_000/JJT_20250513_OGH0002_0140OS00033_25X0000_000.html",
+          "https://www.vol.at/bleibt-es-bei-lebenslanger-haftstrafe-fuer-den-moerder-von-janine-g-so-entschied-heute-das-oberlandesgericht/9581336"
+        ],
+        "finding": "Der OGH nennt den 3. März 2022 als Tattag. Am 30. Juli 2025 bestätigte das Oberlandesgericht Innsbruck laut VOL.AT die lebenslange Haft.",
+        "replaced": [
+          "https://www.sn.at/panorama/oesterreich/mordprozess-in-vorarlberg-lebenslange-haft-fuer-28-jaehrigen-art-553300"
+        ],
+        "changed": [
+          "trial",
+          "perpetrator",
+          "date",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -6883,8 +7202,10 @@
       "https://tirol.orf.at/stories/3194995/",
       "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde-2022_Liste-AOEF.pdf",
       "https://www.derstandard.at/story/2000134664393/frau-in-kufstein-gewuergt-51-jaehrige-starb-im-spital",
-      "https://www.sn.at/panorama/oesterreich/frau-nach-wuergeattacke-in-kufstein-im-spital-gestorben-119433262",
-      "https://www.tt.com/artikel/30846271/30-jaehrige-in-tirol-nach-toedlicher-wuergeattacke-verurteilt"
+      "https://www.tt.com/artikel/30846271/30-jaehrige-in-tirol-nach-toedlicher-wuergeattacke-verurteilt",
+      "https://tirol.orf.at/stories/3149272/",
+      "https://www.tt.com/artikel/30816941/wuergeattacke-in-kufstein-51-jaehrige-erlag-in-klinik-ihren-schweren-verletzungen",
+      "https://tirol.orf.at/stories/3150519/"
     ],
     "notes": "Nicht in der AÖF-Femizid-Gesamtzahl (29) enthalten: weibliche Täterin, von AÖF separat gelistet.",
     "analysis": {
@@ -6908,7 +7229,9 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "death_date"
+      ],
       "sources": [
         "https://www.tt.com/artikel/30846271/30-jaehrige-in-tirol-nach-toedlicher-wuergeattacke-verurteilt"
       ],
@@ -6919,10 +7242,24 @@
         "ages": "51 / 29",
         "page": 10
       },
-      "unavailable": [
-        "https://www.sn.at/panorama/oesterreich/frau-nach-wuergeattacke-in-kufstein-im-spital-gestorben-119433262"
-      ]
-    }
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://tirol.orf.at/stories/3149272/",
+          "https://www.tt.com/artikel/30816941/wuergeattacke-in-kufstein-51-jaehrige-erlag-in-klinik-ihren-schweren-verletzungen",
+          "https://tirol.orf.at/stories/3150519/"
+        ],
+        "finding": "Die Frau starb am 2. April 2022 im Krankenhaus. Die erste ORF-Meldung und Der Standard nennen den 25. März als Tag des Angriffs, ein späterer ORF-Bericht den 26. März.",
+        "open": "Die spätere Rechtskraft ist nicht belegt.",
+        "replaced": [
+          "https://www.sn.at/panorama/oesterreich/frau-nach-wuergeattacke-in-kufstein-im-spital-gestorben-119433262"
+        ],
+        "changed": [
+          "death_date"
+        ]
+      }
+    },
+    "death_date": "2022-04-02"
   },
   {
     "id": "2022-09",
@@ -8341,7 +8678,7 @@
   },
   {
     "id": "2022-28",
-    "date": "2022-10-17",
+    "date": "2022-10-14",
     "location": {
       "city": "Litschau",
       "district": "Gmünd",
@@ -8373,16 +8710,17 @@
     "trial": {
       "court": "Landesgericht Krems",
       "date": "2023-01-23",
-      "verdict": "Elf Monate Haft wegen grob fahrlässiger Tötung"
+      "verdict": "Elf Monate Haft wegen grob fahrlässiger Tötung, davon acht Monate bedingt. Der Angeklagte verzichtete auf Rechtsmittel. Die Staatsanwaltschaft gab zunächst keine Erklärung ab."
     },
     "sources": [
       "https://orf.at/stories/3302367/",
       "https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde-2022_Liste-AOEF.pdf",
       "https://noe.orf.at/stories/3178288/",
       "https://www.derstandard.at/story/2000140034811/ehemann-unter-mordverdacht-87-jaehrige-von-pkw-ueberrollt-und-getoetet",
-      "https://www.sn.at/panorama/oesterreich/keine-mordermittlungen-mehr-im-fall-von-ueberrollter-frau-art-475774",
       "https://www.vienna.at/87-jaehrige-von-auto-ueberrollt-und-getoetet-prozess-im-jaenner-in-noe/7839724",
-      "https://orf.at/stories/3297678/"
+      "https://orf.at/stories/3297678/",
+      "https://noe.orf.at/stories/3186340/",
+      "https://noe.orf.at/stories/3191434/"
     ],
     "notes": "Die Frau wurde von einem Auto überrollt. Das Gericht beurteilte den Fall als grob fahrlässige Tötung.",
     "analysis": {
@@ -8402,11 +8740,15 @@
         "https://orf.at/stories/3302367/"
       ]
     },
-    "review": "revised",
+    "review": "negligence",
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial",
+        "date",
+        "review"
+      ],
       "sources": [
         "https://orf.at/stories/3297678/"
       ],
@@ -8417,9 +8759,23 @@
         "ages": "87 / 73",
         "page": 9
       },
-      "unavailable": [
-        "https://www.sn.at/panorama/oesterreich/keine-mordermittlungen-mehr-im-fall-von-ueberrollter-frau-art-475774"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://noe.orf.at/stories/3186340/",
+          "https://noe.orf.at/stories/3191434/"
+        ],
+        "finding": "Der Gerichtsbericht nennt den 14. Oktober als Unfalltag. Die AÖF führt den 17. Oktober. Drei Monate der Strafe waren bereits durch die Untersuchungshaft verbüßt.",
+        "open": "Die spätere Rechtskraft ist nicht belegt.",
+        "replaced": [
+          "https://www.sn.at/panorama/oesterreich/keine-mordermittlungen-mehr-im-fall-von-ueberrollter-frau-art-475774"
+        ],
+        "changed": [
+          "trial",
+          "date",
+          "review"
+        ]
+      }
     }
   },
   {
@@ -10690,7 +11046,7 @@
       "age": 67,
       "residence": null,
       "birthplace": null,
-      "citizenship": null,
+      "citizenship": "Österreich",
       "origin": "China",
       "religion": null
     },
@@ -10714,13 +11070,14 @@
       "verdict": "Zurechnungsunfähigkeit (7:1); Unterbringung in forensisch-therapeutischem Zentrum auf unbestimmte Zeit, rechtskräftig"
     },
     "sources": [
-      "https://de.wikipedia.org/wiki/Dreifachmord_in_Wien_2024",
       "https://www.derstandard.at/story/3000000208893/drei-frauen-mit-t246dlichen-verletzungen-in-wien-brigittenau-gefunden",
       "https://wien.orf.at/stories/3246185/",
       "https://wien.orf.at/stories/3246655/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf",
+      "https://www.vienna.at/27-jahriger-nach-mord-an-drei-frauen-in-wien-eingewiesen/9077587",
+      "https://www.diepresse.com/19109231/prozess-um-getoetete-sexarbeiterinnen-in-wien-blut-boese-menschen-bitte-komm-schnell"
     ],
-    "notes": "AÖF-Liste Nr. 4. Opfer war die Betreiberin des Studios und flüchtete laut Anklage in ein Badezimmer. Der Täter stach mit drei zuvor gekauften Messern zu. Eine vierte Frau und ein Kunde überlebten unentdeckt in einem Nebenraum.",
+    "notes": "Die Betreiberin wird in der Gerichtsberichterstattung als Österreicherin bezeichnet. Die drei Archiveinträge 2024-04 bis 2024-06 betreffen dasselbe Verfahren.",
     "analysis": {
       "motive_category": "psychische_erkrankung",
       "motive_basis": "urteil",
@@ -10748,7 +11105,10 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "victim",
+        "notes"
+      ],
       "sources": [
         "https://wien.orf.at/stories/3246655/"
       ],
@@ -10759,9 +11119,21 @@
         "ages": "67 / 27",
         "page": 3
       },
-      "unavailable": [
-        "https://de.wikipedia.org/wiki/Dreifachmord_in_Wien_2024"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.vienna.at/27-jahriger-nach-mord-an-drei-frauen-in-wien-eingewiesen/9077587",
+          "https://www.diepresse.com/19109231/prozess-um-getoetete-sexarbeiterinnen-in-wien-blut-boese-menschen-bitte-komm-schnell"
+        ],
+        "finding": "Die Prozessberichte nennen die Betreiberin mit 67 Jahren und beide weiteren Frauen mit 47 Jahren. Die Unterbringung des Mannes ist rechtskräftig.",
+        "replaced": [
+          "https://de.wikipedia.org/wiki/Dreifachmord_in_Wien_2024"
+        ],
+        "changed": [
+          "victim",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -10801,13 +11173,14 @@
       "verdict": "Zurechnungsunfähigkeit (7:1); Unterbringung in forensisch-therapeutischem Zentrum auf unbestimmte Zeit, rechtskräftig"
     },
     "sources": [
-      "https://de.wikipedia.org/wiki/Dreifachmord_in_Wien_2024",
       "https://www.derstandard.at/story/3000000208893/drei-frauen-mit-t246dlichen-verletzungen-in-wien-brigittenau-gefunden",
       "https://wien.orf.at/stories/3246185/",
       "https://wien.orf.at/stories/3246655/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf",
+      "https://www.vienna.at/27-jahriger-nach-mord-an-drei-frauen-in-wien-eingewiesen/9077587",
+      "https://www.diepresse.com/19109231/prozess-um-getoetete-sexarbeiterinnen-in-wien-blut-boese-menschen-bitte-komm-schnell"
     ],
-    "notes": "AÖF-Liste Nr. 5. Altersangabe uneinheitlich: AÖF-Liste nennt 57, die gerichtliche Berichterstattung (Anklageschrift) 47 Jahre.",
+    "notes": "Die AÖF nennt 57 Jahre. Die Berichte über die Verhandlung am 25. November 2024 nennen für beide Mitarbeiterinnen 47 Jahre.",
     "analysis": {
       "motive_category": "psychische_erkrankung",
       "motive_basis": "urteil",
@@ -10835,7 +11208,9 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "notes"
+      ],
       "sources": [
         "https://wien.orf.at/stories/3246655/"
       ],
@@ -10846,9 +11221,20 @@
         "ages": "57 / 27",
         "page": 3
       },
-      "unavailable": [
-        "https://de.wikipedia.org/wiki/Dreifachmord_in_Wien_2024"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.vienna.at/27-jahriger-nach-mord-an-drei-frauen-in-wien-eingewiesen/9077587",
+          "https://www.diepresse.com/19109231/prozess-um-getoetete-sexarbeiterinnen-in-wien-blut-boese-menschen-bitte-komm-schnell"
+        ],
+        "finding": "Die Prozessberichte nennen die Betreiberin mit 67 Jahren und beide weiteren Frauen mit 47 Jahren. Die Unterbringung des Mannes ist rechtskräftig.",
+        "replaced": [
+          "https://de.wikipedia.org/wiki/Dreifachmord_in_Wien_2024"
+        ],
+        "changed": [
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -10888,13 +11274,14 @@
       "verdict": "Zurechnungsunfähigkeit (7:1); Unterbringung in forensisch-therapeutischem Zentrum auf unbestimmte Zeit, rechtskräftig"
     },
     "sources": [
-      "https://de.wikipedia.org/wiki/Dreifachmord_in_Wien_2024",
       "https://www.derstandard.at/story/3000000208893/drei-frauen-mit-t246dlichen-verletzungen-in-wien-brigittenau-gefunden",
       "https://wien.orf.at/stories/3246185/",
       "https://wien.orf.at/stories/3246655/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf",
+      "https://www.vienna.at/27-jahriger-nach-mord-an-drei-frauen-in-wien-eingewiesen/9077587",
+      "https://www.diepresse.com/19109231/prozess-um-getoetete-sexarbeiterinnen-in-wien-blut-boese-menschen-bitte-komm-schnell"
     ],
-    "notes": "AÖF-Liste Nr. 6. AÖF-Liste gibt das Alter des Opfers mit '?' an; laut gerichtlicher Berichterstattung 47 Jahre.",
+    "notes": "Die AÖF lässt das Alter offen. Die Gerichtsberichte nennen für beide Mitarbeiterinnen 47 Jahre.",
     "analysis": {
       "motive_category": "psychische_erkrankung",
       "motive_basis": "urteil",
@@ -10922,7 +11309,9 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "notes"
+      ],
       "sources": [
         "https://wien.orf.at/stories/3246655/"
       ],
@@ -10933,9 +11322,20 @@
         "ages": "? / 27",
         "page": 4
       },
-      "unavailable": [
-        "https://de.wikipedia.org/wiki/Dreifachmord_in_Wien_2024"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.vienna.at/27-jahriger-nach-mord-an-drei-frauen-in-wien-eingewiesen/9077587",
+          "https://www.diepresse.com/19109231/prozess-um-getoetete-sexarbeiterinnen-in-wien-blut-boese-menschen-bitte-komm-schnell"
+        ],
+        "finding": "Die Prozessberichte nennen die Betreiberin mit 67 Jahren und beide weiteren Frauen mit 47 Jahren. Die Unterbringung des Mannes ist rechtskräftig.",
+        "replaced": [
+          "https://de.wikipedia.org/wiki/Dreifachmord_in_Wien_2024"
+        ],
+        "changed": [
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -10958,11 +11358,11 @@
     "perpetrator": {
       "name": null,
       "age": 93,
-      "relationship": "Ehemann bzw. Lebensgefährte (Berichte uneinheitlich)",
+      "relationship": "Lebensgefährte laut Polizei",
       "citizenship": null,
       "origin": null,
       "religion": null,
-      "outcome": "Suizidversuch nach der Tat; verstarb am 28.2.2024",
+      "outcome": "Der Mann starb am 27. Februar 2024 nach einem Suizidversuch im Krankenhaus.",
       "residence_status": "unbekannt",
       "psychiatric_evaluation": null
     },
@@ -10976,16 +11376,17 @@
     },
     "sources": [
       "https://noe.orf.at/stories/3246433/",
-      "https://www.noen.at/lilienfeld/eschenau-nach-toetung-von-frau-auch-93-jaehriger-gestorben-411614307",
       "https://www.derstandard.at/story/3000000209080/frau-in-niederoesterreich-getoetet-verdaechtiger-in-polizeigewahrsam",
       "https://kurier.at/chronik/niederoesterreich/betagte-ehefrau-in-noe-erschossen-mann-schwer-verletzt-im-spital/402793576",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf",
+      "https://www.salzburg24.at/news/oesterreich/93-jaehriger-nach-toetung-von-frau-im-spital-gestorben-art-274155",
+      "https://www.derstandard.at/story/3000000209520/frau-in-niederoesterreich-getoetet-verdaechtiger-lebensgefaehrte-gestorben"
     ],
-    "notes": "AÖF-Liste Nr. 7. Tat Montagfrüh in einem Wohnhaus in Eschenau. Erweiterter Suizid.",
+    "notes": "Die 84-Jährige wurde am Montag, 26. Februar, tot gefunden. Die Polizei meldete einen gemeinsamen Abschiedsbrief, dessen Echtheit zunächst noch zu prüfen war.",
     "analysis": {
       "motive_category": "unbekannt",
       "motive_basis": "unbekannt",
-      "motive_detail": "Erweiterter Suizid (93-jähriger Täter); Motiv nicht berichtet.",
+      "motive_detail": "Die Umstände waren Gegenstand polizeilicher Ermittlungen.",
       "religion_reported": false,
       "religion_context": null,
       "religion_inferred": null,
@@ -10995,7 +11396,11 @@
     "status": "suizid",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "perpetrator",
+        "analysis",
+        "notes"
+      ],
       "sources": [
         "https://kurier.at/chronik/niederoesterreich/betagte-ehefrau-in-noe-erschossen-mann-schwer-verletzt-im-spital/402793576"
       ],
@@ -11006,9 +11411,23 @@
         "ages": "84 / 93",
         "page": 4
       },
-      "unavailable": [
-        "https://www.noen.at/lilienfeld/eschenau-nach-toetung-von-frau-auch-93-jaehriger-gestorben-411614307"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.salzburg24.at/news/oesterreich/93-jaehriger-nach-toetung-von-frau-im-spital-gestorben-art-274155",
+          "https://www.derstandard.at/story/3000000209520/frau-in-niederoesterreich-getoetet-verdaechtiger-lebensgefaehrte-gestorben"
+        ],
+        "finding": "Die Polizei teilte am Mittwoch mit, dass der Mann bereits am Dienstag, 27. Februar 2024, gestorben war.",
+        "open": "Ein ausdrückliches Verlangen der Frau ist nicht abschließend belegt.",
+        "replaced": [
+          "https://www.noen.at/lilienfeld/eschenau-nach-toetung-von-frau-auch-93-jaehriger-gestorben-411614307"
+        ],
+        "changed": [
+          "perpetrator",
+          "analysis",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -11841,9 +12260,9 @@
   },
   {
     "id": "2024-19",
-    "date": "2024-08-08",
+    "date": "2024-08-04",
     "location": {
-      "city": "Wels (Tat 2018); Tod in Pflegeheim",
+      "city": "Wels",
       "district": "Wels (Statutarstadt)",
       "state": "Oberösterreich"
     },
@@ -11865,7 +12284,7 @@
       "religion": null,
       "outcome": "Am 22.1.2019 wegen Mordversuchs in eine Anstalt für geistig abnorme Rechtsbrecher eingewiesen (LG Wels, Geschworene)",
       "residence_status": "unbekannt",
-      "psychiatric_evaluation": "vermindert"
+      "psychiatric_evaluation": "zurechnungsunfaehig_einweisung"
     },
     "method": "Fußtritte (Mai 2018, am Arbeitsplatz des Opfers); Opfer lag seither im Wachkoma und verstarb Anfang August 2024 in einem Pflegeheim",
     "motive": "Laut Anklage 2019 war die Beziehung von Gewalt geprägt",
@@ -11873,17 +12292,19 @@
     "trial": {
       "court": "Landesgericht Wels (Geschworenengericht)",
       "date": "2019-01-22",
-      "verdict": "Mordversuch; Einweisung in eine Anstalt für geistig abnorme Rechtsbrecher"
+      "verdict": "Das Gericht ordnete 2019 wegen Zurechnungsunfähigkeit die Unterbringung an. Verteidigung und Staatsanwaltschaft nahmen die Entscheidung an."
     },
     "sources": [
       "https://ooe.orf.at/stories/3268305/",
       "https://www.krone.at/3485674",
       "https://www.tt.com/artikel/15245451/ex-frau-ins-wachkoma-gepruegelt-serbe-in-wels-vor-gericht",
-      "https://www.sn.at/panorama/oesterreich/mordversuch-an-ex-frau-in-wels-taeter-kommt-in-anstalt-art-285508",
       "https://ooe.orf.at/stories/3251534/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf",
+      "https://www.tips.at/nachrichten/wels/land-leute/453434-einweisung-in-anstalt-junge-mutter-ins-wachkoma-gepruegelt",
+      "https://www.krone.at/1846957",
+      "https://www.focus.de/panorama/aus-aller-welt/sechs-jahre-im-wachkoma-mutter-stirbt-nach-pruegelattacke-ihres-ehemannes_dbf500b5-ab2b-418e-bc0f-dc6bc579f1be.html"
     ],
-    "notes": "AÖF-Liste Nr. 17. Sonderfall: Tat Mai 2018 (Opfer damals 32, Täter 30), Tod erst 2024 infolge der Tatverletzungen. Das Opfer war Floristin. Ob nach dem Tod 2024 ein neues Verfahren folgte, ist nicht berichtet.",
+    "notes": "Beim Angriff am Arbeitsplatz war die Frau 32 und der Mann 30 Jahre alt. Die Frau starb nach sechs Jahren im Wachkoma mit 38 Jahren in einer Pflegeeinrichtung.",
     "analysis": {
       "motive_category": "beziehungskonflikt",
       "motive_basis": "urteil",
@@ -11897,7 +12318,15 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial",
+        "perpetrator",
+        "date_basis",
+        "date",
+        "location",
+        "notes",
+        "attack_date"
+      ],
       "sources": [
         "https://ooe.orf.at/stories/3251534/"
       ],
@@ -11908,10 +12337,31 @@
         "ages": "38 (32) / 36 (30)",
         "page": 8
       },
-      "unavailable": [
-        "https://www.sn.at/panorama/oesterreich/mordversuch-an-ex-frau-in-wels-taeter-kommt-in-anstalt-art-285508"
-      ]
-    }
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.tips.at/nachrichten/wels/land-leute/453434-einweisung-in-anstalt-junge-mutter-ins-wachkoma-gepruegelt",
+          "https://www.krone.at/1846957",
+          "https://www.focus.de/panorama/aus-aller-welt/sechs-jahre-im-wachkoma-mutter-stirbt-nach-pruegelattacke-ihres-ehemannes_dbf500b5-ab2b-418e-bc0f-dc6bc579f1be.html"
+        ],
+        "finding": "Die Berichte vom 7. August nennen den vorangegangenen Sonntag als Sterbetag. Daraus ergibt sich der 4. August 2024. Die Attacke war am 7. Mai 2018.",
+        "open": "Ein weiteres Gerichtsverfahren nach dem Tod ist nicht belegt.",
+        "replaced": [
+          "https://www.sn.at/panorama/oesterreich/mordversuch-an-ex-frau-in-wels-taeter-kommt-in-anstalt-art-285508"
+        ],
+        "changed": [
+          "trial",
+          "perpetrator",
+          "date_basis",
+          "date",
+          "location",
+          "notes",
+          "attack_date"
+        ]
+      }
+    },
+    "date_basis": "death",
+    "attack_date": "2018-05-07"
   },
   {
     "id": "2024-20",
@@ -12619,13 +13069,14 @@
       "verdict": null
     },
     "sources": [
-      "https://www.noen.at/wr-neustadt/bluttat-grosseinsatz-nach-schuessen-in-matzendorf-hoelles-448626843",
       "https://www.derstandard.at/story/3000000245866/nach-tod-von-zwei-senioren-in-n214-erkrankung-als-m246gliches-motiv",
       "https://noe.orf.at/stories/3282046/",
       "https://noe.orf.at/stories/3282017/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2024/Frauenmorde-2024_Liste-AOeF.pdf",
+      "https://www.derstandard.at/story/3000000245847/paar-in-niederoesterreich-nach-schuessen-tot-ermittlungen-laufen",
+      "https://www.krone.at/3599884"
     ],
-    "notes": "AÖF-Liste Nr. 27. Erweiterter Suizid.",
+    "notes": "Die Polizei ging nach den ersten Ermittlungen davon aus, dass der 74-Jährige auf seine 77-jährige Partnerin und anschließend auf sich selbst geschossen hatte.",
     "analysis": {
       "motive_category": "erweiterter_suizid_krankheit",
       "motive_basis": "ermittlungen",
@@ -12639,7 +13090,9 @@
     "status": "suizid",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "notes"
+      ],
       "sources": [
         "https://noe.orf.at/stories/3282017/"
       ],
@@ -12650,9 +13103,21 @@
         "ages": "77 / 74",
         "page": 12
       },
-      "unavailable": [
-        "https://www.noen.at/wr-neustadt/bluttat-grosseinsatz-nach-schuessen-in-matzendorf-hoelles-448626843"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.derstandard.at/story/3000000245847/paar-in-niederoesterreich-nach-schuessen-tot-ermittlungen-laufen",
+          "https://www.krone.at/3599884"
+        ],
+        "finding": "Laut Landeskriminalamt starb die Frau im Krankenhaus, der Mann am Fundort. Die Polizei nannte eine Erkrankung als mögliches Motiv.",
+        "open": "Eine abschließende Bestätigung des Motivs liegt nicht vor.",
+        "replaced": [
+          "https://www.noen.at/wr-neustadt/bluttat-grosseinsatz-nach-schuessen-in-matzendorf-hoelles-448626843"
+        ],
+        "changed": [
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -12723,7 +13188,7 @@
   },
   {
     "id": "2025-02",
-    "date": "2025-02-11",
+    "date": "2025-02-10",
     "location": {
       "city": "Baden bei Wien",
       "district": "Baden",
@@ -12749,26 +13214,29 @@
       "residence_status": "unbekannt",
       "psychiatric_evaluation": "zurechnungsfaehig"
     },
-    "method": "Mit einem Hammer erschlagen (mindestens 17 wuchtige Schläge, massive Schädelverletzungen)",
+    "method": "Tödliche Schläge mit einem hammerähnlichen Gegenstand laut Gericht.",
     "motive": null,
     "children_affected": null,
     "trial": {
       "court": "Landesgericht Wiener Neustadt",
       "date": "2025-11-25",
-      "verdict": "Lebenslange Freiheitsstrafe wegen Mordes (Geschworenenprozess, Beginn 18.11.2025; Angeklagter nicht geständig)"
+      "verdict": "Der OGH wies die Nichtigkeitsbeschwerde am 22. April 2026 zurück (13 Os 20/26d). Das Oberlandesgericht Wien gab der Berufung am 28. Mai 2026 keine Folge (23 Bs 132/26v). Die lebenslange Haft wegen Mordes ist rechtskräftig."
     },
     "sources": [
-      "https://www.noen.at/baden/mann-28-nicht-gestaendig-81-jaehrige-in-baden-getoetet-verdaechtiger-in-haft-465434864",
       "https://noe.orf.at/stories/3331517/",
       "https://www.meinbezirk.at/tag/hammer",
       "https://kurier.at/chronik/niederoesterreich/schaedelverletzungen-frau-baden-tot-polizei-mord-frauenmord/403009303",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2025/Frauenmorde-2025_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2025/Frauenmorde-2025_Liste-AOeF.pdf",
+      "https://noe.orf.at/stories/3296966/",
+      "https://www.derstandard.at/story/3000000298017/lebenslange-haft-f252r-28-j228hrigen-in-mordprozess-in-wiener-neustadt",
+      "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20260422_OGH0002_0130OS00020_26D0000_000/JJT_20260422_OGH0002_0130OS00020_26D0000_000.html",
+      "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20260528_OLG0009_0230BS00132_26V0000_000/JJT_20260528_OLG0009_0230BS00132_26V0000_000.html"
     ],
     "notes": "Opfer galt als 'Leihoma' des Täters; in ihrer Wohnung getötet, nach Angehörigen-Alarm gefunden.",
     "analysis": {
       "motive_category": "unbekannt",
-      "motive_basis": "unbekannt",
-      "motive_detail": "'Leihoma'-Verhältnis; Täter nicht geständig, Motiv nicht öffentlich geklärt.",
+      "motive_basis": "medienbericht",
+      "motive_detail": "Die Staatsanwaltschaft vermutete ein finanzielles Motiv. Das Oberlandesgericht beschreibt eine langjährige Freundschaft und das Vertrauen der Frau.",
       "religion_reported": false,
       "religion_context": null,
       "religion_inferred": "mutmasslich_christlich",
@@ -12778,7 +13246,14 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial",
+        "date_basis",
+        "date",
+        "analysis",
+        "method",
+        "attack_date_range"
+      ],
       "sources": [
         "https://kurier.at/chronik/niederoesterreich/schaedelverletzungen-frau-baden-tot-polizei-mord-frauenmord/403009303"
       ],
@@ -12789,14 +13264,37 @@
         "ages": "81 / 28",
         "page": 2
       },
-      "unavailable": [
-        "https://www.noen.at/baden/mann-28-nicht-gestaendig-81-jaehrige-in-baden-getoetet-verdaechtiger-in-haft-465434864"
-      ]
-    }
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://noe.orf.at/stories/3296966/",
+          "https://www.derstandard.at/story/3000000298017/lebenslange-haft-f252r-28-j228hrigen-in-mordprozess-in-wiener-neustadt",
+          "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20260422_OGH0002_0130OS00020_26D0000_000/JJT_20260422_OGH0002_0130OS00020_26D0000_000.html",
+          "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20260528_OLG0009_0230BS00132_26V0000_000/JJT_20260528_OLG0009_0230BS00132_26V0000_000.html"
+        ],
+        "finding": "Die Frau wurde am 10. Februar gefunden. OGH und OLG Wien datieren die Tat auf den 9. oder 10. Februar 2025. Die lebenslange Haft blieb im Berufungsverfahren bestehen.",
+        "replaced": [
+          "https://www.noen.at/baden/mann-28-nicht-gestaendig-81-jaehrige-in-baden-getoetet-verdaechtiger-in-haft-465434864"
+        ],
+        "changed": [
+          "trial",
+          "date_basis",
+          "date",
+          "analysis",
+          "method",
+          "attack_date_range"
+        ]
+      }
+    },
+    "date_basis": "found",
+    "attack_date_range": [
+      "2025-02-09",
+      "2025-02-10"
+    ]
   },
   {
     "id": "2025-03",
-    "date": "2025-02-17",
+    "date": "2025-02-16",
     "location": {
       "city": "Alberndorf im Pulkautal",
       "district": "Hollabrunn",
@@ -12827,13 +13325,14 @@
     "children_affected": null,
     "trial": null,
     "sources": [
-      "https://www.noen.at/hollabrunn/alberndorf-lebloses-paar-im-pulkautal-gefunden-toetung-auf-verlangen-und-suizid-461843648",
       "https://www.derstandard.at/story/3000000257599/paerchen-tot-im-eigenen-haus-in-niederoesterreich-gefunden",
       "https://www.meinbezirk.at/hollabrunn/c-lokales/58-jaehriger-mann-erschiesst-ehefrau-und-sich-selbst_a7156875",
       "https://kurier.at/chronik/niederoesterreich/schwere-erkrankung-toetung-auf-verlangen-und-suizid-in-noe/403011704",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2025/Frauenmorde-2025_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2025/Frauenmorde-2025_Liste-AOeF.pdf",
+      "https://www.diepresse.com/19372940/paar-tot-in-haus-in-niederoesterreich-aufgefunden",
+      "https://www.vienna.at/totes-ehepaar-in-no-entdeckt-58-jahriger-erschoss-frau-und-sich-selbst/9221446"
     ],
-    "notes": "Paar am 16.2.2025 (Sonntag) tot im Wohnhaus gefunden; moment.at führt 17.2.2025.",
+    "notes": "Die Polizei berichtete über einen Abschiedsbrief. Die AÖF führt den 17. Februar.",
     "analysis": {
       "motive_category": "erweiterter_suizid_krankheit",
       "motive_basis": "ermittlungen",
@@ -12847,7 +13346,11 @@
     "status": "suizid",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "date_basis",
+        "date",
+        "notes"
+      ],
       "sources": [
         "https://kurier.at/chronik/niederoesterreich/schwere-erkrankung-toetung-auf-verlangen-und-suizid-in-noe/403011704"
       ],
@@ -12858,10 +13361,25 @@
         "ages": "51 / 58",
         "page": 2
       },
-      "unavailable": [
-        "https://www.noen.at/hollabrunn/alberndorf-lebloses-paar-im-pulkautal-gefunden-toetung-auf-verlangen-und-suizid-461843648"
-      ]
-    }
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.diepresse.com/19372940/paar-tot-in-haus-in-niederoesterreich-aufgefunden",
+          "https://www.vienna.at/totes-ehepaar-in-no-entdeckt-58-jahriger-erschoss-frau-und-sich-selbst/9221446"
+        ],
+        "finding": "Die Polizei fand das Paar am Sonntag, 16. Februar. Am 17. Februar berichteten die Medien über den Fund und die Ermittlungen wegen möglicher Tötung auf Verlangen.",
+        "open": "Die abschließende rechtliche Einordnung ist nicht belegt.",
+        "replaced": [
+          "https://www.noen.at/hollabrunn/alberndorf-lebloses-paar-im-pulkautal-gefunden-toetung-auf-verlangen-und-suizid-461843648"
+        ],
+        "changed": [
+          "date_basis",
+          "date",
+          "notes"
+        ]
+      }
+    },
+    "date_basis": "found"
   },
   {
     "id": "2025-04",
@@ -12937,14 +13455,14 @@
     "id": "2025-09",
     "date": "2025-03-07",
     "location": {
-      "city": "Böheimkirchen",
+      "city": null,
       "district": "St. Pölten-Land",
       "state": "Niederösterreich"
     },
     "victim": {
       "name": null,
       "age": 71,
-      "residence": "Böheimkirchen",
+      "residence": null,
       "birthplace": null,
       "citizenship": null,
       "origin": null,
@@ -12957,30 +13475,32 @@
       "citizenship": "Österreich",
       "origin": "Steiermark (Winzer)",
       "religion": null,
-      "outcome": "U-Haft seit Juli 2025; am 11.5.2026 vom Mordvorwurf freigesprochen (nicht rechtskräftig), wegen schweren Betrugs zu 2 Jahren (16 Monate bedingt) verurteilt",
+      "outcome": "Vom Mordvorwurf rechtskräftig freigesprochen. Die Freiheitsstrafe betrifft einen anderen Sachverhalt.",
       "residence_status": "staatsbuerger",
       "psychiatric_evaluation": null
     },
-    "method": "Tödliche Gabe eines Schlafmittels (Pentobarbital-Natrium) unter dem Vorwand der Sterbehilfe; Opfer laut Anklage zum Einnahmezeitpunkt nicht sterbewillig",
+    "method": "Die Frau starb nach der Einnahme eines Schlafmittels. Die Geschworenen verneinten den Mordvorwurf.",
     "motive": null,
     "children_affected": null,
     "trial": {
       "court": "Landesgericht St. Pölten",
       "date": "2026-05-11",
-      "verdict": "Freispruch vom Mordvorwurf (nicht rechtskräftig); Verurteilung wegen schweren Betrugs (2 Jahre, 16 Monate bedingt)"
+      "verdict": "Rechtskräftiger Freispruch vom Mordvorwurf. Am 3. September 2026 setzte das Oberlandesgericht Wien die Strafe für versuchten schweren Betrug von 24 auf 18 Monate herab, davon zwölf Monate bedingt (18 Bs 181/26p)."
     },
     "sources": [
       "https://noe.orf.at/stories/3353729/",
-      "https://www.noen.at/st-poelten/ermittlungen-mutmasslicher-mord-an-boeheimkirchnerin-winzer-weist-vorwuerfe-zurueck-484929205",
       "https://www.krone.at/4102532",
       "https://www.diepresse.com/23417918/freispruch-vom-mordvorwurf-fuer-winzer-in-prozess-in-st-poelten",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2025/Frauenmorde-2025_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2025/Frauenmorde-2025_Liste-AOeF.pdf",
+      "https://kurier.at/chronik/niederoesterreich/mordprozess-winzer-st-poelten-sterbehilfe-pensionistin-medikament/403158875",
+      "https://www.meinbezirk.at/wienerwaldneulengbach/c-lokales/freispruch-fuer-winzer-in-mordprozess-um-millionaerin_a8634699",
+      "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20260903_OLG0009_0180BS00181_26P0000_000/JJT_20260903_OLG0009_0180BS00181_26P0000_000.html"
     ],
-    "notes": "Fall erst am 6.8.2025 öffentlich bekannt geworden. Opfer war eine vermögende Witwe; Tochter und Pfleger belasteten den Angeklagten. Täter zum Prozesszeitpunkt 58.",
+    "notes": "Die Geschworenen verneinten auch die Frage nach Mitwirkung an der Selbsttötung. Der Betrugsversuch betraf einen Fahrzeugschaden im Juni 2025. Die frühere Ortsangabe Böheimkirchen ist unsicher. MeinBezirk nennt Kirchstetten, der ORF den Bezirk St. Pölten.",
     "analysis": {
-      "motive_category": "finanziell",
-      "motive_basis": "ermittlungen",
-      "motive_detail": "Anklage: finanzielles Motiv (vermögende Witwe); Mordvorwurf endete mit Freispruch (nicht rechtskräftig), Verurteilung wegen schweren Betrugs.",
+      "motive_category": "unbekannt",
+      "motive_basis": "urteil",
+      "motive_detail": "Das von der Anklage angenommene finanzielle Motiv für eine Tötung wurde gerichtlich nicht festgestellt.",
       "religion_reported": false,
       "religion_context": null,
       "religion_inferred": "mutmasslich_christlich",
@@ -12991,7 +13511,15 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial",
+        "perpetrator",
+        "location",
+        "victim",
+        "analysis",
+        "method",
+        "notes"
+      ],
       "sources": [
         "https://www.diepresse.com/23417918/freispruch-vom-mordvorwurf-fuer-winzer-in-prozess-in-st-poelten"
       ],
@@ -13002,9 +13530,28 @@
         "ages": "71/57",
         "page": 3
       },
-      "unavailable": [
-        "https://www.noen.at/st-poelten/ermittlungen-mutmasslicher-mord-an-boeheimkirchnerin-winzer-weist-vorwuerfe-zurueck-484929205"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://kurier.at/chronik/niederoesterreich/mordprozess-winzer-st-poelten-sterbehilfe-pensionistin-medikament/403158875",
+          "https://www.meinbezirk.at/wienerwaldneulengbach/c-lokales/freispruch-fuer-winzer-in-mordprozess-um-millionaerin_a8634699",
+          "https://www.ris.bka.gv.at/Dokumente/Justiz/JJT_20260903_OLG0009_0180BS00181_26P0000_000/JJT_20260903_OLG0009_0180BS00181_26P0000_000.html"
+        ],
+        "finding": "Der Freispruch vom Mordvorwurf ist rechtskräftig. Die Berufung betraf ausschließlich das Strafmaß für einen gesonderten Versicherungsbetrugsversuch.",
+        "open": "Die Ortsangaben in der Berichterstattung weichen voneinander ab. Gesichert ist der Bezirk St. Pölten.",
+        "replaced": [
+          "https://www.noen.at/st-poelten/ermittlungen-mutmasslicher-mord-an-boeheimkirchnerin-winzer-weist-vorwuerfe-zurueck-484929205"
+        ],
+        "changed": [
+          "trial",
+          "perpetrator",
+          "location",
+          "victim",
+          "analysis",
+          "method",
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -13703,11 +14250,12 @@
     "sources": [
       "https://www.krone.at/3957681",
       "https://www.derstandard.at/story/3000000296446/polizei-im-grosseinsatz-zwei-tote-in-stockerau-entdeckt",
-      "https://www.noen.at/korneuburg/ermittlungen-laufen-zwei-tote-in-stockerau-polizei-grosseinsatz-laeuft-497707559",
       "https://noe.orf.at/stories/3330036/",
-      "https://www.aoef.at/images/04a_zahlen-und-daten/2025/Frauenmorde-2025_Liste-AOeF.pdf"
+      "https://www.aoef.at/images/04a_zahlen-und-daten/2025/Frauenmorde-2025_Liste-AOeF.pdf",
+      "https://www.vienna.at/noe-zwei-tote-in-stockerau-gefunden/9805412",
+      "https://kurier.at/chronik/niederoesterreich/stockerau-polizei-einsatz-ehepaar-schuesse-tot/403102872"
     ],
-    "notes": "Rettungskräfte entdeckten die Leichen am Freitagmorgen im Haus des Paares.",
+    "notes": "Eine schwere Erkrankung der Frau wurde als möglicher Hintergrund genannt. Die Polizei ging nach ersten Ermittlungen davon aus, dass der Mann eine Faustfeuerwaffe verwendet hatte.",
     "analysis": {
       "motive_category": "erweiterter_suizid_krankheit",
       "motive_basis": "medienbericht",
@@ -13721,7 +14269,9 @@
     "status": "suizid",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "notes"
+      ],
       "sources": [
         "https://noe.orf.at/stories/3330036/"
       ],
@@ -13732,9 +14282,21 @@
         "ages": "83/85",
         "page": 5
       },
-      "unavailable": [
-        "https://www.noen.at/korneuburg/ermittlungen-laufen-zwei-tote-in-stockerau-polizei-grosseinsatz-laeuft-497707559"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://www.vienna.at/noe-zwei-tote-in-stockerau-gefunden/9805412",
+          "https://kurier.at/chronik/niederoesterreich/stockerau-polizei-einsatz-ehepaar-schuesse-tot/403102872"
+        ],
+        "finding": "Die Folgeberichte nennen eine 83-jährige Frau und ihren 85-jährigen Ehemann. Die Polizei ging nach den ersten Ermittlungen von einer Tötung mit anschließendem Suizid aus.",
+        "open": "Eine Erkrankung wurde als möglicher Hintergrund genannt. Ein gesichertes Motiv ist nicht belegt.",
+        "replaced": [
+          "https://www.noen.at/korneuburg/ermittlungen-laufen-zwei-tote-in-stockerau-polizei-grosseinsatz-laeuft-497707559"
+        ],
+        "changed": [
+          "notes"
+        ]
+      }
     }
   },
   {
@@ -13932,7 +14494,7 @@
       "citizenship": null,
       "origin": null,
       "religion": null,
-      "outcome": "Erstinstanzlicher Schuldspruch wegen Mordes",
+      "outcome": "Erstinstanzlich lebenslange Haft wegen Mordes. Die Verteidigung kündigte Rechtsmittel an.",
       "residence_status": "unbekannt",
       "psychiatric_evaluation": null
     },
@@ -13946,12 +14508,13 @@
     },
     "sources": [
       "https://noe.orf.at/stories/3376059/",
-      "https://www.noen.at/mistelbach/leiche-lag-in-erdkeller-36-jaehrige-im-bezirk-mistelbach-erdrosselt-lebensgefaehrte-in-haft-505422623",
       "https://noe.orf.at/stories/3337706/",
       "https://www.kleinezeitung.at/artikel/20476661/36-jaehrige-im-bezirk-mistelbach-erdrosselt",
       "https://noe.orf.at/stories/3362934/",
       "https://noe.orf.at/stories/3374428/",
-      "https://www.aoef.at/index.php/femizide-in-oesterreich"
+      "https://www.aoef.at/index.php/femizide-in-oesterreich",
+      "https://noe.orf.at/stories/3337883/",
+      "https://www.heute.at/s/lebenslang-mann-47-erwuergte-freundin-mit-hanfseil-120269574"
     ],
     "notes": "Am 13. Jänner erstattete ein Bekannter Anzeige. Im Oktober bejahten die Geschworenen die Mordfrage einstimmig.",
     "analysis": {
@@ -13974,7 +14537,9 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "perpetrator"
+      ],
       "sources": [
         "https://noe.orf.at/stories/3374428/"
       ],
@@ -13984,9 +14549,21 @@
         "date": "05.01.2026",
         "ages": "36 / 47"
       },
-      "unavailable": [
-        "https://www.noen.at/mistelbach/leiche-lag-in-erdkeller-36-jaehrige-im-bezirk-mistelbach-erdrosselt-lebensgefaehrte-in-haft-505422623"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://noe.orf.at/stories/3337883/",
+          "https://www.heute.at/s/lebenslang-mann-47-erwuergte-freundin-mit-hanfseil-120269574"
+        ],
+        "finding": "Der ORF bestätigt die Untersuchungshaft im Jänner. Laut Prozessbericht meldete die Verteidigung im Oktober Nichtigkeitsbeschwerde und Berufung an.",
+        "open": "Eine spätere Entscheidung über die Rechtsmittel ist nicht belegt.",
+        "replaced": [
+          "https://www.noen.at/mistelbach/leiche-lag-in-erdkeller-36-jaehrige-im-bezirk-mistelbach-erdrosselt-lebensgefaehrte-in-haft-505422623"
+        ],
+        "changed": [
+          "perpetrator"
+        ]
+      }
     }
   },
   {
@@ -14337,16 +14914,17 @@
     "trial": {
       "court": "Landesgericht Wiener Neustadt",
       "date": "2026-11-17",
-      "verdict": "Lebenslange Haft wegen Mordes und Einweisung in ein forensisch-therapeutisches Zentrum. Zum Berichtszeitpunkt nicht rechtskräftig."
+      "verdict": "Lebenslange Haft wegen Mordes und Unterbringung in einem forensisch-therapeutischen Zentrum. Auch ein Verstoß gegen das Waffengesetz war Gegenstand des Schuldspruchs. Das Urteil war bei der Berichterstattung noch nicht rechtskräftig."
     },
     "sources": [
       "https://noe.orf.at/stories/3379940/",
-      "https://www.noen.at/baden/femizid-frau-in-sooss-getoetet-ehemann-in-untersuchungshaft-517506926",
       "https://www.derstandard.at/story/3000000315501/47-jaehriger-soll-ehefrau-in-niederoesterreich-getoetet-haben",
       "https://www.heute.at/s/ich-hasse-sie-ehemann-legt-schock-gestaendnis-ab-120178619",
       "https://www.vienna.at/murder-charge-after-killing-of-a-38-year-old-in-sooss/10396130",
       "https://www.derstandard.at/story/3000000349740/lebenslang-und-einweisung-f252r-47-j228hrigen-in-prozess-um-femizid-in-n214",
-      "https://www.aoef.at/index.php/femizide-in-oesterreich"
+      "https://www.aoef.at/index.php/femizide-in-oesterreich",
+      "https://noe.orf.at/stories/3348991/",
+      "https://www.vienna.at/femizid-in-sooss-lebenslange-haft-und-einweisung-fuer-47-jaehrigen/11294516"
     ],
     "notes": "Die Geschworenen bejahten die Mordfrage einstimmig. Laut Gutachten war der Angeklagte zurechnungsfähig.",
     "analysis": {
@@ -14369,7 +14947,9 @@
     "status": "urteil",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "trial"
+      ],
       "sources": [
         "https://www.derstandard.at/story/3000000349740/lebenslang-und-einweisung-f252r-47-j228hrigen-in-prozess-um-femizid-in-n214"
       ],
@@ -14379,9 +14959,21 @@
         "date": "05.04.2026",
         "ages": "38 / 47"
       },
-      "unavailable": [
-        "https://www.noen.at/baden/femizid-frau-in-sooss-getoetet-ehemann-in-untersuchungshaft-517506926"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://noe.orf.at/stories/3348991/",
+          "https://www.vienna.at/femizid-in-sooss-lebenslange-haft-und-einweisung-fuer-47-jaehrigen/11294516"
+        ],
+        "finding": "Die Untersuchungshaft des Ehemannes ist durch den ORF belegt. Der Prozessbericht unterscheidet den Schuldspruch gegen ihn vom Freispruch des Mitangeklagten.",
+        "open": "Eine spätere Entscheidung über die Rechtsmittel ist nicht belegt.",
+        "replaced": [
+          "https://www.noen.at/baden/femizid-frau-in-sooss-getoetet-ehemann-in-untersuchungshaft-517506926"
+        ],
+        "changed": [
+          "trial"
+        ]
+      }
     }
   },
   {
@@ -14421,13 +15013,13 @@
     "sources": [
       "https://www.derstandard.at/story/3000000316977/mann-soll-im-bezirk-tulln-ehefrau-getoetet-haben",
       "https://noe.orf.at/stories/3350351/",
-      "https://www.noen.at/tulln/ermittlungen-laufen-pflegebeduerftiger-mann-erschoss-erst-frau-dann-sich-selbst-518899604",
       "https://www.vol.at/tulln-mann-soll-ehefrau-und-sich-selbst-getoetet-haben/10115195",
-      "https://www.aoef.at/index.php/femizide-in-oesterreich"
+      "https://www.aoef.at/index.php/femizide-in-oesterreich",
+      "https://news.joyn.at/themen/joynnews/verdacht-auf-mord-und-suizid-im-bezirk-tulln-110138"
     ],
     "notes": "Beide waren laut Polizei über 80 Jahre alt und pflegebedürftig. Die genauen Altersangaben fehlen.",
     "analysis": {
-      "motive_category": "erweiterter_suizid_krankheit",
+      "motive_category": "unbekannt",
       "motive_basis": "medienbericht",
       "motive_detail": "Beide Partner über 80 Jahre alt und pflegebedürftig.",
       "religion_reported": false,
@@ -14442,6 +15034,7 @@
       "changed": [
         "perpetrator",
         "victim",
+        "analysis",
         "notes"
       ],
       "sources": [
@@ -14453,9 +15046,20 @@
         "date": "16.04.2026",
         "ages": "beide über 80"
       },
-      "unavailable": [
-        "https://www.noen.at/tulln/ermittlungen-laufen-pflegebeduerftiger-mann-erschoss-erst-frau-dann-sich-selbst-518899604"
-      ]
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://news.joyn.at/themen/joynnews/verdacht-auf-mord-und-suizid-im-bezirk-tulln-110138"
+        ],
+        "finding": "Der Polizeisprecher bestätigte, dass beide über 80 Jahre alt und pflegebedürftig waren.",
+        "open": "Genaue Altersangaben und ein gesichertes Motiv fehlen.",
+        "replaced": [
+          "https://www.noen.at/tulln/ermittlungen-laufen-pflegebeduerftiger-mann-erschoss-erst-frau-dann-sich-selbst-518899604"
+        ],
+        "changed": [
+          "analysis"
+        ]
+      }
     }
   },
   {
@@ -14749,7 +15353,7 @@
     },
     "victim": {
       "name": null,
-      "age": 27,
+      "age": 28,
       "residence": "Kottingbrunn",
       "birthplace": null,
       "citizenship": null,
@@ -14774,13 +15378,16 @@
     "sources": [
       "https://noe.orf.at/stories/3377230/",
       "https://www.suedtirolnews.it/chronik/steirer-nach-toetung-einer-frau-im-bezirk-baden-festgenommen",
-      "https://www.noen.at/baden/27-jaehriger-ist-gestaendig-frau-in-kottingbrunn-erschossen-u-haft-fuer-beschuldigten-beantragt-523714081",
       "https://www.meinbezirk.at/baden/c-lokales/frau-erschossen-verdaechtiger-nennt-nun-mutmasslichen-komplizen_a8840167",
       "https://www.vienna.at/woman-shot-in-baden-district-second-suspect-arrested/10384274",
       "https://noe.orf.at/stories/3366236/",
-      "https://www.aoef.at/index.php/femizide-in-oesterreich"
+      "https://www.aoef.at/index.php/femizide-in-oesterreich",
+      "https://noe.orf.at/stories/3355137/",
+      "https://noe.orf.at/stories/3355331/",
+      "https://kurier.at/chronik/niederoesterreich/frau-im-bezirk-baden-erschossen-u-haft-fuer-beschuldigten-beantragt/403162053",
+      "https://noe.orf.at/stories/3366649/"
     ],
-    "notes": "Der zweite Beschuldigte bestreitet laut ORF, bei den Schüssen in der Wohnung gewesen zu sein. Die AÖF nennt als Alter der Frau 27, der ORF 28 Jahre.",
+    "notes": "Der Verteidiger berichtete von einem Geständnis des Hauptbeschuldigten. Der zweite Beschuldigte bestreitet, bei den Schüssen in der Wohnung gewesen zu sein.",
     "analysis": {
       "motive_category": "unbekannt",
       "motive_basis": "medienbericht",
@@ -14801,7 +15408,11 @@
     "status": "laufend",
     "audit": {
       "date": "2026-12-31",
-      "changed": [],
+      "changed": [
+        "date_basis",
+        "victim",
+        "notes"
+      ],
       "sources": [
         "https://noe.orf.at/stories/3366236/"
       ],
@@ -14811,10 +15422,27 @@
         "date": "14.05.2026",
         "ages": "27 / 27"
       },
-      "unavailable": [
-        "https://www.noen.at/baden/27-jaehriger-ist-gestaendig-frau-in-kottingbrunn-erschossen-u-haft-fuer-beschuldigten-beantragt-523714081"
-      ]
-    }
+      "followup": {
+        "date": "2026-12-31",
+        "sources": [
+          "https://noe.orf.at/stories/3355137/",
+          "https://noe.orf.at/stories/3355331/",
+          "https://kurier.at/chronik/niederoesterreich/frau-im-bezirk-baden-erschossen-u-haft-fuer-beschuldigten-beantragt/403162053",
+          "https://noe.orf.at/stories/3366649/"
+        ],
+        "finding": "Der ORF nennt im Mai und Oktober durchgehend 28 Jahre für die Frau. Der 27-Jährige ist der Hauptbeschuldigte. Der 14. Mai ist der Fundtag.",
+        "open": "Die AÖF nennt 27 Jahre für die Frau. Der genaue Tatzeitpunkt und ein Verfahrensabschluss sind nicht belegt.",
+        "replaced": [
+          "https://www.noen.at/baden/27-jaehriger-ist-gestaendig-frau-in-kottingbrunn-erschossen-u-haft-fuer-beschuldigten-beantragt-523714081"
+        ],
+        "changed": [
+          "date_basis",
+          "victim",
+          "notes"
+        ]
+      }
+    },
+    "date_basis": "found"
   },
   {
     "id": "2026-13",

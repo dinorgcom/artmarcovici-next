@@ -63,6 +63,7 @@ const CASE_FIELDS = [
   "perpetrator.name", "perpetrator.relationship", "perpetrator.citizenship", "perpetrator.origin", "perpetrator.religion",
   "perpetrator.age", "perpetrator.outcome",
   "method", "motive", "children_affected", "trial.court", "trial.verdict", "trial.scope", "notes",
+  "audit.followup.finding", "audit.followup.open",
   "analysis.motive_detail", "analysis.religion_context",
 ];
 const get = (o, p) => p.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
