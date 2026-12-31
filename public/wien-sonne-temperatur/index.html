@@ -39,6 +39,9 @@
     <script defer src="/wien-sonne-temperatur/app.js?v=20261008"></script>
     <script defer src="/wien-sonne-temperatur/recent-data.js?v=20261231"></script>
     <script defer src="/wien-sonne-temperatur/recent.js?v=20261231"></script>
+    <link rel="stylesheet" href="/wien-sonne-temperatur/summer.css?v=1" />
+    <script defer src="/wien-sonne-temperatur/summer-data.js?v=1"></script>
+    <script defer src="/wien-sonne-temperatur/summer.js?v=1"></script>
     <script defer src="/wien-sonne-temperatur/explore.js?v=20261231b"></script>
   </head>
   <body>
@@ -55,12 +58,13 @@
         <p class="eyebrow"><span data-lang="de">DATENARBEIT / 1880 BIS 2025 / GEOSPHERE AUSTRIA</span><span data-lang="en">DATA WORK / 1880 TO 2025 / GEOSPHERE AUSTRIA</span></p>
         <h1 id="page-title"><span data-lang="de">146 Jahre</span><span data-lang="en">146 years</span> <span class="title-rest" data-lang="de">Wien im Licht.</span><span class="title-rest" data-lang="en">Vienna in light.</span></h1>
         <p class="hero-copy">
-          <span data-lang="de">Wie verändert sich das Wetter in Wien? Sonnenstunden, Hitze und Niederschlag an der Hohen Warte, Tag für Tag seit 1880.</span>
-          <span data-lang="en">How is Vienna’s weather changing? Sunshine, heat and precipitation at Hohe Warte, day by day since 1880.</span>
+          <span data-lang="de">Wien ist wärmer und sonniger geworden. Wie viel tragen zusätzliche Sonnenstunden zu den Hitzespitzen bei? Und warum erreicht die Temperatur heute auch bei ähnlich langer Sonne häufiger 30 °C?</span>
+          <span data-lang="en">Vienna has grown warmer and sunnier. How much does extra sunshine contribute to extreme heat? And why does the temperature reach 30 °C more often today even on days with similar sunshine hours?</span>
         </p>
       </section>
 
       <nav class="study-nav" aria-label="Zum Abschnitt" data-en-aria-label="Jump to section">
+        <a href="#sommervergleich" data-en-text="Three cities">Drei Städte</a>
         <a href="#jahresvergleich" data-en-text="Yearly comparison">Jahresvergleich</a>
         <a href="#klimakalender" data-en-text="Climate calendar">Klimakalender</a>
         <a href="#gleiche-sonne" data-en-text="Same sunshine">Gleiche Sonne</a>
@@ -69,6 +73,46 @@
         <a href="#aktuell" data-en-text="Latest readings">Aktuelle Messwerte</a>
       </nav>
 
+      <section id="sommervergleich" class="study" aria-labelledby="summer-title">
+        <p class="section-kicker" data-en-text="THREE CITIES / FOUR PERIODS">DREI STÄDTE / VIER ZEITRÄUME</p>
+        <h2 id="summer-title" data-en-text="More sunshine, more heat?">Mehr Sonne, mehr Hitze?</h2>
+        <div class="study-switch" id="summer-stations" role="group" aria-label="Messstation für den Sommervergleich" data-en-aria-label="Station for the summer comparison">
+          <button type="button" data-station="wien" aria-pressed="true" data-en-text="Vienna">Wien</button>
+          <button type="button" data-station="bremen" aria-pressed="false">Bremen</button>
+          <button type="button" data-station="newyork" aria-pressed="false">New York</button>
+        </div>
+        <div id="summer-content">
+          <p id="summer-station" aria-live="polite"></p>
+          <p class="study-intro" data-en-text="Each period spans 20 years. For each summer from June to August, we total the hours of sunshine, find the highest temperature and count the days reaching 30 °C. The table shows the averages.">Jeder Zeitraum umfasst 20 Jahre. Für jeden Sommer von Juni bis August zählen wir die Sonnenstunden und die Tage mit mindestens 30 °C. Dazu kommt die Temperatur des heißesten Tages. Die Tabelle zeigt die Mittelwerte.</p>
+          <table aria-labelledby="summer-station">
+            <thead><tr>
+              <th scope="col" data-en-text="Period">Zeitraum</th>
+              <th scope="col" data-en-text="Sunshine">Sonne</th>
+              <th scope="col" data-en-text="Hottest day">Heißester Tag</th>
+              <th scope="col" data-en-text="Days ≥ 30 °C">Tage ≥ 30 °C</th>
+            </tr></thead>
+            <tbody id="summer-averages"></tbody>
+          </table>
+          <p class="study-note" id="summer-gaps"></p>
+          <h3 id="summer-share-title" data-en-text="How often do days with similar sunshine hours get hot?">Wie oft wird es bei ähnlich viel Sonne heiß?</h3>
+          <p class="study-intro" data-en-text="We count summer days with at least 12 but less than 13 hours of sunshine. Each bar shows the share of those days that reached 30 °C.">Wir betrachten nur Sommertage mit 12 bis unter 13 Sonnenstunden. Die Balken zeigen, welcher Anteil dieser Tage die 30-Grad-Marke erreichte.</p>
+          <div id="summer-bars" role="list" aria-labelledby="summer-share-title"></div>
+          <p class="study-note" data-en-text="The same number of sunshine hours can deliver different amounts of solar energy. These observations alone cannot tell us how much extra sunshine contributed to warming.">Gleich viele Sonnenstunden können unterschiedlich viel Strahlungsenergie liefern. Welchen Anteil zusätzliche Sonnenstunden an der Erwärmung haben, lässt sich aus diesem Vergleich allein nicht ablesen.</p>
+          <details>
+            <summary data-en-text="Included summers and sources">Einbezogene Sommer und Quellen</summary>
+            <p class="study-note" data-en-text="Each average uses summers with all 92 daily readings for the relevant variable. The bars require complete records for both variables. A dash means no complete summer. Instruments, locations and observation times can change. Station records have not been adjusted for those changes here.">Für die Mittelwerte zählen je Messgröße nur Sommer mit allen 92 Tageswerten. Für die Balken müssen beide Messreihen vollständig sein. Ein Strich bedeutet, dass kein vollständiger Sommer vorliegt. Änderungen bei Messgeräten, Standorten und Messzeiten können die Ergebnisse beeinflussen. Wir haben die Stationsdaten dafür nicht nachträglich bereinigt.</p>
+            <div id="summer-coverage"></div>
+            <p class="study-note" data-en-text="Our calculations use the following daily data.">Eigene Auswertung der folgenden Tagesdaten.</p>
+            <ul class="summer-sources">
+              <li><a href="https://data.hub.geosphere.at/de/dataset/klima-v2-1d">GeoSphere Austria · Wien Hohe Warte (105)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+              <li><a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/">Deutscher Wetterdienst · CDC · Bremen (00691)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+              <li><a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00094728.dly">NOAA NCEI · New York Central Park (USW00094728)</a> · <a href="https://doi.org/10.7289/V5D21VHZ">Menne et al. (2012), GHCN-Daily v3.35</a> · <a href="https://doi.org/10.1175/JTECH-D-11-00103.1" data-en-text="Methods">Methodik</a></li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <p class="section-kicker summer-return" data-en-text="VIENNA IN DETAIL / HOHE WARTE">WIEN IM DETAIL / HOHE WARTE</p>
       <section class="facts" aria-label="Kennzahlen der Auswertung" data-en-aria-label="Key figures of the analysis">
         <div class="fact">
           <strong>142</strong>

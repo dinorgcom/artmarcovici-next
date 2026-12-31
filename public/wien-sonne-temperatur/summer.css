@@ -1,0 +1,49 @@
+#sommervergleich { font-variant-numeric: tabular-nums; }
+#summer-stations { margin: 28px 0 24px; }
+#summer-stations button { min-width: 122px; font-size: 15px; }
+#summer-station { font-weight: 600; color: var(--metric); margin: 0; }
+#summer-content { max-width: 1080px; }
+#summer-content table {
+  width: 100%; margin-top: 30px; border-collapse: collapse; text-align: right;
+  font-size: clamp(18px, 2vw, 26px); line-height: 1.3;
+}
+#summer-content th { font-weight: 400; }
+#summer-content th:first-child { text-align: left; }
+#summer-content thead { font: 500 14px/1.35 var(--sans); color: #bdb9b1; }
+#summer-content :is(td, th) { padding: 14px 0; border-bottom: 1px solid var(--line); }
+#summer-content td:nth-child(2) { color: var(--metric); }
+#summer-content td:nth-child(4), .summer-line strong { color: #ff9074; }
+#summer-content h3 {
+  max-width: 810px; margin: 48px 0 0; font: normal clamp(30px, 3.4vw, 46px)/1.1 var(--serif);
+  letter-spacing: -.035em; text-wrap: balance;
+}
+#summer-bars { margin-top: 30px; }
+.summer-line {
+  display: grid; align-items: center; grid-template-columns: 120px 1fr 90px 160px;
+  gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); font-size: 18px;
+}
+.summer-line strong { text-align: right; }
+.summer-track { background: #22221f; }
+.summer-track div { height: 14px; background: #ef785c; }
+.summer-count, .summer-empty { font-size: 14px; color: #bdb9b1; }
+.summer-count { text-align: right; }
+.summer-empty { grid-column: 2/-1; }
+#summer-content details { margin-top: 22px; font-size: 14px; color: #c8c3b9; }
+#summer-content summary { width: fit-content; color: var(--metric); cursor: pointer; padding: 8px 0; }
+#summer-coverage p { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 6px 16px; }
+.summer-sources { padding-left: 18px; overflow-wrap: anywhere; line-height: 1.9; }
+.summer-return { padding-top: 48px; }
+@media (max-width: 750px) {
+  #summer-stations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  #summer-stations button { min-width: 0; font-size: 14px; }
+  #summer-content table { font-size: clamp(13px, 3.65vw, 18px); }
+  #summer-content thead { font-size: clamp(11px, 3.1vw, 14px); }
+  #summer-content :is(th,td) { padding: 13px 0 13px 4px; }
+  #summer-content th:first-child { padding-left: 0; }
+  .summer-line { grid-template-columns: 1fr auto; gap: 8px; font-size: 16px; }
+  .summer-track { grid-area: 2 / 1 / 3 / -1; }
+  .summer-track div { height: 10px; }
+  .summer-count { grid-area: 3 / 1 / 4 / -1; font-size: 13px; }
+  .summer-empty { grid-column: 1/-1; }
+  #summer-coverage p { grid-template-columns: 1fr; gap: 2px; }
+}
