@@ -247,7 +247,7 @@ const dossiers = {
     }
     svg += `<text x="${palTotal * unit + 10}" y="195" font-size="22" font-weight="700" fill="#1a1a18">${palTotal}</text>`;
     svg += `<text x="0" y="286" font-size="18" font-weight="700" fill="#1a1a18">${attackers.length} der ${palTotal} waren an Anschlägen beteiligt</text>`;
-    svg += `<text x="0" y="312" font-size="15" fill="#2b2a26">${attackers.filter((c) => c.cat.startsWith("K")).length} bei ziviler Zuordnung · ${openAttackers} bei offener Zuordnung</text>`;
+    svg += `<text x="0" y="312" font-size="15" fill="#2b2a26">Zuordnung der Schützen · ${attackers.filter((c) => c.cat.startsWith("K")).length} zivil · ${attackers.filter((c) => c.cat === "PS").length} wahrscheinlich Sicherheitskräfte · ${openAttackers} offen</text>`;
     const [y0, y1] = data.period.map((d) => d.split("-").reverse().map(Number).join("."));
     svg += `<text x="0" y="${ch - 8}" font-size="13" fill="#77736a">${y0} bis ${y1} · ohne Ost-Jerusalem</text></svg>`;
     return {

@@ -2030,7 +2030,13 @@ blockquote {
 .confidence.high { color: #155649; background: #dcedea; }
 .confidence.probable { color: #244e71; background: #e4eff8; }
 .confidence.disputed { color: #724016; background: #f7e9d7; }
-.confidence.unrated, .reviewed-date { display: block; color: var(--muted); font-weight: 400; padding: 0; }
+.confidence.insufficient { color: #48443c; background: #e8e4da; }
+.reviewed-date { display: block; color: var(--muted); font-weight: 400; padding: 0; }
+.review-select { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; font-size: .92rem; font-weight: 650; }
+.review-select select { max-width: 100%; padding: 9px 12px; border: 1px solid var(--line); background: var(--white); color: var(--ink); font: inherit; }
+.review-select select:focus-visible { outline: 2px solid var(--red-dark); }
+.review-findings h3 a { font: inherit; }
+.review-findings h3 a:hover { text-decoration-thickness: 2px; }
 .reviewed-date { margin-top: 6px; }
 .period-filter input { flex-shrink: 0; }
 #pal-reset { background: none; color: var(--red-dark); font: inherit; font-size: .85rem; font-weight: 650; border: 0; padding: 12px 0; text-decoration: underline; cursor: pointer; }
