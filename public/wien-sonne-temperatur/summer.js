@@ -6,12 +6,15 @@
   const cities = {
     wien: L("Wien · Hohe Warte", "Vienna · Hohe Warte"),
     bremen: L("Bremen · Deutschland", "Bremen · Germany"),
+    lyon: L("Lyon-Bron · Frankreich", "Lyon-Bron · France"),
     newyork: L("New York · Central Park", "New York · Central Park")
   };
   const gaps = {
     wien: L("Je Zeitraum liegen 20 vollständige Sommer vor.", "Each period has 20 complete summers."),
     bremen: L("Für 1881–1900 liegen Temperaturwerte für 11 vollständige Sommer ab 1890 vor. Für die Sonne fehlen die Messwerte. Die drei späteren Zeiträume sind vollständig.",
       "For 1881–1900, there are 11 complete summers of temperatures from 1890 and no sunshine readings. The other three periods are complete."),
+    lyon: L("Für 1881–1900 fehlen Messwerte. Für alle drei späteren Zeiträume liegen jeweils 20 vollständige Sommer vor. Ein Teil der Sonnenwerte ist vorläufig.",
+      "No observations are available for 1881–1900. Each of the three later periods has 20 complete summers. Some sunshine readings are provisional."),
     newyork: L("Die Sonnenstunden sind für 12 Sommer zwischen 1961 und 1980 und für 11 Sommer zwischen 1981 und 2000 vollständig erfasst. Für 1881–1900 und 2006–2025 fehlen diese Daten. Die Temperaturwerte umfassen im ersten Zeitraum 19 Sommer, danach jeweils 20.",
       "Sunshine records cover 12 complete summers in 1961–1980 and 11 in 1981–2000. Neither the first nor the last period has a complete summer of sunshine readings. Temperature records cover 19 summers in the first period and 20 in each of the others.")
   };

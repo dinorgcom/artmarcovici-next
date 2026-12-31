@@ -39,9 +39,9 @@
     <script defer src="/wien-sonne-temperatur/app.js?v=20261008"></script>
     <script defer src="/wien-sonne-temperatur/recent-data.js?v=20261231"></script>
     <script defer src="/wien-sonne-temperatur/recent.js?v=20261231"></script>
-    <link rel="stylesheet" href="/wien-sonne-temperatur/summer.css?v=1" />
-    <script defer src="/wien-sonne-temperatur/summer-data.js?v=1"></script>
-    <script defer src="/wien-sonne-temperatur/summer.js?v=1"></script>
+    <link rel="stylesheet" href="/wien-sonne-temperatur/summer.css?v=2" />
+    <script defer src="/wien-sonne-temperatur/summer-data.js?v=2"></script>
+    <script defer src="/wien-sonne-temperatur/summer.js?v=2"></script>
     <script defer src="/wien-sonne-temperatur/explore.js?v=20261231b"></script>
   </head>
   <body>
@@ -64,7 +64,7 @@
       </section>
 
       <nav class="study-nav" aria-label="Zum Abschnitt" data-en-aria-label="Jump to section">
-        <a href="#sommervergleich" data-en-text="Three cities">Drei Städte</a>
+        <a href="#sommervergleich" data-en-text="Four cities">Vier Städte</a>
         <a href="#jahresvergleich" data-en-text="Yearly comparison">Jahresvergleich</a>
         <a href="#klimakalender" data-en-text="Climate calendar">Klimakalender</a>
         <a href="#gleiche-sonne" data-en-text="Same sunshine">Gleiche Sonne</a>
@@ -74,11 +74,12 @@
       </nav>
 
       <section id="sommervergleich" class="study" aria-labelledby="summer-title">
-        <p class="section-kicker" data-en-text="THREE CITIES / FOUR PERIODS">DREI STÄDTE / VIER ZEITRÄUME</p>
+        <p class="section-kicker" data-en-text="FOUR CITIES / FOUR PERIODS">VIER STÄDTE / VIER ZEITRÄUME</p>
         <h2 id="summer-title" data-en-text="More sunshine, more heat?">Mehr Sonne, mehr Hitze?</h2>
         <div class="study-switch" id="summer-stations" role="group" aria-label="Messstation für den Sommervergleich" data-en-aria-label="Station for the summer comparison">
           <button type="button" data-station="wien" aria-pressed="true" data-en-text="Vienna">Wien</button>
           <button type="button" data-station="bremen" aria-pressed="false">Bremen</button>
+          <button type="button" data-station="lyon" aria-pressed="false">Lyon</button>
           <button type="button" data-station="newyork" aria-pressed="false">New York</button>
         </div>
         <div id="summer-content">
@@ -106,6 +107,7 @@
             <ul class="summer-sources">
               <li><a href="https://data.hub.geosphere.at/de/dataset/klima-v2-1d">GeoSphere Austria · Wien Hohe Warte (105)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
               <li><a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/">Deutscher Wetterdienst · CDC · Bremen (00691)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+              <li><a href="https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes">Météo-France · Lyon-Bron (69029001)</a> · <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a> · <span data-en-text="December 2026 release">Stand Dezember 2026</span></li>
               <li><a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00094728.dly">NOAA NCEI · New York Central Park (USW00094728)</a> · <a href="https://doi.org/10.7289/V5D21VHZ">Menne et al. (2012), GHCN-Daily v3.35</a> · <a href="https://doi.org/10.1175/JTECH-D-11-00103.1" data-en-text="Methods">Methodik</a></li>
             </ul>
           </details>
