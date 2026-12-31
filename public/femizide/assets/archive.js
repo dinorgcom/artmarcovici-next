@@ -1,6 +1,6 @@
 // Extracted from the original standalone Vite build. All counts use one archive.
 async function dataset(name) {
-  const response = await fetch("/femizide/data/" + name + ".json?v=20261231b");
+  const response = await fetch("/femizide/data/" + name + ".json?v=20261231c");
   if (!response.ok) throw new Error(name + " " + response.status);
   return response.json();
 }
@@ -478,6 +478,7 @@ function He(e) {
     : "";
 }
 const decisionNames = {
+  "BVWGT_20251031_W142_2120354_2_00.html": "BVwG · W142 2120354-2",
   "JJT_20260903_OLG0009_0180BS00181_26P0000_000.html": "OLG Wien · 18 Bs 181/26p",
   "JJT_20260528_OLG0009_0230BS00132_26V0000_000.html": "OLG Wien · 23 Bs 132/26v",
   "JJT_20260422_OGH0002_0130OS00020_26D0000_000.html": "OGH · 13 Os 20/26d",
