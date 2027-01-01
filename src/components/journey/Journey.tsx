@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import JourneyScene from "./Scene";
+import ShortFilm from "./ShortFilm";
 import { STATIONS, DOCUMENTS, PHOTOS, BOOK_TITLE, BOOK_AUTHOR, type Station } from "./stations";
 import { STATIONS_DE, DOCUMENTS_DE, PHOTOS_DE, BOOK_TITLE_DE, BOOK_AUTHOR_DE } from "./stations-de";
 
@@ -85,8 +86,8 @@ export default function Journey({ lang = "en" }: { lang?: Lang }) {
       <JourneyScene focus={focus} onSelect={select} stations={t.stations} airfieldLabel={t.airfieldLabel} />
 
       {/* header */}
-      <div className="absolute top-16 left-0 right-0 px-4 py-3 pointer-events-none">
-        <div className="max-w-6xl mx-auto flex items-start justify-between">
+      <div className="absolute top-16 left-0 right-0 px-4 py-3 pointer-events-none max-md:bg-[#c3c6c9]/95 max-md:backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto flex flex-col items-start justify-between gap-3 md:flex-row">
           <div className="pointer-events-auto">
             <Link
               href={t.basePath}
@@ -98,13 +99,14 @@ export default function Journey({ lang = "en" }: { lang?: Lang }) {
             <p className="text-xs text-black/50 max-w-md mt-1">{t.subtitle(t.bookAuthor)}</p>
             <p className="text-[10px] text-black/40 mt-0.5 uppercase tracking-widest">{t.hint}</p>
           </div>
-          <div className="pointer-events-auto flex gap-5">
+          <div className="pointer-events-auto flex flex-wrap items-center gap-4 md:gap-5">
+            <ShortFilm lang={lang} audioRef={audioRef} />
             <button
               onClick={() => {
                 setPhotosOpen((o) => !o);
                 setDocsOpen(false);
               }}
-              className="text-xs uppercase tracking-widest text-black/50 hover:text-black transition-colors"
+              className="text-xs uppercase tracking-widest text-black/70 hover:text-black transition-colors"
             >
               {t.photosBtn}
             </button>
@@ -113,7 +115,7 @@ export default function Journey({ lang = "en" }: { lang?: Lang }) {
                 setDocsOpen((o) => !o);
                 setPhotosOpen(false);
               }}
-              className="text-xs uppercase tracking-widest text-black/50 hover:text-black transition-colors"
+              className="text-xs uppercase tracking-widest text-black/70 hover:text-black transition-colors"
             >
               {t.documentsBtn}
             </button>
