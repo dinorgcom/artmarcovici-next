@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import jsCases from "../../public/js/data/cases.json";
 
-// Angeheftete Dossiers zuerst, danach nach Aktualität. Rot markiert ist das jüngste Update.
+// Angeheftete Dossiers zuerst, in der Reihenfolge dieser Liste, danach nach Aktualität. Rot markiert ist das jüngste Update.
 type Dossier = {
   href: string;
   pinned?: boolean;
@@ -67,6 +67,17 @@ const dossiers: Dossier[] = [
     cta: "Rundgang starten",
     wide: true,
     background: <><Image src="/images/dornbach-1898-card.jpg" alt="Dornbacher Straße 1898 mit Fiakern, Spaziergängern und dem Gasthaus zur güldenen Waldschnepfe" fill className="object-cover object-center opacity-85 transition-transform duration-700 group-hover:scale-105" unoptimized /><div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-black/5" /></>,
+  },
+  {
+    href: "/juedisches-leben",
+    pinned: true,
+    updated: "2027-01-01",
+    kicker: "Interaktive Weltkarte · 1000 v. Chr. bis heute",
+    title: "ORTE JÜDISCHEN LEBENS",
+    body: <>Mehr als 8.300 Orte auf einer Karte: Gemeinden leuchten auf, wandern weiter und verschwinden. Mit Lebenswegen, Bauwerken, alten Büchern und den Quellen zu jedem Ort.</>,
+    cta: "Karte öffnen",
+    wide: true,
+    background: <><Image src="/images/juedisches-leben-card.jpg" alt="Karte von Europa und dem Mittelmeer um 1930, jüdische Gemeinden als Lichter" fill className="object-cover object-center opacity-85 transition-transform duration-700 group-hover:scale-105" unoptimized /><div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-black/5" /></>,
   },
   {
     href: "/arbeit-nach-der-arbeit",
@@ -310,7 +321,7 @@ const formatDate = (iso: string) =>
 export default function DossierCards() {
   const latest = dossiers.reduce((date, d) => d.updated > date ? d.updated : date, "");
   const sorted = [...dossiers].sort((a, b) =>
-    Number(!!b.pinned) - Number(!!a.pinned) || b.updated.localeCompare(a.updated)
+    Number(!!b.pinned) - Number(!!a.pinned) || (a.pinned ? 0 : b.updated.localeCompare(a.updated))
   );
 
   return (

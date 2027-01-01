@@ -5,6 +5,10 @@ import type { NextConfig } from "next";
 // The origin must be that project's production domain.
 const GAPMINDER_ORIGIN = "https://gapminder-3d.vercel.app";
 
+// biest.com/juedisches-leben is served by its own Vercel project
+// ("juedisches-leben", static files under /juedisches-leben).
+const JUEDISCHES_LEBEN_ORIGIN = "https://juedisches-leben.vercel.app";
+
 const nextConfig: NextConfig = {
   // Keep this standalone site isolated when checked out inside another project.
   turbopack: { root: process.cwd() },
@@ -106,6 +110,14 @@ const nextConfig: NextConfig = {
         {
           source: "/gapminder/:path*",
           destination: `${GAPMINDER_ORIGIN}/gapminder/:path*`,
+        },
+        {
+          source: "/juedisches-leben",
+          destination: `${JUEDISCHES_LEBEN_ORIGIN}/juedisches-leben`,
+        },
+        {
+          source: "/juedisches-leben/:path*",
+          destination: `${JUEDISCHES_LEBEN_ORIGIN}/juedisches-leben/:path*`,
         },
       ],
       afterFiles: [
