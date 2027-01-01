@@ -5,9 +5,25 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PUB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../public");
-const V = "20261004"; // Cache-Bust für Plattformen, die alte Vorschaubilder zwischenspeichern
+const V = "20270101"; // Cache-Bust für Plattformen, die alte Vorschaubilder zwischenspeichern
 
 const pages = [
+  { file: "kulturatlas/index.html", url: "https://biest.com/kulturatlas", image: "og-kulturatlas.jpg",
+    title: "Kulturatlas · Gibt es nur eine Zivilisation?",
+    desc: "24.339 Werke von 20.000 v. Chr. bis 2000 auf einer Weltkarte. Vergleiche, was zur selben Zeit in Ägypten, China oder Peru entstand.",
+    alt: "Kulturatlas mit der Mykerinos-Pyramide in Gizeh" },
+  { file: "kulturatlas/en/index.html", url: "https://biest.com/kulturatlas/en", image: "og-kulturatlas.jpg",
+    title: "Culture Atlas · Is there only one civilisation?", locale: "en_GB",
+    desc: "Explore 24,339 works on a world map from 20,000 BCE to 2000. Compare what people created at the same time in Egypt, China and Peru.",
+    alt: "Culture Atlas with the Pyramid of Menkaure at Giza" },
+  { file: "arbeit-nach-der-arbeit/index.html", url: "https://biest.com/arbeit-nach-der-arbeit", image: "og-arbeit-nach-der-arbeit.jpg",
+    title: "Arbeit nach der Arbeit · KI und der Wiener Arbeitsmarkt bis 2031",
+    desc: "Wo könnten durch KI in Wien Jobs wegfallen, wo neue entstehen? Vergleiche 519 Berufe und rechne mit deinen eigenen Annahmen.",
+    alt: "Szenario für den Personalbedarf in Wien von 2027 bis 2031" },
+  { file: "erfinder/weltkarte.html", url: "https://biest.com/erfinder/weltkarte", image: "og-erfinder.jpg",
+    title: "Weltkarte der Erfinder · 1416–2025",
+    desc: "Erkunde die Orte der Erfinder in historischen Patentregistern und vergleiche Städte, Familiennamen und Technikfelder auf einer Weltkarte.",
+    alt: "Weltkarte der Erfinder von 1416 bis 2025" },
   { file: "femizide/index.html", url: "https://biest.com/femizide/", image: "og-femizide.jpg",
     title: "Femizide in Österreich 2019–2026",
     desc: "Falldatenbank: alle dokumentierten Femizide seit 2019 – Opfer, Täter, Motive, Verfahren und Quellen. Mit Karte und Rückblick bis 1970.",
@@ -40,7 +56,9 @@ function metaContent(html, key) {
   return c ? unattr(c[1].replace(/\s+/g, " ").trim()) : null;
 }
 
+const selected = process.argv.slice(2);
 for (const p of pages) {
+  if (selected.length && !selected.includes(p.file)) continue;
   const file = path.join(PUB, p.file);
   const raw = fs.readFileSync(file, "utf8");
   const crlf = raw.includes("\r\n");
@@ -52,16 +70,16 @@ for (const p of pages) {
   const indent = (html.match(/^([ \t]*)<link rel="stylesheet" href="\/shared\/biest-brand\.css">/m) || [, ""])[1];
   const img = `https://biest.com/og/${p.image}?v=${V}`;
   const tags = [
-    ["property", "og:type", "website"], ["property", "og:site_name", "biest.com"], ["property", "og:locale", "de_AT"],
+    ["property", "og:type", "website"], ["property", "og:site_name", "biest.com"], ["property", "og:locale", p.locale ?? "de_AT"],
     ["property", "og:title", title], ["property", "og:description", desc], ["property", "og:url", p.url],
     ["property", "og:image", img], ["property", "og:image:type", "image/jpeg"],
     ["property", "og:image:width", "1200"], ["property", "og:image:height", "630"], ["property", "og:image:alt", p.alt],
     ["name", "twitter:card", "summary_large_image"], ["name", "twitter:title", title],
     ["name", "twitter:description", desc], ["name", "twitter:image", img], ["name", "twitter:image:alt", p.alt],
   ].map(([k, n, v]) => `${indent}<meta ${k}="${n}" content="${attr(v)}">`).join("\n");
-  const anchor = `${indent}<link rel="stylesheet" href="/shared/biest-brand.css">`;
+  const anchor = "</title>";
   if (!html.includes(anchor)) throw new Error("Anker fehlt: " + p.file);
-  html = html.replace(anchor, `${tags}\n${anchor}`);
+  html = html.replace(anchor, () => anchor + "\n" + tags);
   fs.writeFileSync(file, crlf ? html.replace(/\n/g, "\r\n") : html);
   console.log("✓", p.file, "—", title);
 }

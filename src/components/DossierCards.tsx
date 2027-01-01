@@ -90,7 +90,7 @@ const dossiers: Dossier[] = [
   },
   {
     href: "/kulturatlas",
-    updated: "2026-12-22",
+    updated: "2027-01-01",
     kicker: "20.000 v. Chr. bis 2000",
     title: "KULTURATLAS",
     subtitle: "Gibt es nur eine Zivilisation?",
@@ -281,7 +281,7 @@ const dossiers: Dossier[] = [
   },
   {
     href: "/wien-sonne-temperatur",
-    updated: "2026-10-14",
+    updated: "2027-01-01",
     kicker: "Interactive data project · Vienna 1880–2026",
     title: "146 YEARS OF SUN & TEMPERATURE",
     body: (

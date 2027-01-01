@@ -94,7 +94,66 @@ function hbars(rows, { cw = 590, ch = 380, color, color2, labelW = 230, fmt = (v
 }
 
 // ------------------------------------------------------------------ Dossiers
+function photo(file, alt) {
+  const data = fs.readFileSync(path.join(PUB, file)).toString("base64");
+  return `<img width="590" height="380" style="object-fit:cover" alt="${esc(alt)}" src="data:image/jpeg;base64,${data}">`;
+}
+
 const dossiers = {
+  biest() {
+    return {
+      file: "og-biest.jpg", accent: "#8f4334", kicker: "Vienna",
+      title: "Stories, studies<br>and art",
+      sub: "Explore historical maps, data and interactive projects by Michael Marcovici.",
+      chart: photo("images/dornbach-1898-card.jpg", "Dornbach 1898"),
+      url: "biest.com", source: "Dornbach 1898", alt: "BIEST.COM · Dornbach in Vienna",
+    };
+  },
+  kulturatlas() {
+    return {
+      file: "og-kulturatlas.jpg", accent: "#98622b", kicker: "20.000 v. Chr. bis 2000",
+      title: "Kulturatlas",
+      sub: "Was entstand zur selben Zeit in Ägypten, China oder Peru? Eine Weltkarte mit 24.339 Werken.",
+      chart: photo("kulturatlas/bilder/c4302c7798fa078e.jpg", "Mykerinos-Pyramide"),
+      url: "biest.com/kulturatlas", source: "Gizeh · Mykerinos-Pyramide", alt: "Kulturatlas · Pyramiden in Gizeh",
+    };
+  },
+  erfinder() {
+    return {
+      file: "og-erfinder.jpg", accent: "#286376", kicker: "1416–2025",
+      title: "Weltkarte der<br>Erfinder",
+      sub: "Wo wurden Erfindungen angemeldet? Entdecke Städte, Technikfelder und Familiennamen im Patentregister.",
+      chart: photo("erfinder/atlas-home.jpg", "Weltkarte der Erfinder"),
+      url: "biest.com/erfinder/weltkarte", source: "Historische Patentregister", alt: "Weltkarte der Erfinder",
+    };
+  },
+  "juedisches-leben"() {
+    return {
+      file: "og-juedisches-leben.jpg", accent: "#896221", kicker: "1000 v. Chr. bis heute",
+      title: "Orte jüdischen<br>Lebens",
+      sub: "Eine interaktive Weltkarte erzählt von jüdischen Gemeinden an mehr als 8.300 Orten.",
+      chart: photo("images/juedisches-leben-card.jpg", "Jüdische Gemeinden um 1930"),
+      url: "biest.com/juedisches-leben", source: "Europa und das Mittelmeer um 1930", alt: "Orte jüdischen Lebens",
+    };
+  },
+  "arbeit-nach-der-arbeit"() {
+    // Same scenario as the graph on the home page.
+    const values = [15637, 28378, 66856, 96464, 117610];
+    const bars = values.map((loss, i) => {
+      const height = Math.round(212 * loss / Math.max(...values));
+      return `<g transform="translate(${i * 112 + 70},0)" text-anchor="middle" font-size="21">
+        <text y="75">${2027 + i}</text>
+        <rect x="-34" y="94" width="68" height="${height}" fill="${i === 4 ? "#b35f30" : "#23685e"}"/>
+        <text y="${125 + height}">−${nf(loss / 1111548 * 100, 1)} %</text></g>`;
+    }).join("");
+    return {
+      file: "og-arbeit-nach-der-arbeit.jpg", accent: "#23685e", kicker: "KI-Szenario · Wien 2027–2031",
+      title: "Arbeit nach<br>der Arbeit",
+      sub: "Wie verändert KI den Arbeitsmarkt in Wien? Rechne für 519 Berufe mit deinen eigenen Annahmen.",
+      chart: `<svg width="590" height="380"><text x="295" y="27" text-anchor="middle" font-size="18">Personalbedarf · jährliche Änderung in % der Ausgangsbasis</text>${bars}</svg>`,
+      url: "biest.com/arbeit-nach-der-arbeit", source: "Berufsmodell · Szenario mit Schub ab 2029", alt: "Personalbedarf im KI-Szenario",
+    };
+  },
   femizide() {
     const js = fs.readdirSync(path.join(PUB, "femizide/assets")).find((f) => /^index-.*\.js$/.test(f));
     const src = read("femizide/assets/" + js);
@@ -193,7 +252,7 @@ const dossiers = {
     const lo = vals[Math.floor(vals.length * 0.03)], hi = vals[Math.floor(vals.length * 0.97)];
     const cw = 590, ch = 380, sw = cw / rows.length;
     let svg = `<svg width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">`;
-    rows.forEach(([yr, v], k) => {
+    rows.forEach(([, v], k) => {
       svg += `<rect x="${(k * sw).toFixed(2)}" y="0" width="${(sw + 0.5).toFixed(2)}" height="320" fill="${diverge((v - lo) / (hi - lo))}"/>`;
     });
     for (const yy of [1880, 1920, 1960, 2000, rows[rows.length - 1][0]]) {

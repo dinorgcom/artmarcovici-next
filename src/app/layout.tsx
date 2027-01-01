@@ -7,19 +7,21 @@ import Footer from "@/components/Footer";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 
+const description = "Interactive stories, data studies, art and projects by Michael Marcovici.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://biest.com"),
   title: {
-    default: "Art Marcovici",
-    template: "%s | Art Marcovici",
+    default: "BIEST.COM",
+    template: "%s | BIEST.COM",
   },
-  description: "Contemporary Art by Michael Marcovici — Paintings, Sculptures, Mosaics & Digital Art",
+  description,
   openGraph: {
-    title: "Art Marcovici",
-    description: "Contemporary Art by Michael Marcovici",
+    title: "BIEST.COM",
+    description,
     type: "website",
-    siteName: "Art Marcovici — biest.com",
-    images: [{ url: "/og/og-default.jpg", width: 1200, height: 630 }],
+    siteName: "BIEST.COM",
+    images: [{ url: "/og/og-biest.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",

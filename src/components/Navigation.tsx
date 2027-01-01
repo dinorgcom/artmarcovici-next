@@ -8,35 +8,6 @@ import { dataItems } from "@/data/dataProjects";
 
 const navCategories = [
   {
-    label: "Artworks",
-    href: "/gallery/artworks",
-    submenu: (siteData.navigation.artworks?.items || []).map((item: { slug: string; title: string }) => ({
-      href: `/work/${item.slug}`,
-      label: item.title,
-    })),
-  },
-  {
-    label: "Mosaic",
-    href: "/gallery/mosaic",
-    submenu: (siteData.navigation.mosaic?.items || [])
-      .filter((item: { slug: string }) => !item.slug.includes("/"))
-      .map((item: { slug: string; title: string }) => ({
-        href: `/work/${item.slug}`,
-        label: item.title,
-      })),
-  },
-  {
-    label: "CADO",
-    href: "/gallery/cado",
-    submenu: [
-      { href: "/work/cado", label: "CADO ART" },
-      { href: "/work/cado-bricks-1", label: "CADO ELEMENTS" },
-      { href: "/work/cado-sets", label: "CADO SETS" },
-      { href: "/work/cado-architect", label: "CADO ARCHITECT" },
-      { href: "/cado-builder", label: "CADO BUILDER" },
-    ],
-  },
-  {
     label: "Projects",
     href: "/gallery/projects",
     submenu: projectItems.map((item) => ({
@@ -51,6 +22,28 @@ const navCategories = [
       href: item.href ?? `/work/${item.slug}`,
       label: item.title,
     })),
+  },
+  {
+    label: "CADO",
+    href: "/gallery/cado",
+    submenu: [
+      { href: "/work/cado", label: "CADO ART" },
+      { href: "/work/cado-bricks-1", label: "CADO ELEMENTS" },
+      { href: "/work/cado-sets", label: "CADO SETS" },
+      { href: "/work/cado-architect", label: "CADO ARCHITECT" },
+      { href: "/cado-builder", label: "CADO BUILDER" },
+    ],
+  },
+  {
+    label: "Artworks",
+    href: "/gallery/artworks",
+    submenu: [
+      { href: "/gallery/mosaic", label: "Mosaic" },
+      ...siteData.navigation.artworks.items.map((item) => ({
+        href: `/work/${item.slug}`,
+        label: item.title,
+      })),
+    ],
   },
   {
     label: "Book",
@@ -73,13 +66,8 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-baseline gap-3 group">
-            <span className="font-serif text-xl tracking-wider text-red-600">
-              BIEST.COM
-            </span>
-            <span className="font-serif text-xl tracking-wider text-accent group-hover:text-white transition-colors">
-              ART MARCOVICI
-            </span>
+          <Link href="/" className="font-serif text-xl tracking-wider text-red-600">
+            BIEST.COM
           </Link>
 
           {/* Desktop Nav */}
@@ -116,6 +104,8 @@ export default function Navigation() {
 
           {/* Mobile Hamburger */}
           <button
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2 text-gray-400 hover:text-white"
           >

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import siteData from "@/data/siteData.json";
 import ImageGallery from "@/components/ImageGallery";
@@ -25,15 +26,17 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string[] 
   return params.then(({ slug }) => {
     const fullSlug = slug.join("/");
     const page = pages[fullSlug];
-    const title = page?.title || "Art Marcovici";
-    const description = page?.description || "Contemporary Art by Michael Marcovici";
+    const title = page?.title || "BIEST.COM";
+    const description = page?.description || `${title} — a series of works by Michael Marcovici.`;
     return {
       title,
       description,
       openGraph: {
         title,
         description,
-        images: [{ url: page?.images?.[0] || "/og/og-default.jpg" }],
+        url: `/work/${fullSlug}`,
+        siteName: "BIEST.COM",
+        images: [{ url: page?.images?.[0] || "/og/og-biest.jpg", alt: title }],
       },
     };
   });
@@ -117,7 +120,9 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
                 className="art-card group relative aspect-square bg-surface rounded-lg overflow-hidden"
               >
                 {sub.images[0] ? (
-                  <img
+                  <Image
+                    fill
+                    unoptimized
                     src={sub.images[0]}
                     alt={sub.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

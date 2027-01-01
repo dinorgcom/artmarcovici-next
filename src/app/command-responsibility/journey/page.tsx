@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description:
     "A memorial landscape: the stations of Hermann Wenkart's path 1940–1945 — Vienna, the deportation, Opole, Dęblin, Częstochowa, collapse and homecoming — with the audiobook chapter at every station.",
   openGraph: {
+    url: "/command-responsibility/journey",
+    siteName: "BIEST.COM",
     title: "The Journey — a 3D memorial landscape",
     description:
       "The stations of Hermann Wenkart's path 1940–1945, walkable in 3D — with the audiobook chapter at every station.",

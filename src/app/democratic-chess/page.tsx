@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description:
     "Playable version of the installation Democratic Chess by Michael Marcovici: the players decide which figure moves, the camera-figures decide where to go.",
   openGraph: {
+    url: "/democratic-chess",
+    siteName: "BIEST.COM",
     title: "Democratic Chess — play it in 3D",
     description:
       "34 roles: the players decide WHO moves — the camera-figures decide where. An installation by Michael Marcovici, playable in the browser.",

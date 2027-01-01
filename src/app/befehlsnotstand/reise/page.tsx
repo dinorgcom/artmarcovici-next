@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description:
     "Eine Gedenklandschaft: die Stationen von Hermann Wenkarts Weg 1940–1945 — Wien, der Abtransport, Opole, Dęblin, Czenstochau, Zusammenbruch und Heimkehr — mit dem Hörbuch-Kapitel an jeder Station.",
   openGraph: {
+    url: "/befehlsnotstand/reise",
+    siteName: "BIEST.COM",
     title: "Die Reise — eine 3D-Gedenklandschaft",
     description:
       "Die Stationen von Hermann Wenkarts Weg 1940–1945, begehbar in 3D — mit dem Hörbuch-Kapitel an jeder Station.",

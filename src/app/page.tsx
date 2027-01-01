@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import siteData from "@/data/siteData.json";
 import DossierCards from "@/components/DossierCards";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // Get featured works (pages with the most images)
 const featuredSlugs = [
@@ -27,17 +32,7 @@ const featured = featuredSlugs
 export default function Home() {
   return (
     <div className="bg-black">
-      {/* Hero Section — compact band */}
-      <section className="relative flex items-center justify-center overflow-hidden pt-16 pb-10">
-        <div className="relative z-10 text-center px-4">
-          <h1 className="font-serif text-3xl md:text-4xl tracking-wider mb-3">
-            <span className="text-accent">ART</span> MARCOVICI
-          </h1>
-          <p className="text-sm md:text-base text-gray-400 tracking-wide">
-            Contemporary Art by Michael Marcovici
-          </p>
-        </div>
-      </section>
+      <h1 className="sr-only">BIEST.COM</h1>
 
       {/* Datendossiers — nach letztem Update sortiert, neuestes oben */}
       <DossierCards />
@@ -110,7 +105,7 @@ export default function Home() {
 
       {/* Command Responsibility — the Journey */}
       <section className="max-w-7xl mx-auto px-4 pt-20">
-        <a
+        <Link
           href="/command-responsibility/journey"
           className="art-card group relative block overflow-hidden rounded-lg border border-accent/30 hover:border-accent transition-colors duration-300"
         >
@@ -133,7 +128,7 @@ export default function Home() {
               historical analysis — told as a <span className="text-white">journey in 3D</span>.
             </p>
           </div>
-        </a>
+        </Link>
       </section>
 
       {/* Featured Works */}
@@ -173,13 +168,12 @@ export default function Home() {
         <h2 className="font-serif text-3xl md:text-4xl text-center mb-4">Collections</h2>
         <div className="w-16 h-px bg-accent mx-auto mb-12" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { title: "Artworks", href: "/gallery/artworks", desc: "Paintings, prints & mixed media" },
-            { title: "Mosaic", href: "/gallery/mosaic", desc: "Mosaic art series" },
-            { title: "CADO", href: "/gallery/cado", desc: "Sculptural building elements" },
             { title: "Projects", href: "/gallery/projects", desc: "Conceptual & business art projects" },
             { title: "Data", href: "/gallery/data", desc: "Statistical dossiers & current affairs" },
+            { title: "CADO", href: "/gallery/cado", desc: "Sculptural building elements" },
+            { title: "Artworks", href: "/gallery/artworks", desc: "Paintings, mosaics, prints & mixed media" },
           ].map((cat) => (
             <Link
               key={cat.title}

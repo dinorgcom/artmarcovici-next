@@ -41,6 +41,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/juedisches-leben/index.html", destination: "/juedisches-leben", permanent: false },
       // Westjordanland-Dossier heißt seit 10/2026 „Judäa und Samaria“ unter /js
       { source: "/westbank", destination: "/js", permanent: true },
       { source: "/westbank/:path*", destination: "/js/:path*", permanent: true },
@@ -111,16 +112,18 @@ const nextConfig: NextConfig = {
           source: "/gapminder/:path*",
           destination: `${GAPMINDER_ORIGIN}/gapminder/:path*`,
         },
+        // The root HTML receives its sharing metadata in app/juedisches-leben/route.ts.
         {
-          source: "/juedisches-leben",
-          destination: `${JUEDISCHES_LEBEN_ORIGIN}/juedisches-leben`,
-        },
-        {
-          source: "/juedisches-leben/:path*",
-          destination: `${JUEDISCHES_LEBEN_ORIGIN}/juedisches-leben/:path*`,
+          source: "/juedisches-leben/:path+",
+          destination: `${JUEDISCHES_LEBEN_ORIGIN}/juedisches-leben/:path+`,
         },
       ],
       afterFiles: [
+        // Mirror the production routes for local previews and direct links.
+        { source: "/gaza", destination: "/gaza/index.html" },
+        { source: "/femizide", destination: "/femizide/index.html" },
+        { source: "/dornbach", destination: "https://dornbach-1898-rundgang.vercel.app/dornbach/" },
+        { source: "/dornbach/:path+", destination: "https://dornbach-1898-rundgang.vercel.app/dornbach/:path+" },
         {
           source: "/hind-rajab",
           destination: "/hind-rajab/index.html",

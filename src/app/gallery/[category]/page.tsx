@@ -36,6 +36,16 @@ function getNav(category: string): NavCategory | null {
   if (category === "data") {
     return { label: "Data", items: dataItems };
   }
+  if (category === "artworks") {
+    const artworks = navigation.artworks;
+    return {
+      ...artworks,
+      items: [
+        { slug: "mosaic", title: "Mosaic", href: "/gallery/mosaic", image_count: navigation.mosaic.items.length, meta: "Mosaic collections" },
+        ...artworks.items,
+      ],
+    };
+  }
   const navKey = categoryMap[category];
   return navKey ? navigation[navKey] ?? null : null;
 }
@@ -51,8 +61,22 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   const nav = getNav(category);
+  if (!nav) return {};
+  const covers: Record<string, [string, string]> = {
+    projects: ["Art projects and interactive installations by Michael Marcovici.", "/og/og-chess.jpg"],
+    data: ["Interactive studies on climate, history, society and culture.", "/og/og-erfinder.jpg"],
+    cado: ["Explore CADO building elements, sets and sculptural works.", "/images/cado-bricks-1/01.jpg"],
+    artworks: ["Paintings, prints, mosaics and mixed media by Michael Marcovici.", "/images/big-bang/01.jpg"],
+    mosaic: ["Explore Michael Marcovici’s mosaic series.", "/images/mosaic/01.jpg"],
+  };
+  const [description, image] = covers[category] ?? ["Art and projects by Michael Marcovici.", "/og/og-biest.jpg"];
   return {
-    title: nav?.label || "Gallery",
+    title: nav.label,
+    description,
+    openGraph: {
+      title: nav.label, description, url: `/gallery/${category}`, siteName: "BIEST.COM",
+      images: [{ url: image, alt: nav.label }],
+    },
   };
 }
 
