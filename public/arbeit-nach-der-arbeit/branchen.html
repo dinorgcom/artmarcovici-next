@@ -172,4 +172,6 @@ function hash(){if(/^#feld-\d+$/.test(location.hash)){let el=$(location.hash.sli
 if([...$('area').options].some(opt=>opt.value===qv.get('area')))$('area').value=qv.get('area');
 for(let k of ['custom','part'])if(qv.get(k)&&Number.isFinite(+qv.get(k)))$(k).value=bound(+qv.get(k),0,+$(k).max);
 calc();select();hash();addEventListener('hashchange',hash)
-</script></body></html>
+</script>
+<div lang="de" dir="ltr" style="text-align:center;padding:1rem;font:14px/1.6 system-ui,sans-serif"><a style="color:inherit;text-decoration:underline" href="/impressum">Impressum</a> · <a style="color:inherit;text-decoration:underline" href="/datenschutz">Datenschutz</a></div>
+</body></html>

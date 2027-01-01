@@ -127,4 +127,6 @@ el('when').onchange=el('which').onchange=run;
 el('export').onclick=()=>{const file=new Blob(['\ufeff'+csv.map(r=>r.map(v=>'"'+(typeof v==='number'?String(+v.toFixed(5)).replace('.',','):v.replaceAll('"','""'))+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),tag=document.createElement('a');tag.href=URL.createObjectURL(file);tag.download='Wien-2031-Szenario.csv';tag.click();setTimeout(()=>URL.revokeObjectURL(tag.href),1500)}
 inputs();run();
 
-</script></body></html>
+</script>
+<div lang="de" dir="ltr" style="text-align:center;padding:1rem;font:14px/1.6 system-ui,sans-serif"><a style="color:inherit;text-decoration:underline" href="/impressum">Impressum</a> · <a style="color:inherit;text-decoration:underline" href="/datenschutz">Datenschutz</a></div>
+</body></html>

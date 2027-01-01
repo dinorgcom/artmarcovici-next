@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const statics = [
     "",
+    "/impressum",
+    "/datenschutz",
     "/command-responsibility",
     "/command-responsibility/journey",
     "/befehlsnotstand",
